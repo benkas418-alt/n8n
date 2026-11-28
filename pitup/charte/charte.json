@@ -13,8 +13,10 @@
     "ombre": ["#0d2846"],
     "objectif_du_telephone_3d": ["#3b4a63"],
     "voile_sombre_sur_rush": ["#051423"],
-    "papier_creme": ["#efe9dd"]
+    "papier_creme": ["#efe9dd"],
+    "drapeau_rdc_fin_seulement": ["#007fff", "#f7d618", "#ce1021"]
   },
+  "_drapeau": "Couleurs du drapeau de la RDC (bleu ciel, jaune, rouge), accord du fondateur le 28 nov. : seulement sur la fin, en fin trait sous le logo et avec « Fait à Lubumbashi », pour le patriotisme.",
   "couleurs_neutres_admises": "gris (rouge, vert et bleu à moins de 14 d'écart : téléphone 3D, ombres), noir, blanc, transparence",
   "polices": ["Poppins"],
   "polices_videos_produit": ["Lexend"],

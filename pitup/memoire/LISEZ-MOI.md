@@ -31,6 +31,7 @@ Ces fichiers sont à redemander au fondateur (liste dans `3-atelier/outils.md`, 
 
 ## Index des dossiers
 
+- `2-dossiers/film-fierte.md` : film « fierté » (émotion d'abord : patriotisme, technologie d'ici, côté pratique), 28 nov., en attente de ses éléments.
 - `2-dossiers/references-motion.md` : analyse des vidéos de référence envoyées (lot r1-r9 du 27 nov., lot Instagram du 28 nov.).
 - `2-dossiers/motion-magazine.md` : motion « le magazine PitUp », pages qui tournent en 3D sous une lumière de fenêtre, 27 nov.
 - `2-dossiers/motion-drench.md` : motion design façon « drench » (logo fixe, décors qui changent sur le rythme), 27 nov.
