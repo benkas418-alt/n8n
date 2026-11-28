@@ -107,3 +107,32 @@ Les plans Pexels trouvés (livraison, équipe au travail, argent liquide) vienne
 - Ouverture demandée par le fondateur, mot pour mot : « En Afrique, beaucoup pensent encore que la technologie n'est que pour les Blancs. » (il a d'abord refusé « on dit souvent », puis corrigé ma proposition « vient des Blancs »).
 - Prise : c0_2 (5,1 syllabes/s, 201 Hz, comme le reste). Autres prises inchangées : c1_1, c2_3, c3_1, c4_6, c5_10, c6_1, c7_1, c9_2.
 - Livrée : `PitUp-Fierte-maquette-sonore-v5.m4a`, 39,2 s, −14,1 LUFS ; Whisper entend tout le texte.
+
+## Film v1 (28 nov.) : la voix v5 illustrée avec des plans libres de droits
+
+- Demande : « Maintenant on passe à la vidéo (comble avec des vidéos libres de droits pour les illustrations) », après validation de la v5 (« C'est bon »).
+- Script : `pitup/tools/build_fierte.py` (rendu par `livrer.sh … --musique tems:36.6`). 39,55 s, 0 erreur de charte.
+- Plans (Pexels, licence gratuite avec usage commercial, téléchargés par `pexels.com/download/video/ID/`) ; chaque plan montre ce que dit la voix, et aucun plan n'est utilisé deux fois :
+
+  | Voix | Plan |
+  |---|---|
+  | « En Afrique, beaucoup pensent… » | 40401159, ville africaine vue du ciel |
+  | « …une équipe de jeunes lushois… » (légende « Une équipe de jeunes **Lushois.** ») | 9365197, l'équipe autour d'un ordinateur |
+  | « Des développeurs… » | 9365197 en gros plan (zoom 1,45) |
+  | « …des passionnés de marketing… » | 7534592, post-it « Marketing plan » |
+  | « …qui croient en leur ville. » | 27165160, femme dans la rue |
+  | « Leur idée est simple : réunir les boutiques de Lubumbashi » | 37409117, couturière à sa machine |
+  | « …dans une seule application » | fond bleu + téléphone sur la page d'accueil de pi-tup.com |
+  | « …tout trouver depuis ton téléphone » | 9305514, une femme tend son téléphone ; la vraie appli est incrustée sur l'écran suivi (`work/screen_track.json`) |
+  | « Tu choisis… tu commandes » | fond bleu + téléphone : boutique, puis fiche produit au mot « commandes » |
+  | « …et on te livre chez toi » | 8992550, livreur |
+  | « …et tu paies seulement à la livraison » | carte « Paiement à la livraison. Tu paies quand tu reçois ta commande. » |
+  | « Chaque commande fait grandir une boutique d'ici… » | 34717919, commerçante à son étal |
+  | « …et une technologie d'ici. » | 9365192, jeune développeur souriant |
+  | « Fièrement lushois. Fièrement congolais. » | drapeau de la RDC dessiné à plat, qui flotte et **remplit tout l'écran** (pas de bande sombre autour) |
+  | « PitUp, le commerce, simplement. » | carte de fin bleue : icône, mot, slogan, trait aux couleurs du drapeau, « Fait à Lubumbashi », « Disponible sur », badges, pi-tup.com |
+
+- Étalonnage commun (chaud, léger vignettage) et lente avancée de 1,00 à 1,06 sur chaque plan, pour que les images de sources différentes aillent ensemble.
+- Son : voix v5, Tems « Me & U » instrumental à partir de 36,6 s (déjà utilisé dans commande-livraison et motion acheteurs : à signaler), un seul bruitage (sub) sur la carte de fin.
+- Corrections faites avant livraison : légende de l'appli qui passait derrière le téléphone (supprimée) ; couturière et équipe montrées deux fois (remplacées par 34717919 et 9365192) ; drapeau posé sur un fond bleu nuit (contraire à la règle « pas de fond sombre », agrandi pour remplir l'écran).
+- Limites dites au fondateur : plans de stock pas tournés à Lubumbashi ; vrais noms de boutiques visibles dans les captures de l'appli ; droits de la musique si la vidéo est sponsorisée. Ses propres plans restent préférables.

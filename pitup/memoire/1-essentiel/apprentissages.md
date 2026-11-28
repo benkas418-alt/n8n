@@ -6,6 +6,7 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-11-28
 
+- **Voix v5 validée : « C'est bon. Maintenant on passe à la vidéo (comble avec des vidéos libres de droits pour les illustrations). »** Retenu : quand il valide le son, la vidéo se monte sur ce son sans le retoucher ; les plans libres de droits (Pexels) comblent ce qu'il n'a pas filmé, un plan par idée, jamais deux fois le même, jamais de fond sombre (même derrière le drapeau). Rangé : `2-dossiers/film-fierte.md`.
 - **Ouverture, formulation exacte** : « Dis ceci : en Afrique, beaucoup pensent encore que la technologie n'est que pour les Blancs. » Retenu : quand il dicte une phrase, la reprendre mot pour mot. Rangé : `2-dossiers/film-fierte.md`.
 - **Maquette v4 : la phrase d'ouverture.** « En Afrique, on dit souvent que la technologie vient des Blancs… Mais on ne doit pas dire "on dit souvent", on doit dire autre chose. » Retenu : l'ouverture parle de l'Afrique et nomme franchement le préjugé (« vient des Blancs »), sans la tournure « on dit souvent ». Choisi : « En Afrique, beaucoup pensent encore que la technologie vient des Blancs. » Rangé : `2-dossiers/film-fierte.md`.
 - **Maquette sonore v3 : « La première phrase ne colle pas avec le ton qui a suivi, qui a fini par se poser et se naturaliser. Je parlais de dynamique, mais pas de pressé. » Et : « À la fin, fièrement lushois, fièrement congolais, PitUp, le commerce, simplement. Ça donnera encore mieux. »**
