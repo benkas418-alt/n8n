@@ -4,6 +4,24 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-11-28
+
+- **Motion v3 : « Déjà on dit : au Golf, au Bel-Air, à la Kenya. »** Retenu : à Lubumbashi, les quartiers se disent avec l'article (« au Golf », « au Bel-Air », « à la Kenya »). Jamais « à Golf », « à Kenya ». Les trois quartiers sont implicitement validés. Rangé : `regles.md`, `2-dossiers/motion-magazine.md`.
+- **Motion v3 : « Pour la mise en illustration des images (manière de les présenter), tu peux faire plus pro, fluide et naturel. Et pas rempli de petites imperfections comme sur la dernière. »**
+  Imperfections relevées image par image :
+  - le haut des mots en attente dépassait du masque ;
+  - un mot seul s'affichait décentré en attendant ses voisins ;
+  - deux phrases se chevauchaient à deux hauteurs différentes ;
+  - les images disparaissaient d'un coup ;
+  - de petites photos glissées dans le texte ;
+  - des photos de ville trop agrandies.
+  Retenu :
+  - une phrase entre d'un bloc (léger décalage entre les mots), sort en fondu avant l'arrivée de la suivante, toujours au même endroit ;
+  - chaque image entre et sort en douceur, sans coupure brutale ;
+  - pas de bricolage (petites photos dans le texte) ;
+  - vérifier chaque transition image par image avant de livrer.
+  Rangé : `regles.md`, `2-dossiers/motion-magazine.md`.
+
 ## 2026-11-27
 
 - **Motion « solo » v1 : « Travaille encore un peu mieux le texte de la fille. Niveau effets sonores ??? »**

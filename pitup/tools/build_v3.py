@@ -24,7 +24,7 @@ BLOCKS = ["Tu as vu un pull qui te plaît… mais la boutique est à l'autre bou
           "Le soleil, les embouteillages… et quand tu arrives, plus ta taille.",
           "Et si la boutique venait à toi\u00a0? Sur PitUp, tu choisis, tu commandes, on te livre.",
           "Et tu paies seulement à la livraison.",
-          "À Golf, à Bel-Air, à Kenya… partout à Lubumbashi.",
+          "Au Golf, au Bel-Air, à la Kenya… partout à Lubumbashi.",          # said with the article in Lubumbashi
           "Télécharge PitUp, et fais tes achats sans bouger de chez toi."]
 DISP = [b.split(" ") for b in BLOCKS]
 def norm(s):
@@ -62,7 +62,7 @@ LOGO = w(2, 8)               # "Sur PitUp,"
 CHO, COM, LIV = w(2, 9), w(2, 11), w(2, 13)   # tu choisis / tu commandes / on te livre
 S7 = w(3, 0) - 0.08          # cream: "Et tu paies seulement à la livraison."
 S8 = w(4, 0) - 0.08          # blue + city: the neighbourhood wheel
-WH = [w(4, 1), w(4, 3), w(4, 5), w(4, 6)]
+WH = [w(4, 1), w(4, 3), w(4, 6), w(4, 7)]
 END = w(5, 0) - 0.10
 BG = [(0, 0), (S2, 1), (S3, 0), (S4, 1), (S5, 0), (S8, 1)]   # (time, 1 = blue)
 
@@ -124,8 +124,8 @@ for _ in range(4):
 print("mix", out, "LUFS")
 
 # ---- words: (block, first, last, size, classes)
-CH = [(0, 0, 2, 144, "typed"), (0, 3, 4, 233, "low"), (0, 5, 7, 144, "low"), (0, 8, 10, 144, ""), (0, 11, 14, 144, ""), (0, 15, 17, 144, "low"),
-      (1, 0, 1, 144, "onb"), (1, 2, 3, 89, "onb"),
+CH = [(0, 0, 2, 144, "typed"), (0, 3, 7, 89, "low"), (0, 8, 10, 144, ""), (0, 11, 17, 89, "low"),
+      (1, 0, 3, 89, "onb low"),
       (1, 4, 7, 144, ""),
       (1, 8, 10, 144, "onb"),
       (2, 0, 3, 144, ""), (2, 4, 6, 144, ""),
@@ -134,24 +134,22 @@ CH = [(0, 0, 2, 144, "typed"), (0, 3, 4, 233, "low"), (0, 5, 7, 144, "low"), (0,
       (5, 6, 10, 55, "onb endl")]
 KEYW = {"pull", "ville", "embouteillages", "taille", "toi", "commandes", "livre", "seulement", "livraison"}
 ACC = {"pull", "ville", "taille", "toi", "livraison"}   # 1 or 2 words per screen in the accent font
-CHIPS = {(0, 10): "lb_alilac"}
 STRIKE = {(1, 9), (1, 10)}                           # "ta taille." is struck through
-UL = 17
-SPECIAL_END = {5: S2, 7: S3, 9: S5, 11: w(2, 7) + 0.02, 14: S7, 17: S8, 18: D}
+UL = 14
+SPECIAL_END = {3: S2, 4: S3, 6: S5, 8: w(2, 7) - 0.04, 11: S7, 14: S8, 15: D}
 def chunk_end(j):
     b, a, z, *_ = CH[j]
     if j + 1 < len(CH):
         nb, na, *_ = CH[j + 1]
-        return min(w(nb, na) + 0.02, we(b, z) + 1.4)
+        return min(w(nb, na) - 0.04, we(b, z) + 1.4)     # this phrase is gone before the next one comes
     return D
 html_chunks = []
 for j, (b, a, z, size, cls) in enumerate(CH):
     ws = W[b][a:z + 1]; end = SPECIAL_END.get(j, chunk_end(j)); spans = []
     for k, (x, s, e) in enumerate(ws):
         key = (" k a" if norm(x) in ACC else " k") if norm(x) in KEYW else ""
-        im = CHIPS.get((b, a + k)); chip = f'<span class="chip" style="background-image:url(assets/img/{im}.jpg)"></span>' if im else ""
         deco = '<i class="u"></i>' if (j == UL and k == len(ws) - 1) else ('<i class="st"></i>' if (b, a + k) in STRIKE else "")
-        spans.append(f'{chip}<span class="m"><span class="in{key}" data-t="{s:.3f}">{x}{deco}</span></span>')
+        spans.append(f'<span class="m"><span class="in{key}" data-t="{s:.3f}">{x}{deco}</span></span>')
     html_chunks.append(f'<div class="ch {cls} ch{j}" id="ch{j}" data-a="{ws[0][1]:.3f}" data-e="{end:.3f}" style="font-size:{size}px">{" ".join(spans)}</div>')
 
 # ---- products: all his pieces flicker on "tu choisis", the pull stays for the order
@@ -160,7 +158,7 @@ fst = (COM - 0.06 - CHO) / len(ALL)
 CUTI = "".join(f'<img class="cut" src="assets/cut/{p}.png" data-a="{CHO + k * fst:.3f}" data-e="{(CHO + (k + 1) * fst) if k + 1 < len(ALL) else S7:.3f}" alt="">' for k, p in enumerate(ALL))
 CITY = ["lb_tour", "lb_avenue2", "lb_lac", "lb_avenue"]
 CITYI = "".join(f'<img class="ci" id="ci{i}" src="assets/img/{f}.jpg" alt="">' for i, f in enumerate(CITY))
-WHEEL = ["Golf", "Bel-Air", "Kenya", "partout à<br>Lubumbashi"]
+WHEEL = ["au Golf", "au Bel-Air", "à la Kenya", "partout à<br>Lubumbashi"]
 WHH = [200, 200, 200, 320]                           # item heights; the last one is on two lines
 WHY = [270 - (sum(WHH[:i]) + WHH[i] / 2) for i in range(len(WHEEL))]   # list offset that centres item i in the wheel
 WHI = "".join(f'<div class="wi" id="wi{i}" style="height:{h}px">{x}</div>' for i, (x, h) in enumerate(zip(WHEEL, WHH)))
@@ -189,29 +187,28 @@ doc = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name=
 #tlw i b{{width:26px;height:29px;background:#1f88c9;-webkit-mask:url(assets/icon_white.png) center/contain no-repeat;mask:url(assets/icon_white.png) center/contain no-repeat}}
 #tr,#trw{{right:64px;top:96px}} #bl,#blw{{left:64px;bottom:84px}} #br,#brw{{right:64px;bottom:84px}}
 .ch{{position:absolute;left:40px;right:40px;top:50%;transform:translateY(-50%);text-align:center;font-weight:700;letter-spacing:-.055em;line-height:1.02;z-index:20;opacity:0}}
-.ch.low{{top:1330px;transform:none}}
+.ch.low{{top:1330px;transform:none;line-height:1.08}}
 .ch.endl{{top:1590px;transform:none;z-index:45;letter-spacing:-.02em;font-weight:600}}
 .m{{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em .22em;margin-bottom:-.14em}}
 .in{{display:inline-block;position:relative}} .k{{color:#1f88c9}}
 .k.a{{font-family:S,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;font-size:1.12em;line-height:.9}}   /* accent word: italic serif */
 .onb{{color:#fff}} .onb .k{{color:#bfe3ff}}
-.chip{{display:inline-block;width:0;height:.62em;border-radius:.31em;background-size:cover;background-position:center;vertical-align:.06em;margin:0 .06em}}
 .u{{position:absolute;left:.02em;right:.12em;bottom:.02em;height:.07em;border-radius:.04em;background:#1f88c9;transform:scaleX(0);transform-origin:0 50%}}
 .st{{position:absolute;left:-.04em;right:-.04em;top:52%;height:.09em;border-radius:.05em;background:#bfe3ff;transform:scaleX(0);transform-origin:0 50%}}
 #cur{{position:absolute;width:10px;height:120px;background:#1f88c9;z-index:21;opacity:0}}
 /* Lumo: photos in large cards with a soft organic shape behind */
 .blob{{position:absolute;border-radius:42% 58% 63% 37% / 41% 44% 56% 59%;opacity:0}}
-#blob1{{left:150px;top:260px;width:860px;height:860px;background:#8fd0ff}}
+#blob1{{left:200px;top:250px;width:820px;height:820px;background:#bfe3ff}}
 #card1{{position:absolute;left:110px;top:330px;width:860px;height:720px;border-radius:48px;overflow:hidden;opacity:0;z-index:5}}
 #card1 img,#card2 img{{width:100%;height:100%;object-fit:cover}}
-#blob2{{left:60px;top:240px;width:1000px;height:1000px;background:#3aa2df}}
-#card2{{position:absolute;left:70px;top:300px;width:940px;height:1320px;border-radius:56px;overflow:hidden;opacity:0;z-index:5}}
+#blob2{{left:160px;top:230px;width:860px;height:860px;background:#3aa2df}}
+#card2{{position:absolute;left:90px;top:300px;width:900px;height:900px;border-radius:56px;overflow:hidden;opacity:0;z-index:5}}
 .veil{{position:absolute;inset:0;background:linear-gradient(rgba(5,20,35,.05),rgba(5,20,35,.55))}}
-#obj{{position:absolute;left:170px;right:170px;top:330px;height:860px;object-fit:contain;opacity:0;z-index:6}}
+#obj{{filter:drop-shadow(0 30px 34px rgba(13,40,70,.16));position:absolute;left:190px;right:190px;top:330px;height:880px;object-fit:contain;opacity:0;z-index:6}}
 #sur{{position:absolute;left:0;right:0;top:600px;text-align:center;font-weight:700;font-size:144px;letter-spacing:-.055em;opacity:0;z-index:20}}
 #logo{{position:absolute;left:50%;top:50%;width:640px;margin:-145px 0 0 -320px;opacity:0;z-index:20}}
-#prod{{position:absolute;left:150px;right:150px;top:520px;height:760px;z-index:6}}
-.cut{{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0}}
+#prod{{position:absolute;left:190px;right:190px;top:560px;height:700px;z-index:6;opacity:0}}
+.cut{{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;filter:drop-shadow(0 26px 30px rgba(13,40,70,.16))}}
 /* Bitstack: notifications over the scene */
 .nt{{position:absolute;left:70px;right:70px;top:250px;display:flex;gap:26px;align-items:center;padding:30px 34px;border-radius:40px;
   background:rgba(255,255,255,.94);box-shadow:0 24px 60px rgba(13,40,70,.18);z-index:25;opacity:0}}
@@ -220,7 +217,7 @@ doc = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name=
 .nh{{margin:0 0 6px;font-weight:500;font-size:21px;letter-spacing:.12em;text-transform:uppercase;color:rgba(13,27,42,.55)}}
 .nb{{margin:0;font-weight:500;font-size:34px;line-height:1.25;color:#0d1b2a}} .nb b{{font-weight:700}}
 /* Lumo: a wheel of places over the city */
-#card3{{position:absolute;left:70px;top:300px;width:940px;height:1320px;border-radius:56px;overflow:hidden;opacity:0;z-index:5}}
+#card3{{position:absolute;left:90px;top:300px;width:900px;height:1060px;border-radius:56px;overflow:hidden;opacity:0;z-index:5}}
 .ci{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}}
 #wlab{{position:absolute;left:150px;top:700px;color:rgba(255,255,255,.8);font-weight:500;font-size:21px;letter-spacing:.22em;text-transform:uppercase;z-index:22;opacity:0}}
 #wheel{{position:absolute;left:150px;right:90px;top:800px;height:540px;overflow:hidden;z-index:22;opacity:0;
@@ -254,7 +251,7 @@ doc = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name=
 {NOTES}
 {"".join(html_chunks)}<div id="cur"></div>
 <div id="sur">Sur</div><img id="logo" src="assets/logo_word_blue.png" alt="">
-<div id="wlab">Livré à</div><div id="wheel"><div id="ww">{WHI}</div></div><div id="wdot"></div>
+<div id="wlab">Livré</div><div id="wheel"><div id="ww">{WHI}</div></div><div id="wdot"></div>
 <div id="end"><div id="rings2"></div><div id="et"><img src="assets/icon_white.png" alt=""></div>
  <img id="word" src="assets/logo_word_white.png" alt=""><img id="tag" src="assets/logo_tag_white.png" alt="">
  <div id="url">pi-tup.com</div><div id="avail">Disponible sur</div>
@@ -265,15 +262,13 @@ const tl=gsap.timeline({{paused:true}}); const E=(o)=>Object.assign({{immediateR
 const BG={json.dumps([[round(a, 3), b] for a, b in BG])};
 BG.forEach(([a,on])=>{{ tl.set("#blue",{{opacity:on}},a); tl.set(".lab.c",{{opacity:1-on}},a); tl.set(".lab.w",{{opacity:on}},a); }});
 tl.fromTo("#rings",{{scale:.9,rotation:0}},E({{scale:1.12,rotation:8,duration:D,ease:"none"}}),0);
-// words rise out of their mask when they are said; the next words push them out
+// a phrase enters as one block (small stagger between its words) and fades out before the next one, in the same place
 document.querySelectorAll(".ch").forEach(ch=>{{ const a=+ch.dataset.a, e=+ch.dataset.e;
-  tl.set(ch,{{opacity:1}},a-.05); tl.set(ch,{{opacity:0}},e);
+  tl.set(ch,{{opacity:1}},a-.1); tl.set(ch,{{opacity:0}},e);
   const ins=[...ch.querySelectorAll(".in")];
-  if(!ch.classList.contains("typed")) ins.forEach(el=>{{ tl.set(el,{{yPercent:110}},0);
-    tl.fromTo(el,{{yPercent:110}},E({{yPercent:0,duration:.42,ease:"expo.out"}}),+el.dataset.t-.06); }});
-  tl.to(ins,{{yPercent:-110,duration:.22,ease:"power3.in",stagger:.02}},e-.24);
-  ch.querySelectorAll(".chip").forEach(c=>{{ const t0=+c.nextElementSibling.firstElementChild.dataset.t;
-    tl.fromTo(c,{{width:0}},E({{width:"1.25em",duration:.45,ease:"expo.out"}}),t0-.1); }});
+  if(!ch.classList.contains("typed")) {{ tl.set(ins,{{yPercent:100,opacity:0}},0);
+    tl.fromTo(ins,{{yPercent:100,opacity:0}},E({{yPercent:0,opacity:1,duration:.55,ease:"expo.out",stagger:.045}}),a-.08); }}
+  tl.to(ins,{{opacity:0,yPercent:-18,duration:.2,ease:"power2.in"}},e-.2);
 }});
 // typed opening with a blue cursor; letters and cursor are drawn from the time together
 (()=>{{ const ch=document.querySelector(".ch.typed"), ins=[...ch.querySelectorAll(".in")];
@@ -288,46 +283,44 @@ document.querySelectorAll(".ch").forEach(ch=>{{ const a=+ch.dataset.a, e=+ch.dat
   const ck={{t:0}}; tl.fromTo(ck,{{t:0}},{{t:+ch.dataset.e,duration:+ch.dataset.e,ease:"none",immediateRender:false,modifiers:{{t:(v)=>{{ place(+v); return v; }}}}}},0);
   for(let b=0;b<+ch.dataset.e;b+=.5) tl.set("#cur",{{autoAlpha:(Math.floor(b/.5)%2&&b>{we(0, 2):.3f})?0:1}},b);
 }})();
-// "un pull": the piece itself, above the words
-tl.set("#obj",{{opacity:0}},0);
-tl.fromTo("#obj",{{opacity:0,y:60,scale:.9}},E({{opacity:1,y:0,scale:1,duration:.45,ease:"expo.out"}}),{w(0, 4) - 0.05:.3f});
-tl.to("#obj",{{opacity:0,y:-60,duration:.22,ease:"power3.in"}},{w(0, 8) - 0.2:.3f});
-// "de la ville.": a photo card with a soft shape behind (Lumo)
-tl.fromTo("#blob1",{{opacity:0,scale:.6,rotation:-20}},E({{opacity:1,scale:1,rotation:10,duration:.7,ease:"expo.out"}}),{w(0, 15) - 0.1:.3f});
-tl.fromTo("#card1",{{opacity:0,y:80,scale:.92}},E({{opacity:1,y:0,scale:1,duration:.55,ease:"expo.out"}}),{w(0, 15) - 0.05:.3f});
-tl.set(["#blob1","#card1"],{{opacity:0}},{S2:.3f});
-// "Le soleil, les embouteillages…": the city in a large card on blue
-tl.fromTo("#blob2",{{opacity:0,scale:.7,rotation:15}},E({{opacity:.9,scale:1,rotation:-8,duration:.8,ease:"expo.out"}}),{S2:.3f});
-tl.fromTo("#card2",{{opacity:0,scale:.94}},E({{opacity:1,scale:1,duration:.45,ease:"expo.out"}}),{S2:.3f});
-tl.fromTo("#card2 img",{{scale:1.18}},E({{scale:1.02,duration:{S3 - S2:.3f},ease:"none"}}),{S2:.3f});
-tl.set(["#blob2","#card2"],{{opacity:0}},{S3:.3f});
+// every image enters and leaves softly; while it is on screen it keeps a slow drift
+const IN=(sel,a)=>tl.fromTo(sel,{{opacity:0,y:40,scale:1.04}},E({{opacity:1,y:0,scale:1,duration:.6,ease:"expo.out"}}),a);
+const OUT=(sel,e)=>tl.to(sel,{{opacity:0,scale:.98,duration:.3,ease:"power2.in"}},e-.3);
+const DRIFT=(sel,a,e)=>tl.fromTo(sel,{{scale:1.12}},E({{scale:1.02,duration:e-a,ease:"none"}}),a);
+const BLOB=(sel,a,e)=>{{ tl.fromTo(sel,{{opacity:0,scale:.75}},E({{opacity:1,scale:1,duration:.7,ease:"expo.out"}}),a);
+  tl.fromTo(sel,{{rotation:-6,borderRadius:"42% 58% 63% 37% / 41% 44% 56% 59%"}},E({{rotation:8,borderRadius:"58% 42% 38% 62% / 55% 61% 39% 45%",duration:e-a,ease:"sine.inOut"}}),a);
+  tl.to(sel,{{opacity:0,scale:.9,duration:.3,ease:"power2.in"}},e-.3); }};
+const A1={W[0][3][1]:.3f}, E1={W[0][8][1] - 0.04:.3f}, A3={W[0][11][1]:.3f};
+IN("#obj",A1-.1); OUT("#obj",E1);
+BLOB("#blob1",A3-.12,{S2:.3f}); IN("#card1",A3-.08); OUT("#card1",{S2:.3f}); DRIFT("#card1 img",A3-.08,{S2:.3f});
+BLOB("#blob2",{S2:.3f},{S3:.3f}); IN("#card2",{S2:.3f}); OUT("#card2",{S3:.3f}); DRIFT("#card2 img",{S2:.3f},{S3:.3f});
 // "plus ta taille.": a line through the size (Bitstack marker)
 tl.to(".st",{{scaleX:1,duration:.32,ease:"power3.out",stagger:.12}},{we(1, 10) - 0.15:.3f});
 // "Sur PitUp,": the word, then the flat logo
-tl.set("#sur",{{opacity:1}},{w(2, 7) - 0.05:.3f}); tl.fromTo("#sur",{{yPercent:60,opacity:0}},E({{yPercent:0,opacity:1,duration:.35,ease:"expo.out"}}),{w(2, 7) - 0.05:.3f});
-tl.fromTo("#logo",{{opacity:0,y:40}},E({{opacity:1,y:0,duration:.4,ease:"expo.out"}}),{LOGO - 0.05:.3f});
-tl.to(["#sur","#logo"],{{opacity:0,y:-60,duration:.22,ease:"power3.in"}},{CHO - 0.25:.3f});
+tl.fromTo("#sur",{{yPercent:60,opacity:0}},E({{yPercent:0,opacity:1,duration:.45,ease:"expo.out"}}),{w(2, 7) - 0.06:.3f});
+tl.fromTo("#logo",{{opacity:0,y:40}},E({{opacity:1,y:0,duration:.5,ease:"expo.out"}}),{LOGO - 0.06:.3f});
+tl.to(["#sur","#logo"],{{opacity:0,y:-30,duration:.2,ease:"power2.in"}},{CHO - 0.26:.3f});
 // "tu choisis,": all of his pieces flicker (Holo), the pull stays for the order
 document.querySelectorAll(".cut").forEach(el=>{{ tl.set(el,{{opacity:1}},+el.dataset.a); tl.set(el,{{opacity:0}},+el.dataset.e); }});
-tl.fromTo("#prod",{{scale:.9}},E({{scale:1,duration:{COM - CHO:.3f},ease:"power2.out"}}),{CHO:.3f});
-tl.to("#prod",{{y:180,scale:.82,duration:.5,ease:"power3.inOut"}},{COM - 0.1:.3f});
-// "tu commandes," / "on te livre.": PitUp notifications drop in (Bitstack)
-[["#nt1",{COM:.3f}],["#nt2",{LIV:.3f}]].forEach(([n,a])=>{{ tl.fromTo(n,{{opacity:0,y:-160,scale:.96}},E({{opacity:1,y:0,scale:1,duration:.5,ease:"back.out(1.6)"}}),a-.05); }});
-tl.to(["#nt1","#nt2"],{{opacity:0,y:-80,duration:.22,ease:"power3.in"}},{S7 - 0.2:.3f});
+tl.fromTo("#prod",{{opacity:0,scale:.94}},E({{opacity:1,scale:1,duration:.4,ease:"expo.out"}}),{CHO - 0.04:.3f});
+tl.to("#prod",{{y:120,scale:.86,duration:.6,ease:"power3.inOut"}},{COM - 0.12:.3f});
+OUT("#prod",{S7:.3f});
+// "tu commandes," / "on te livre.": PitUp notifications slide in from the top (Bitstack)
+[["#nt1",{COM:.3f}],["#nt2",{LIV:.3f}]].forEach(([n,a])=>{{ tl.fromTo(n,{{opacity:0,y:-120}},E({{opacity:1,y:0,duration:.55,ease:"expo.out"}}),a-.08); }});
+tl.to(["#nt1","#nt2"],{{opacity:0,y:-40,duration:.3,ease:"power2.in"}},{S7 - 0.3:.3f});
 // "à la livraison.": a blue line under it
 tl.to("#ch{UL} .u",{{scaleX:1,duration:.5,ease:"expo.out"}},{we(3, 6) - 0.2:.3f});
 // the wheel of neighbourhoods over the city (Lumo)
-tl.fromTo("#card3",{{opacity:0,scale:.94}},E({{opacity:1,scale:1,duration:.45,ease:"expo.out"}}),{S8:.3f}); tl.set("#card3",{{opacity:0}},{END:.3f});
-tl.set(["#wheel","#wlab","#wdot"],{{opacity:1}},{S8 + 0.1:.3f}); tl.set(["#wheel","#wlab","#wdot"],{{opacity:0}},{END:.3f});
-const WH={json.dumps([round(x, 3) for x in WH])};
+IN("#card3",{S8:.3f}); tl.set("#card3",{{opacity:0}},{END:.3f});
+tl.fromTo(["#wheel","#wlab","#wdot"],{{opacity:0}},E({{opacity:1,duration:.4}}),{S8 + 0.1:.3f}); tl.set(["#wheel","#wlab","#wdot"],{{opacity:0}},{END:.3f});
 const WHY={json.dumps([round(y, 1) for y in WHY])}; tl.set("#ww",{{y:WHY[0]+200}},0); tl.set("#ci0",{{opacity:1}},{S8:.3f});
 WH.forEach((a,i)=>{{ tl.to("#ww",{{y:WHY[i],duration:.34,ease:"power3.inOut"}},a-.16);
   document.querySelectorAll(".wi").forEach((el,j)=>tl.to(el,{{scale:j===i?1:.5,opacity:j===i?1:.3,duration:.34,ease:"power3.inOut"}},a-.16));
-  if(i) {{ tl.fromTo("#ci"+i,{{opacity:0}},{{opacity:1,duration:.25,immediateRender:false}},a-.16); tl.set("#ci"+(i-1),{{opacity:0}},a+.1); }}
+  if(i) {{ tl.fromTo("#ci"+i,{{opacity:0}},{{opacity:1,duration:.45,ease:"power1.inOut",immediateRender:false}},a-.2); tl.set("#ci"+(i-1),{{opacity:0}},a+.3); }}
   tl.fromTo("#ci"+i,{{scale:1.12}},E({{scale:1.02,duration:1.6,ease:"none"}}),a-.16); }});
 // end: "Télécharge PitUp, et fais tes achats sans bouger de chez toi."
-tl.set("#end",{{opacity:1}},{END:.3f});
-tl.fromTo("#et",{{scale:.3,rotation:-10}},E({{scale:1,rotation:0,duration:.45,ease:"back.out(2)"}}),{END:.3f});
+tl.fromTo("#end",{{opacity:0}},E({{opacity:1,duration:.25}}),{END - 0.1:.3f});
+tl.fromTo("#et",{{scale:.6,opacity:0}},E({{scale:1,opacity:1,duration:.55,ease:"expo.out"}}),{END:.3f});
 tl.fromTo("#word",{{opacity:0,y:40}},E({{opacity:1,y:0,duration:.4,ease:"expo.out"}}),{END + 0.25:.3f});
 tl.fromTo("#tag",{{opacity:0,y:30}},E({{opacity:1,y:0,duration:.4,ease:"expo.out"}}),{END + 0.5:.3f});
 tl.fromTo("#url",{{opacity:0}},E({{opacity:.9,duration:.4}}),{END + 0.8:.3f});

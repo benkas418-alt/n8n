@@ -62,6 +62,12 @@ Une règle ne se supprime que si le fondateur dit le contraire ; noter alors la 
   - articles détourés sur fond uni, pas de mosaïque de photos aux fonds différents ;
   - s'inspirer d'abord de ses références r2 (liste de mots qui défile, petites étiquettes) et r5 (un mot géant, crème / couleur).
 - **Police d'accent** (28 nov., accord du fondateur) : Instrument Serif italique (OFL, `pitup/charte/polices/`) pour 1 ou 2 mots clés par écran, en bleu. Poppins reste la police principale.
+- **Quartiers de Lubumbashi** (28 nov.) : on dit « au Golf », « au Bel-Air », « à la Kenya » (avec l'article).
+- **Finition** (28 nov., « plus pro, fluide et naturel, pas rempli de petites imperfections ») :
+  - une phrase entre d'un bloc et sort en fondu avant la suivante, au même endroit ;
+  - les images entrent et sortent en douceur ;
+  - aucun mot en attente visible ;
+  - avant de livrer, vérifier chaque transition sur des images prises toutes les 0,1 s.
 - **Voix** (27 nov.) : une seule voix, celle de la sœur ; fluidité et articulation d'abord.
 
 ## Son
