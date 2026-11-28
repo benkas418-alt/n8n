@@ -148,3 +148,19 @@ Tiré de sa référence « I make things move » (une vraie feuille en 3D sous u
 - Les photos de Lubumbashi font 608 px de haut : jamais en plein écran vertical, toujours en carte avec un lent zoom.
 - Collage des mots coupés par Whisper (« Bel » + « Air ») dans `build_v3.py`.
 - À remplacer quand ses rushs arrivent : les cartes de ville et le minibus, par de vrais plans (scroll de l'appli, livreur qui remet un colis, paiement en espèces, rue animée).
+
+## Motion v4 (28 nov.) : v3 rendue fluide et propre
+
+- Retours : « au Golf, au Bel-Air, à la Kenya » ; « plus pro, fluide et naturel, pas rempli de petites imperfections ».
+- Livré : `PitUp-Motion-v4.mp4`, 25,7 s, charte 0 erreur, −13,7 LUFS. Même script `build_v3.py`. Voix : nouvelle prise b4_2 pour les quartiers (exacte et fluide ; 240 Hz, un peu au-dessus de la moyenne).
+- Système d'animation (remplace le mot-par-mot de la v3) :
+  - une phrase entre d'un bloc à son premier mot (montée + fondu, 0,55 s, 45 ms entre les mots) et sort en fondu 0,2 s avant la suivante ;
+  - un seul emplacement de texte par scène : centré sans image, en 89 px sous l'image avec une image ;
+  - images : entrée en fondu + légère montée (0,6 s), lent zoom tant qu'elles sont à l'écran, sortie en fondu (0,3 s) ;
+  - formes organiques qui changent lentement de contour ;
+  - ombre douce sous les articles détourés ;
+  - plus de petites photos dans le texte, plus de rebond (back.out) ;
+  - carte du minibus en 900 × 900 (moins agrandie, plus nette) ;
+  - roue « Livré : au Golf, au Bel-Air, à la Kenya, partout à Lubumbashi ».
+- Piège de rendu : le rendu calcule les images dans l'ordre. Si la sortie d'un élément commence alors que son entrée n'est pas finie, l'élément peut réapparaître (« PitUp » fantôme sur les articles). Après chaque sortie, poser `tl.set(sel, {opacity: 0}, fin)`, et finir les entrées avant les sorties.
+- Contrôle avant livraison : planche de la vidéo **rendue**, 4 images par seconde (`ffmpeg -vf fps=4,scale=135:240,tile=13x4`), en plus des aperçus navigateur.

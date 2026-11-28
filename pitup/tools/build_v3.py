@@ -49,7 +49,7 @@ for i, L in enumerate(PL):
         tr = [[x, s0 + k * step, s0 + (k + 1) * step] for k, x in enumerate(d)]
     W.append([[x, round(s + t, 3), round(e + t, 3)] for x, (_, s, e) in zip(d, tr)])
     L["t0"] = t; t += L["words"][-1][2]
-D = round(t + 2.4, 2); n = int(D * sr)
+D = round(t + 1.8, 2); n = int(D * sr)
 w = lambda b, k: W[b][k][1]
 we = lambda b, k: W[b][k][2]
 
@@ -219,12 +219,12 @@ doc = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name=
 /* Lumo: a wheel of places over the city */
 #card3{{position:absolute;left:90px;top:300px;width:900px;height:1060px;border-radius:56px;overflow:hidden;opacity:0;z-index:5}}
 .ci{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}}
-#wlab{{position:absolute;left:150px;top:700px;color:rgba(255,255,255,.8);font-weight:500;font-size:21px;letter-spacing:.22em;text-transform:uppercase;z-index:22;opacity:0}}
-#wheel{{position:absolute;left:150px;right:90px;top:800px;height:540px;overflow:hidden;z-index:22;opacity:0;
+#wlab{{position:absolute;left:134px;top:700px;color:rgba(255,255,255,.8);font-weight:500;font-size:21px;letter-spacing:.22em;text-transform:uppercase;z-index:22;opacity:0}}
+#wheel{{position:absolute;left:128px;right:90px;top:800px;height:540px;overflow:hidden;z-index:22;opacity:0;
   -webkit-mask:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(transparent,#000 28%,#000 72%,transparent)}}
 #ww{{position:absolute;left:0;right:0;top:0}}
-.wi{{display:flex;align-items:center;color:#fff;font-weight:700;font-size:144px;letter-spacing:-.055em;line-height:1;opacity:.3;transform:scale(.5);transform-origin:0 50%;white-space:nowrap}}
-#wdot{{position:absolute;left:104px;top:1059px;width:22px;height:22px;border-radius:50%;background:#bfe3ff;z-index:22;opacity:0}}
+.wi{{display:flex;align-items:center;color:#fff;font-weight:700;font-size:144px;letter-spacing:-.06em;line-height:.98;opacity:.3;transform:scale(.5);transform-origin:0 50%;white-space:nowrap}}
+#wdot{{position:absolute;left:96px;top:1059px;width:22px;height:22px;border-radius:50%;background:#bfe3ff;z-index:22;opacity:0}}
 #end{{position:absolute;inset:0;background:#1f88c9;opacity:0;z-index:40;overflow:hidden}}
 #rings2{{position:absolute;left:50%;top:44%;width:1800px;height:1800px;margin:-900px 0 0 -900px;border-radius:50%;
   background:repeating-radial-gradient(circle,rgba(58,162,223,0) 0 219px,rgba(58,162,223,.9) 220px 222px);
@@ -285,11 +285,12 @@ document.querySelectorAll(".ch").forEach(ch=>{{ const a=+ch.dataset.a, e=+ch.dat
 }})();
 // every image enters and leaves softly; while it is on screen it keeps a slow drift
 const IN=(sel,a)=>tl.fromTo(sel,{{opacity:0,y:40,scale:1.04}},E({{opacity:1,y:0,scale:1,duration:.6,ease:"expo.out"}}),a);
-const OUT=(sel,e)=>tl.to(sel,{{opacity:0,scale:.98,duration:.3,ease:"power2.in"}},e-.3);
+// the set after each exit keeps the element hidden even if its entrance overlaps the exit (sequential render)
+const OUT=(sel,e)=>{{ tl.to(sel,{{opacity:0,scale:.98,duration:.3,ease:"power2.in"}},e-.3); tl.set(sel,{{opacity:0}},e+.01); }};
 const DRIFT=(sel,a,e)=>tl.fromTo(sel,{{scale:1.12}},E({{scale:1.02,duration:e-a,ease:"none"}}),a);
 const BLOB=(sel,a,e)=>{{ tl.fromTo(sel,{{opacity:0,scale:.75}},E({{opacity:1,scale:1,duration:.7,ease:"expo.out"}}),a);
   tl.fromTo(sel,{{rotation:-6,borderRadius:"42% 58% 63% 37% / 41% 44% 56% 59%"}},E({{rotation:8,borderRadius:"58% 42% 38% 62% / 55% 61% 39% 45%",duration:e-a,ease:"sine.inOut"}}),a);
-  tl.to(sel,{{opacity:0,scale:.9,duration:.3,ease:"power2.in"}},e-.3); }};
+  tl.to(sel,{{opacity:0,scale:.9,duration:.3,ease:"power2.in"}},e-.3); tl.set(sel,{{opacity:0}},e+.01); }};
 const A1={W[0][3][1]:.3f}, E1={W[0][8][1] - 0.04:.3f}, A3={W[0][11][1]:.3f};
 IN("#obj",A1-.1); OUT("#obj",E1);
 BLOB("#blob1",A3-.12,{S2:.3f}); IN("#card1",A3-.08); OUT("#card1",{S2:.3f}); DRIFT("#card1 img",A3-.08,{S2:.3f});
@@ -298,8 +299,8 @@ BLOB("#blob2",{S2:.3f},{S3:.3f}); IN("#card2",{S2:.3f}); OUT("#card2",{S3:.3f});
 tl.to(".st",{{scaleX:1,duration:.32,ease:"power3.out",stagger:.12}},{we(1, 10) - 0.15:.3f});
 // "Sur PitUp,": the word, then the flat logo
 tl.fromTo("#sur",{{yPercent:60,opacity:0}},E({{yPercent:0,opacity:1,duration:.45,ease:"expo.out"}}),{w(2, 7) - 0.06:.3f});
-tl.fromTo("#logo",{{opacity:0,y:40}},E({{opacity:1,y:0,duration:.5,ease:"expo.out"}}),{LOGO - 0.06:.3f});
-tl.to(["#sur","#logo"],{{opacity:0,y:-30,duration:.2,ease:"power2.in"}},{CHO - 0.26:.3f});
+tl.fromTo("#logo",{{opacity:0,y:40}},E({{opacity:1,y:0,duration:.28,ease:"expo.out"}}),{LOGO - 0.06:.3f});
+tl.to(["#sur","#logo"],{{opacity:0,y:-30,duration:.16,ease:"power2.in"}},{CHO - 0.18:.3f}); tl.set(["#sur","#logo"],{{opacity:0}},{CHO - 0.01:.3f});
 // "tu choisis,": all of his pieces flicker (Holo), the pull stays for the order
 document.querySelectorAll(".cut").forEach(el=>{{ tl.set(el,{{opacity:1}},+el.dataset.a); tl.set(el,{{opacity:0}},+el.dataset.e); }});
 tl.fromTo("#prod",{{opacity:0,scale:.94}},E({{opacity:1,scale:1,duration:.4,ease:"expo.out"}}),{CHO - 0.04:.3f});
@@ -307,15 +308,15 @@ tl.to("#prod",{{y:120,scale:.86,duration:.6,ease:"power3.inOut"}},{COM - 0.12:.3
 OUT("#prod",{S7:.3f});
 // "tu commandes," / "on te livre.": PitUp notifications slide in from the top (Bitstack)
 [["#nt1",{COM:.3f}],["#nt2",{LIV:.3f}]].forEach(([n,a])=>{{ tl.fromTo(n,{{opacity:0,y:-120}},E({{opacity:1,y:0,duration:.55,ease:"expo.out"}}),a-.08); }});
-tl.to(["#nt1","#nt2"],{{opacity:0,y:-40,duration:.3,ease:"power2.in"}},{S7 - 0.3:.3f});
+tl.to(["#nt1","#nt2"],{{opacity:0,y:-40,duration:.25,ease:"power2.in"}},{S7 - 0.25:.3f}); tl.set(["#nt1","#nt2"],{{opacity:0}},{S7 + 0.01:.3f});
 // "à la livraison.": a blue line under it
 tl.to("#ch{UL} .u",{{scaleX:1,duration:.5,ease:"expo.out"}},{we(3, 6) - 0.2:.3f});
 // the wheel of neighbourhoods over the city (Lumo)
 IN("#card3",{S8:.3f}); tl.set("#card3",{{opacity:0}},{END:.3f});
 tl.fromTo(["#wheel","#wlab","#wdot"],{{opacity:0}},E({{opacity:1,duration:.4}}),{S8 + 0.1:.3f}); tl.set(["#wheel","#wlab","#wdot"],{{opacity:0}},{END:.3f});
-const WHY={json.dumps([round(y, 1) for y in WHY])}; tl.set("#ww",{{y:WHY[0]+200}},0); tl.set("#ci0",{{opacity:1}},{S8:.3f});
+const WH={json.dumps([round(x, 3) for x in WH])}; const WHY={json.dumps([round(y, 1) for y in WHY])}; tl.set("#ww",{{y:WHY[0]+200}},0); tl.set("#ci0",{{opacity:1}},{S8:.3f});
 WH.forEach((a,i)=>{{ tl.to("#ww",{{y:WHY[i],duration:.34,ease:"power3.inOut"}},a-.16);
-  document.querySelectorAll(".wi").forEach((el,j)=>tl.to(el,{{scale:j===i?1:.5,opacity:j===i?1:.3,duration:.34,ease:"power3.inOut"}},a-.16));
+  document.querySelectorAll(".wi").forEach((el,j)=>tl.to(el,{{scale:j===i?(j===3?.84:1):.5,opacity:j===i?1:.3,duration:.34,ease:"power3.inOut"}},a-.16));
   if(i) {{ tl.fromTo("#ci"+i,{{opacity:0}},{{opacity:1,duration:.45,ease:"power1.inOut",immediateRender:false}},a-.2); tl.set("#ci"+(i-1),{{opacity:0}},a+.3); }}
   tl.fromTo("#ci"+i,{{scale:1.12}},E({{scale:1.02,duration:1.6,ease:"none"}}),a-.16); }});
 // end: "Télécharge PitUp, et fais tes achats sans bouger de chez toi."
