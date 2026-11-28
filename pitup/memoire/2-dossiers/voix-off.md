@@ -52,3 +52,7 @@ Les essais d'octobre et novembre (voix Rémy, Vivienne, voix dessinées, v21 à 
 - Retour sur commande-livraison v11 : « la première phrase n'est pas générée dans le bon temps… beaucoup trop aigu… régénérer la voix pour qu'elle suive la même cadence instaurée par le reste de la vidéo ».
 - Mesure : la phrase 1 était à 291 Hz, les autres de 190 à 232 Hz (moyenne 213), 6,5 à 7,9 syllabes/s.
 - Règle de choix : après le choix du texte exact, mesurer la hauteur médiane et le débit de **toutes** les phrases ; toute prise à plus de ±25 Hz de la médiane du film, ou hors 6 à 8 syllabes/s, se régénère. Remplacée par p24 (225 Hz, 6,3 syll./s).
+
+## « Lushois » (28 nov.)
+
+VoxCPM lit « lushois » « lu-ssois ». Écrire « louchois » dans le texte de la voix (affichage : « Lushois »). Contrôle : `phones.py` doit donner [l u ʃ w a].

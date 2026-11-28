@@ -55,3 +55,10 @@ Les plans Pexels trouvés (livraison, équipe au travail, argent liquide) vienne
 6. Une commerçante partenaire dans sa boutique, qui range ou sourit (avec son accord).
 7. Une rue de Lubumbashi animée, de jour, plan fixe de 10 s (taxis jaunes si possible).
 8. Si possible : un vrai drapeau de la RDC qui flotte (sinon, drapeau dessiné à plat).
+
+## Maquette sonore (28 nov.)
+
+- Livrée : `PitUp-Fierte-maquette-sonore.m4a`, 29,4 s, −14,1 LUFS. Voix et musique seulement, pour valider l'émotion avant le tournage.
+- Prises : b0_3, b1_3, b2_3, b3_3, b4_2, b5_2. Silences entre phrases : 0,55 à 0,95 s (rythme calme).
+- Piège de prononciation : « lushois » est lu « lu-ssois » ou « ly-chois ». Écrire **« louchois »** dans le texte donné à VoxCPM ([luʃwa], comme à Lubumbashi). Vérifié avec `phones.py`.
+- Musique : instrumental de Tems « Me & U » (voix retirées par demucs), à partir de 36,5 s. Le morceau s'étoffe vers 40 s, donc la montée arrive sur « Et pourtant, à Lubumbashi… ». −18 dB sous la voix, −8 dB après la dernière phrase.
