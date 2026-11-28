@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-11-28
 
+- **Maquette sonore v3 : « La première phrase ne colle pas avec le ton qui a suivi, qui a fini par se poser et se naturaliser. Je parlais de dynamique, mais pas de pressé. » Et : « À la fin, fièrement lushois, fièrement congolais, PitUp, le commerce, simplement. Ça donnera encore mieux. »**
+  Retenu :
+  - le bon ton est celui du milieu de la v3 (environ 5 syllabes/s, naturel et posé) ; dynamique ne veut pas dire pressé ;
+  - la première phrase doit avoir la même vitesse que la suite ;
+  - la voix signe la fin avec « PitUp, le commerce, simplement. » (la signature de marque). C'est la seule phrase qui peut commencer par PitUp, à sa demande.
+  Rangé : `regles.md`, `2-dossiers/voix-off.md`, `2-dossiers/film-fierte.md`.
 - **Maquette sonore v2 : la voix.** « Certaines ponctuations ne sont pas respectées dans les débuts et les fins de phrases. Il y a certaines phrases qui sont très ralenties… Des fois un peu aléatoire, mais maîtrisé : on sait où ralentir ou accélérer pour donner un effet dynamique, fluide et surtout naturel… La voix ralentit un peu trop, j'ai l'impression qu'elle fait la fille douce. On doit garder cet effet naturel. »
   Mesure : 7,2 syllabes/s sur la 1re phrase, mais 3,9 à 4,5 sur « Et pourtant… », « Tu choisis… », « Et tu paies… », « Fièrement… ». Cause : ma consigne de style « voix posée, débit calme », et les points de suspension.
   Retenu :

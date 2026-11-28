@@ -62,6 +62,8 @@ Une règle ne se supprime que si le fondateur dit le contraire ; noter alors la 
   - articles détourés sur fond uni, pas de mosaïque de photos aux fonds différents ;
   - s'inspirer d'abord de ses références r2 (liste de mots qui défile, petites étiquettes) et r5 (un mot géant, crème / couleur).
 - **Police d'accent** (28 nov., accord du fondateur) : Instrument Serif italique (OFL, `pitup/charte/polices/`) pour 1 ou 2 mots clés par écran, en bleu. Poppins reste la police principale.
+- **Ton de voix** (28 nov.) : dynamique mais jamais pressé. Toutes les phrases à la même vitesse naturelle (environ 5 syllabes/s, comme sa vraie voix), la première comprise.
+- **Signature parlée** (28 nov., à sa demande) : la voix finit par « PitUp, le commerce, simplement. » Exception unique à la règle « aucune phrase ne commence par PitUp ».
 - **Fil du texte** (28 nov.) : chaque phrase amène la suivante (constat → qui → leur idée → ce que ça change pour toi → comment → ce que ça apporte → fierté). Ne jamais sauter de « qui a créé PitUp » à « tu commandes » sans dire ce qu'est PitUp.
 - **Cohérence et sobriété** (28 nov., « un brouhaha ») :
   - une vidéo porte une émotion et une idée ;
