@@ -62,3 +62,21 @@ Les plans Pexels trouvés (livraison, équipe au travail, argent liquide) vienne
 - Prises : b0_3, b1_3, b2_3, b3_3, b4_2, b5_2. Silences entre phrases : 0,55 à 0,95 s (rythme calme).
 - Piège de prononciation : « lushois » est lu « lu-ssois » ou « ly-chois ». Écrire **« louchois »** dans le texte donné à VoxCPM ([luʃwa], comme à Lubumbashi). Vérifié avec `phones.py`.
 - Musique : instrumental de Tems « Me & U » (voix retirées par demucs), à partir de 36,5 s. Le morceau s'étoffe vers 40 s, donc la montée arrive sur « Et pourtant, à Lubumbashi… ». −18 dB sous la voix, −8 dB après la dernière phrase.
+
+## Maquette sonore v2 (28 nov.) : le fil explicatif
+
+- Retour sur la v1 : « on perd le fil… comment est-ce qu'on est arrivé aux commandes ? »
+- Texte v2 (constat → qui → leur idée → ce que ça change pour toi → comment → ce que ça apporte → fierté) :
+  - « On dit souvent que la technologie, ça vient d'ailleurs. »
+  - « Et pourtant, à Lubumbashi, une équipe de jeunes Lushois a créé PitUp. »
+  - « Des développeurs, des passionnés de marketing… qui croient en leur ville. »
+  - « Leur idée est simple : réunir les boutiques de Lubumbashi dans une seule application. »
+  - « Pour que toi, tu puisses tout trouver depuis ton téléphone. »
+  - « Tu choisis ce qui te plaît, tu commandes, et on te livre chez toi. »
+  - « Et tu paies seulement à la livraison. »
+  - « Chaque commande fait grandir une boutique d'ici… et une technologie d'ici. »
+  - « Fièrement lushois. Fièrement congolais. »
+- Prises : c0 = b0_3, c1 = b1_3, c2 = b2_3 (de la v1), c3_0, c4_1, c5_2, c6_1, c7_0, c8 = b5_2.
+- Silences : 0,3 à 0,35 s dans une même idée, 0,75 à 0,95 s entre deux idées.
+- Livrée : `PitUp-Fierte-maquette-sonore-v2.m4a`, 37,5 s, −14,0 LUFS. Whisper entend tout le texte.
+- Plans à prévoir pour les deux nouvelles phrases : « réunir les boutiques… » (plusieurs boutiques partenaires, ou l'écran des boutiques de l'appli) ; « tout trouver depuis ton téléphone » (main qui fait défiler l'appli).
