@@ -80,3 +80,17 @@ Les plans Pexels trouvés (livraison, équipe au travail, argent liquide) vienne
 - Silences : 0,3 à 0,35 s dans une même idée, 0,75 à 0,95 s entre deux idées.
 - Livrée : `PitUp-Fierte-maquette-sonore-v2.m4a`, 37,5 s, −14,0 LUFS. Whisper entend tout le texte.
 - Plans à prévoir pour les deux nouvelles phrases : « réunir les boutiques… » (plusieurs boutiques partenaires, ou l'écran des boutiques de l'appli) ; « tout trouver depuis ton téléphone » (main qui fait défiler l'appli).
+
+## Maquette sonore v3 (28 nov.) : voix naturelle et régulière
+
+- Retour sur la v2 : ralentissements (« fait la fille douce »), ponctuation mal respectée en début et fin de phrase, vitesse irrégulière.
+- Calibrage : avec le même calcul (syllabes / durée de la phrase), ta sœur parle en vrai à 5,1 syllabes/s en médiane (4,2 à 5,6), mesuré sur sa vidéo TikTok. L'ancien repère de « 6 à 8 » venait d'un autre calcul. Le défaut de la v2 était l'écart entre les phrases (7,2 puis 3,9 à 4,5).
+- Recette :
+  - consigne « voix naturelle, directe et dynamique, débit vif et régulier, bien articulée, avec le sourire » ;
+  - pas de points de suspension ;
+  - 5 à 11 prises par phrase ;
+  - plages de vitesse par phrase dans `audio/fi3/script.json` (environ 5 à 6,5) ;
+  - contrôle des phonèmes avec `phones.py`.
+- Prises : c0_1, c1_1 ([luʃwa] ; c1_0 disait « lu-swa »), c2_3, c3_1, c4_6, c5_10, c6_1 (« seulement à la » net ; c6_4 avalait le « l »), c7_1, c8_0 ([luʃwa]).
+- Silences resserrés : 0,25 à 0,6 s, 0,8 s avant « Fièrement ».
+- Livrée : `PitUp-Fierte-maquette-sonore-v3.m4a`, 34,8 s, −14,1 LUFS ; Whisper entend tout le texte.
