@@ -6,6 +6,14 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-11-28
 
+- **Maquette sonore v2 : la voix.** « Certaines ponctuations ne sont pas respectées dans les débuts et les fins de phrases. Il y a certaines phrases qui sont très ralenties… Des fois un peu aléatoire, mais maîtrisé : on sait où ralentir ou accélérer pour donner un effet dynamique, fluide et surtout naturel… La voix ralentit un peu trop, j'ai l'impression qu'elle fait la fille douce. On doit garder cet effet naturel. »
+  Mesure : 7,2 syllabes/s sur la 1re phrase, mais 3,9 à 4,5 sur « Et pourtant… », « Tu choisis… », « Et tu paies… », « Fièrement… ». Cause : ma consigne de style « voix posée, débit calme », et les points de suspension.
+  Retenu :
+  - consigne « voix naturelle, directe et dynamique, débit vif et régulier, bien articulée, avec le sourire » ;
+  - pas de points de suspension dans le texte de la voix ;
+  - une vitesse cible par phrase (5 à 8 syllabes/s, jamais en dessous de 5) ;
+  - les variations sont voulues et placées, pas subies.
+  Rangé : `2-dossiers/voix-off.md`, `regles.md`.
 - **Maquette sonore du film « fierté » : « Le début, ça va, mais il y a un moment où on perd le fil… Comment est-ce qu'on est arrivé aux commandes ? Il faut un fil explicatif bien expliqué, pas tout d'un coup on arrive aux commandes. »**
   Retenu : chaque phrase doit amener la suivante. Entre « qui a fait PitUp » et « tu commandes », il faut dire ce qu'est PitUp (leur idée) et ce que ça change pour toi. Un texte de film est un récit enchaîné, pas une suite de slogans.
   Rangé : `regles.md`, `2-dossiers/film-fierte.md`.
