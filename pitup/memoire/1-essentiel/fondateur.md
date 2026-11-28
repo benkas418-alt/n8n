@@ -12,6 +12,12 @@ Le journal brut des retours est dans `apprentissages.md`.
 
 ## Ce qu'il veut voir
 
+- **Le but d'une vidéo PitUp (28 nov., ses mots)** : « l'objectif n'est pas forcément de convaincre le client par la vidéo, mais de susciter une émotion en lui qui lui fera revenir consommer une autre vidéo, et par la suite commander sur la plateforme ». L'émotion visée :
+  1. le **patriotisme** pour le peuple congolais ;
+  2. le **soutien aux nouvelles technologies**, peu soutenues et peu reconnues dans le pays ;
+  3. le sentiment que **PitUp est pratique**.
+- **Cohérence professionnelle** : chaque image montre exactement ce qui est dit. Une image floue ou décorative « c'est pour dire quoi ? ». Peu d'éléments, chacun à sa place. Un son seulement quand il souligne un vrai geste.
+
 - Du **professionnel, premium, net**. Ses références : les pubs d'Airtel, Vodacom, Orange, Amazon.
 - De **vraies images de vraies personnes**, peu d'effets, rien qui rappelle l'IA.
 - L'**identité de Lubumbashi et du Congo** dans les détails : taxis jaunes, bâtiments, pagne, drapeau. Une image d'ailleurs le gêne tout de suite.

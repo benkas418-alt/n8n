@@ -6,6 +6,19 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-11-28
 
+- **Motion v4 : « C'est un peu un brouhaha, vraiment un brouhaha. Au niveau visuel, au niveau des sons. Tu vas placer des sons n'importe comment. »** Et : « Ce que je veux : un rendu professionnel, cohérence entre ce qui est montré et ce qui est dit… Tu montres une image floue, c'est pour dire quoi ? » Puis le but : susciter une émotion qui fait revenir (patriotisme congolais, soutien aux nouvelles technologies peu reconnues au pays, côté pratique de PitUp), pas convaincre.
+  Diagnostic (mes motions du 27 et du 28 nov.) :
+  - trop d'idées empruntées aux références empilées dans une seule vidéo (roue, notifications, mot barré, défilé, cartes, formes) ;
+  - des bruitages sur presque chaque événement ;
+  - des images choisies parce qu'elles étaient disponibles, pas parce qu'elles disaient la phrase ;
+  - un texte d'argumentaire (problème, solution, appel) au lieu d'une émotion.
+  Retenu :
+  - une vidéo = une émotion et une idée ;
+  - chaque plan illustre exactement la phrase dite ;
+  - aucune image floue ;
+  - très peu de sons, chacun justifié par un geste ;
+  - l'émotion d'abord, PitUp ensuite.
+  Rangé : `fondateur.md`, `regles.md`.
 - **Motion v3 : « Déjà on dit : au Golf, au Bel-Air, à la Kenya. »** Retenu : à Lubumbashi, les quartiers se disent avec l'article (« au Golf », « au Bel-Air », « à la Kenya »). Jamais « à Golf », « à Kenya ». Les trois quartiers sont implicitement validés. Rangé : `regles.md`, `2-dossiers/motion-magazine.md`.
 - **Motion v3 : « Pour la mise en illustration des images (manière de les présenter), tu peux faire plus pro, fluide et naturel. Et pas rempli de petites imperfections comme sur la dernière. »**
   Imperfections relevées image par image :

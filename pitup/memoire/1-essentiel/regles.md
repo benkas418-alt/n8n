@@ -62,6 +62,12 @@ Une règle ne se supprime que si le fondateur dit le contraire ; noter alors la 
   - articles détourés sur fond uni, pas de mosaïque de photos aux fonds différents ;
   - s'inspirer d'abord de ses références r2 (liste de mots qui défile, petites étiquettes) et r5 (un mot géant, crème / couleur).
 - **Police d'accent** (28 nov., accord du fondateur) : Instrument Serif italique (OFL, `pitup/charte/polices/`) pour 1 ou 2 mots clés par écran, en bleu. Poppins reste la police principale.
+- **Cohérence et sobriété** (28 nov., « un brouhaha ») :
+  - une vidéo porte une émotion et une idée ;
+  - chaque plan montre ce que dit la phrase ;
+  - pas d'image floue ;
+  - pas plus de 2 ou 3 bruitages, chacun sur un vrai geste (jamais un son par mot ou par élément) ;
+  - ne pas empiler les techniques de plusieurs références dans une même vidéo.
 - **Quartiers de Lubumbashi** (28 nov.) : on dit « au Golf », « au Bel-Air », « à la Kenya » (avec l'article).
 - **Finition** (28 nov., « plus pro, fluide et naturel, pas rempli de petites imperfections ») :
   - une phrase entre d'un bloc et sort en fondu avant la suivante, au même endroit ;
