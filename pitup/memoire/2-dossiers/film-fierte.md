@@ -19,12 +19,39 @@ Style : plans plein écran, couleurs chaudes, rythme calme, petits sous-titres a
 
 ## Décisions du fondateur (28 nov.)
 
-- Les phrases sur l'origine (« des Congolais la construisent », « née chez nous ») sont **à nuancer** : attendre sa formulation exacte avant d'écrire la voix.
+- Les phrases sur l'origine sont **à nuancer**. Sa formulation (28 nov.) : « PitUp : une équipe de jeunes Lushois (qui se sont spécialisés en marketing, développeurs…) ».
 - Couleurs du drapeau : **oui, discrètement**, seulement sur la fin (ajoutées à la charte, clé `drapeau_rdc_fin_seulement`).
-- Musique : **il l'envoie**.
+- Musique : il ne sait pas quoi choisir. Proposé : l'instrumental de Tems « Me & U » (R&B posé, chaleureux, artiste africaine), ou une musique originale générée quand les crédits vidIQ reviennent (30 nov.). Higgsfield n'a que des modèles ElevenLabs (exclus).
+- Il renvoie la v8 de « Rejoignez-nous » comme modèle de langage visuel : vraies personnes en plein écran, texte sobre en bas à gauche avec un petit trait bleu, appli dans un téléphone sur le bleu, fin « Fièrement congolaise » avec le drapeau.
 
 ## En attente
 
 - Sa formulation exacte de ce que PitUp est (qui l'a fondé, où, qui le développe).
 - La musique.
 - Les rushs : équipe au travail, main qui fait défiler l'appli, livreur qui remet un colis, client qui paie, commerçante partenaire, rue de Lubumbashi de jour. Filmés au téléphone, nets, verticaux, envoyés « en document ».
+
+## Texte de la voix (v1, 28 nov.)
+
+- « On dit souvent que la technologie, ça vient d'ailleurs. »
+- « Et pourtant, à Lubumbashi, une équipe de jeunes Lushois a créé PitUp. »
+- « Des développeurs, des passionnés de marketing… qui croient en leur ville. »
+- « Les boutiques de ta ville, dans ton téléphone. Tu commandes, on te livre, et tu paies à la livraison. »
+- « Chaque commande fait grandir une boutique d'ici. »
+- « Fièrement lushois. Fièrement congolais. »
+
+Style VoxCPM : « voix posée, chaleureuse et fière, débit calme, bien articulée ».
+
+## Images : pourquoi pas de stock
+
+Les plans Pexels trouvés (livraison, équipe au travail, argent liquide) viennent de Lagos, des États-Unis ou d'Europe. Pour un film sur la fierté lushoise, une image d'ailleurs le contredit. Les rushs du collaborateur sont faits à la maison, en selfie, et ont déjà servi. Décision : ne pas monter de version « approximative ». Préparer voix, musique, écrans de l'appli et fin, puis monter dès que ses plans arrivent.
+
+## Liste de plans demandée (au téléphone, vertical, 1080p ou 4K, 30 i/s, de jour, objectif nettoyé, téléphone appuyé, envoyé « en document »)
+
+1. L'équipe au travail : 2 ou 3 jeunes autour d'un ordinateur. Plans serrés : mains sur le clavier, écran, visages concentrés. Près d'une fenêtre. 5 s par plan.
+2. Un membre de l'équipe regarde l'objectif et sourit (plan serré, 3 s).
+3. Une main fait défiler pi-tup.com dans un téléphone, dehors, la rue floue derrière.
+4. Le livreur PitUp remet un colis : de près, les mains qui se passent le colis.
+5. Le client paie au livreur : les mains et les billets seulement (aucun prix lisible).
+6. Une commerçante partenaire dans sa boutique, qui range ou sourit (avec son accord).
+7. Une rue de Lubumbashi animée, de jour, plan fixe de 10 s (taxis jaunes si possible).
+8. Si possible : un vrai drapeau de la RDC qui flotte (sinon, drapeau dessiné à plat).
