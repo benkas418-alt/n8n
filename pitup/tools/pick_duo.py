@@ -2,7 +2,8 @@
 # step 1 (fw python):      pick_duo.py tr  <dir>          -> <dir>/tr.json  (whisper medium, word times)
 # step 2 (voxcpm python):  pick_duo.py pick <dir> <script.json> <sister_ref.wav> <boy_ref.wav>
 # script.json: [{"who": "f"|"g", "prefix": "f0"|"g_0", "text": "display text"}, ...]; takes are <prefix>_<k>.wav.
-# Choice: exact text first (word error count), then for the sister a pitch near the film median (195-235 Hz),
+# Choice: exact text first (word error count), then the pace in the line's target band ("rate": [lo, hi] syllables/s),
+# then for the sister a pitch near the film median (195-235 Hz),
 # for the young man the closest timbre (resemblyzer); then the fewer short energy dips (less choppy).
 import sys, glob, json, os, re, unicodedata
 import numpy as np
@@ -55,6 +56,10 @@ def dips(y, sr):
             k = 0
     short = sum(1 for r in runs if 5 <= r <= 25); return short / max(0.1, (~low).sum() * 160 / sr)
 
+def syl(t):                                       # rough French syllable count (vowel groups, mute final e)
+    t = unicodedata.normalize("NFD", t.lower()); t = "".join(c for c in t if unicodedata.category(c) != "Mn")
+    return len(re.findall(r"[aeiouy]+", re.sub(r"e\b", "", t)))
+
 rows = []
 for li, L in enumerate(SC):
     cands = []
@@ -65,16 +70,20 @@ for li, L in enumerate(SC):
         y, sr = librosa.load(f, sr=16000)
         f0, _, _ = librosa.pyin(y, fmin=70, fmax=400, sr=sr); f0 = f0[~np.isnan(f0)]
         sim = float(np.dot(emb[L["who"]], enc.embed_utterance(preprocess_wav(f))))
-        cands.append(dict(file=f, err=err, f0=float(np.median(f0)) if len(f0) else 0, sim=sim, chop=dips(y, sr), words=ws, dur=len(y) / sr))
+        span = max(0.1, ws[-1][2] - ws[0][1]) if ws else 1
+        cands.append(dict(file=f, err=err, f0=float(np.median(f0)) if len(f0) else 0, sim=sim, chop=dips(y, sr), words=ws, dur=len(y) / sr,
+                          rate=syl(" ".join(w[0] for w in ws)) / span))
     rows.append(cands)
 fmed = np.median([c["f0"] for r, L in zip(rows, SC) if L["who"] == "f" for c in r if c["err"] == 0] or [210])
 place = []
 for L, cands in zip(SC, rows):
     def key(c):
         tone = abs(c["f0"] - fmed) / 25 if L["who"] == "f" else (1 - c["sim"]) * 10
-        return (c["err"], round(tone + c["chop"], 3))
+        lo, hi = L.get("rate", [5.0, 8.5])           # target pace for this line, in syllables per second
+        pace = max(0, lo - c["rate"], c["rate"] - hi) * 2
+        return (c["err"], round(tone + c["chop"] + pace, 3))
     cands.sort(key=key)
-    for c in cands: print(f"{L['prefix']:5} {os.path.basename(c['file']):10} err={c['err']} f0={c['f0']:.0f} sim={c['sim']:.3f} chop={c['chop']:.2f} | {' '.join(w[0] for w in c['words'])}")
+    for c in cands: print(f"{L['prefix']:5} {os.path.basename(c['file']):10} err={c['err']} f0={c['f0']:.0f} sim={c['sim']:.3f} chop={c['chop']:.2f} rate={c['rate']:.1f} | {' '.join(w[0] for w in c['words'])}")
     best = cands[0]; disp = L["text"].split()
     ws = best["words"]
     # display words: the script's spelling on the voice's timing (same count after merging), else the transcript
