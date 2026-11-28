@@ -101,3 +101,9 @@ Les plans Pexels trouvés (livraison, équipe au travail, argent liquide) vienne
 - Première phrase : c0_0 (5,3 syllabes/s, finit sur un point net) au lieu de c0_1 (6,8). c0_3 écartée : elle finit en suspens.
 - Signature : seule, « Pit-ap, le commerce, simplement. » rate son premier mot dans 6 prises sur 6 (« Étape », « qui tapent »). Générée **enchaînée** : « Fièrement louchois. Fièrement congolais. Pit-ap, le commerce, simplement. » → correcte dans 5 prises sur 8. Retenue : c9_2 ([luʃwa] et [pitap] complets, la plus fluide). Leçon : un nom propre en tout début de génération est mal dit, il faut le mettre au milieu d'un souffle.
 - Livrée : `PitUp-Fierte-maquette-sonore-v4.m4a`, 37,7 s, −14,1 LUFS ; Whisper entend tout, signature comprise.
+
+## Maquette sonore v5 (28 nov.) : ouverture « Afrique »
+
+- Ouverture demandée par le fondateur, mot pour mot : « En Afrique, beaucoup pensent encore que la technologie n'est que pour les Blancs. » (il a d'abord refusé « on dit souvent », puis corrigé ma proposition « vient des Blancs »).
+- Prise : c0_2 (5,1 syllabes/s, 201 Hz, comme le reste). Autres prises inchangées : c1_1, c2_3, c3_1, c4_6, c5_10, c6_1, c7_1, c9_2.
+- Livrée : `PitUp-Fierte-maquette-sonore-v5.m4a`, 39,2 s, −14,1 LUFS ; Whisper entend tout le texte.
