@@ -6,6 +6,7 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-11-28
 
+- **Maquette v4 : la phrase d'ouverture.** « En Afrique, on dit souvent que la technologie vient des Blancs… Mais on ne doit pas dire "on dit souvent", on doit dire autre chose. » Retenu : l'ouverture parle de l'Afrique et nomme franchement le préjugé (« vient des Blancs »), sans la tournure « on dit souvent ». Choisi : « En Afrique, beaucoup pensent encore que la technologie vient des Blancs. » Rangé : `2-dossiers/film-fierte.md`.
 - **Maquette sonore v3 : « La première phrase ne colle pas avec le ton qui a suivi, qui a fini par se poser et se naturaliser. Je parlais de dynamique, mais pas de pressé. » Et : « À la fin, fièrement lushois, fièrement congolais, PitUp, le commerce, simplement. Ça donnera encore mieux. »**
   Retenu :
   - le bon ton est celui du milieu de la v3 (environ 5 syllabes/s, naturel et posé) ; dynamique ne veut pas dire pressé ;
