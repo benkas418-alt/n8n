@@ -33,3 +33,14 @@ Bruitages repérés (`scratchpad/sfx/ig28/*.txt`, `earshot timeline`) :
 - notifications « ding » chez Lumo, Bitstack et Holo.
 
 Ces passages contiennent souvent une voix : retirer les voix avec demucs avant de découper.
+
+## Lot du 28 nov., suite (2 liens Instagram, verticaux, `inbox/ig28/`)
+
+| Vidéo | Ce qui la rend pro |
+|---|---|
+| La Méta, « La présentation », épisode 10 (`DdYpyC-qrs8`, en français, 49,7 s) | Récit-démonstration : deux pains identiques dans des emballages différents, « Quelle est la différence ? » → « La communication ne crée pas la valeur, elle la révèle ». Images chaudes et sombres, cinéma. Titre en capitales à empattements, jaune, sur l'image ; carte titre « La COMMUNICATION » (script + capitales). Sous-titres petits, centrés, avec le mot clé en capitales grasses (« GOÛT », « QUALITÉ »). |
+| « 5 easy edits for instant engagement » (`DfyeGBQzjfm`, 43,8 s) | Un mode d'emploi du montage : 1) associer deux polices (empattements italiques + sans empattement, tailles très contrastées) et les placer autour du sujet ; 2) écran de couleur unie comme pause visuelle ; 3) bien choisir la musique ; 4) bruitages pour souligner les gestes clés ; 5) effets simples (texte qui entre). Vert sapin, crème, empattements italiques. |
+
+À retenir :
+- l'association de polices revient dans ces deux vidéos et dans Bitstack. La charte n'a que Poppins : proposer au fondateur une police à empattements pour les mots d'accent, sans l'ajouter seul (c'est une décision de marque) ;
+- les sous-titres petits avec un mot en capitales grasses sont une option pour les vidéos avec de vraies images.
