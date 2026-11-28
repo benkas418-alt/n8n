@@ -35,8 +35,14 @@ GAP = [0.0, 0.35, 0.40, 0.30, 0.40, 0.45]
 t = 0.30; W = []
 for i, L in enumerate(PL):
     t += GAP[i]
-    tr = [x for x in L["words"] if norm(x[0])]
-    d = DISP[i]
+    tr0 = [x for x in L["words"] if norm(x[0])]
+    d = DISP[i]; tr = []; k = 0
+    for x in d:                                    # glue words the transcript split ("Bel" + "Air" = "Bel-Air,")
+        if k >= len(tr0): break
+        cur = list(tr0[k]); k += 1
+        while norm(cur[0]) != norm(x) and k < len(tr0) and len(norm(cur[0])) < len(norm(x)):
+            cur = [cur[0] + tr0[k][0], cur[1], tr0[k][2]]; k += 1
+        tr.append(cur)
     if len(tr) != len(d):
         print("! block", i, "word count", len(d), "vs", len(tr))
         s0, e0 = tr[0][1], tr[-1][2]; step = (e0 - s0) / len(d)
@@ -131,7 +137,7 @@ ACC = {"pull", "ville", "taille", "toi", "livraison"}   # 1 or 2 words per scree
 CHIPS = {(0, 10): "lb_alilac"}
 STRIKE = {(1, 9), (1, 10)}                           # "ta taille." is struck through
 UL = 17
-SPECIAL_END = {5: S2, 7: S3, 9: S5, 11: w(2, 7) + 0.02, 14: S7, 17: END, 18: D}
+SPECIAL_END = {5: S2, 7: S3, 9: S5, 11: w(2, 7) + 0.02, 14: S7, 17: S8, 18: D}
 def chunk_end(j):
     b, a, z, *_ = CH[j]
     if j + 1 < len(CH):
@@ -154,8 +160,10 @@ fst = (COM - 0.06 - CHO) / len(ALL)
 CUTI = "".join(f'<img class="cut" src="assets/cut/{p}.png" data-a="{CHO + k * fst:.3f}" data-e="{(CHO + (k + 1) * fst) if k + 1 < len(ALL) else S7:.3f}" alt="">' for k, p in enumerate(ALL))
 CITY = ["lb_tour", "lb_avenue2", "lb_lac", "lb_avenue"]
 CITYI = "".join(f'<img class="ci" id="ci{i}" src="assets/img/{f}.jpg" alt="">' for i, f in enumerate(CITY))
-WHEEL = ["Golf", "Bel-Air", "Kenya", "partout à Lubumbashi"]
-WHI = "".join(f'<div class="wi" id="wi{i}">{x}</div>' for i, x in enumerate(WHEEL))
+WHEEL = ["Golf", "Bel-Air", "Kenya", "partout à<br>Lubumbashi"]
+WHH = [200, 200, 200, 320]                           # item heights; the last one is on two lines
+WHY = [270 - (sum(WHH[:i]) + WHH[i] / 2) for i in range(len(WHEEL))]   # list offset that centres item i in the wheel
+WHI = "".join(f'<div class="wi" id="wi{i}" style="height:{h}px">{x}</div>' for i, (x, h) in enumerate(zip(WHEEL, WHH)))
 NOTE = lambda i, title, body: (f'<div class="nt" id="nt{i}"><i class="ap"><img src="assets/icon_white.png" alt=""></i><div>'
                                f'<p class="nh">PitUp · maintenant</p><p class="nb"><b>{title}</b><br>{body}</p></div></div>')
 NOTES = NOTE(1, "Commande confirmée", "Pull torsadé Ralph Lauren") + NOTE(2, "Ton livreur est en route", "Paiement à la livraison")
@@ -214,12 +222,12 @@ doc = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name=
 /* Lumo: a wheel of places over the city */
 #card3{{position:absolute;left:70px;top:300px;width:940px;height:1320px;border-radius:56px;overflow:hidden;opacity:0;z-index:5}}
 .ci{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}}
-#wlab{{position:absolute;left:150px;top:760px;color:rgba(255,255,255,.8);font-weight:500;font-size:21px;letter-spacing:.22em;text-transform:uppercase;z-index:22;opacity:0}}
+#wlab{{position:absolute;left:150px;top:700px;color:rgba(255,255,255,.8);font-weight:500;font-size:21px;letter-spacing:.22em;text-transform:uppercase;z-index:22;opacity:0}}
 #wheel{{position:absolute;left:150px;right:90px;top:800px;height:540px;overflow:hidden;z-index:22;opacity:0;
   -webkit-mask:linear-gradient(transparent,#000 28%,#000 72%,transparent);mask:linear-gradient(transparent,#000 28%,#000 72%,transparent)}}
 #ww{{position:absolute;left:0;right:0;top:0}}
-.wi{{height:180px;display:flex;align-items:center;color:#fff;font-weight:700;font-size:89px;letter-spacing:-.045em;line-height:1;opacity:.3;transform:scale(.62);transform-origin:0 50%;white-space:nowrap}}
-#wdot{{position:absolute;left:104px;top:1060px;width:22px;height:22px;border-radius:50%;background:#bfe3ff;z-index:22;opacity:0}}
+.wi{{display:flex;align-items:center;color:#fff;font-weight:700;font-size:144px;letter-spacing:-.055em;line-height:1;opacity:.3;transform:scale(.5);transform-origin:0 50%;white-space:nowrap}}
+#wdot{{position:absolute;left:104px;top:1059px;width:22px;height:22px;border-radius:50%;background:#bfe3ff;z-index:22;opacity:0}}
 #end{{position:absolute;inset:0;background:#1f88c9;opacity:0;z-index:40;overflow:hidden}}
 #rings2{{position:absolute;left:50%;top:44%;width:1800px;height:1800px;margin:-900px 0 0 -900px;border-radius:50%;
   background:repeating-radial-gradient(circle,rgba(58,162,223,0) 0 219px,rgba(58,162,223,.9) 220px 222px);
@@ -312,9 +320,9 @@ tl.to("#ch{UL} .u",{{scaleX:1,duration:.5,ease:"expo.out"}},{we(3, 6) - 0.2:.3f}
 tl.fromTo("#card3",{{opacity:0,scale:.94}},E({{opacity:1,scale:1,duration:.45,ease:"expo.out"}}),{S8:.3f}); tl.set("#card3",{{opacity:0}},{END:.3f});
 tl.set(["#wheel","#wlab","#wdot"],{{opacity:1}},{S8 + 0.1:.3f}); tl.set(["#wheel","#wlab","#wdot"],{{opacity:0}},{END:.3f});
 const WH={json.dumps([round(x, 3) for x in WH])};
-tl.set("#ww",{{y:180}},0); tl.set("#ci0",{{opacity:1}},{S8:.3f});
-WH.forEach((a,i)=>{{ tl.to("#ww",{{y:180-i*180,duration:.34,ease:"power3.inOut"}},a-.16);
-  document.querySelectorAll(".wi").forEach((el,j)=>tl.to(el,{{scale:j===i?1:.62,opacity:j===i?1:.3,duration:.34,ease:"power3.inOut"}},a-.16));
+const WHY={json.dumps([round(y, 1) for y in WHY])}; tl.set("#ww",{{y:WHY[0]+200}},0); tl.set("#ci0",{{opacity:1}},{S8:.3f});
+WH.forEach((a,i)=>{{ tl.to("#ww",{{y:WHY[i],duration:.34,ease:"power3.inOut"}},a-.16);
+  document.querySelectorAll(".wi").forEach((el,j)=>tl.to(el,{{scale:j===i?1:.5,opacity:j===i?1:.3,duration:.34,ease:"power3.inOut"}},a-.16));
   if(i) {{ tl.fromTo("#ci"+i,{{opacity:0}},{{opacity:1,duration:.25,immediateRender:false}},a-.16); tl.set("#ci"+(i-1),{{opacity:0}},a+.1); }}
   tl.fromTo("#ci"+i,{{scale:1.12}},E({{scale:1.02,duration:1.6,ease:"none"}}),a-.16); }});
 // end: "Télécharge PitUp, et fais tes achats sans bouger de chez toi."

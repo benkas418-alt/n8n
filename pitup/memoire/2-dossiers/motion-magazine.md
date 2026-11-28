@@ -121,3 +121,30 @@ Tiré de sa référence « I make things move » (une vraie feuille en 3D sous u
   - plus le déclic 1432 à l'arrivée du logo et sur la coupe « Et tu paies » ; une petite frappe à chaque catégorie de la liste ;
   - écarté : le « pop » de r4 (contient de la voix).
 - Correctifs d'image : frappe et curseur calculés ensemble à partir du temps (le curseur avait une image de retard) ; plus de marge sous les mots dans le masque (le « q » était coupé).
+
+## Motion v3 (28 nov.), d'après les références Instagram (Lumo, Bitstack, Holo)
+
+- Choix du fondateur : « Les deux » (v3 maintenant avec ce qu'on a, puis remplacer les plans par ses rushs) ; « Tout Lubumbashi » pour les quartiers ; « Oui » à une police d'accent italique à empattements.
+- `pitup/tools/build_v3.py` → `hf/videos/pitup-v3`, 26,1 s, charte 0 erreur (attention : 4e usage de « Raindance »), −13,7 LUFS. Livré : `PitUp-Motion-v3.mp4`.
+- Texte (structure Lumo : mini-histoire du problème → « Et si… ? » → solution) :
+  - « Tu as vu un pull qui te plaît… mais la boutique est à l'autre bout de la ville. »
+  - « Le soleil, les embouteillages… et quand tu arrives, plus ta taille. »
+  - « Et si la boutique venait à toi ? Sur PitUp, tu choisis, tu commandes, on te livre. »
+  - « Et tu paies seulement à la livraison. »
+  - « À Golf, à Bel-Air, à Kenya… partout à Lubumbashi. » (Golf, Bel-Air et Kenya : à faire valider)
+  - « Télécharge PitUp, et fais tes achats sans bouger de chez toi. »
+  - PitUp n'est dit qu'à 10 s, mais le logo et l'étiquette PitUp sont visibles dès la première image.
+- Prises : b0_0, b1_2, b2_1, b3_0, b4_0 (b4_3 écartée : 47 Hz trop grave), b5_0 (la seule où PitUp est bien dit ; un peu hachée, 3,5 creux/s).
+- Image :
+  - pull détouré au-dessus des mots ;
+  - photo de la ville dans une carte arrondie avec une forme organique derrière (Lumo) ;
+  - minibus jaune dans une grande carte sur le bleu, texte blanc dessus ;
+  - « ta taille. » barré (Bitstack) ;
+  - défilé de tous ses articles sur « tu choisis » ;
+  - deux notifications PitUp (« Commande confirmée — Pull torsadé Ralph Lauren », « Ton livreur est en route — Paiement à la livraison ») ;
+  - roue « Livré à : Golf, Bel-Air, Kenya, partout à Lubumbashi » sur des photos de la ville (144 px) ;
+  - Instrument Serif italique pour pull, ville, taille, toi, livraison.
+- Bruitages : comme la v2, plus un pop par notification (frappe courte en attendant un pop sans voix tiré de Holo) et une frappe par quartier.
+- Les photos de Lubumbashi font 608 px de haut : jamais en plein écran vertical, toujours en carte avec un lent zoom.
+- Collage des mots coupés par Whisper (« Bel » + « Air ») dans `build_v3.py`.
+- À remplacer quand ses rushs arrivent : les cartes de ville et le minibus, par de vrais plans (scroll de l'appli, livreur qui remet un colis, paiement en espèces, rue animée).
