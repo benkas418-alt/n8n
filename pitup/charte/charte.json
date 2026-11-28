@@ -18,6 +18,8 @@
   "couleurs_neutres_admises": "gris (rouge, vert et bleu à moins de 14 d'écart : téléphone 3D, ombres), noir, blanc, transparence",
   "polices": ["Poppins"],
   "polices_videos_produit": ["Lexend"],
+  "polices_accent": ["Instrument Serif"],
+  "_polices_accent": "Ajoutée le 28 nov. à la demande du fondateur, d'après ses références (Bitstack, La Méta, « 5 easy edits ») : italique à empattements, libre (OFL), pour 1 ou 2 mots clés par écran seulement. Poppins reste la police principale.",
   "tailles_texte_px": [34, 55, 89, 144, 233],
   "tailles_texte_service_px": [36, 40],
   "tailles_micro_px": [21],

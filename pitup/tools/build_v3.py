@@ -18,6 +18,7 @@ os.makedirs(f"{A}/cut", exist_ok=True)
 for f in os.listdir(f"{SP}/appimg/cut2"): shutil.copy(f"{SP}/appimg/cut2/{f}", f"{A}/cut/{f}")
 for f in ["lb_minibus", "lb_tour", "lb_avenue2", "lb_lac", "lb_alilac", "lb_avenue"]: shutil.copy(f"{SP}/inbox/rj/{f}.jpg", f"{A}/img/{f}.jpg")
 SFXD = f"{SP}/sfx/ref28"
+shutil.copy(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "charte/polices/instrument-serif-latin-400-italic.woff2"), f"{A}/fonts/instrument-serif-italic.woff2")   # accent font (OFL, in the repo)
 
 BLOCKS = ["Tu as vu un pull qui te plaît… mais la boutique est à l'autre bout de la ville.",
           "Le soleil, les embouteillages… et quand tu arrives, plus ta taille.",
@@ -126,6 +127,7 @@ CH = [(0, 0, 2, 144, "typed"), (0, 3, 4, 233, "low"), (0, 5, 7, 144, "low"), (0,
       (3, 0, 2, 144, ""), (3, 3, 3, 144, ""), (3, 4, 6, 144, ""),
       (5, 6, 10, 55, "onb endl")]
 KEYW = {"pull", "ville", "embouteillages", "taille", "toi", "commandes", "livre", "seulement", "livraison"}
+ACC = {"pull", "ville", "taille", "toi", "livraison"}   # 1 or 2 words per screen in the accent font
 CHIPS = {(0, 10): "lb_alilac"}
 STRIKE = {(1, 9), (1, 10)}                           # "ta taille." is struck through
 UL = 17
@@ -140,7 +142,7 @@ html_chunks = []
 for j, (b, a, z, size, cls) in enumerate(CH):
     ws = W[b][a:z + 1]; end = SPECIAL_END.get(j, chunk_end(j)); spans = []
     for k, (x, s, e) in enumerate(ws):
-        key = " k" if norm(x) in KEYW else ""
+        key = (" k a" if norm(x) in ACC else " k") if norm(x) in KEYW else ""
         im = CHIPS.get((b, a + k)); chip = f'<span class="chip" style="background-image:url(assets/img/{im}.jpg)"></span>' if im else ""
         deco = '<i class="u"></i>' if (j == UL and k == len(ws) - 1) else ('<i class="st"></i>' if (b, a + k) in STRIKE else "")
         spans.append(f'{chip}<span class="m"><span class="in{key}" data-t="{s:.3f}">{x}{deco}</span></span>')
@@ -163,6 +165,7 @@ doc = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name=
 @font-face{{font-family:P;src:url(assets/fonts/poppins-500.woff2);font-weight:500}}
 @font-face{{font-family:P;src:url(assets/fonts/poppins-600.woff2);font-weight:600}}
 @font-face{{font-family:P;src:url(assets/fonts/poppins-700.woff2);font-weight:700}}
+@font-face{{font-family:S;src:url(assets/fonts/instrument-serif-italic.woff2);font-weight:400;font-style:italic}}
 *{{box-sizing:border-box}}body{{margin:0}}
 #root{{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:P,sans-serif;color:#0d1b2a;
   background:radial-gradient(110% 70% at 28% 12%,#ffffff 0%,#efe9dd 72%)}}
@@ -182,6 +185,7 @@ doc = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name=
 .ch.endl{{top:1590px;transform:none;z-index:45;letter-spacing:-.02em;font-weight:600}}
 .m{{display:inline-block;overflow:hidden;vertical-align:bottom;padding:0 .04em .22em;margin-bottom:-.14em}}
 .in{{display:inline-block;position:relative}} .k{{color:#1f88c9}}
+.k.a{{font-family:S,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;font-size:1.12em;line-height:.9}}   /* accent word: italic serif */
 .onb{{color:#fff}} .onb .k{{color:#bfe3ff}}
 .chip{{display:inline-block;width:0;height:.62em;border-radius:.31em;background-size:cover;background-position:center;vertical-align:.06em;margin:0 .06em}}
 .u{{position:absolute;left:.02em;right:.12em;bottom:.02em;height:.07em;border-radius:.04em;background:#1f88c9;transform:scaleX(0);transform-origin:0 50%}}
