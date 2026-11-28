@@ -94,3 +94,10 @@ Les plans Pexels trouvés (livraison, équipe au travail, argent liquide) vienne
 - Prises : c0_1, c1_1 ([luʃwa] ; c1_0 disait « lu-swa »), c2_3, c3_1, c4_6, c5_10, c6_1 (« seulement à la » net ; c6_4 avalait le « l »), c7_1, c8_0 ([luʃwa]).
 - Silences resserrés : 0,25 à 0,6 s, 0,8 s avant « Fièrement ».
 - Livrée : `PitUp-Fierte-maquette-sonore-v3.m4a`, 34,8 s, −14,1 LUFS ; Whisper entend tout le texte.
+
+## Maquette sonore v4 (28 nov.) : première phrase posée, signature
+
+- Retour sur la v3 : première phrase « pressée » par rapport au reste ; ajouter « PitUp, le commerce, simplement » après « Fièrement… ».
+- Première phrase : c0_0 (5,3 syllabes/s, finit sur un point net) au lieu de c0_1 (6,8). c0_3 écartée : elle finit en suspens.
+- Signature : seule, « Pit-ap, le commerce, simplement. » rate son premier mot dans 6 prises sur 6 (« Étape », « qui tapent »). Générée **enchaînée** : « Fièrement louchois. Fièrement congolais. Pit-ap, le commerce, simplement. » → correcte dans 5 prises sur 8. Retenue : c9_2 ([luʃwa] et [pitap] complets, la plus fluide). Leçon : un nom propre en tout début de génération est mal dit, il faut le mettre au milieu d'un souffle.
+- Livrée : `PitUp-Fierte-maquette-sonore-v4.m4a`, 37,7 s, −14,1 LUFS ; Whisper entend tout, signature comprise.

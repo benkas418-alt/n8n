@@ -62,3 +62,7 @@ VoxCPM lit « lushois » « lu-ssois ». Écrire « louchois » dans le texte de
 - Ne jamais demander « posée », « calme », « douce » : la voix tombe à 4 syllabes/s et « fait la fille douce ». Consigne : « voix naturelle, directe et dynamique, débit vif et régulier, bien articulée, avec le sourire ».
 - Pas de points de suspension dans le texte de la voix (ils la font traîner). Virgules et points nets.
 - Choisir chaque prise aussi sur sa vitesse : 6 à 8 syllabes/s en général, un peu moins (5,5 à 6) sur une phrase d'appui (« Et pourtant… », « Fièrement… »), plus vif sur une énumération (« tu choisis, tu commandes… »). Jamais sous 5.
+
+## Un nom propre au début d'une génération (28 nov.)
+
+VoxCPM rate souvent le premier mot d'une génération quand c'est un nom propre (« Pit-ap, le commerce… » donne « Étape », « qui tapent »). Le générer enchaîné après une phrase (« Fièrement congolais. Pit-ap, le commerce, simplement. »).
