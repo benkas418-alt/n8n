@@ -6,6 +6,9 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-11-28
 
+- **Maquette sonore du film « fierté » : « Le début, ça va, mais il y a un moment où on perd le fil… Comment est-ce qu'on est arrivé aux commandes ? Il faut un fil explicatif bien expliqué, pas tout d'un coup on arrive aux commandes. »**
+  Retenu : chaque phrase doit amener la suivante. Entre « qui a fait PitUp » et « tu commandes », il faut dire ce qu'est PitUp (leur idée) et ce que ça change pour toi. Un texte de film est un récit enchaîné, pas une suite de slogans.
+  Rangé : `regles.md`, `2-dossiers/film-fierte.md`.
 - **Motion v4 : « C'est un peu un brouhaha, vraiment un brouhaha. Au niveau visuel, au niveau des sons. Tu vas placer des sons n'importe comment. »** Et : « Ce que je veux : un rendu professionnel, cohérence entre ce qui est montré et ce qui est dit… Tu montres une image floue, c'est pour dire quoi ? » Puis le but : susciter une émotion qui fait revenir (patriotisme congolais, soutien aux nouvelles technologies peu reconnues au pays, côté pratique de PitUp), pas convaincre.
   Diagnostic (mes motions du 27 et du 28 nov.) :
   - trop d'idées empruntées aux références empilées dans une seule vidéo (roue, notifications, mot barré, défilé, cartes, formes) ;
