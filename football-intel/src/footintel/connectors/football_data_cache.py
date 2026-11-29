@@ -1,20 +1,28 @@
-"""Download policy and persistent cache for football-data.co.uk (D123).
+"""Download policy and persistent cache for football-data.co.uk (D123, D126).
 
 football-data.co.uk asks private users for "at most light (twice per week maximum)
 automated download" (contact.php, fair data usage policy, read 2026-11-29). The site updates
 its results on Sunday and Wednesday nights and fixtures.csv on Tuesday and Friday afternoons.
+A daily download therefore brings nothing new on most days.
 
-Rules:
-- Automatic downloads happen only on Wednesday and Saturday (Lubumbashi date), and at most
-  one attempt per file on that day: a rerun of the daily cycle sends no request.
+Rules (D126):
+- Each file is downloaded on the morning after the site updates it (Lubumbashi date):
+  result files (one per season or country) on Monday and Thursday, fixtures.csv on
+  Wednesday and Saturday. So each file is fetched at most twice a week, and the data are as
+  fresh as with a daily download.
+- A file that is not in the cache at all is fetched once, whatever the day (first run, or a
+  cache lost after a restart: the log says "not in cache").
+- At most one attempt per file and per day: a rerun of the daily cycle sends no request.
+- A request carries If-Modified-Since / If-None-Match when the site gave them: an unchanged
+  file comes back as "304 Not Modified", without its content.
 - Every other day, and after any failure, the last valid file in the cache is used.
 - A download replaces the cached file only after it passes the check given by the caller
   (readable CSV with the expected columns, no unexplained loss of rows).
 - A replaced file is kept, gzipped, under `_versions/` for backtests.
 - Every decision and every HTTP request is written to `_sync/sync_log.jsonl`.
 
-`FOOTBALL_DATA_SYNC`: `auto` (default), `force` (first data load: download now, still at
-most once per file and day) or `off` (never download).
+`FOOTBALL_DATA_SYNC`: `auto` (default), `force` (download now, still at most once per file
+and day) or `off` (never download).
 """
 
 import gzip
@@ -32,7 +40,11 @@ from footintel.connectors.http import HttpClient, SourceUnavailable
 log = logging.getLogger(__name__)
 
 HOST = "www.football-data.co.uk"
-SYNC_WEEKDAYS = {2: "Wednesday", 5: "Saturday"}  # datetime.weekday()
+# datetime.weekday() -> day name. Results: the mornings after the Sunday and Wednesday night
+# updates. Fixtures: the mornings after the Tuesday and Friday afternoon updates.
+RESULT_DAYS = {0: "Monday", 3: "Thursday"}
+FIXTURE_DAYS = {2: "Wednesday", 5: "Saturday"}
+FIXTURES = "fixtures.csv"
 LOCAL_OFFSET = timedelta(hours=2)  # Africa/Lubumbashi, no daylight saving time
 MODES = ("auto", "force", "off")
 
@@ -89,8 +101,17 @@ class FootballDataCache:
     def local_day(self) -> str:
         return (self.now() + LOCAL_OFFSET).date().isoformat()
 
-    def sync_day(self) -> bool:
-        return (self.now() + LOCAL_OFFSET).weekday() in SYNC_WEEKDAYS
+    def _weekday(self) -> int:
+        return (self.now() + LOCAL_OFFSET).weekday()
+
+    @staticmethod
+    def days_for(relpath: str) -> dict[int, str]:
+        return FIXTURE_DAYS if relpath == FIXTURES else RESULT_DAYS
+
+    def downloads_today(self) -> list[str]:
+        """Kinds of file this Lubumbashi day may download: "results", "fixtures" or none."""
+        day = self._weekday()
+        return [k for k, days in (("results", RESULT_DAYS), ("fixtures", FIXTURE_DAYS)) if day in days]
 
     def info(self, relpath: str) -> dict:
         """Manifest entry of a cached file (sha256, rows, fetched_at...), or {}."""
@@ -104,11 +125,14 @@ class FootballDataCache:
             return False, "already attempted today"
         if self.mode == "force":
             return True, "forced"
-        if not self.sync_day():
+        if not cached:
+            return True, "not in cache"
+        days = self.days_for(relpath)
+        if self._weekday() not in days:
             return False, "not a download day"
-        if cached and not refresh:
+        if not refresh:
             return False, "finished season, cached"
-        return True, f"{SYNC_WEEKDAYS[(self.now() + LOCAL_OFFSET).weekday()]} download"
+        return True, f"{days[self._weekday()]} download"
 
     # -- main entry ------------------------------------------------------------------
     def get(self, url: str, relpath: str, *, refresh: bool,
@@ -136,8 +160,20 @@ class FootballDataCache:
         before = self.requests
         old = path.read_bytes() if path.exists() else None
         record = {"relpath": relpath, "url": url, "reason": reason}
+        # Conditional request: the site answers 304 without the file when it has not changed.
+        cond = {}
+        if old is not None and entry.get("last_modified"):
+            cond["If-Modified-Since"] = entry["last_modified"]
+        if old is not None and entry.get("etag"):
+            cond["If-None-Match"] = entry["etag"]
         try:
-            new = self.client.get(url).content
+            response = self.client.get(url, headers=cond or None)
+            if response.status_code == 304 and old is not None:
+                entry["checked_at"] = self.now().isoformat(timespec="seconds")
+                self._save_manifest(manifest)
+                self._log(**record, action="unchanged", http=304, requests=self.requests - before)
+                return
+            new = response.content
             rows = check(new, old)
         except (SourceUnavailable, FileRejected, ValueError) as exc:
             self._log(**record, action="failed", error=str(exc)[:300], requests=self.requests - before,
@@ -162,6 +198,9 @@ class FootballDataCache:
             entry.update(sha256=digest, bytes=len(new), rows=rows,
                          fetched_at=self.now().isoformat(timespec="seconds"), url=url)
         entry["checked_at"] = self.now().isoformat(timespec="seconds")
+        for header, key in (("Last-Modified", "last_modified"), ("ETag", "etag")):
+            if response.headers.get(header):
+                entry[key] = response.headers[header]
         self._save_manifest(manifest)
         self._log(**record, action="replaced" if replaced else "unchanged", sha256=digest[:16],
                   bytes=len(new), rows=rows, requests=self.requests - before,

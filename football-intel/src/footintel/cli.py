@@ -304,7 +304,7 @@ def cmd_export_supabase(args, settings, engine):
 
 
 def cmd_fd_sync(args, settings, engine):
-    """football-data.co.uk downloads of one day, from the cache log (D123)."""
+    """football-data.co.uk downloads of one day, from the cache log (D123, D126)."""
     from pathlib import Path
 
     from footintel.catalog import FOOTBALL_DATA
@@ -315,7 +315,7 @@ def cmd_fd_sync(args, settings, engine):
             pass
 
     cache = FootballDataCache(Path(settings.data_dir) / "raw" / FOOTBALL_DATA, _NoClient(), mode="off")
-    _print(cache.summary(args.day) | {"download_day_today": cache.sync_day()})
+    _print(cache.summary(args.day) | {"downloads_today": cache.downloads_today() or "none"})
 
 
 def cmd_scenario_weights(args, settings, engine):

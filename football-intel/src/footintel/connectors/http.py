@@ -51,13 +51,13 @@ class HttpClient:
             time.sleep(wait)
         self._last_call[host] = time.monotonic()
 
-    def get(self, url: str, params: dict | None = None) -> httpx.Response:
+    def get(self, url: str, params: dict | None = None, headers: dict[str, str] | None = None) -> httpx.Response:
         attempts = self._settings.http_max_retries
         last_error: str = ""
         for attempt in range(1, attempts + 1):
             self._pace(url)
             try:
-                response = self._client.get(url, params=params)
+                response = self._client.get(url, params=params, headers=headers)
             except httpx.HTTPError as exc:
                 last_error = f"{type(exc).__name__}: {exc}"
             else:
