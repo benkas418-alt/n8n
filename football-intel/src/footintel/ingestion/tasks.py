@@ -390,7 +390,7 @@ def sync_onefootball_calendar(engine: Engine, settings: Settings, competitions: 
     competitions, and their results (D62, D82, D124).
 
     League scores of the last LEAGUE_RESULT_DAYS days come the next morning (D124), because
-    football-data.co.uk is downloaded only on Wednesday and Saturday (D123). Their source
+    football-data.co.uk is downloaded only twice a week (D123, D126). Their source
     rank is below football-data.co.uk: they fill a missing score and never replace one, and
     the Wednesday download replaces them with the full row (half-time, statistics).
     OneFootball never adds a team. A cup may add a lower-tier club; a national team must

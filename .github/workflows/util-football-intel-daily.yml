@@ -131,7 +131,7 @@ jobs:
         id: first
         if: steps.load.outputs.fresh == 'true'
         env:
-          FOOTBALL_DATA_SYNC: force # D123: an empty cache may download once, outside Wednesday/Saturday
+          FOOTBALL_DATA_SYNC: force # D123: an empty cache may download once, on any day
         run: |
           set -u
           footintel db upgrade
@@ -158,7 +158,7 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }} # D78: GitHub Models when ANTHROPIC_API_KEY is not set
         run: |
           footintel run morning | tee morning.json
-          # D123: football-data.co.uk downloads today (0 requests outside Wednesday and Saturday).
+          # D126: football-data.co.uk downloads today (results Monday/Thursday, fixtures Wednesday/Saturday).
           { echo '### football-data.co.uk'; echo '```'; footintel fd-sync; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
           footintel archive-tickets || echo "::warning::archive-tickets failed"  # D76: before Save state
           footintel write-lectures || echo "::warning::write-lectures failed"  # D77/D78
