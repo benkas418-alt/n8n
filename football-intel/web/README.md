@@ -12,7 +12,7 @@ flowchart LR
 - `site.js`: sign-in, account request with an invitation code, accounts page for the
   super admin, data read from the `snapshots` table.
 - `build.sh`: copies the dashboard from `src/footintel/api/static` into `dist/` and adds
-  the Supabase layer.
+  the Supabase layer. Vercel runs it at each deployment.
 - Site: https://benkassiyfootball.vercel.app (Vercel project `benkassiyfootball`).
 - `../supabase/migrations/`: tables, row level security, account functions.
 - `.github/workflows/util-football-intel-daily.yml`: daily cycle, encrypted state in the
@@ -20,14 +20,20 @@ flowchart LR
 
 ## Deploy a new version of the site
 
-The Vercel project is not linked to GitHub. The scripts and styles come from jsDelivr at
-a pushed commit, with integrity hashes. Vercel holds only `index.html`, `value.html`,
-`config.js` and `vercel.json`.
+Since 2026-11-29 (D125) Vercel builds the site from GitHub. jsDelivr no longer serves this
+repository: it is larger than the 50 MB jsDelivr limit.
 
-1. Commit and push the change.
-2. `CDN_COMMIT=$(git rev-parse HEAD) football-intel/web/build.sh`. The script stops if a
-   file on jsDelivr differs from the local file.
-3. Deploy the four files of `web/dist/` to the Vercel project (production).
+Project settings: root directory `football-intel/web`, install command `true`, build command
+`bash build.sh`, output directory `dist`. The headers (CSP) come from `web/vercel.json`.
+Every script and style is served by Vercel itself (`'self'` in the CSP).
+
+1. Merge the change into `master`.
+2. Create a production deployment of the `benkas418-alt/n8n` repository, ref `master`. Use the
+   Vercel MCP tool `create_deployment` with a `gitSource`, or the Vercel dashboard.
+3. If you change an inline `<script>` in `index.html` or `value.html`, update its `sha256-…`
+   hash in `web/vercel.json`. Otherwise the browser blocks the script.
+
+`CDN_COMMIT` in `build.sh` still works for a repository under 50 MB. Do not use it here.
 
 Data changes need no deployment: the daily export writes them to Supabase.
 
