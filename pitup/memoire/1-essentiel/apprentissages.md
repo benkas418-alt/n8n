@@ -4,6 +4,10 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-11-29
+
+- **« Je veux un SaaS. »** Précisé par ses réponses : SaaS de **vidéo de motion**, livrable « plan + prototype ». Retenu : il veut transformer notre savoir-faire motion en produit ; commencer par un prototype qui marche vraiment et un test de paiement auprès de commerçants avant de coder la suite. Rangé : `2-dossiers/saas-motion.md`.
+
 ## 2026-11-28
 
 - **Voix v5 validée : « C'est bon. Maintenant on passe à la vidéo (comble avec des vidéos libres de droits pour les illustrations). »** Retenu : quand il valide le son, la vidéo se monte sur ce son sans le retoucher ; les plans libres de droits (Pexels) comblent ce qu'il n'a pas filmé, un plan par idée, jamais deux fois le même, jamais de fond sombre (même derrière le drapeau). Rangé : `2-dossiers/film-fierte.md`.

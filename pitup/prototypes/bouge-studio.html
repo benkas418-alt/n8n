@@ -1,0 +1,304 @@
+<title>Bouge Studio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: form on the left, a phone-sized live preview pinned on the right; one column on a phone, preview between the style and the order steps */
+:root{
+  --paper:#f3f5f7; --card:#ffffff; --ink:#10202e; --muted:#5b6b7a; --line:#dde3e9;
+  --accent:#1f88c9; --accent-ink:#ffffff; --soft:#e4f0f8; --ok:#1d8a5f;
+  --f-ui:Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-accent:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --r:16px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0e161e; --card:#16212c; --ink:#e8eef3; --muted:#9aabba; --line:#26343f;
+  --accent:#4aa8e0; --accent-ink:#06131c; --soft:#14304a; --ok:#4cc38f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0e161e; --card:#16212c; --ink:#e8eef3; --muted:#9aabba; --line:#26343f;
+  --accent:#4aa8e0; --accent-ink:#06131c; --soft:#14304a; --ok:#4cc38f; color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-ui);font-size:15px;line-height:1.5}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.brand{font-weight:800;font-size:26px;letter-spacing:-.03em}
+.brand em{font-family:var(--f-accent);font-style:italic;font-weight:400;color:var(--accent);font-size:30px;letter-spacing:0}
+.tag{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.1;letter-spacing:-.035em;margin:0 0 6px;text-wrap:balance;max-width:20ch}
+h1 em{font-family:var(--f-accent);font-style:italic;font-weight:400;color:var(--accent)}
+.lead{color:var(--muted);max-width:56ch;margin:0 0 26px}
+.grid{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) 370px;grid-template-areas:"s1 pv" "s2 pv" "s3 pv";align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"s1" "s2" "pv" "s3"}}
+#s1{grid-area:s1} #s2{grid-area:s2} #s3{grid-area:s3} #pv{grid-area:pv}
+.step{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;min-width:0}
+.step h2{font-size:17px;margin:0 0 14px;letter-spacing:-.01em;display:flex;gap:10px;align-items:center}
+.step h2 b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--soft);color:var(--accent);font-size:13px}
+.fields{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+@media (max-width:520px){.fields{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+label{display:grid;gap:5px;font-size:13px;font-weight:600;color:var(--muted)}
+input[type=text],input[type=tel],textarea{font:inherit;font-weight:500;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;box-sizing:border-box}
+textarea{resize:vertical;min-height:62px}
+input:focus-visible,textarea:focus-visible,button:focus-visible,.sw:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.hint{font-size:12px;color:var(--muted);font-weight:500}
+.colors{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--ink)}
+input[type=color]{width:38px;height:38px;border:none;background:none;padding:0;cursor:pointer}
+.logo-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 16px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.5;cursor:default}
+.styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:520px){.styles{grid-template-columns:1fr}}
+.style{text-align:left;font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer;display:grid;gap:4px}
+.style strong{font-size:15px}
+.style span{font-size:12.5px;color:var(--muted);font-weight:500;line-height:1.4}
+.style[aria-pressed="true"]{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
+#pv{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px);display:grid;gap:12px;justify-items:center}
+@media (max-width:860px){#pv{position:static}}
+.frame{width:100%;max-width:330px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;box-shadow:0 18px 40px rgba(16,32,46,.18);border:6px solid var(--ink)}
+@media (max-width:860px){.frame{max-width:280px}}
+canvas,video{display:block;width:100%;height:100%}
+.pv-bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
+.meta{font-size:12px;color:var(--muted);font-weight:500;text-align:center}
+.prog{width:100%;max-width:330px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+.offers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+@media (max-width:520px){.offers{grid-template-columns:1fr}}
+.offer{border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper);display:grid;gap:2px}
+.offer .p{font-size:22px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.offer .n{font-size:13px;font-weight:600}
+.offer .d{font-size:12px;color:var(--muted);font-weight:500}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{margin-top:12px;font-size:13px;color:var(--muted);background:var(--paper);border-radius:10px;padding:10px 12px;border:1px dashed var(--line)}
+.note.ok{color:var(--ok);border-color:var(--ok)}
+[hidden]{display:none!important}
+#outv{width:100%;max-width:280px;height:auto;aspect-ratio:9/16;border-radius:18px;margin-top:12px;background:#000}
+footer{margin-top:28px;font-size:12px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="brand">Bouge <em>studio</em></div>
+    <span class="tag">Prototype de test</span>
+  </header>
+  <h1>Ta vidéo animée pour WhatsApp et TikTok, <em>en deux minutes</em>.</h1>
+  <p class="lead">Écris ce que tu vends, choisis un style, regarde ta vidéo. Les textes ci-dessous sont un exemple : remplace-les par ceux de ton commerce.</p>
+
+  <div class="grid">
+    <section class="step" id="s1" aria-labelledby="h1s">
+      <h2 id="h1s"><b>1</b>Ton commerce</h2>
+      <div class="fields">
+        <label>Nom du commerce<input id="f-name" type="text" maxlength="26" value="Atelier Mwinda"></label>
+        <label>Numéro WhatsApp<input id="f-phone" type="tel" maxlength="18" value="099 000 0000"></label>
+        <label class="full">Accroche (quelques mots)<input id="f-hook" type="text" maxlength="42" value="Le pagne qui te ressemble"></label>
+        <label class="full">Ton offre<textarea id="f-offer" maxlength="110">Sur-mesure en 5 jours. Livraison au Golf, au Bel-Air, à la Kenya.</textarea></label>
+        <label>Appel à l'action<input id="f-cta" type="text" maxlength="28" value="Commande sur WhatsApp"></label>
+        <div class="full" style="display:grid;gap:6px">
+          <span class="hint" style="font-weight:600;font-size:13px">Couleur de ta marque</span>
+          <div class="colors" id="colors"></div>
+        </div>
+        <div class="full logo-row">
+          <label class="btn" for="f-logo" style="display:inline-block;color:var(--ink)">Ajouter ton logo</label>
+          <input id="f-logo" type="file" accept="image/*" hidden>
+          <button class="btn" id="logo-x" type="button" hidden>Retirer le logo</button>
+          <span class="hint" id="logo-st">Sans logo, la vidéo affiche ton initiale.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="step" id="s2" aria-labelledby="h2s">
+      <h2 id="h2s"><b>2</b>Le style</h2>
+      <div class="styles" id="styles">
+        <button class="style" type="button" data-tpl="rythme" aria-pressed="true"><strong>Rythme</strong><span>Les mots tombent un par un, sur le temps.</span></button>
+        <button class="style" type="button" data-tpl="aplat" aria-pressed="false"><strong>Aplats</strong><span>Ton nom reste fixe, les fonds de couleur changent.</span></button>
+        <button class="style" type="button" data-tpl="points" aria-pressed="false"><strong>Points</strong><span>Des points se rassemblent pour écrire ton nom.</span></button>
+      </div>
+    </section>
+
+    <aside id="pv" aria-label="Aperçu de la vidéo">
+      <div class="frame"><canvas id="cv" width="720" height="1280" aria-label="Aperçu animé de ta vidéo"></canvas></div>
+      <div class="pv-bar">
+        <button class="btn" id="play" type="button">Pause</button>
+        <button class="btn" id="replay" type="button">Rejouer</button>
+      </div>
+      <div class="meta" id="meta">Format 9:16 · statut WhatsApp, TikTok, Reels</div>
+    </aside>
+
+    <section class="step" id="s3" aria-labelledby="h3s">
+      <h2 id="h3s"><b>3</b>Recevoir ta vidéo</h2>
+      <div class="offers">
+        <div class="offer"><span class="n">Une vidéo</span><span class="p">5 $</span><span class="d">Prête en 2 minutes</span></div>
+        <div class="offer"><span class="n">Pack du mois</span><span class="p">15 $</span><span class="d">4 vidéos, tes promos de la semaine</span></div>
+        <div class="offer"><span class="n">Faite pour toi</span><span class="p">25 $</span><span class="d">Avec voix off et musique</span></div>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="make" type="button">Créer ma vidéo</button>
+        <button class="btn" id="save" type="button" hidden>Télécharger la vidéo</button>
+      </div>
+      <div class="prog" id="prog" hidden><i></i></div>
+      <div class="note" id="msg">Prix à tester auprès des commerçants. Dans le vrai service, le paiement se fait par M-Pesa, Airtel Money ou Orange Money, et la vidéo arrive sur WhatsApp. Ici, rien n'est payé.</div>
+      <video id="outv" controls playsinline hidden></video>
+    </section>
+  </div>
+  <footer>Bouge (nom provisoire) · prototype. La vidéo exportée est muette : la musique et la voix viendront dans le vrai service.</footer>
+</div>
+
+<script>
+const W=720,H=1280, cv=document.getElementById('cv'), cx=cv.getContext('2d');
+const INK='#10202e', PAPER='#f4f6f8';
+const UI='Poppins, system-ui, sans-serif', SERIF='"Instrument Serif", Georgia, serif';
+const S={name:'',hook:'',offer:'',cta:'',phone:'',color:'#1f88c9',tpl:'rythme',logo:null};
+const $=(id)=>document.getElementById(id);
+
+// ---------- helpers ----------
+const cl=(x)=>Math.max(0,Math.min(1,x)), p=(t,a,d)=>cl((t-a)/d);
+const eo=(x)=>x>=1?1:1-Math.pow(2,-10*x);
+const eio=(x)=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return[(n>>16)&255,(n>>8)&255,n&255]}
+function lum(h){const c=rgb(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4)});return .2126*c[0]+.7152*c[1]+.0722*c[2]}
+const onC=(h)=>lum(h)>.45?INK:'#ffffff';
+function alpha(h,a){const[r,g,b]=rgb(h);return`rgba(${r},${g},${b},${a})`}
+function font(w,s,serif){return serif?`italic ${s}px ${SERIF}`:`${w} ${s}px ${UI}`}
+function fit(text,maxW,maxS,w,serif){let s=maxS;cx.font=font(w,s,serif);const m=cx.measureText(text).width;if(m>maxW)s=Math.floor(s*maxW/m);return s}
+function wrap(text,maxW,s,w,serif){cx.font=font(w,s,serif);const out=[];let line='';for(const wd of text.split(/\s+/).filter(Boolean)){const t=line?line+' '+wd:wd;if(cx.measureText(t).width>maxW&&line){out.push(line);line=wd}else line=t}if(line)out.push(line);return out}
+function txt(text,x,y,s,color,w=700,serif=false,a=1){cx.globalAlpha=a;cx.font=font(w,s,serif);cx.fillStyle=color;cx.textAlign='center';cx.textBaseline='middle';cx.fillText(text,x,y);cx.globalAlpha=1}
+function logo(x,y,size,bg,a=1){cx.globalAlpha=a;
+  if(S.logo){const r=Math.min(size/S.logo.width,size/S.logo.height);const w=S.logo.width*r,h=S.logo.height*r;cx.drawImage(S.logo,x-w/2,y-h/2,w,h)}
+  else{cx.fillStyle=bg;cx.beginPath();cx.arc(x,y,size/2,0,Math.PI*2);cx.fill();txt((S.name.trim()[0]||'B').toUpperCase(),x,y+size*.03,size*.52,onC(bg),700)}
+  cx.globalAlpha=1}
+function pill(text,y,bg,fg,a){cx.globalAlpha=a;const s=40;cx.font=font(600,s);const w=Math.min(640,cx.measureText(text).width+80),h=92;
+  cx.fillStyle=bg;cx.beginPath();cx.roundRect(W/2-w/2,y-h/2,w,h,h/2);cx.fill();cx.globalAlpha=1;txt(text,W/2,y+2,fit(text,w-60,s,600),fg,600,false,a)}
+function sentences(t){return t.split(/(?<=[.!?])\s+/).map(s=>s.trim()).filter(Boolean)}
+
+// ---------- template 1: words on the beat ----------
+function durRythme(){const n=Math.max(1,S.hook.split(/\s+/).filter(Boolean).length);return .5+n*.42+2.0+2.8}
+function rythme(t){
+  const B=S.color, words=S.hook.split(/\s+/).filter(Boolean), n=Math.max(1,words.length), t0=.5, st=.42, tOf=t0+n*st, tEnd=tOf+2.0;
+  cx.fillStyle=PAPER;cx.fillRect(0,0,W,H);
+  // small name label, top
+  const la=p(t,0,.4)*(1-p(t,tEnd,.2));
+  txt(S.name.toUpperCase(),W/2,150,fit(S.name.toUpperCase(),560,30,700),INK,700,false,la);
+  // one word per beat
+  for(let i=0;i<words.length;i++){const a=t0+i*st, e=i===words.length-1?tOf:a+st; if(t<a||t>=e)continue;
+    const last=i===words.length-1, w=words[i], serif=last, s=fit(w,600,serif?230:190,800,serif);
+    const k=eo(p(t,a,.32)), y=600+(1-k)*90, col=last?B:(i%2?B:INK);
+    txt(w,W/2,y,s,col,800,serif,cl(p(t,a,.1)));
+    cx.fillStyle=B;const bw=160*eo(p(t,a,.3));cx.fillRect(W/2-bw/2,y+s*.62,bw,10);}
+  // the offer
+  if(t>=tOf&&t<tEnd){const ls=wrap(S.offer,600,56,600);const y0=640-(ls.length-1)*38;
+    ls.forEach((l,i)=>{const k=eo(p(t,tOf+i*.08,.45));txt(l,W/2,y0+i*76+(1-k)*40,56,INK,600,false,k)});}
+  // end card: brand colour grows from the centre
+  if(t>=tEnd){const r=eio(p(t,tEnd,.55))*1500;cx.fillStyle=B;cx.beginPath();cx.arc(W/2,640,r,0,Math.PI*2);cx.fill();
+    const f=onC(B), k=(d)=>eo(p(t,tEnd+d,.5));
+    logo(W/2,430-(1-k(.25))*30,190,f===INK?INK:'#ffffff',k(.25));
+    txt(S.name,W/2,640+(1-k(.35))*30,fit(S.name,620,92,800),f,800,false,k(.35));
+    txt(S.hook,W/2,735+(1-k(.45))*30,fit(S.hook,600,54,400,true),f,400,true,k(.45));
+    pill(S.cta,910+(1-k(.6))*30,f,B,k(.6));
+    txt(S.phone,W/2,1010,44,f,600,false,k(.75));}
+}
+
+// ---------- template 2: fixed name, colour fields change ----------
+function segsAplat(){return[S.hook,...sentences(S.offer)].filter(Boolean).slice(0,4)}
+function durAplat(){return .3+segsAplat().length*1.35+2.8}
+function aplat(t){
+  const B=S.color, segs=segsAplat(), bgs=[B,INK,PAPER,B], SEG=1.35, tEnd=.3+segs.length*SEG;
+  let bg=PAPER, prev=PAPER, idx=-1;
+  for(let i=0;i<segs.length;i++){if(t>=.3+i*SEG){idx=i}}
+  const endOn=t>=tEnd;
+  const cur=endOn?B:(idx<0?PAPER:bgs[idx%bgs.length]);
+  const before=endOn?bgs[(segs.length-1)%bgs.length]:(idx<=0?PAPER:bgs[(idx-1)%bgs.length]);
+  const start=endOn?tEnd:.3+Math.max(0,idx)*SEG, w=eio(p(t,start,.32));
+  cx.fillStyle=before;cx.fillRect(0,0,W,H);cx.fillStyle=cur;cx.fillRect(0,H*(1-w),W,H*w+1);
+  const fg=onC(w>.5?cur:before);
+  // name + logo stay put
+  logo(W/2,250,130,fg===INK?B:'#ffffff',p(t,0,.3));
+  txt(S.name,W/2,370,fit(S.name,600,54,700),fg,700,false,p(t,0,.3));
+  if(!endOn&&idx>=0){const ls=wrap(segs[idx],590,idx===0?92:70,800);const lh=(idx===0?92:70)*1.12;const y0=700-(ls.length-1)*lh/2;
+    ls.forEach((l,i)=>{const k=eo(p(t,start+.12+i*.07,.45));txt(l,W/2,y0+i*lh+(1-k)*50,idx===0?92:70,fg,800,false,k)});}
+  if(endOn){const k=(d)=>eo(p(t,tEnd+d,.5)), f=onC(B);
+    txt(S.hook,W/2,690+(1-k(.3))*30,fit(S.hook,620,72,400,true),f,400,true,k(.3));
+    pill(S.cta,880+(1-k(.5))*30,f,B,k(.5));txt(S.phone,W/2,985,44,f,600,false,k(.65));}
+}
+
+// ---------- template 3: dots gather into the name ----------
+let dots=null, dotsKey='';
+function buildDots(){const key=S.name+'|'+document.fonts.status;if(dots&&key===dotsKey)return;dotsKey=key;
+  const oc=document.createElement('canvas');oc.width=W;oc.height=H;const o=oc.getContext('2d');
+  let s=150;o.font=`800 ${s}px ${UI}`;const m=o.measureText(S.name||'B').width;if(m>640)s=Math.floor(s*640/m);
+  o.font=`800 ${s}px ${UI}`;o.textAlign='center';o.textBaseline='middle';o.fillStyle='#000';o.fillText(S.name||'B',W/2,560);
+  const d=o.getImageData(0,0,W,H).data, tg=[], step=Math.max(5,Math.round(s/22));
+  for(let y=0;y<H;y+=step)for(let x=0;x<W;x+=step)if(d[(y*W+x)*4+3]>128)tg.push([x,y]);
+  let seed=7;const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647);
+  dots=tg.map(([x,y])=>({x,y,sx:rnd()*W,sy:rnd()*H,dl:rnd()*.7,ph:rnd()*6.28}));}
+function durPoints(){return 8.2}
+function points(t){
+  buildDots();const B=S.color;cx.fillStyle=PAPER;cx.fillRect(0,0,W,H);
+  cx.fillStyle=B;
+  for(const d of dots){const k=eio(p(t,.2+d.dl,2.1));const wob=(1-k)*14;
+    const x=d.sx+(d.x-d.sx)*k+Math.sin(t*2+d.ph)*wob, y=d.sy+(d.y-d.sy)*k+Math.cos(t*2+d.ph)*wob;
+    cx.beginPath();cx.arc(x,y,3.6,0,Math.PI*2);cx.fill();}
+  const k=(a)=>eo(p(t,a,.5));
+  logo(W/2,330,120,B,k(2.6));
+  txt(S.hook,W/2,700+(1-k(3.2))*30,fit(S.hook,620,64,400,true),INK,400,true,k(3.2));
+  const ls=wrap(S.offer,580,38,500);ls.forEach((l,i)=>txt(l,W/2,800+i*52+(1-k(3.9+i*.08))*30,38,INK,500,false,k(3.9+i*.08)));
+  pill(S.cta,1040+(1-k(5.2))*30,B,onC(B),k(5.2));txt(S.phone,W/2,1140,40,INK,600,false,k(5.4));
+}
+
+const TPL={rythme:[rythme,durRythme],aplat:[aplat,durAplat],points:[points,durPoints]};
+const dur=()=>TPL[S.tpl][1]();
+function draw(t){cx.save();TPL[S.tpl][0](Math.min(t,dur()));cx.restore()}
+
+// ---------- preview loop ----------
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let playing=!reduce, t0=performance.now(), frozen=reduce?99:0, rec=null;
+function loop(now){
+  if(rec){const t=(now-rec.start)/1000;draw(t);$('prog').firstElementChild.style.width=(cl(t/rec.d)*100)+'%';
+    if(t>=rec.d+.25&&rec.r.state==='recording')rec.r.stop();}
+  else if(playing){const L=dur()+1.2;draw(((now-t0)/1000)%L)}
+  requestAnimationFrame(loop)}
+function refresh(){dots=null;if(!playing&&!rec)draw(frozen)}
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'Pause':'Lecture';if(playing)t0=performance.now();else{frozen=dur();draw(frozen)}};
+$('replay').onclick=()=>{playing=true;$('play').textContent='Pause';t0=performance.now()};
+if(reduce)$('play').textContent='Lecture';
+
+// ---------- form ----------
+const F=[['name','f-name'],['phone','f-phone'],['hook','f-hook'],['offer','f-offer'],['cta','f-cta']];
+F.forEach(([k,id])=>{S[k]=$(id).value;$(id).addEventListener('input',e=>{S[k]=e.target.value;refresh()})});
+const COLS=[['#1f88c9','Bleu'],['#e4572e','Orange'],['#1d9a6c','Vert'],['#f2b705','Jaune'],['#c2185b','Framboise'],['#10202e','Encre']];
+const cw=$('colors');
+COLS.forEach(([c,n])=>{const b=document.createElement('button');b.type='button';b.className='sw';b.style.background=c;b.setAttribute('aria-label',n);b.setAttribute('aria-pressed',c===S.color);
+  b.onclick=()=>{S.color=c;cw.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');pick.value=c;refresh()};cw.append(b)});
+const pick=document.createElement('input');pick.type='color';pick.id='f-color';pick.value=S.color;pick.setAttribute('aria-label','Autre couleur');
+pick.oninput=()=>{S.color=pick.value;cw.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed','false'));refresh()};cw.append(pick);
+document.querySelectorAll('.style').forEach(b=>b.onclick=()=>{S.tpl=b.dataset.tpl;document.querySelectorAll('.style').forEach(x=>x.setAttribute('aria-pressed',x===b));t0=performance.now();refresh()});
+$('f-logo').onchange=(e)=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{S.logo=im;$('logo-x').hidden=false;$('logo-st').textContent=f.name;refresh()};im.src=r.result};r.readAsDataURL(f)};
+$('logo-x').onclick=()=>{S.logo=null;$('f-logo').value='';$('logo-x').hidden=true;$('logo-st').textContent='Sans logo, la vidéo affiche ton initiale.';refresh()};
+
+// ---------- export: record the canvas, then hand the file to the viewer ----------
+let dl=null, out=null;
+if(window.claude&&claude.use)claude.use('downloads').then(d=>dl=d).catch(()=>{});
+const msg=(t,ok)=>{$('msg').textContent=t;$('msg').className='note'+(ok?' ok':'')};
+$('make').onclick=()=>{
+  if(!window.MediaRecorder||!cv.captureStream){msg("Ce navigateur ne sait pas enregistrer la vidéo. Essaie Chrome ou Safari récent.");return}
+  const types=[['video/mp4;codecs=avc1','mp4'],['video/mp4','mp4'],['video/webm;codecs=vp9','webm'],['video/webm','webm']];
+  const ty=types.find(([m])=>MediaRecorder.isTypeSupported(m));if(!ty){msg("Ce navigateur ne sait pas enregistrer la vidéo.");return}
+  const chunks=[], r=new MediaRecorder(cv.captureStream(30),{mimeType:ty[0],videoBitsPerSecond:8e6});
+  r.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  r.onstop=()=>{const blob=new Blob(chunks,{type:ty[0].split(';')[0]});out={blob,ext:ty[1]};rec=null;
+    $('prog').hidden=true;$('make').disabled=false;$('make').textContent='Refaire la vidéo';
+    const v=$('outv');if(v.src)URL.revokeObjectURL(v.src);v.src=URL.createObjectURL(blob);v.hidden=false;
+    $('save').hidden=!dl;msg(dl?`Ta vidéo est prête (${(blob.size/1e6).toFixed(1)} Mo). Regarde-la ci-dessous, puis télécharge-la.`:'Ta vidéo est prête : regarde-la ci-dessous. Le téléchargement n’est pas disponible dans cette vue.',true);
+    t0=performance.now()};
+  $('make').disabled=true;$('save').hidden=true;$('prog').hidden=false;msg('Enregistrement en cours. Garde cette page ouverte.');
+  rec={r,d:dur(),start:performance.now()};r.start(250)};
+$('save').onclick=async()=>{if(!dl||!out)return;
+  const name=(S.name||'video').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'video';
+  try{await dl.save({filename:`${name}-${S.tpl}.${out.ext}`,data:out.blob});msg('Vidéo enregistrée.',true)}
+  catch(e){const c=e&&e.code;msg(c==='declined'?'Téléchargement annulé.':c==='rate_limited'?'Une demande est déjà ouverte. Réessaie dans un instant.':'Le téléchargement n’a pas marché dans cette vue.')}};
+
+// fonts first, so the canvas never draws with a fallback face
+Promise.all([document.fonts.load(`800 100px Poppins`),document.fonts.load(`600 100px Poppins`),document.fonts.load(`italic 100px "Instrument Serif"`)]).catch(()=>{}).finally(()=>{dots=null;draw(frozen);requestAnimationFrame(loop)});
+draw(0);
+</script>
