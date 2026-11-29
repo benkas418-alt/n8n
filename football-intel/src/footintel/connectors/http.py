@@ -18,14 +18,20 @@ class SourceUnavailable(Exception):
 
 
 class HttpClient:
-    def __init__(self, settings: Settings, headers: dict[str, str] | None = None):
+    def __init__(self, settings: Settings, headers: dict[str, str] | None = None,
+                 transport: httpx.BaseTransport | None = None):
         self._settings = settings
         self._last_call: dict[str, float] = {}
         self._client = httpx.Client(
             timeout=settings.http_timeout_seconds,
             follow_redirects=True,
             headers={"User-Agent": settings.user_agent, **(headers or {})},
+            transport=transport,
         )
+
+    def add_request_hook(self, hook) -> None:
+        """Call `hook(request)` before every request actually sent, retries and redirects included."""
+        self._client.event_hooks["request"].append(hook)
 
     def close(self) -> None:
         self._client.close()

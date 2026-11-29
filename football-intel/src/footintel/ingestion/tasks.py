@@ -10,6 +10,7 @@ from footintel.catalog import (COMPETITIONS, FD_NEW, FOOTBALL_DATA, FOOTBALL_DAT
                                ODDS_API_SPORTS, OPENLIGADB_LEAGUES, THE_ODDS_API, get_source)
 from footintel.config import Settings
 from footintel.connectors.base import season_start_for
+from footintel.connectors.football_data_cache import NotCached
 from footintel.connectors.football_data_uk import NEW_TO_COMPETITION, FootballDataUK
 from footintel.connectors.openfootball import FILE_TO_COMPETITION, OpenFootball
 from footintel.connectors.football_data_org import UEFA_TZ, FootballDataOrg
@@ -66,6 +67,9 @@ def import_history(
                 try:
                     records = connector.fetch_season(start_year, div,
                                                      current_season=start_year >= current)
+                except NotCached as exc:  # D123: not a download day and not in the cache yet
+                    stats.issue("info", "not_cached", f"{comp} {start_year}: {exc}")
+                    continue
                 except (SourceUnavailable, ValueError) as exc:
                     stats.issue("error", "download_failed", f"{comp} {start_year}: {exc}")
                     continue
@@ -102,6 +106,9 @@ def import_context_leagues(engine: Engine, settings: Settings, first_season: int
         for label, fetch in jobs:
             try:
                 records = fetch()
+            except NotCached as exc:  # D123
+                stats.issue("info", "not_cached", f"{label}: {exc}")
+                continue
             except (SourceUnavailable, ValueError) as exc:
                 stats.issue("error", "download_failed", f"{label}: {exc}")
                 continue
@@ -495,7 +502,11 @@ def sync_fixtures(engine: Engine, settings: Settings,
     """Fetch upcoming matches and their current odds."""
     connector = connector or FootballDataUK(settings)
     with tracked_run(engine, "sync_fixtures", source_id=_source_id(engine, FOOTBALL_DATA)) as stats:
-        records = connector.fetch_fixtures()
+        try:
+            records = connector.fetch_fixtures()
+        except NotCached as exc:  # D123: no fixtures.csv in the cache yet
+            stats.issue("info", "not_cached", str(exc))
+            return stats
         with session_scope(engine) as s:
             store = MatchStore(s, FOOTBALL_DATA)
             for rec in records:
