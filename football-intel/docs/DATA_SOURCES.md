@@ -16,7 +16,7 @@ Tout ce qui suit a été vérifié par de vrais appels les 2026-10-21 et 2026-10
 | Heure | Colonne `Time` à partir de 2019-20 ; fuseau non documenté (hypothèse Europe/London). |
 | Matchs répétés | En Écosse, Suisse, Autriche, au Danemark, une affiche se rejoue sur le même terrain dans la saison : la clé des championnats de contexte inclut la date. |
 | xG, compositions, blessures | **Absents.** |
-| Conditions | `disclaimer.php` : pas de restriction d'usage personnel trouvée. À relire avant tout usage commercial. |
+| Conditions | Revu le 29/11/2026 (`contact.php`, « Fair data usage policy », et `data.php`) : usage réservé aux particuliers pour leurs paris personnels ou la recherche, par téléchargement manuel ou automatique **léger, deux fois par semaine au plus** ; pas pour un produit commercial ni l'entraînement d'IA par robots. Notre usage (un particulier, site privé) entre dans le cadre, mais **pas notre fréquence** : chaque cycle quotidien (et chaque relance) retélécharge environ 30 fichiers, car le cache de 6 heures (`DATA_DIR/raw`) n'est pas gardé d'un run à l'autre. Les fichiers changent deux fois par semaine (résultats le dimanche et le mercredi soir ; `fixtures.csv` le vendredi et le mardi après-midi). |
 
 ### openfootball / champions-league — coupes d'Europe
 
