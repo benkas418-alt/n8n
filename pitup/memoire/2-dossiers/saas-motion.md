@@ -24,4 +24,6 @@
 
 ## État
 
+- 29 nov. (plus tard) : **malentendu**. Il voulait une vidéo de motion façon pub de SaaS (`motion-saas.md`), pas un logiciel. Le prototype reste en réserve ; ne pas le relancer sans sa demande.
+
 - 29 nov. : plan et prototype v1 livrés, en attente de son retour.

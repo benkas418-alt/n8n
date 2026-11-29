@@ -114,6 +114,8 @@ Tous les scripts sont dans `pitup/tools/`. Chaque script porte son mode d'emploi
 - Quand le fondateur fixe une nouvelle règle mesurable, l'ajouter aussi à `charte.json`.
 
 
+- `SON=<mix.wav> livrer.sh …` (29 nov.) : remet notre mélange sur la vidéo rendue quand le moteur baisse le son (mélange avec clics nets) ; affiche le vrai pic du fichier livré.
+
 ## Scènes 3D en HTML (motion propre v2, 27 nov.)
 
 - Python pour les scripts `build_*.py` : `librosa` et `soundfile` ne sont plus dans le Python système. Utiliser `/home/user/voxcpm/.venv/bin/python` (module `voix` de `installer.sh`).
