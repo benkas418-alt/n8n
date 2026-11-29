@@ -130,6 +130,8 @@ jobs:
       - name: First data load
         id: first
         if: steps.load.outputs.fresh == 'true'
+        env:
+          FOOTBALL_DATA_SYNC: force # D123: an empty cache may download once, outside Wednesday/Saturday
         run: |
           set -u
           footintel db upgrade
@@ -156,6 +158,8 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }} # D78: GitHub Models when ANTHROPIC_API_KEY is not set
         run: |
           footintel run morning | tee morning.json
+          # D123: football-data.co.uk downloads today (0 requests outside Wednesday and Saturday).
+          { echo '### football-data.co.uk'; echo '```'; footintel fd-sync; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
           footintel archive-tickets || echo "::warning::archive-tickets failed"  # D76: before Save state
           footintel write-lectures || echo "::warning::write-lectures failed"  # D77/D78
           if grep -q '"predict": "failed' morning.json; then
@@ -167,10 +171,11 @@ jobs:
         if: always() && steps.load.outcome == 'success' && steps.first.outcome != 'failure'
         run: |
           set -o pipefail  # a missing folder must fail the step, not save a partial state
-          mkdir -p state/artifacts state/reports
+          # D123: the football-data.co.uk cache (files, versions, sync log) survives between runs.
+          mkdir -p state/artifacts state/reports state/data/raw/football_data_uk
           pg_dump --format=custom -h localhost -U footintel -f state/db.dump footintel
           rm -f state.tar.enc
-          tar -cf - -C state db.dump artifacts reports \
+          tar -cf - -C state db.dump artifacts reports data/raw/football_data_uk \
             | openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass env:STATE_KEY -out state.tar.enc
           ls -lh state.tar.enc
 

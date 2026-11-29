@@ -11,7 +11,7 @@ a tool or a lesson must survive the session. Keep it under 150 lines.
   short sentences, few numbers. No jargon (log loss, ECE, PSI, IC, millième, calibration, edge).
   Say what happened, what it means for his bets, and what to do. One example beats a table.
 - **football-intel/**: football prediction platform (Python, FastAPI, PostgreSQL).
-  Source of truth: `football-intel/docs/DECISIONS.md` (D1–D122), `docs/RESULTS.md`,
+  Source of truth: `football-intel/docs/DECISIONS.md` (D1–D123), `docs/RESULTS.md`,
   `docs/DATA_SOURCES.md`. Active model `routed_competition`, shown as **Hermès 1.1** (D106, D109: goal markets from bookmakers, else LightGBM with odds, else Hermès); it equals the market; no edge shown (not proof of none) (CLV −2.5 % at average price, D54). LightGBM (`lightgbm`, every market) predicts next
   to it in `side_predictions` (D105, D107). Site switch Hermès / LightGBM (D107): pages and tickets
   follow the choice; the e-mail stays on Hermès. Bookmakers > LightGBM > Hermès on goals (D108). Line-ups and late news are already in the closing price (D117) and betPawa follows Pinnacle within minutes (D118).
@@ -131,7 +131,7 @@ The cloud container is reset between sessions. Reinstall the external tools with
 - uv in the image is old (0.11): install a recent uv with pip in a venv for Python 3.14.
 - sofascore_scraper crashes on Python 3.13 (`_ThreadHandle`); use Python 3.14.
 - Big GitHub repos (hudl/open-data) stall through the proxy; fetch only needed folders.
-- Shot/feature files change column names between seasons: check coverage per period.
+- Shot/feature files change column names between seasons: check coverage per period. football-data.co.uk: downloads only Wed/Sat through its cache (D123); never commit its CSVs.
 - Environment setup script runs before the repo exists: it must be self-contained and end with `exit 0`.
 - Never trust a "best price" CLV or a random-split score; compare on recent data.
 - GitHub Actions: env paths use `github.workspace` (repo root) while `working-directory` steps

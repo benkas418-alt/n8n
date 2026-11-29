@@ -303,6 +303,21 @@ def cmd_export_supabase(args, settings, engine):
     _print(export(settings.supabase_url, settings.supabase_secret_key.get_secret_value()))
 
 
+def cmd_fd_sync(args, settings, engine):
+    """football-data.co.uk downloads of one day, from the cache log (D123)."""
+    from pathlib import Path
+
+    from footintel.catalog import FOOTBALL_DATA
+    from footintel.connectors.football_data_cache import FootballDataCache
+
+    class _NoClient:
+        def add_request_hook(self, hook):
+            pass
+
+    cache = FootballDataCache(Path(settings.data_dir) / "raw" / FOOTBALL_DATA, _NoClient(), mode="off")
+    _print(cache.summary(args.day) | {"download_day_today": cache.sync_day()})
+
+
 def cmd_scenario_weights(args, settings, engine):
     from footintel.analysis import scenario_adjust
     from footintel.connectors.base import season_start_for
@@ -478,6 +493,10 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("archive-tickets", help="keep today's tickets for the Bilan (D76)").set_defaults(
         fn=cmd_archive_tickets)
+
+    fd = sub.add_parser("fd-sync", help="football-data.co.uk downloads of one day (D123)")
+    fd.add_argument("--day", help="Lubumbashi date YYYY-MM-DD (default: today)")
+    fd.set_defaults(fn=cmd_fd_sync)
 
     et = sub.add_parser("email-tickets", help="e-mail the Tickets du jour (D71)")
     et.add_argument("--dry-run", action="store_true", help="print the e-mail instead of sending it")
