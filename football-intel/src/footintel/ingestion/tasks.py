@@ -365,6 +365,10 @@ def _store_onefootball_page(s, match: Match, source_id: int, page: OneFootballPa
                          player_id=names.get(ev.player or ""), type=ev.type, detail=detail[:200]))
 
 
+# D124: how far back the league results page of OneFootball is read for missing scores.
+LEAGUE_RESULT_DAYS = 14
+
+
 def _calendar_record(card: MatchCard, competition_code: str):
     from footintel.connectors.base import MatchRecord, OutcomeRecord
 
@@ -383,13 +387,17 @@ def _calendar_record(card: MatchCard, competition_code: str):
 def sync_onefootball_calendar(engine: Engine, settings: Settings, competitions: list[str] | None = None,
                               connector: OneFootball | None = None) -> RunStats:
     """Upcoming matches of the five leagues, the national cups and the national-team
-    competitions, and the results of the cups and national teams (D62, D82).
+    competitions, and their results (D62, D82, D124).
 
-    League results stay with football-data.co.uk; OneFootball only adds their fixtures, and
-    never a team. A cup may add a lower-tier club; a national team must already exist
-    (sync_international). One fixtures page per competition, and one results page per cup
-    or national-team competition, per run."""
+    League scores of the last LEAGUE_RESULT_DAYS days come the next morning (D124), because
+    football-data.co.uk is downloaded only on Wednesday and Saturday (D123). Their source
+    rank is below football-data.co.uk: they fill a missing score and never replace one, and
+    the Wednesday download replaces them with the full row (half-time, statistics).
+    OneFootball never adds a team. A cup may add a lower-tier club; a national team must
+    already exist (sync_international). One fixtures page and one results page per
+    competition, per run."""
     competitions = competitions or list(CALENDAR_SLUGS)
+    since = datetime.now(UTC) - timedelta(days=LEAGUE_RESULT_DAYS)
     with tracked_run(engine, "sync_onefootball_calendar", source_id=_source_id(engine, ONEFOOTBALL),
                      params={"competitions": competitions}) as stats:
         connector = connector or OneFootball(settings)
@@ -398,6 +406,8 @@ def sync_onefootball_calendar(engine: Engine, settings: Settings, competitions: 
                 cards = connector.fixtures(comp)
                 if comp in CUP_SLUGS or comp in NATIONAL_SLUGS:
                     cards += [c for c in connector.results(comp) if c.finished]
+                else:
+                    cards += [c for c in connector.results(comp) if c.finished and c.kickoff_utc >= since]
             except SourceUnavailable as exc:
                 stats.issue("warning", "source_unavailable", f"{comp}: {exc}")
                 continue

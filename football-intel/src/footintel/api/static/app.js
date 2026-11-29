@@ -1353,19 +1353,46 @@ function legBar(legs) {
 
 // D94: the text of each ticket of the page, for its "Copier" button (no inline handler: CSP).
 let copyTexts = [];
+const ICON_WARN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>`;
+const ICON_COPY = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>`;
+const ICON_CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>`;
+// D125: one card per ticket, as in the reel the owner sent: its letter, total odds, how often
+// it passes in words and as a bar, the selections with their fair odds, then the betPawa rule.
 function ticketCard(tk) {
   const once = Math.round(1 / tk.prob);
   const legs = tk.legs.map((l) => `<li><span class="t">${hhmm(l.kickoff_utc)}</span>
     <span>${esc(l.match)}<br><span class="muted">${esc(l.label)} · ${pct(l.prob, 0)} de chances</span></span>
-    <span class="o">${odds2(l.fair)}</span></li>`).join("");
+    <span class="o" title="Cote juste">${odds2(l.fair)}</span></li>`).join("");
   const fr = window.frNames || ((s) => s);
   const id = copyTexts.push([`Ticket ${tk.tag} · ${tk.name} · cote ${odds2(tk.odds)}`,
     ...tk.legs.map((l) => `${hhmm(l.kickoff_utc)} ${l.match} : ${l.label} (cote juste ${odds2(l.fair)})`)].map(fr).join("\n")) - 1;
-  return `<div class="card ticket"><h2>Ticket ${esc(tk.tag)} · ${esc(tk.name)}</h2>
-    <p class="question">Cote totale <b>${odds2(tk.odds)}</b> · passe environ 1 fois sur ${once}</p>
+  return `<div class="card ticket" data-tag="${esc(tk.tag)}">
+    <div class="tk-head"><span class="tk-tag" aria-hidden="true">${esc(tk.tag)}</span>
+      <div><h2>Ticket ${esc(tk.tag)} · ${esc(tk.name)}</h2><span class="muted">${tk.legs.length} sélections</span></div>
+      <div class="tk-odds"><b>${odds2(tk.odds)}</b><span>cote totale</span></div></div>
+    <p class="tk-once">Passe environ <b>1 fois sur ${once}</b>.</p>
+    <div class="meter" aria-hidden="true"><i style="width:${Math.max(3, Math.round(100 * tk.prob))}%"></i></div>
     <ul class="legs-plain">${legs}</ul>
-    <p class="meta">À droite, la cote juste : ne prenez une sélection que si betPawa paie plus.</p>
-    <button class="btn ghost copy-btn" type="button" data-copy="${id}"><span class="copy-a">Copier le ticket</span><span class="copy-b" aria-hidden="true">Copié</span></button></div>`;
+    <p class="warn-line">${ICON_WARN}<span>À droite, la cote juste : ne prenez une sélection que si betPawa paie plus.</span></p>
+    <div class="tk-actions"><button class="btn copy-btn" type="button" data-copy="${id}" data-tag="${esc(tk.tag)}"><span class="copy-a">${ICON_COPY}Copier le ticket</span><span class="copy-b" aria-hidden="true">Copié</span></button>
+      <a class="tk-link" href="#/tickets">Voir les autres choix</a></div></div>`;
+}
+
+/* D125: a short confirmation at the bottom of the screen, with "Annuler" to close it. */
+function toast(text) {
+  let el = document.getElementById("toast");
+  if (!el) {
+    el = Object.assign(document.createElement("div"), { id: "toast", className: "toast" });
+    el.setAttribute("role", "status");
+    el.innerHTML = `<span class="ok" aria-hidden="true">${ICON_CHECK}</span><span class="toast-t"></span><button type="button">Annuler</button>`;
+    el.querySelector("button").addEventListener("click", () => { el.hidden = true; });
+    document.body.append(el);
+  }
+  el.querySelector(".toast-t").textContent = text;
+  el.hidden = false;
+  el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+  clearTimeout(el._t);
+  el._t = setTimeout(() => { el.hidden = true; }, 4000);
 }
 
 async function copyTicket(btn) {
@@ -1383,6 +1410,7 @@ async function copyTicket(btn) {
   }
   btn.classList.add("done");
   btn.setAttribute("aria-label", "Ticket copié");
+  toast(btn.dataset.tag ? `Ticket ${btn.dataset.tag} copié.` : "Ticket copié.");
   clearTimeout(btn._t);
   btn._t = setTimeout(() => { btn.classList.remove("done"); btn.removeAttribute("aria-label"); }, 1800);
 }
@@ -1466,19 +1494,32 @@ async function today() {
   const mine = d.matches.filter(upcomingOnly).filter((m) => m.p_home != null && isMine(m));
   const firstDay = mine.map((m) => m.kickoff_date).sort()[0];
   const myDay = mine.filter((m) => m.kickoff_date === firstDay);
-  const head = `<div class="page-head"><div><h1>Aujourd'hui</h1>
-    <p>${esc(dayLabel(now))}. Vos tickets et les matchs de vos équipes.${updated(d.last_prediction, now)}</p></div></div>`;
+  const nToday = mine.filter((m) => m.kickoff_date === now).length;
+  const nTickets = tday ? tday.tickets.length : 0;
+  setCount("count-tickets", nTickets);
+  setCount("count-matches", nToday);
 
-  let tickets;
+  let tickets, firstCopy = null;
   if (!tday) {
     tickets = `<div class="empty"><p class="muted">Pas de ticket pour l'instant : ils sont calculés chaque matin pour les deux prochains jours de matchs.</p></div>`;
   } else {
-    const when = tday.date === now ? "" : ` pour ${dayLabel(tday.date).toLowerCase()}`;
+    firstCopy = copyTexts.length;
     const missing = missingLine(tday.missing, tday.n_followed);
-    tickets = `<p class="lead">Vos équipes, cote 10 ou plus${esc(when)}.</p>
-      ${missing}<div class="grid">${tday.tickets.map(ticketCard).join("")}</div>
+    tickets = `${missing}<div class="grid three">${tday.tickets.map(ticketCard).join("")}</div>
       <p class="more"><a class="btn ghost" href="#/tickets">Tous les choix, match par match</a></p>`;
   }
+  const when = tday && tday.date !== now ? ` pour ${dayLabel(tday.date).toLowerCase()}` : "";
+  // D125: a greeting that sums up the day, and the two actions used most.
+  const hour = new Date().getHours();
+  const parts = [nToday ? `<b>${nToday} match${nToday > 1 ? "s" : ""}</b> de vos équipes` : "aucun match de vos équipes aujourd'hui",
+    nTickets ? `<b>${nTickets} ticket${nTickets > 1 ? "s" : ""}</b> prêt${nTickets > 1 ? "s" : ""}${esc(when)}` : ""].filter(Boolean);
+  const copyFirst = firstCopy != null
+    ? `<button class="btn copy-btn" type="button" data-copy="${firstCopy}" data-tag="${esc(tday.tickets[0].tag)}"><span class="copy-a">${ICON_COPY}Copier le ticket ${esc(tday.tickets[0].tag)}</span><span class="copy-b" aria-hidden="true">Copié</span></button>`
+    : "";
+  const head = `<div class="hello"><div><h1>${hour < 5 || hour >= 18 ? "Bonsoir" : "Bonjour"}</h1>
+      <p>${esc(dayLabel(now))} · ${parts.join(" et ")}.${updated(d.last_prediction, now)}</p></div>
+    <div class="actions"><a class="btn ghost" href="value.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Vérifier une cote</a>${copyFirst}</div></div>`;
+
   const noticed = (tday?.matches || []).filter((m) => m.followed && (m.scenarios || []).length);
   const notes = noticed.length ? `<section class="today-block"><h2>Ce que la machine a remarqué</h2>
       <p class="lead">Des situations déjà vues souvent, qui ont changé le pronostic.</p>
@@ -1494,8 +1535,76 @@ async function today() {
         <p class="lead">Écrite par une IA à partir des chiffres du site, puis vérifiée.</p>
         <div class="card">${lec.groups.map((g) => `<p><b>${esc(g.competition)}</b></p><p class="muted">${esc(g.text)}</p>`).join("")}</div></section>`
     : "";
-  return head + staleNote(d.last_prediction) + `<section class="today-block"><h2>Vos tickets</h2>${tickets}</section>`
-    + yesterdayBlock(b, now, true) + lecture + notes + matches;
+  // On phones the tickets come before the two summary cards (CSS order, D125).
+  return `<div class="today-page"><div class="today-top">${head}${staleNote(d.last_prediction)}</div>${overview(b, now)}
+    <section class="today-block tickets-block"><h2>Vos tickets <small>Vos équipes, cote 10 ou plus. Le ticket court vise environ 2,5.</small></h2>${tickets}</section>
+    ${yesterdayBlock(b, now, true)}${lecture}${notes}${matches}</div>`;
+}
+
+function setCount(id, n) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.textContent = n;
+  el.hidden = !n;
+}
+
+/* D125: two summary cards on the Today page, from the /bilan data.
+   1. The tickets of the last two weeks as a calendar: a green tick when one ticket of the day
+      won, an amber dot when all lost. Above it, how many selections were right.
+   2. Did the favourite win? Hermès against the bookmakers on the matches that have both. */
+function overview(b, now) {
+  if (!b || !(b.tickets || []).length) return "";
+  const byDay = Object.fromEntries(b.tickets.map((x) => [x.date, x.tickets]));
+  const iso = (dt) => dt.toLocaleDateString("en-CA");
+  const today = new Date(`${now}T12:00:00`);
+  const start = new Date(today); start.setDate(today.getDate() - ((today.getDay() + 6) % 7) - 7);
+  const cells = Array.from({ length: 14 }, (_, i) => {
+    const dt = new Date(start); dt.setDate(start.getDate() + i);
+    const day = iso(dt), ts = byDay[day] || [];
+    let cls = "none";
+    if (day === now) cls = "today";
+    else if (ts.some((x) => x.state === "gagné")) cls = "won";
+    else if (ts.length && ts.every((x) => x.state === "perdu")) cls = "lost";
+    const label = `${dayLabel(day)} : ${cls === "won" ? "un ticket gagné" : cls === "lost" ? "tous les tickets perdus" : cls === "today" ? "aujourd'hui" : ts.length ? "en cours" : "pas de ticket joué"}`;
+    return `<span class="c ${cls}" style="animation-delay:${i * 30}ms" title="${esc(label)}" aria-label="${esc(label)}">${cls === "won" ? ICON_CHECK : cls === "lost" ? "" : dt.getDate()}</span>`;
+  }).join("");
+  const all = b.tickets.flatMap((x) => x.tickets);
+  const done = all.filter((x) => x.state !== "en cours");
+  const won = done.filter((x) => x.state === "gagné").length;
+  const legs = all.flatMap((x) => x.legs).filter((l) => l.won === 0 || l.won === 1);
+  const right = legs.filter((l) => l.won === 1).length;
+  const share = legs.length ? Math.round((100 * right) / legs.length) : 0;
+  const record = `<div class="card record"><div><p class="eyebrow">Vos tickets ces derniers jours</p>
+      ${legs.length ? `<div class="big-figure">${right} <small>sélections justes sur ${legs.length}</small></div>
+      <div class="meter" aria-hidden="true"><i style="width:${share}%"></i></div>
+      <span class="small muted">${share} % des sélections. Un ticket est perdu dès qu'une sélection rate.</span>` : `<p class="muted">Pas encore de sélection jouée.</p>`}
+      <div class="stat-row"><div class="stat-box"><b>${won} sur ${done.length}</b><span>tickets gagnés</span></div>
+        <div class="stat-box"><b>${all.length - done.length}</b><span>tickets en cours</span></div></div></div>
+    <div><div class="cal">${["L", "M", "M", "J", "V", "S", "D"].map((x) => `<span class="d" aria-hidden="true">${x}</span>`).join("")}${cells}</div>
+      <div class="key"><span><i class="won"></i>Un ticket gagné</span><span><i class="lost"></i>Tous perdus</span><span><i class="today"></i>Aujourd'hui</span></div></div></div>`;
+  const both = (b.matches || []).filter((m) => m.market);
+  let fav = "";
+  if (both.length) {
+    const days = [...new Set(both.map((m) => m.date))].sort().slice(-6);
+    const W = 360, H = 118, bw = 16, step = W / days.length;
+    const bars = days.map((day, i) => {
+      const xs = both.filter((m) => m.date === day);
+      const hm = (xs.filter((m) => m.model_right).length / xs.length) * (H - 24);
+      const hk = (xs.filter((m) => m.market_right).length / xs.length) * (H - 24);
+      const x = i * step + step / 2;
+      const lab = new Date(`${day}T12:00:00`).toLocaleDateString("fr-FR", { day: "numeric", month: "short" });
+      return `<rect class="m" x="${(x - bw - 1).toFixed(1)}" y="${(H - 18 - hm).toFixed(1)}" width="${bw}" height="${hm.toFixed(1)}" rx="5"></rect>
+        <rect class="k" x="${(x + 1).toFixed(1)}" y="${(H - 18 - hk).toFixed(1)}" width="${bw}" height="${hk.toFixed(1)}" rx="5"></rect>
+        <text x="${x.toFixed(1)}" y="${H - 3}" text-anchor="middle">${esc(lab)}</text>`;
+    }).join("");
+    const nm = both.filter((m) => m.model_right).length, nk = both.filter((m) => m.market_right).length;
+    fav = `<div class="card"><p class="eyebrow">Le favori a-t-il gagné ? 7 derniers jours</p>
+      <div class="stat-row"><div class="stat-box"><b>${nm} sur ${both.length}</b><span>Hermès</span></div>
+        <div class="stat-box"><b>${nk} sur ${both.length}</b><span>Bookmakers</span></div></div>
+      <div class="fav-chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Part des favoris qui ont gagné, jour par jour : Hermès ${nm} sur ${both.length}, bookmakers ${nk} sur ${both.length}">${bars}</svg></div>
+      <div class="key"><span><i class="won"></i>Hermès</span><span><i class="mkt"></i>Bookmakers</span></div></div>`;
+  }
+  return `<div class="overview">${record}${fav}</div>`;
 }
 
 // D89: the Hier tab, with every result of the last day played (D87).
