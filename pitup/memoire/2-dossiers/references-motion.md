@@ -44,3 +44,30 @@ Ces passages contiennent souvent une voix : retirer les voix avec demucs avant d
 À retenir :
 - l'association de polices revient dans ces deux vidéos et dans Bitstack. La charte n'a que Poppins : proposer au fondateur une police à empattements pour les mots d'accent, sans l'ajouter seul (c'est une décision de marque) ;
 - les sous-titres petits avec un mot en capitales grasses sont une option pour les vidéos avec de vraies images.
+
+## Lot du 29 nov. (2 liens Instagram, envoyés sans commentaire après le prototype du SaaS motion)
+
+Fichiers : `scratchpad/inbox/ig29/` (reel téléchargé avec `yt-dlp` ; carrousel capturé image par image avec Playwright sur la page `/embed/`, car `yt-dlp` ne prend pas les carrousels d'images).
+
+### DeOjbuGoumT : intro de portfolio d'un designer produit, « pov… Claude & me » (20 s, 16:9)
+
+- Le logiciel de design devient le décor : un mot tapé lettre par lettre avec un curseur, un cadre de sélection avec poignées et cotes, l'outil plume qui dessine le contour d'une silhouette puis la remplit en noir.
+- Texte en profondeur : le nom passe derrière la tête de la silhouette.
+- Changements de mots rapides avec flou de mouvement.
+- Un interrupteur d'interface sert de métaphore : « Just pretty. » → « Pretty + usable. ».
+- Le même début de phrase reste fixe (« Designing… ») et seul le dernier mot change, avec un fond qui alterne entre gris et couleur à chaque temps (proche de notre style « Aplats »).
+- Les étapes de travail en pastilles reliées par une ligne ondulée, qui défilent de gauche à droite (Research → Wireframe → Prototype → Ship it).
+- Fin : la phrase d'appel s'écrit à la machine sous le nom.
+- Fond gris clair, une seule couleur d'accent, des scènes noires comme ponctuation, de petites étiquettes d'interface dans les coins.
+
+### Df5Mgx2CtcC : conseils de composition pour la BD (carrousel de 10 images)
+
+- Plat ou dynamique : rapprocher un personnage de la caméra crée de la profondeur ; trois têtes en triangle ; un personnage penché sur l'autre crée de la tension.
+- Grilles (tiers), lignes de fuite, spirale d'or pour placer le sujet.
+- Chemin de lecture simple (en Z) ; les bulles guident l'œil d'une case à l'autre ; laisser de l'espace autour du texte ; pas de bulle au milieu ni de bulle géante.
+- Valeurs de plan (plan large, moyen, rapproché, très gros plan) et angles (normal, plongée, contre-plongée ; la ligne des yeux est l'horizon).
+
+### Ce que j'en tire pour nous (interprétation)
+
+- Pour le SaaS : un style « Étapes » (pastilles reliées par une ligne) colle à « tu choisis → tu commandes → on livre → tu paies ». Le texte derrière le sujet (détourage avec rembg) serait une option premium difficile à faire dans Canva.
+- Pour les films : varier les valeurs de plan (large puis serré) ; filmer en contre-plongée pour la fierté ; ne jamais poser le texte au centre sur un visage, mais dans l'espace libre, sur un chemin de lecture simple.

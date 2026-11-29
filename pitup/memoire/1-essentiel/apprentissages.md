@@ -6,6 +6,7 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-11-29
 
+- **Deux références envoyées sans commentaire** (intro de portfolio en motion « Claude & me », conseils de composition BD), juste après le prototype du SaaS. Retenu (interprétation) : elles nourrissent le SaaS motion et la composition des plans ; analyse et pistes rangées, en attente de son choix. Rangé : `2-dossiers/references-motion.md`.
 - **« Je veux un SaaS. »** Précisé par ses réponses : SaaS de **vidéo de motion**, livrable « plan + prototype ». Retenu : il veut transformer notre savoir-faire motion en produit ; commencer par un prototype qui marche vraiment et un test de paiement auprès de commerçants avant de coder la suite. Rangé : `2-dossiers/saas-motion.md`.
 
 ## 2026-11-28

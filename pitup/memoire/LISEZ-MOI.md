@@ -33,7 +33,7 @@ Ces fichiers sont à redemander au fondateur (liste dans `3-atelier/outils.md`, 
 
 - `2-dossiers/saas-motion.md` : SaaS de motion vidéo « Bouge » (nom provisoire), plan + prototype dans le navigateur, 29 nov.
 - `2-dossiers/film-fierte.md` : film « fierté » (émotion d'abord : patriotisme, technologie d'ici, côté pratique), 28 nov., voix v5 validée, film v1 monté avec des plans Pexels.
-- `2-dossiers/references-motion.md` : analyse des vidéos de référence envoyées (lot r1-r9 du 27 nov., lot Instagram du 28 nov.).
+- `2-dossiers/references-motion.md` : analyse des vidéos de référence envoyées (lot r1-r9 du 27 nov., lots Instagram des 28 et 29 nov.).
 - `2-dossiers/motion-magazine.md` : motion « le magazine PitUp », pages qui tournent en 3D sous une lumière de fenêtre, 27 nov.
 - `2-dossiers/motion-drench.md` : motion design façon « drench » (logo fixe, décors qui changent sur le rythme), 27 nov.
 - `2-dossiers/motion-p5.md` : motion design dessiné avec p5.js (points-boutiques → logo), 27 nov.
