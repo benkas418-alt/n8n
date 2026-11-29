@@ -55,6 +55,9 @@ NEWS: list[tuple[str, str]] = [
     ("2026-11-27", ("À ta demande, les tickets choisissent de nouveau comme avant : un ticket peut prendre le "
                    "camp que la page du match ne donne pas favori (par exemple « Venezia ou nul ») quand ce "
                    "choix l'aide à atteindre sa cote.")),
+    ("2026-11-29", ("Les fichiers de football-data.co.uk (résultats des championnats, cotes des matchs à venir) "
+                   "ne sont plus téléchargés que le mercredi et le samedi matin, comme le demande ce site. Les "
+                   "autres jours, le système relit la dernière copie. Rien ne change dans les prédictions.")),
 ]
 
 

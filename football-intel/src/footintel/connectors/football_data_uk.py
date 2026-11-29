@@ -13,7 +13,6 @@ Column meanings come from https://www.football-data.co.uk/notes.txt (checked
 import csv
 import io
 import logging
-import time
 from datetime import UTC, date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -27,6 +26,7 @@ from footintel.connectors.base import (
     TeamStatsRecord,
     season_start_for,
 )
+from footintel.connectors.football_data_cache import FileRejected, FootballDataCache
 from footintel.connectors.http import HttpClient
 
 log = logging.getLogger(__name__)
@@ -242,44 +242,76 @@ def parse_new_csv(text: str, country: str, first_season: int = 0) -> list[MatchR
     return records
 
 
+def _row_count(raw: bytes, kind: str) -> int:
+    """Check a downloaded file before it replaces the cached one; return its data rows."""
+    text = _decode(raw)
+    head = text.lstrip("\ufeff").lstrip()[:200].lower()
+    if not raw or head.startswith(("<!doctype", "<html")):
+        raise FileRejected(f"{kind}: not a CSV file")
+    reader = csv.reader(io.StringIO(text.lstrip("\ufeff")))
+    header = {c.strip() for c in next(reader, [])}
+    home = {"HomeTeam", "Home"} & header
+    away = {"AwayTeam", "Away"} & header
+    if "Date" not in header or not home or not away:
+        raise FileRejected(f"{kind}: missing Date/Home/Away columns")
+    rows = sum(1 for r in reader if any(c.strip() for c in r))
+    if kind != "fixtures" and rows == 0:
+        raise FileRejected(f"{kind}: no data rows")
+    return rows
+
+
+def _checker(kind: str):
+    """A results file only grows during a season: a large loss of rows means a broken file."""
+    def check(new: bytes, old: bytes | None) -> int:
+        rows = _row_count(new, kind)
+        if kind != "fixtures" and old is not None:
+            try:
+                before = _row_count(old, kind)
+            except FileRejected:
+                before = 0
+            if rows < 0.9 * before:
+                raise FileRejected(f"{kind}: {rows} rows against {before} in the cached file")
+        return rows
+    return check
+
+
 class FootballDataUK:
-    def __init__(self, settings: Settings, client: HttpClient | None = None):
+    """football-data.co.uk files, read through the twice-a-week cache (D123)."""
+
+    def __init__(self, settings: Settings, client: HttpClient | None = None,
+                 mode: str | None = None, now=None):
         self.settings = settings
         self.client = client or HttpClient(settings)
         self.raw_dir = Path(settings.data_dir) / "raw" / FOOTBALL_DATA
+        kwargs = {"now": now} if now else {}
+        self.cache = FootballDataCache(self.raw_dir, self.client, mode=mode, **kwargs)
 
-    def _cached_download(self, url: str, path: Path, max_age_seconds: float | None) -> str:
-        """Use the cached file if it is fresh enough; otherwise download it."""
-        if path.exists() and (
-            max_age_seconds is None or time.time() - path.stat().st_mtime < max_age_seconds
-        ):
-            return _decode(path.read_bytes())
-        response = self.client.get(url)
-        path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_bytes(response.content)
-        log.info("Downloaded %s (%d bytes)", url, len(response.content))
-        return _decode(response.content)
+    def _get(self, url: str, relpath: str, *, refresh: bool, kind: str) -> str:
+        return _decode(self.cache.get(url, relpath, refresh=refresh, check=_checker(kind)))
 
     def fetch_season(self, start_year: int, div: str, *, current_season: bool) -> list[MatchRecord]:
-        path = self.raw_dir / season_code(start_year) / f"{div}.csv"
-        # A finished season does not change; the current one is refreshed after 6 hours.
-        text = self._cached_download(
-            season_url(start_year, div), path, 6 * 3600 if current_season else None
-        )
+        relpath = f"{season_code(start_year)}/{div}.csv"
+        # A finished season never changes: it is downloaded once, then read from the cache.
+        text = self._get(season_url(start_year, div), relpath, refresh=current_season, kind="season")
         return parse_csv(text, season_start_year=start_year)
 
     def fetch_country(self, country: str, first_season: int) -> list[MatchRecord]:
-        path = self.raw_dir / "new" / f"{country}.csv"
-        text = self._cached_download(f"{BASE_URL}/new/{country}.csv", path, 6 * 3600)
+        text = self._get(f"{BASE_URL}/new/{country}.csv", f"new/{country}.csv", refresh=True,
+                         kind="country")
         return parse_new_csv(text, country, first_season)
 
     def fetch_fixtures(self) -> list[MatchRecord]:
-        path = self.raw_dir / "fixtures.csv"
-        text = self._cached_download(f"{BASE_URL}/fixtures.csv", path, 3600)
+        text = self._get(f"{BASE_URL}/fixtures.csv", "fixtures.csv", refresh=True, kind="fixtures")
         # Only predicted competitions: context leagues are imported from results files.
         records = [r for r in parse_csv(text) if _is_target(r.competition_code)]
-        # Each download is a distinct odds snapshot, so odds movement is kept over time.
-        captured = datetime.fromtimestamp(path.stat().st_mtime, UTC).replace(microsecond=0)
+        # Each download is a distinct odds snapshot, labelled with its download time (kept in the
+        # cache manifest, so reading the same file again on another day adds no new snapshot).
+        fetched = self.cache.info("fixtures.csv").get("fetched_at")
+        if fetched:
+            captured = datetime.fromisoformat(fetched).astimezone(UTC).replace(microsecond=0)
+        else:  # a file cached before the manifest existed
+            path = self.raw_dir / "fixtures.csv"
+            captured = datetime.fromtimestamp(path.stat().st_mtime, UTC).replace(microsecond=0)
         for rec in records:
             for odd in rec.odds:
                 if odd.snapshot_label == "pre_closing":
