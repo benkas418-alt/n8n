@@ -202,3 +202,37 @@ h1, h2, .day { font-family: var(--font); letter-spacing: -0.02em; }
 /* D92: every control shows where the keyboard focus is. */
 a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* D125: "jardin" style, same palette as the dashboard (cream and green, light by default;
+   green-black in dark). Replaces the glass layer (D81): no blur, no glow. */
+:root, :root[data-theme="light"] {
+  --bg: #f4f2ea; --surface: #fffdf7; --text: #17231b; --muted: #545d55; --line: #e5e0d2;
+  --accent: #2c6a3c; --accent-soft: #e2ebd8; --good: #2c6a3c; --good-soft: #e2ebd8;
+  --bad: #b4322b; --bad-soft: #fbe5e1; --warn: #8f540a; --warn-soft: #fbefd6;
+  --glass-shine: transparent; --glass-bar: var(--surface); --glow-a: transparent; --glow-b: transparent;
+  --glass-shadow: 0 1px 2px rgba(23, 35, 27, 0.04), 0 8px 24px rgba(23, 35, 27, 0.05);
+  --primary: #1e4a2c; --primary-ink: #ffffff;
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #0e1410; --surface: #151d17; --text: #edf2ea; --muted: #aab6ab; --line: #243026;
+  --accent: #b9e08f; --accent-soft: #22331f; --good: #b9e08f; --good-soft: #22331f;
+  --bad: #f0857c; --bad-soft: #33201d; --warn: #e7b056; --warn-soft: #2e2615;
+  --glass-shine: transparent; --glass-bar: var(--surface); --glass-shadow: none;
+  --primary: #b9e08f; --primary-ink: #10200f;
+  color-scheme: dark;
+}
+body::before { background: var(--bg); }
+.match, .formula, .coupon, .fi-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.chip[aria-pressed="true"], .filters button[aria-pressed="true"] { background: #1e4a2c; border-color: #1e4a2c; color: #ffffff; }
+:root[data-theme="dark"] .chip[aria-pressed="true"], :root[data-theme="dark"] .filters button[aria-pressed="true"] {
+  background: #b9e08f; border-color: #b9e08f; color: #10200f; }
+@media (max-width: 900px) {
+  .tabbar { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 6px;
+    box-shadow: 0 10px 30px rgba(23, 35, 27, 0.12); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .tabbar a { flex-direction: column; gap: 2px; min-height: 52px; border-radius: 16px; font-size: 12px; }
+  .tabbar a svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a.active { background: var(--accent-soft); color: var(--accent); box-shadow: none; font-weight: 600; }
+}

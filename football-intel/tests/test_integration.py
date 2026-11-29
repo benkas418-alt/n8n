@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import func, select, text
 
 from footintel.config import PromotionCriteria
-from footintel.connectors.base import MatchRecord, OddsRecord, OutcomeRecord
+from footintel.connectors.base import MatchRecord, OddsRecord, OutcomeRecord, season_start_for
 from footintel.db.models import (
     CollectionRun,
     DataSource,
@@ -701,6 +701,58 @@ def test_onefootball_attaches_lineups_without_creating_teams(db, settings, monke
         assert one("SELECT max((extra->>'shots')::int) FROM team_match_tactics") == 12
         assert one("SELECT count(*) FROM teams WHERE name = 'Nobody'") == 0
         assert one("SELECT count(*) FROM match_outcomes") == 0  # scores are never written
+
+
+class FakeLeagueCalendar:
+    def __init__(self, cards):
+        self.cards = cards
+
+    def fixtures(self, competition_code):
+        return []
+
+    def results(self, competition_code):
+        return self.cards if competition_code == "ENG-PL" else []
+
+
+def test_league_scores_arrive_next_day_and_never_replace_football_data(db, settings, monkeypatch):
+    """D124: OneFootball fills a missing league score; football-data.co.uk keeps the last word."""
+    from footintel.connectors.onefootball import MatchCard
+    from footintel.ingestion import store as store_mod
+
+    monkeypatch.setattr(store_mod, "load_manual_aliases", lambda: {
+        ("onefootball", "Synth One"): "Synthetic FC 1", ("onefootball", "Synth Two"): "Synthetic FC 2",
+        ("onefootball", "Synth Three"): "Synthetic FC 3"})
+    now = datetime.now(UTC).replace(microsecond=0)
+    sat, old = now - timedelta(days=1), now - timedelta(days=40)
+
+    def fd(home, away, when, outcome=None):
+        return MatchRecord("football_data_uk", f"E0|{when:%Y%m%d}|{home}|{away}", "ENG-PL", season_start_for(when.date()),
+                           when.date(), when, home, away, "finished" if outcome else "scheduled", outcome=outcome)
+
+    tasks.sync_fixtures(db, settings, connector=FakeConnector({}, [
+        fd("Synthetic FC 1", "Synthetic FC 2", sat),                                   # played, no score yet
+        fd("Synthetic FC 3", "Synthetic FC 1", sat, OutcomeRecord(2, 2, "D")),         # score already known
+        fd("Synthetic FC 2", "Synthetic FC 3", old)]))                                 # older than 14 days
+    cards = [MatchCard("c1", sat, "Synth One", "Synth Two", True, 3, 1),
+             MatchCard("c2", sat, "Synth Three", "Synth One", True, 0, 1),
+             MatchCard("c3", old, "Synth Two", "Synth Three", True, 1, 0)]
+    st = tasks.sync_onefootball_calendar(db, settings, competitions=["ENG-PL"], connector=FakeLeagueCalendar(cards))
+    assert "sources_disagree" in [i[1] for i in st.issues], st.issues
+
+    def scores():
+        with db.connect() as conn:
+            return dict(conn.execute(text("""SELECT th.name || '-' || ta.name, o.home_goals || '-' || o.away_goals
+                FROM match_outcomes o JOIN matches m ON m.id = o.match_id
+                JOIN teams th ON th.id = m.home_team_id JOIN teams ta ON ta.id = m.away_team_id""")).all())
+
+    assert scores() == {"Synthetic FC 1-Synthetic FC 2": "3-1", "Synthetic FC 3-Synthetic FC 1": "2-2"}
+    # The Wednesday download replaces the next-day score with its own row.
+    tasks.sync_fixtures(db, settings, connector=FakeConnector({}, [
+        fd("Synthetic FC 1", "Synthetic FC 2", sat, OutcomeRecord(3, 1, "H", 1, 0))]))
+    with db.connect() as conn:
+        src, ht = conn.execute(text("""SELECT ds.code, o.ht_home_goals FROM match_outcomes o
+            JOIN data_sources ds ON ds.id = o.source_id WHERE o.home_goals = 3""")).one()
+    assert (src, ht) == ("football_data_uk", 1)
 
 
 class FakeNationalCalendar:

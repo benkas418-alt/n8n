@@ -153,8 +153,11 @@
     document.querySelectorAll('[data-page="picks"], [data-page="admin"]').forEach((a) => a.remove());
     const foot = document.querySelector(".sidebar-foot nav .nav-group");
     if (foot && !document.getElementById("fi-account")) {
-      if (profile.role === "superadmin") foot.insertAdjacentHTML("beforeend", `<a href="#/comptes" data-page="comptes">Comptes</a>`);
-      foot.insertAdjacentHTML("beforeend", `<a href="#" id="fi-account" title="${h(profile.email)}">Se déconnecter (${h(profile.display_name || profile.email)})</a>`);
+      // D125: the same line icons as the rest of the menu.
+      const users = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.7"/></svg>`;
+      const out = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`;
+      if (profile.role === "superadmin") foot.insertAdjacentHTML("beforeend", `<a href="#/comptes" data-page="comptes">${users}Comptes</a>`);
+      foot.insertAdjacentHTML("beforeend", `<a href="#" id="fi-account" title="${h(profile.email)}">${out}Se déconnecter (${h(profile.display_name || profile.email)})</a>`);
       document.getElementById("fi-account").onclick = (e) => { e.preventDefault(); sb.auth.signOut(); };
     }
   }
