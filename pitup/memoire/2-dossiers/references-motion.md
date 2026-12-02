@@ -114,3 +114,25 @@ Verdict : **ne pas l'installer.**
 - Toute la conversation (et la clé) passe par un logiciel tiers.
 - D'après son README, il désactive Remote Control (piloter la session depuis le téléphone) tant qu'il tourne, et coupe la compaction intégrée.
 - Dans une session cloud, on ne peut pas faire passer le trafic du modèle par ce proxy.
+
+## Lot du 2 déc. : les 7 vidéos qu'il aime, renvoyées après le refus du motion SaaS v2
+
+Fichiers : `scratchpad/inbox/r02/` (planches `cs/`). Mesures : `scratchpad/tools/motion_stats.py` (mouvement) et un relevé de spectre et de transitoires.
+
+| Vidéo | Ce que c'est | Son | Mouvement |
+|---|---|---|---|
+| « point » voix (24 s, 7 nov.) | Un point bleu qui sert de fil : il pousse l'interrupteur « Payer à la livraison », devient la barre de recherche (« sneaker » tapé), fait apparaître de vrais sneakers, file dans le panier, puis trace le trajet sur la **vraie carte OpenStreetMap de Lubumbashi** jusqu'à la maison ; il grossit en disque bleu → « Et tu paies à la livraison. » → logo | Musique (Tiakola) + voix de la sœur ; aucun bruitage ajouté ; voix claire (beaucoup d'énergie entre 4 et 8 kHz) | Gestes de 0,46 s en moyenne, très lisses (saccade 9 % du mouvement) ; le point s'écrase et rebondit (elastic) |
+| « glass » voix (25 s) | Fond dégradé bleu ciel et sable, vrais produits détourés qui flottent autour du logo, logos des vraies boutiques (« Nos boutiques, chez toi. »), recherche « ensemble Nike Tech… » qui fait défiler survêts, mocassins, vestes ; « Tout est là. » ; anneau de produits autour de « Tu paies à la livraison » | Musique (Tiakola) + voix ; pas de bruitage | Lent, flottant ; tout bouge un peu tout le temps (37 % d'images fixes seulement) |
+| « survol » voix (22 s) | La vraie page `/marketplace` en 3D, caméra très près qui glisse de boutique en boutique, recule jusqu'à voir toute la page, carte de fin blanche « Tout Lubumbashi, *dans ta poche.* » | Musique (Hallelujah) + voix ; pas de bruitage | Un seul long mouvement de caméra, le plus lisse du lot (saccade 6 %) |
+| « congolais » v2 (15 s) | Typographie pure, un mot par temps, fond clair ou bleu en dégradé, mot clé en bleu ; « simplement » tapé ; flèche qui entre dans le P du logo | Les clics et coups viennent **de la musique elle-même** (instrumental de la référence) : l'animation suit le son | Coupes sèches au temps, mais rien d'autre ne bouge : sobre |
+| Métal liquide (3 animations de logo, 10 s, sans son) | Le logo en chrome liquide : reflets qui coulent, lumière qui tourne, boucle d'environ 3,3 s | — | Mouvement continu, jamais arrêté (environ 1 s par mouvement) ; matière premium |
+
+Ce qui revient (constaté) :
+1. **Le vrai** : vrais produits, vraies boutiques, vraie page, vraie carte de Lubumbashi. Rien de générique.
+2. **Un fil continu** : un point, une caméra ou une matière relie tout ; pas de scènes qui repartent à zéro.
+3. **Du mouvement lent et lisse** (0,4 à 1 s par geste), avec des ressorts doux sur les objets.
+4. **Le son** : la musique et la voix portent tout ; aucun bruitage collé ; quand il y a des clics, ce sont ceux du morceau.
+5. **La matière** : verre dépoli, chrome liquide, 3D. Pas d'interface plate et grise.
+6. **Le message** : un seul parcours d'acheteur (chercher → trouver → commander → livré → payer à la livraison), dit par la voix ou par des mots en très gros.
+
+Attention : la fin de « glass » dit « Disponible maintenant ». C'est aujourd'hui interdit (règle « pas de disponible dès maintenant ») ; ne pas la reprendre.

@@ -1,4 +1,4 @@
-# Motion design « façon pub de SaaS » (29 nov., v2 le 2 déc.)
+# Motion design « façon pub de SaaS » (29 nov., v2 le 2 déc., v2 REFUSÉE)
 
 ## Demande
 
@@ -51,3 +51,12 @@
 
 - 5e usage de « Raindance » (les 4 premiers sur l'instrumental, autres passages).
 - Toujours « Vb business » et « Polo Lacoste » dans les captures de l'appli.
+
+## v2 refusée (2 déc.)
+
+« C'est trop mécanique et IA. C'est quoi cette carte 💔. Le son des animations et bruitages vraiment c'est dégueulasse. »
+Mes fautes, mesurées sur la vidéo :
+- **Son** : touche de clavier sur chaque lettre, pop sur chaque clic, collés sur une chanson R&B très grave (Raindance : presque rien au-dessus de 4 kHz). Ça enfreignait déjà « Trois sons seulement » et « jamais de pop » (`regles.md`). Dynamique écrasée : 1,8 LU d'écart de volume, contre 3,6 à 5,4 LU dans ses vidéos préférées.
+- **Mouvement** : des gestes très courts (0,18 s en moyenne, contre 0,4 à 0,6 s dans « point », « glass », « survol », et environ 1 s dans le métal liquide) et saccadés (variation d'une image à l'autre égale à la moitié du mouvement, contre moins de 10 % dans « point » et « survol »). Sept scènes qui repartent à zéro avec la même coupe floue.
+- **Images** : plan de ville dessiné, épingles, « Boutique partenaire », écran de suivi inventé : rien de vrai, donc ça fait « IA ».
+La suite : voir l'analyse des 7 vidéos dans `references-motion.md` (lot du 2 déc.) et les règles « Mouvement (2 déc.) » et « Le son vient de la musique » de `regles.md`.

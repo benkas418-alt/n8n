@@ -6,6 +6,10 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-02
 
+- **Motion SaaS v2 refusé : « C'est trop mécanique et IA. C'est quoi cette carte 💔. Le son des animations et bruitages vraiment c'est dégueulasse. »** Il renvoie 7 vidéos (nos motions « point », « glass », « survol » et « congolais » v2 avec voix, et trois animations de logo en métal liquide) et demande d'analyser ce qui revient : son, animations, fluidité, qualité, pertinence publicitaire. Retenu tout de suite :
+  - le plan de ville dessiné (rues grises, épingles, point qui marche) est refusé : jamais de carte schématique inventée ;
+  - les bruitages de `sfx/ref28` (touche, pop) sur chaque lettre et chaque clic sont refusés ;
+  - « mécanique » = mouvements au métronome, tout calé sur le temps, gestes d'interface répétés. L'analyse des 7 vidéos dira quoi faire à la place. Rangé : `2-dossiers/motion-saas.md`, `2-dossiers/references-motion.md`.
 - **Il envoie « Raindance » (Dave & Tems), sans un mot**, juste après ma proposition « go pour la v2, ou envoie-moi un autre son ». Retenu (interprétation) : un fichier envoyé sans commentaire après une proposition = feu vert avec ce fichier. Il revient à Tems, et cette fois à la chanson chantée, pas à l'instrumental. Livré : motion SaaS v2. Rangé : `2-dossiers/motion-saas.md`.
 
 ## 2026-12-01
