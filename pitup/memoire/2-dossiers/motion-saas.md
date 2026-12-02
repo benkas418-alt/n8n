@@ -1,4 +1,4 @@
-# Motion design « façon pub de SaaS » (29 nov., v2 le 2 déc. REFUSÉE, v3 le 2 déc. REFUSÉE)
+# Motion design « façon pub de SaaS » (29 nov. ; v2 et v3 le 2 déc. REFUSÉES ; v4 le 2 déc.)
 
 ## Demande
 
@@ -93,3 +93,25 @@ La suite : voir l'analyse des 7 vidéos dans `references-motion.md` (lot du 2 d�
 « Je vois pas la plus value de la vidéo franchement. Le téléphone doit toujours être en 3D et pas juste une plaque. »
 - Téléphone : `build_saas3.py` a un `phone()` allégé (9 couches, sans boutons ni caméra) qui monte de face sans tourner. Il faut reprendre `phone()` de `build_launch3.py` (20 couches, boutons, caméra) et le faire tourner pour montrer la tranche.
 - Plus-value : la forme est corrigée (0 coupe, 16 dB de dynamique, sans bruitage), mais le fond est le même argumentaire que les vidéos précédentes. Rien de neuf, pas d'émotion. Ce qu'il faut changer est l'idée, pas la finition.
+
+## v4 (2 déc.) : les boutiques d'ici en vedette
+
+- Déclencheur : il répond « Ok » à ma proposition « les boutiques d'ici ont enfin leur appli, et elle est faite ici ».
+- Quartiers : aucune page boutique de pi-tup.com ne donne le quartier (toutes disent « Lubumbashi », deux disent Kinshasa). Pas de carte reliée aux quartiers, donc. À redemander s'il veut cette idée.
+- Données réelles relevées (Playwright, 49 pages boutiques ; fichiers hors dépôt dans `scratchpad/work/s4/`) : nom, ville, spécialité, produits. Logos retenus seulement si la boutique dit « Lubumbashi » (ou son logo le dit) et si le logo ne montre pas de numéro de téléphone : 14 logos.
+- Texte (voix de la sœur, 5,3 à 5,9 syllabes/s, 187 à 204 Hz) :
+  1. « Derrière chaque logo, il y a quelqu'un d'ici. » : mur de 14 vrais logos.
+  2. « Des chaussures, des maillots, des parfums, des lunettes. » : grille 2×2 de vrais produits détourés, chacun avec le nom de sa boutique (Soulier d'or, MekorStore et son maillot du Congo, Natty boutique, KY SHOP Accessories).
+  3. « Aujourd'hui, ces boutiques sont sur une appli créée par des jeunes Lushois. » : formulation du 28 nov. (« une équipe de jeunes Lushois »). Le vrai téléphone 3D de `build_launch3.py` monte et tourne de −26° à +22°.
+  4. « Tu commandes chez elles, et nous te livrons. » : écrans Marché → page MekorStore → page du maillot Congo DRC (prix, « 0 commandes » et « 0 avis » masqués).
+  5. « Chaque commande fait grandir une boutique de chez nous. » : le mur revient, la caméra recule.
+  6. Signature reprise de la v3 (prise e_2).
+- Script : `pitup/tools/build_saas4.py` (`NOSOUND=1` pour vérifier la mise en page avec un minutage estimé). Musique : Raindance à 54,126 s (7e usage).
+
+### Pièges v4
+
+- Les mots de la phrase 2 tombent à 0,6 s d'écart : un défilé produit par produit était trop rapide. Une grille qui se remplit garde chaque produit à l'écran.
+- Les photos des produits font 500 px : ne pas les afficher à plus de 540 px de haut, sinon elles sont floues.
+- Une capture de produit avec étiquettes ou numéros de téléphone (boîtes d'iPhone) : l'écarter.
+- Livré : `PitUp-Motion-SaaS-v4.mp4`, 23,6 s, −13,6 LUFS, crête −1,7 dB, charte 0 erreur (1 attention : Raindance). 0 coupe, saccade/mouvement 0,14, mouvement moyen 2,2 s, dynamique du son 13,7 dB. Voix au-dessus de la musique : 13 à 16 dB, sauf la phrase 2 (9,3 dB) et la signature (7,5 dB).
+- `charte_lint.py` ne reconnaissait que l'icône blanche : il accepte maintenant `icon_blue.png` aussi (fausse alerte « logo PitUp absent »).

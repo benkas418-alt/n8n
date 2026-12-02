@@ -57,7 +57,7 @@ if re.search(C["texte"]["vendeurs"], script_text, re.I):
     for b in blocks:
         if re.search(C["texte"]["vendeurs"], b, re.I) and re.search(C["texte"]["acheteurs"], b, re.I):
             E(f"acheteurs et vendeurs mélangés dans un même bloc : « {b} »")
-if "pitup" not in script_text.lower() and "icon_white" not in doc: W("PitUp n'est ni écrit ni montré")
+if "pitup" not in script_text.lower() and not re.search(r"icon_(white|blue)", doc): W("PitUp n'est ni écrit ni montré")
 
 # ---- end: badges need "Disponible sur" above them
 if any(bdg in doc for bdg in C["fin"]["badges"]):
@@ -70,7 +70,7 @@ else:
     W("pas de badges App Store / Google Play à la fin")
 
 # ---- logo visible from the first frame (brand in the first 3 s)
-if not re.search(r'icon_white\.png', doc): W("logo PitUp absent du projet")
+if not re.search(r"icon_(white|blue)\.png", doc): W("logo PitUp absent du projet")
 
 # ---- build script: banned sounds
 if a.script:

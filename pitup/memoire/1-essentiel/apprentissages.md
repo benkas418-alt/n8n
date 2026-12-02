@@ -6,6 +6,7 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-02
 
+- **« Ok »** à la proposition « les boutiques d'ici en vedette ». Il n'a pas donné les quartiers. Retenu (interprétation) : un « Ok » vaut feu vert sur l'angle ; une donnée demandée mais pas fournie se remplace par ce qui est vérifiable, et je le dis à la livraison. Livré : motion SaaS v4. Rangé : `2-dossiers/motion-saas.md`.
 - **Motion SaaS v3 refusé : « Je vois pas la plus value de la vidéo franchement. Le téléphone doit toujours être en 3D et pas juste une plaque. »**
   - Téléphone : la règle existait depuis le 17 nov. (`regles.md`), je ne l'ai pas appliquée. J'ai réécrit un téléphone allégé (9 couches, sans boutons, sans rotation) au lieu de reprendre `phone()` de `build_launch3.py`. Retenu : avant chaque rendu, relire la section Motion de `regles.md` et cocher chaque règle.
   - Plus-value (interprétation, à confirmer) : la v3 redit « tu commandes, on te livre, tu paies à la livraison », déjà dit dans au moins 5 vidéos (motion acheteurs, présentateur, SaaS v1, v2, film fierté). Elle n'apporte ni information nouvelle ni l'émotion qu'il a fixée le 28 nov. (fierté congolaise, technologie d'ici, côté pratique). J'ai corrigé la forme (mouvement, son) sans me demander ce que la vidéo apportait de neuf. Retenu : avant d'écrire, dire en une phrase ce que cette vidéo apporte que les précédentes n'apportaient pas.
