@@ -8,15 +8,18 @@ dist="$here/dist"
 rm -rf "$dist"
 mkdir -p "$dist"
 cp "$static"/{index.html,app.js,names.js,nav.js,style.css,value.html,value.js,value.css} "$here"/{site.js,site.css,config.js} "$dist"/
-cp "$here/vercel.json" "$dist"/
+cp "$here/vercel.json" "$here/manifest.webmanifest" "$here/sw.js" "$dist"/
+cp -r "$here/icons" "$dist"/
 
 SUPABASE_JS='<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>'
+# D127: installable app (manifest, icons, theme colour for the phone's status bar).
+PWA_HEAD='<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#173a23">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Football Intel">'
 for page in index.html:app.js value.html:value.js; do
   file="$dist/${page%%:*}"
   script="${page##*:}"
   grep -q "<script src=\"$script\"></script>" "$file"
   sed -i \
-    -e "s|</head>|<meta name=\"robots\" content=\"noindex, nofollow\">\n<link rel=\"stylesheet\" href=\"site.css\">\n</head>|" \
+    -e "s|</head>|<meta name=\"robots\" content=\"noindex, nofollow\">\n<link rel=\"stylesheet\" href=\"site.css\">\n$PWA_HEAD\n</head>|" \
     -e "s|<script src=\"$script\"></script>|$SUPABASE_JS\n<script src=\"config.js\"></script>\n<script src=\"site.js\"></script>\n<script src=\"$script\"></script>|" \
     "$file"
 done

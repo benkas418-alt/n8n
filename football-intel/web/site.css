@@ -30,3 +30,11 @@ html.fi-locked, html.fi-locked body { overflow: hidden; }
 #fi-gate .brand-mark i { display: block; width: 5px; height: 16px; border-radius: 2px; background: var(--accent); }
 #fi-gate .brand-mark i:nth-child(2) { background: var(--muted); }
 #fi-gate .brand-mark i:nth-child(3) { background: var(--text); }
+/* D127: shown while the phone has no network; the page then shows the last stored copy. */
+#fi-offline { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+  z-index: 1100; max-width: calc(100vw - 32px); padding: 8px 16px; border-radius: 999px;
+  background: #173a23; color: #f4f2ea; font-family: var(--font); font-size: var(--fs-sm, 13px); font-weight: 600;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.18); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none; }
+#fi-offline[hidden] { display: none; }
+/* Phone: the menu bar and the toasts use the bottom of the screen; the pill goes under the top bar. */
+@media (max-width: 900px) { #fi-offline { bottom: auto; top: calc(64px + env(safe-area-inset-top, 0px)); } }

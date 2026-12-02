@@ -11,7 +11,7 @@ a tool or a lesson must survive the session. Keep it under 150 lines.
   short sentences, few numbers. No jargon (log loss, ECE, PSI, IC, millième, calibration, edge).
   Say what happened, what it means for his bets, and what to do. One example beats a table.
 - **football-intel/**: football prediction platform (Python, FastAPI, PostgreSQL).
-  Source of truth: `football-intel/docs/DECISIONS.md` (D1–D126), `docs/RESULTS.md`,
+  Source of truth: `football-intel/docs/DECISIONS.md` (D1–D127), `docs/RESULTS.md`,
   `docs/DATA_SOURCES.md`. Active model `routed_competition`, shown as **Hermès 1.1** (D106, D109: goal markets from bookmakers, else LightGBM with odds, else Hermès); it equals the market; no edge shown (not proof of none) (CLV −2.5 % at average price, D54). LightGBM (`lightgbm`, every market) predicts next
   to it in `side_predictions` (D105, D107). Site switch Hermès / LightGBM (D107): pages and tickets
   follow the choice; the e-mail stays on Hermès. Bookmakers > LightGBM > Hermès on goals (D108). Line-ups and late news are already in the closing price (D117) and betPawa follows Pinnacle within minutes (D118).
@@ -98,7 +98,7 @@ newest one when the owner says "reprends où on s'est arrêtés". Project plugin
   one again unless asked. Lecture du jour (D77) runs on GitHub Models for free (D78); an Anthropic key, if added later, takes over. The owner has no card for paid APIs: prefer free, keyless sources; a free football odds API blocked his key (2026-11-12).
 - betPawa data (D103): price observations `reference/betpawa_prices.csv`, played selections
   `betpawa_coupon_legs.csv`, coupons `betpawa_coupons.csv` (stake, payout). Add each coupon he sends to all three.
-- Site style (D125): cream and deep green, Figtree, light by default; new CSS goes in the D125 layer at the end of style.css / value.css. Changing an inline script changes its CSP hash in web/vercel.json.
+- Site style (D125): cream and deep green, Figtree, light by default; new CSS goes in the D125 layer at the end of style.css / value.css. Changing an inline script changes its CSP hash in web/vercel.json. The site is a PWA (D127): bump the cache names in web/sw.js and site.js when stored data changes.
 - Each change he sees (tickets, site, model) gets one plain line in `football-intel/src/footintel/reports/changes.py`:
   the weekly report lists the week's lines (D97).
 - Fair odds use the power method (D114, `analysis/demargin.py`). Always give the fair odds (1/p) and say that a bet has value only above them; the model has no
