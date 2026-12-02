@@ -4,6 +4,10 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-12-02
+
+- **Il envoie « Raindance » (Dave & Tems), sans un mot**, juste après ma proposition « go pour la v2, ou envoie-moi un autre son ». Retenu (interprétation) : un fichier envoyé sans commentaire après une proposition = feu vert avec ce fichier. Il revient à Tems, et cette fois à la chanson chantée, pas à l'instrumental. Livré : motion SaaS v2. Rangé : `2-dossiers/motion-saas.md`.
+
 ## 2026-12-01
 
 - **13 reels Instagram (30 nov.) et le dépôt GitHub `billion-context` (1er déc.), envoyés sans commentaire.** Retenu (interprétation) : il veille sur deux sujets, **le motion de produit** (Pulse, CarePath) et **les outils qui rendent Claude meilleur** (skills, mémoire, vidéo en code). Les analyser, trier ce qui sert PitUp, et dire franchement ce qui ne sert pas (`billion-context` : ne pas installer). Rangé : `2-dossiers/references-motion.md`.

@@ -1,4 +1,4 @@
-# Motion design « façon pub de SaaS » (29 nov.)
+# Motion design « façon pub de SaaS » (29 nov., v2 le 2 déc.)
 
 ## Demande
 
@@ -27,3 +27,27 @@
 
 - Musique « Anxiety » déjà utilisée dans le motion drench (autre passage ici).
 - La fiche produit montre le nom d'une vraie boutique (« Vb business ») et « Polo Lacoste » : vérifier l'accord de la boutique.
+
+## v2 (2 déc.) : le problème d'abord, un écran vivant
+
+- Déclencheur : il a envoyé « Raindance » (Dave & Tems) sans commentaire, en réponse à « dis-moi go, ou envoie-moi un autre son ». Lu comme : go pour la v2, sur ce son.
+- Ce qui change, d'après les références du 30 nov. (Pulse, CarePath, `references-motion.md`) :
+  - ouverture sur le problème : « Tu cherches *un habit.* » tapé, puis un plan de ville où un point « toi » marche d'un marché à l'autre ; à chaque marché, une épingle tombe et une question : « Ce marché ? », « Celui-là ? », « Encore un *autre ?* » ; les marchés visités pâlissent. Le logo est en haut dès la 1re image ;
+  - puis « PitUp. » tapé (le « Meet Pulse »), l'interrupteur, « Trouve… », l'appli dans le téléphone (comme v1) ;
+  - nouvel écran de suivi de commande qui se construit tout seul (façon CarePath) : blocs gris → contenu → étapes Envoyée, Préparée, En route, Livrée qui se cochent, barre qui se remplit, étiquette d'état qui change, trajet qui se trace avec un point de livraison qui avance jusqu'à « chez toi », puis notification « C'est livré. Tu paies à la livraison. » ;
+  - un seul mot coloré par grande phrase (serif bleu).
+- Les pastilles « Tu choisis → … » de la v1 sont retirées : le suivi de commande raconte la même chose en montrant.
+- Script : `pitup/tools/build_saas2.py` → `hf/videos/pitup-saas2`. 28,8 s, 68 temps. Musique : « Raindance » chantée (pas l'instrumental) à partir de 54,126 s, le refrain de Tems ; on démarre après « undress ya » du couplet (vérifié par transcription : la vidéo commence sur « …the way in my mind »). Charte 0 erreur, −13,9 LUFS.
+- Livré : `PitUp-Motion-SaaS-v2.mp4`.
+
+### Pièges v2
+
+- Le contrôle de charte prend un identifiant CSS qui ressemble à une couleur (`#acc`) pour une couleur hors charte : choisir des identifiants qui ne sont pas des nombres hexadécimaux.
+- Une règle `#c1 span{color}` (identifiant + balise) passe devant `.cp.b` : l'étiquette « En route » était bleue sur bleu. Préfixer les règles de l'étiquette par les identifiants.
+- Une valeur Python (`b(2)`) collée dans le JavaScript casse toute l'animation sans message visible au rendu : vérifier la page avec Playwright (`pitup/tools/snap.js`) avant de rendre.
+- Le conteneur avait perdu `librosa` : `pip install librosa soundfile`.
+
+### À signaler
+
+- 5e usage de « Raindance » (les 4 premiers sur l'instrumental, autres passages).
+- Toujours « Vb business » et « Polo Lacoste » dans les captures de l'appli.
