@@ -136,3 +136,39 @@ Ce qui revient (constaté) :
 6. **Le message** : un seul parcours d'acheteur (chercher → trouver → commander → livré → payer à la livraison), dit par la voix ou par des mots en très gros.
 
 Attention : la fin de « glass » dit « Disponible maintenant ». C'est aujourd'hui interdit (règle « pas de disponible dès maintenant ») ; ne pas la reprendre.
+
+## Synthèse croisée de TOUTES les vidéos reçues (2 déc., demande « Pas seulement elles mais toutes »)
+
+Inventaire dédoublonné (md5) : 56 vidéos du 25 nov. au 2 déc. (`scratchpad/inbox/all/manifest.json`, liens `all/v/00.mp4` à `55.mp4`, planches `all/sheetA.jpg`, `sheetB.jpg`, `sheetC.jpg`).
+- Rushes, pas des références (4) : WA0033/34 (présentateur), 2 Snapchat de ville.
+- **Nos vidéos qu'il renvoie, donc qu'il garde** (9) : film de lancement v5, « congolais » v2 et v3, « Rejoignez-nous » v8 et v10, « point », « glass », « survol » (+ 3 métal liquide).
+- Motion de produit ou de marque (≈ 18) : « drench », « I make things move », heyclicky, Luca Radez, Solune, Kreativelyke, marq.now, DataSave, Lumo, Holo, Bitstack, Pulse, CarePath, « Claude can what », intro portfolio, Tokyo.
+- Cours de montage et de design (≈ 12) : « Style viral étape par étape » (brut → recadrage et suivi → sous-titres et masques → réglages, musique, bruitages), affiche « Dream » (contraste de tailles), « Cafés de Origem » (oser, exagérer la taille, un seul chemin pour l'œil, monochrome, espace, lumière, couleurs de cinéma, deux polices), « 5 easy edits », sites d'inspiration, texte derrière la personne (« Yourself »), 3D avec Claude et Blender, mains 3D (« Astra »), fiche Google Maps.
+- Stratégie et parole (≈ 10) : La Méta, Alexandre ×2, Tania, Maël, Evann, Maureen, « Important / pas important », persuasion face caméra.
+
+Mesures (`motion_stats.py` ; `scratchpad/tools/son_stats.py` sur les 40 premières secondes). Attention : la « durée d'un geste » n'a pas de sens sur les enregistrements d'écran de téléphone (images dupliquées).
+
+| | Dynamique du son (dB, p95−p10) | Mouvement |
+|---|---|---|
+| Références et nos vidéos gardées | **11 à 34 dB** (« point » 5,4 LU de plage ; affiches et cours 13 à 34) | deux régimes seulement (voir 3) |
+| Motion SaaS v2 refusé | **6,3 dB** : le plus plat de tous | gestes de 0,18 s, 49 % de saccade, 62 % d'images fixes |
+
+Ce qui revient dans tout le lot (constaté) :
+1. **Le vrai d'abord.** Personnes, lieux, objets, produits, vraies pages. Même les motions « purs » posent le logo sur de vraies matières (« drench » : cuir, pierre, verre, lumière de fenêtre ; « I make things move » : papier imprimé sous la lumière, ciel). Aucun écran gris générique, aucune carte schématique.
+2. **La typographie est la vedette.** Un mot géant à la fois (marq.now, Pulse, « congolais ») ; deux polices très contrastées (italique à empattements + sans empattement : Bitstack, « 5 easy edits », Cafés, portfolio) ; texte derrière le sujet (« Yourself », Bitstack, Tokyo, portfolio) ; un seul mot d'accent en couleur.
+3. **Deux régimes de mouvement, jamais un mélange.**
+   - Fil continu, lent : une caméra ou un objet qui glisse longtemps (« survol », « I make things move », CarePath, métal liquide, « point ») ;
+   - ou coupes sèches sur les temps forts de la musique, avec des images qui ne bougent PAS entre deux coupes (« drench » : 5,5 coupes par seconde mais 72 % d'images fixes ; « congolais »).
+   Le v2 mélangeait les deux : petits gestes saccadés + arrêts + scènes qui repartent à zéro. C'est ça, « mécanique ».
+4. **Matière, lumière, profondeur.** Ombres de fenêtre, reflets, 3D, verre, chrome, couleurs de cinéma (Cafés, Méta). Le plat n'apparaît que dans les cours de typographie, et toujours avec un contraste de tailles extrême.
+5. **Le son : musique et voix, avec du relief.** La dynamique reste large (le son respire) ; les bruitages sont rares : 0 dans nos vidéos gardées, 1 à 3 par vidéo chez Lumo, Holo, Bitstack (un whoosh, un coup grave, une notification « ding »), toujours sur un moment clé, jamais sur chaque lettre ou chaque clic. Dans « drench » et « congolais », ce sont les coups de la musique qui rythment les coupes.
+6. **Le récit publicitaire.** Le problème en une ou deux phrases (Lumo, Pulse, DataSave « 0,0 Go », La Méta, Alexandre : « montre le problème que tu résous ») → la marque (« Meet… ») → un seul parcours → une phrase de fin → logo. DataSave prouve que ça marche en français, avec des réalités africaines (FCFA).
+7. **Format.** Vertical 9:16 ; 15 à 25 s pour un motion, 40 à 60 s pour la parole ; la marque visible tôt.
+
+Recette qui en découle pour le prochain motion PitUp (interprétation) :
+- un problème vécu à Lubumbashi en une phrase (chercher partout, se déplacer, ne pas avoir confiance) ;
+- un seul fil continu (point bleu, caméra sur la vraie page, ou produit réel qui voyage) et des gestes de 0,5 à 1 s avec ressort doux ;
+- vrais produits détourés, vraies boutiques, vraie carte OSM si carte ;
+- un mot géant à la fois, Poppins + Instrument Serif italique pour l'accent, un seul mot en bleu ;
+- une lumière ou une matière (ombre de fenêtre, verre, reflet) au lieu de fonds unis ;
+- musique + voix de la sœur ; zéro bruitage, ou au plus un son sur le moment clé ; ne pas écraser le mix (garder plus de 10 dB de dynamique).

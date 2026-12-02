@@ -98,6 +98,8 @@ Une règle ne se supprime que si le fondateur dit le contraire ; noter alors la 
 
 - **Pas de mécanique** : pas de scènes qui repartent à zéro tous les 6 temps avec la même coupe floue ; pas de gestes d'interface identiques répétés (curseur, clic, onde) ; pas de mouvement de 0,2 s au métronome. Ce qu'il aime : un fil continu qui porte l'œil d'une scène à l'autre (le point bleu de « point » devient interrupteur, puis recherche, puis trajet), une caméra qui glisse longtemps (« survol » : 3D, très près), des matières (verre dépoli, métal liquide), des ressorts doux (`back.out`, `elastic` léger) sur les objets.
 - **Jamais de carte dessinée** (« C'est quoi cette carte 💔 ») : une carte n'apparaît que si c'est la vraie carte de Lubumbashi (OpenStreetMap, comme « point »).
+- **Deux régimes de mouvement, jamais mélangés** (synthèse du 2 déc. sur les 56 vidéos reçues) : soit un fil continu et lent (gestes de 0,5 à 1 s), soit des coupes sèches sur les temps forts avec des images immobiles entre deux coupes. Pas de petits gestes saccadés entre des arrêts.
+- **Le mix respire** : garder plus de 10 dB de dynamique (le v2 refusé en avait 6). Au plus un bruitage, sur le moment clé.
 - **Du vrai, pas du générique** : vrais produits détourés (sneakers, ensemble Nike Tech, veste en cuir), vraies boutiques avec leurs logos, vraie page `/marketplace`. Les cartes « Boutique partenaire », les écrans de suivi inventés et les tableaux de bord font « SaaS générique » et « IA ».
 
 ## Structure d'une pub (14 nov.)

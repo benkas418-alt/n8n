@@ -6,6 +6,7 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-02
 
+- **« Pas seulement elles mais toutes »** : analyser toutes les vidéos qu'il a envoyées, pas seulement les 7 du jour. Fait sur 56 vidéos dédoublonnées (références, cours, stratégie, nos vidéos qu'il garde). Retenu : le vrai d'abord, la typographie comme vedette, deux régimes de mouvement jamais mélangés, matière et lumière, musique et voix avec du relief (bruitages rares), récit « problème → marque → un parcours ». Retenu sur sa façon de demander : « toutes » veut dire tout l'historique, pas le dernier lot. Rangé : `2-dossiers/references-motion.md` (synthèse croisée), `regles.md` (mouvement, mix).
 - **Motion SaaS v2 refusé : « C'est trop mécanique et IA. C'est quoi cette carte 💔. Le son des animations et bruitages vraiment c'est dégueulasse. »** Il renvoie 7 vidéos (nos motions « point », « glass », « survol » et « congolais » v2 avec voix, et trois animations de logo en métal liquide) et demande d'analyser ce qui revient : son, animations, fluidité, qualité, pertinence publicitaire. Retenu tout de suite :
   - le plan de ville dessiné (rues grises, épingles, point qui marche) est refusé : jamais de carte schématique inventée ;
   - les bruitages de `sfx/ref28` (touche, pop) sur chaque lettre et chaque clic sont refusés ;
