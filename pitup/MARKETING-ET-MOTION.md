@@ -1,6 +1,6 @@
 # PitUp — marketing, contenu et règles d'animation
 
-> Notes tirées de 7 publications Instagram envoyées par le fondateur le 21 novembre 2026.
+> Notes tirées de 7 publications Instagram envoyées par le fondateur le 21 novembre 2026 (§ 1 à 6), puis de 7 autres le 30 novembre (§ 7).
 > Lire avec `pitup/MEMORY.md`. Les règles du fondateur de MEMORY.md passent avant ces conseils.
 > Ce qui est marqué **(vidéo)** vient des publications. Ce qui est marqué **(PitUp)** est notre façon de l'appliquer : ce sont des idées à tester, pas des résultats mesurés.
 
@@ -87,3 +87,69 @@ Valables pour l'interface (site, appli) **et** pour le motion design des vidéos
 
 - **SaaSwave** (reel DcvVp-Qof2x) : publicité pour une formation payante (After Effects, Blender, FL Studio). Rien à reprendre ; les règles du § 5 couvrent l'essentiel.
 - **Kitchen de dqnamo** (reel DeO7DugISSR) : composants React et Framer Motion à copier (bouton « maintenir pour supprimer », zone de dépôt magnétique, reçu imprimé). Utile seulement si l'appli PitUp est en React. Lire la licence sur dqnamo.com avant de copier du code. L'idée du **reçu qui s'imprime** ferait une bonne fin de vidéo « ta commande est confirmée ».
+
+## 7. Reels du 30 novembre 2026
+
+### 7.1 Vendre selon le type de produit (reel DgVbOP_zh4S)
+
+| Produit (vidéo) | Ce qu'il faut montrer (vidéo) | Pour PitUp |
+|---|---|---|
+| Bizarre | Les réactions des gens, pas l'explication. | Filmer la cliente qui ouvre le colis à la livraison. |
+| Ennuyeux | Le problème qu'il résout. | La livraison elle-même : « Pas de taxi, pas de file, pas de chaleur au marché. » |
+| Personnalisable | À quel point il devient personnel. | Une tenue complète choisie dans 3 boutiques, livrée en une fois. |
+| Saisonnier | Pourquoi l'acheter maintenant. | Fêtes de fin d'année, rentrée, Jour PitUp : une date limite claire. |
+| Pour un petit public | Que les bonnes personnes se reconnaissent. | Une vidéo par public : étudiantes de l'UNILU, mamans, employés de bureau du centre-ville. |
+| Consommable | Pourquoi on y revient. | Les courses de la semaine : montrer la 2ᵉ et la 3ᵉ commande, pas seulement la 1ʳᵉ. |
+
+### 7.2 Quinze accroches visuelles des 2 premières secondes (reel DfPvecTgowd)
+
+Entrer dans le cadre en glissant · zoom arrière rapide · tenir un objet inattendu comme micro ·
+retourner l'écran du téléphone vers la caméra · reculer la caméra · parler devant le sujet ·
+micro d'écouteurs · rotation de la caméra · plusieurs actions en même temps · un objet comme
+métaphore · écran partagé en miroir · compte à rebours · faire autre chose en parlant · parler en
+conduisant · marcher vers la caméra en parlant.
+
+**(PitUp)** Les plus simples à tourner avec un téléphone : retourner l'écran (montrer l'appli),
+marcher vers la caméra, compte à rebours (« livré en moins d'une heure ? on chronomètre »), et
+« parler en conduisant » avec un livreur à moto (casque, à l'arrêt seulement). Une accroche par
+vidéo, et changer d'accroche chaque semaine.
+
+### 7.3 Trente-cinq idées de contenu qui créent la confiance (reel Df6h-9GRyuR)
+
+Idée de la vidéo : raconter l'entreprise (pourquoi on l'a lancée, premier client, plus gros échec,
+moment où l'on a failli abandonner), les clients (avant et après, vraie conversation, objections
+levées, témoignages), les coulisses, l'offre bien expliquée, les idées reçues du secteur.
+« Le lien crée la confiance, la confiance fait grandir l'entreprise. »
+
+**(PitUp)** À tourner en premier : la première commande PitUp, une journée d'un livreur, une
+boutique partenaire qui explique pourquoi elle a rejoint PitUp, une cliente qui avait peur de payer
+en ligne (réponse : paiement à la livraison), et « ce qu'on a raté au début et corrigé ».
+
+### 7.4 Instagram : garder ou jeter (reel DgAsddvMadD)
+
+- **Jeter** : les hashtags (mettre plutôt les mots-clés dans le texte et la légende), les sons à la
+  mode pour la portée, l'heure de publication « magique », repartager ses reels en story, faire
+  écrire ses accroches et ses scripts par une IA.
+- **Garder** : les carrousels (tout se joue sur les 2 premières images), les **reels d'essai** (montrés
+  d'abord aux non-abonnés), les stories pour vendre (coulisses, quotidien).
+- **(PitUp)** Tester chaque nouvelle vidéo en reel d'essai avant de la publier sur le compte. Mots-clés
+  à placer : « livraison Lubumbashi », « boutique en ligne Lubumbashi », « paiement à la livraison ».
+  L'IA aide à trouver des idées ; les accroches restent écrites dans la voix de PitUp.
+
+### 7.5 Bons posts de marques (reel DeE9glCs_gK)
+
+Un burger offert contre une capture d'écran (concept qu'on peut répéter à l'infini), une boisson
+présentée avec un moment du quotidien (« ceci et un bon livre »), un parfum montré sur une râpe
+(un objet inattendu), un menu en jeu de cartes.
+
+**(PitUp)** « Capture d'écran = livraison offerte » : la cliente partage une story PitUp, sa
+prochaine livraison est offerte. Mesurer les commandes que ça apporte, pas les vues. « Ta commande
+PitUp et… » : un article montré dans un moment de vie à Lubumbashi.
+
+### 7.6 Design et vidéo d'explication (reels DfQBn-BBG1Y et DeOxEFsItr5)
+
+Un tableau de bord qui commence par « Bonjour Sarah » et résume la journée en 4 chiffres, et une
+vidéo d'explication en motion design (texte qui entre mot à mot, interface qui se construit à
+l'écran). **(PitUp)** Même structure pour une vidéo « PitUp en 20 secondes » : l'écran d'accueil
+de l'appli, 3 gestes (chercher, commander, suivre la livraison), puis le prix payé à la livraison.
+Les règles du § 5 s'appliquent.
