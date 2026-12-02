@@ -1,4 +1,4 @@
-# Motion design « façon pub de SaaS » (29 nov., v2 le 2 déc., v2 REFUSÉE)
+# Motion design « façon pub de SaaS » (29 nov., v2 le 2 déc. REFUSÉE, v3 le 2 déc.)
 
 ## Demande
 
@@ -60,3 +60,30 @@ Mes fautes, mesurées sur la vidéo :
 - **Mouvement** : des gestes très courts (0,18 s en moyenne, contre 0,4 à 0,6 s dans « point », « glass », « survol », et environ 1 s dans le métal liquide) et saccadés (variation d'une image à l'autre égale à la moitié du mouvement, contre moins de 10 % dans « point » et « survol »). Sept scènes qui repartent à zéro avec la même coupe floue.
 - **Images** : plan de ville dessiné, épingles, « Boutique partenaire », écran de suivi inventé : rien de vrai, donc ça fait « IA ».
 La suite : voir l'analyse des 7 vidéos dans `references-motion.md` (lot du 2 déc.) et les règles « Mouvement (2 déc.) » et « Le son vient de la musique » de `regles.md`.
+
+## v3 (2 déc.) : la vraie carte comme fil, la voix de la sœur
+
+- Demande : « Avec sa voix. Raindance. » (réponse à mes deux questions après la synthèse des 56 vidéos).
+- Script : `pitup/tools/build_saas3.py <voice.json>` → `hf/videos/pitup-saas3`, 22 s. Musique : même passage que la v2 (54,126 s), mixée par `motion_mix.py` sous la voix. **Aucun bruitage.**
+- Le fil : la **vraie carte OpenStreetMap de Lubumbashi** (zoom 16, 2160 × 3840, crédit « © OpenStreetMap ») est le sol de tout le film :
+  1. « Tu cherches un habit, et tu fais tous les marchés de la ville. » : la carte inclinée en perspective, la caméra glisse lentement ;
+  2. « Avec PitUp, les boutiques de Lubumbashi viennent à toi. » : 12 **vrais logos de boutiques** de pi-tup.com montent de la ville et se rangent en anneau qui tourne lentement autour de la tuile PitUp ;
+  3. « Tu choisis ton article, et tu commandes. » : téléphone 3D (tranche en couches) avec les vraies pages de l'appli (prix masqués), 8 vrais produits détourés qui flottent autour ;
+  4. « Nous te livrons chez toi, et tu paies à la livraison. » : la carte redevient plate, le trajet se trace sur de **vraies rues** (`map_route.py`) jusqu'à un repère maison, la caméra suit la tête du trajet ;
+  5. « Télécharge l'appli. PitUp, le commerce, simplement. » : carte de fin claire (icône, mot, signature, pi-tup.com, « Disponible sur », badges).
+- Lumière de fenêtre : bandes d'ombre floues qui dérivent lentement sur tout le film (une seule animation de 22 s).
+- Mouvements : 0,5 à 1,5 s, courbes douces (`power3`, `sine`), rien au métronome, aucune scène qui repart à zéro.
+- Voix : prises a_2, b_0, c_0, d_0, e_2 (`scratchpad/audio/s3/`, 186 à 210 Hz, texte vérifié par transcription et phonèmes). Placement : `audio/s3/place.py`.
+
+### Pièges v3
+
+- VoxCPM restait bloqué au chargement (réseau Hugging Face) : lancer avec `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1`.
+- Whisper entend « un abîme » pour « un habit » : les phonèmes donnent bien [a n a b i] ; c'est la transcription qui se trompe.
+- Le trajet doit être tracé pendant la phrase entière : la caméra descend sur la carte 1,4 s **avant** « Nous te livrons », le trajet finit sur « livraison ».
+- La carte doit toujours couvrir l'écran : bornes sur la position de la caméra une fois la carte à plat.
+- Mesure voix/musique sur la dernière phrase : 8,7 dB (au lieu de 12) à cause d'une pause de 0,5 s après « PitUp ». Baisser la musique là ne sert à rien : `motion_mix.py` remet la musique à niveau constant sous la voix.
+
+### À signaler
+
+- 6e usage de « Raindance ».
+- La page produit de l'appli montre toujours « Vb business ».

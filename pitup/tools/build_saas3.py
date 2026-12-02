@@ -32,7 +32,10 @@ D = round(EV["eend"] + 3.2, 2)
 bed = f"{P}/bed.wav"
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(OFF), "-t", str(D + 0.5), "-i", BED, "-af",
                 f"afade=t=in:d=0.08,afade=t=out:st={D - 2.0}:d=2.0", "-ar", "48000", "-ac", "2", bed], check=True)
-subprocess.run(["python3", f"{TOOLS}/motion_mix.py", bed, f"{A}/mix.wav", json.dumps([[x["f"], x["at"]] for x in V])], check=True)
+subprocess.run(["python3", f"{TOOLS}/motion_mix.py", bed, f"{A}/mix_lin.wav", json.dumps([[x["f"], x["at"]] for x in V])], check=True)
+# motion_mix stops at -1.5 dBTP with a linear gain (-15 LUFS here): +3 dB and a light peak limiter reach -14.3 LUFS, LRA 5.5 LU
+subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"{A}/mix_lin.wav", "-af", "volume=3dB,aresample=192000,alimiter=limit=0.79:level=false:attack=3:release=80,aresample=48000",
+                "-ar", "48000", f"{A}/mix.wav"], check=True)
 
 # ---- map, route (real streets, map_route.py), phone geometry
 R = json.load(open(f"{P}/route.json"))
@@ -110,6 +113,7 @@ i.s{{font-family:S,serif;font-style:italic;font-weight:400;letter-spacing:0;colo
 .pr{{position:absolute;opacity:0;filter:drop-shadow(0 26px 34px rgba(13,40,70,.25))}} .pr.bh{{z-index:13}} .pr.fw{{z-index:15}}
 /* end card */
 #end{{position:absolute;inset:0;background:radial-gradient(110% 70% at 50% 30%,#ffffff 0%,#f3f7fb 55%,#e4eef7 100%);opacity:0;z-index:40}}
+#ic,#word,#tagl,#url,#avail,#stores{{opacity:0}}
 #ic{{position:absolute;left:446px;top:560px;width:188px}}
 #word{{position:absolute;left:50%;top:850px;width:520px;margin-left:-260px}}
 #tagl{{position:absolute;left:0;right:0;top:1080px;text-align:center;font-weight:700;font-size:68px;letter-spacing:-.025em;white-space:nowrap}}
@@ -175,9 +179,9 @@ const spin=()=>{{ for(let k=0;k<12;k++){{ const ang=2*Math.PI*k/12-Math.PI/2+rin
   if(ring.a>0) gsap.set("#lg"+k,{{x:540+r*Math.cos(ang),y:1180+r*Math.sin(ang)}}); }} }};
 tl.to(ring,{{a:.45,duration:EV.c-(EV.b+2.5),ease:"sine.in",onUpdate:spin}},EV.b+2.5);
 // C. the ring opens and fades, the phone rises with the real app, real products float around it
-tl.to(".lg",{{scale:.4,opacity:0,duration:.7,ease:"power2.in",stagger:.03}},EV.c-.5);
-tl.to("#tile",{{scale:.5,opacity:0,duration:.6,ease:"power2.in"}},EV.c-.5);
-tl.fromTo("#phw",{{opacity:0,y:700}},E({{opacity:1,y:0,duration:1.1,ease:"power3.out"}}),EV.c-.35);
+tl.to(".lg",{{scale:.4,opacity:0,duration:.5,ease:"power2.in",stagger:.02}},EV.c-.85);
+tl.to("#tile",{{scale:.5,opacity:0,duration:.5,ease:"power2.in"}},EV.c-.75);
+tl.fromTo("#phw",{{opacity:0,y:700}},E({{opacity:1,y:0,duration:1.1,ease:"power3.out"}}),EV.c-.2);
 tl.fromTo("#phs",{{opacity:0}},E({{opacity:1,duration:.8}}),EV.c-.1);
 tl.fromTo("#ph",{{rotationY:-24,rotationX:8}},E({{rotationY:10,rotationX:2,duration:EV.d-EV.c-.7,ease:"sine.inOut"}}),EV.c-.35);
 document.querySelectorAll(".pr").forEach((p,k)=>{{ const t=EV.c+.05+k*.09;
