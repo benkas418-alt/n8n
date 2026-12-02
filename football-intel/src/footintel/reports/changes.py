@@ -68,6 +68,9 @@ NEWS: list[tuple[str, str]] = [
                    "samedi. Les données arrivent aussi vite qu'avant, sans téléchargements inutiles.")),
     ("2026-12-02", ("Les petits textes gris du site sont un peu plus foncés, donc plus lisibles en plein jour, et les "
                    "pastilles du calendrier des tickets apparaissent sans rebondir.")),
+    ("2026-12-02", ("Le site s'installe comme une appli sur le téléphone (icône sur l'écran d'accueil) et garde "
+                   "une copie des pages déjà ouvertes : sans réseau, il montre les derniers tickets et matchs "
+                   "avec la mention « Hors connexion ».")),
 ]
 
 

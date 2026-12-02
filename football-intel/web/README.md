@@ -37,6 +37,16 @@ Every script and style is served by Vercel itself (`'self'` in the CSP).
 
 Data changes need no deployment: the daily export writes them to Supabase.
 
+## Installable app and offline copy (D127)
+
+- `manifest.webmanifest` and `icons/` make the site installable. On Android, open the site in
+  Chrome, then menu, then "Add to home screen" (or "Install app").
+- `sw.js` is the service worker. It asks the network first and keeps each answer. Without a
+  network, or after 5 seconds on a slow one, it returns the last copy and the page shows a pill.
+- Change `SHELL` or `DATA` in `sw.js` (`fi-shell-v2`, `fi-data-v2`) when the stored format
+  changes. `site.js` uses the same `DATA` name: change both.
+- The CSP needs `'self'` in `connect-src`: the service worker fetches the site files.
+
 ## Accounts
 
 | Status | Meaning |
