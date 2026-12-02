@@ -1,4 +1,4 @@
-# Motion design « façon pub de SaaS » (29 nov., v2 le 2 déc. REFUSÉE, v3 le 2 déc.)
+# Motion design « façon pub de SaaS » (29 nov., v2 le 2 déc. REFUSÉE, v3 le 2 déc. REFUSÉE)
 
 ## Demande
 
@@ -87,3 +87,9 @@ La suite : voir l'analyse des 7 vidéos dans `references-motion.md` (lot du 2 d�
 
 - 6e usage de « Raindance ».
 - La page produit de l'appli montre toujours « Vb business ».
+
+## v3 refusée (2 déc.)
+
+« Je vois pas la plus value de la vidéo franchement. Le téléphone doit toujours être en 3D et pas juste une plaque. »
+- Téléphone : `build_saas3.py` a un `phone()` allégé (9 couches, sans boutons ni caméra) qui monte de face sans tourner. Il faut reprendre `phone()` de `build_launch3.py` (20 couches, boutons, caméra) et le faire tourner pour montrer la tranche.
+- Plus-value : la forme est corrigée (0 coupe, 16 dB de dynamique, sans bruitage), mais le fond est le même argumentaire que les vidéos précédentes. Rien de neuf, pas d'émotion. Ce qu'il faut changer est l'idée, pas la finition.

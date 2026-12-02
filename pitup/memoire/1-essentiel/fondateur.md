@@ -26,6 +26,8 @@ Le journal brut des retours est dans `apprentissages.md`.
 - Une accroche visuelle pensée pour retenir le spectateur (grand plan puis détail).
 - Des pubs qui touchent « aux racines de la société » et à ce que le Lushois vit, tout en restant promotionnelles.
 
+- **Une plus-value à chaque vidéo (2 déc.)** : une vidéo bien faite qui redit le même message (« tu commandes, on te livre, tu paies à la livraison ») ne lui apporte rien. Chaque vidéo doit apporter quelque chose de neuf : une information, un angle ou une émotion. (Interprétation de « je vois pas la plus value », à confirmer.)
+
 ## Comment il donne ses retours
 
 - Il juge **à l'œil et à l'oreille**, pas sur les chiffres. Une mesure ne le convainc pas si le résultat lui paraît flou ou robotique.

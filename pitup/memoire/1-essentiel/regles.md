@@ -47,6 +47,7 @@ Une règle ne se supprime que si le fondateur dit le contraire ; noter alors la 
 - **Rythme d'un motion** (17 nov.) : 1 à 3 mots à l'écran à la fois ; ils disparaissent et les suivants arrivent aussitôt ; chaque entrée a un mouvement et un son qui lui correspond.
 
 - **Téléphone dans un motion = vrai téléphone 3D réaliste** (17 nov.) : épaisseur, tranche titane, boutons, verre, il tourne en 3D ; l'enregistrement d'écran suit ses mouvements. Modèle : `phone()` dans `pitup/tools/build_launch3.py`.
+  **Rappelé le 2 déc. : « Le téléphone doit toujours être en 3D et pas juste une plaque. »** La v3 avait 9 couches, sans boutons ni caméra, et elle ne faisait que monter, de face : elle se lisait comme une plaque. Contrôle avant rendu : 20 couches, boutons, bloc caméra, et une rotation visible (au moins 20° en Y) qui montre la tranche pendant qu'il est à l'écran. Ne jamais réécrire un téléphone : reprendre `phone()` de `build_launch3.py`.
 - **Logo PitUp et éléments graphiques en 2D** (17 nov.) : logo, cartes, pastilles à plat, couleur pleine #1f88c9 ou blanc, sans dégradé ni ombre portée. Seuls le téléphone et les produits ont du relief.
 - **Articles détourés** (17 nov.) : produits sans fond, posés sur le fond blanc (ombre douce seulement). Outil : rembg (`isnet-general-use` ou `birefnet-general-lite`, une image par processus, sinon manque de mémoire).
 
