@@ -9,14 +9,32 @@
   const h = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   let profile = null;
   let release;
+  // D127: true while the page runs on the stored copy because the sign-in could not be renewed.
+  let fromCopy = false;
   window.FI_READ_ONLY = true;
   window.fiReady = new Promise((resolve) => { release = resolve; });
 
   /* ---------- Data ---------- */
+  // Reads the answer that sw.js stored for the same Supabase request (same URL as supabase-js).
+  const DATA_CACHE = "fi-data-v2";
+  const PROFILE = "id,email,display_name,role,status";
+  async function readCopy(table, params) {
+    const url = `${cfg.supabaseUrl}/rest/v1/${table}?${new URLSearchParams(params)}`;
+    const res = "caches" in window ? await (await caches.open(DATA_CACHE)).match(url, { ignoreVary: true }) : null;
+    if (!res) return null;
+    const j = await res.json();
+    return Array.isArray(j) ? (j[0] ?? null) : j;
+  }
+
   window.fiGet = async (path) => {
     let key = path.replace(/\?$/, "");
     // Only the default period of a competition is exported.
     if (key.startsWith("/competition/")) key = key.split("?")[0];
+    if (fromCopy) {
+      const copy = await readCopy("snapshots", { select: "body", path: `eq.${key}` });
+      if (!copy) throw new Error("page pas encore enregistrée sur ce téléphone : ouvrez-la une fois avec du réseau");
+      return copy.body;
+    }
     const { data, error } = await sb.from("snapshots").select("body").eq("path", key).maybeSingle();
     if (error) throw new Error(error.message);
     if (!data) throw new Error("donnée non publiée sur le site en ligne");
@@ -130,7 +148,9 @@
     if (!session) { profile = null; return signInScreen(); }
     if (seenAt() && Date.now() - seenAt() > IDLE_MS) { await sb.auth.signOut(); return; }
     markSeen();
-    const { data, error } = await sb.from("profiles").select("id,email,display_name,role,status").eq("id", session.user.id).maybeSingle();
+    const { data, error } = fromCopy
+      ? { data: await readCopy("profiles", { select: PROFILE, id: `eq.${session.user.id}` }), error: null }
+      : await sb.from("profiles").select(PROFILE).eq("id", session.user.id).maybeSingle();
     if (error || !data) {
       screen("Profil introuvable", `<p>${h(error?.message || "Aucun profil pour ce compte.")}</p><button class="btn" id="fi-out" type="button">Se déconnecter</button>`);
       return bindOut();
@@ -239,13 +259,68 @@
   window.fiPages = { comptes: accounts };
   window.fiCrumbs = { comptes: "Comptes" };
 
+  /* ---------- Installable app and offline copy (D127) ---------- */
+  const pill = document.createElement("div");
+  pill.id = "fi-offline";
+  pill.setAttribute("role", "status");
+  document.body.appendChild(pill);
+  // state: "fresh" (hide), "offline" or "slow" (the page shows the last stored copy).
+  const setPill = (state) => {
+    pill.textContent = state === "slow" ? "Réseau lent : dernière copie enregistrée" : "Hors connexion : dernière copie enregistrée";
+    pill.hidden = state === "fresh";
+  };
+  setPill(navigator.onLine ? "fresh" : "offline");
+  window.addEventListener("online", () => setPill("fresh"));
+  window.addEventListener("offline", () => setPill("offline"));
+  if ("serviceWorker" in navigator) {
+    // A phone can have a network but no internet: sw.js says when it answered with a stored copy.
+    navigator.serviceWorker.addEventListener("message", (e) => { if (e.data?.fi) setPill(e.data.fi); });
+    navigator.serviceWorker.startMessages();
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+  }
+  // Offline, an expired token cannot be refreshed: Supabase keeps it, but retries for about
+  // 25 seconds before it answers. The stored copy is enough to show the last data.
+  const storedSession = () => {
+    try {
+      const s = JSON.parse(localStorage.getItem(`sb-${new URL(cfg.supabaseUrl).hostname.split(".")[0]}-auth-token`));
+      return s?.user ? s : null;
+    } catch { return null; }
+  };
+  const clearOffline = async () => {
+    try { if ("caches" in window) await caches.delete("fi-data-v2"); } catch { /* storage blocked */ }
+  };
+
   /* ---------- Start ---------- */
   sb.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") return newPasswordScreen();
-    if (event === "SIGNED_OUT") { location.hash = ""; location.reload(); return; }
+    // A full load of the home page: changing only the hash would first re-render the current page.
+    if (event === "SIGNED_OUT") { clearOffline().finally(() => location.replace(location.pathname)); return; }
     if (event === "SIGNED_IN" && !profile) setTimeout(() => onSession(session), 0);
+    if (session && (event === "SIGNED_IN" || event === "TOKEN_REFRESHED")) fromCopy = false;  // back online
   });
-  sb.auth.getSession().then(({ data }) => {
-    if (!/type=recovery/.test(location.hash)) onSession(data.session);
+  let answered = false;
+  const startFromCopy = async () => {
+    const s = storedSession();
+    if (!s || profile || fromCopy) return false;
+    // Only with a stored copy: a first visit on a slow network waits for the real answer.
+    if (!(await readCopy("profiles", { select: PROFILE, id: `eq.${s.user.id}` }).catch(() => null))) return false;
+    if (answered || profile || fromCopy) return false;
+    fromCopy = true;
+    setPill("offline");
+    onSession(s);
+    return true;
+  };
+  // No answer after 3 seconds: start from the stored copy (the answer still counts if it comes).
+  const wait = setTimeout(startFromCopy, 3000);
+  sb.auth.getSession().then(async ({ data, error }) => {
+    clearTimeout(wait);
+    answered = true;
+    if (/type=recovery/.test(location.hash)) return;
+    if (data.session) { fromCopy = false; if (!profile) onSession(data.session); return; }
+    if (fromCopy && error?.name === "AuthRetryableFetchError") return;  // still offline: keep the copy
+    answered = false;
+    if (error?.name === "AuthRetryableFetchError" && await startFromCopy()) return;
+    answered = true;
+    onSession(null);
   });
 })();
