@@ -117,7 +117,7 @@ Verdict : **ne pas l'installer.**
 
 ## Lot du 2 déc. : les 7 vidéos qu'il aime, renvoyées après le refus du motion SaaS v2
 
-Fichiers : `scratchpad/inbox/r02/` (planches `cs/`). Mesures : `scratchpad/tools/motion_stats.py` (mouvement) et un relevé de spectre et de transitoires.
+Fichiers : `scratchpad/inbox/r02/` (planches `cs/`). Mesures : `python3 pitup/tools/motion_stats.py <vidéos>` (mouvement) et un relevé de spectre et de transitoires.
 
 | Vidéo | Ce que c'est | Son | Mouvement |
 |---|---|---|---|
