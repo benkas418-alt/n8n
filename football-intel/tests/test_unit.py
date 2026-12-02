@@ -1475,7 +1475,8 @@ def test_value_ledger_owner_files_are_consistent():
         assert all(to_utc(c["placed_at"]).date() <= __import__("datetime").date.fromisoformat(x["match_date"])
                    for x in mine)
     m = coupon_money(coupons)
-    assert m["stakes"] == 14000 and abs(m["returned"] - 93663.23) < 0.01
+    # 24-26/11: 14 000 FC staked; 28/11: three lost coupons, 4 500 FC more.
+    assert m["stakes"] == 18500 and abs(m["returned"] - 93663.23) < 0.01
 
 
 def test_backtest_compares_models_and_market_on_the_same_matches():

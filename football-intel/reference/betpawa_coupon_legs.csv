@@ -54,3 +54,31 @@ coupon_id,match_date,home,away,market,selection,price,result
 14025604562,2026-11-26,Juventus,Omonia Nikosia (CYP),1UP,1,1.12,gagné
 14025604562,2026-11-26,Freiburg,Twente,1UP,1,1.39,gagné
 14025604562,2026-11-26,Sunderland,Jagiellonia,2UP,1,1.20,perdu
+sans-id-2026-11-28-1714,2026-11-28,Torino,Lazio,DC1UP,X2,1.23,gagné
+sans-id-2026-11-28-1714,2026-11-28,Elche,Ath Madrid,1UP,2,1.28,gagné
+sans-id-2026-11-28-1714,2026-11-28,Ipswich,Aston Villa,DC1UP,X2,1.23,gagné
+sans-id-2026-11-28-1714,2026-11-28,Stuttgart,Ein Frankfurt,1UP,1,1.35,gagné
+sans-id-2026-11-28-1714,2026-11-28,Inter,Genoa,2UP,1,1.24,gagné
+sans-id-2026-11-28-1714,2026-11-28,Paris SG,Lorient,2UP,1,1.17,gagné
+sans-id-2026-11-28-1714,2026-11-28,Real Madrid,Alaves,1UP,1,1.10,perdu
+sans-id-2026-11-28-1525,2026-11-28,FC Koln,Elversberg,DC1UP,1X,1.23,gagné
+sans-id-2026-11-28-1525,2026-11-28,Mainz,Union Berlin,OU3.5,U,1.60,gagné
+sans-id-2026-11-28-1525,2026-11-28,Hamburg,Bayern Munich,OU3.5,U,1.71,gagné
+sans-id-2026-11-28-1525,2026-11-28,Paderborn,Schalke 04,DC1UP,1X,1.35,gagné
+sans-id-2026-11-28-1525,2026-11-28,Leeds,Coventry,1UP,1,1.28,gagné
+sans-id-2026-11-28-1525,2026-11-28,Torino,Lazio,OU3.5,U,1.34,gagné
+sans-id-2026-11-28-1525,2026-11-28,Stuttgart,Ein Frankfurt,2UP,1,1.74,perdu
+sans-id-2026-11-28-1525,2026-11-28,Inter,Genoa,2UP,1,1.26,gagné
+sans-id-2026-11-28-1511,2026-11-28,FC Koln,Elversberg,DC1UP,1X,1.22,gagné
+sans-id-2026-11-28-1511,2026-11-28,Mainz,Union Berlin,1UP,1,1.24,gagné
+sans-id-2026-11-28-1511,2026-11-28,Hamburg,Bayern Munich,BTTS,Y,1.64,perdu
+sans-id-2026-11-28-1511,2026-11-28,Paderborn,Schalke 04,DC1UP,1X,1.34,gagné
+sans-id-2026-11-28-1511,2026-11-28,Leeds,Coventry,1UP,1,1.28,gagné
+sans-id-2026-11-28-1511,2026-11-28,Man United,Brentford,BTTS,Y,1.51,perdu
+sans-id-2026-11-28-1511,2026-11-28,Torino,Lazio,DC1UP,X2,1.25,gagné
+sans-id-2026-11-28-1511,2026-11-28,Elche,Ath Madrid,1UP,2,1.29,gagné
+sans-id-2026-11-28-1511,2026-11-28,Ipswich,Aston Villa,DC1UP,X2,1.23,gagné
+sans-id-2026-11-28-1511,2026-11-28,Stuttgart,Ein Frankfurt,1UP,1,1.34,gagné
+sans-id-2026-11-28-1511,2026-11-28,Inter,Genoa,2UP,1,1.26,gagné
+sans-id-2026-11-28-1511,2026-11-28,Paris SG,Lorient,2UP,1,1.16,gagné
+sans-id-2026-11-28-1511,2026-11-28,Real Madrid,Alaves,1UP,1,1.11,perdu
