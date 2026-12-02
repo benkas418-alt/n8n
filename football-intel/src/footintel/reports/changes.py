@@ -66,6 +66,8 @@ NEWS: list[tuple[str, str]] = [
     ("2026-11-29", ("Les fichiers de football-data.co.uk sont maintenant pris le matin qui suit chaque mise à jour "
                    "du site : les résultats le lundi et le jeudi, les cotes des matchs à venir le mercredi et le "
                    "samedi. Les données arrivent aussi vite qu'avant, sans téléchargements inutiles.")),
+    ("2026-12-02", ("Les petits textes gris du site sont un peu plus foncés, donc plus lisibles en plein jour, et les "
+                   "pastilles du calendrier des tickets apparaissent sans rebondir.")),
 ]
 
 
