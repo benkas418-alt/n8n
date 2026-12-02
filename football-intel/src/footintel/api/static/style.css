@@ -666,11 +666,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
    layer replaces the glass layer (D81): no blur, no glow. Figures and text in Figtree. ---- */
 :root, :root[data-theme="light"] {
   --bg: #f4f2ea; --surface: #fffdf7; --sunk: #f0ede3; --raised: #e8e3d6;
-  --text: #17231b; --muted: #545d55; --faint: #6b736c; --line: #e5e0d2; --control: #cbc4b2;
+  --text: #17231b; --muted: #545d55; --faint: #616962; --line: #e5e0d2; --control: #cbc4b2;
   --home: #2c6a3c; --home-ink: #ffffff; --home-soft: #e2ebd8;
   --away: #2f3530; --away-ink: #ffffff; --away-soft: #ebe8de; --draw: #9a9d93;
   --accent: var(--home); --accent-soft: var(--home-soft); --accent-faint: rgba(44, 106, 60, 0.12);
-  --up: #2c6a3c; --down: #b4322b; --down-soft: #fbe5e1; --warn: #8f540a; --warn-soft: #fbefd6; --na: #6b736c;
+  --up: #2c6a3c; --down: #b4322b; --down-soft: #fbe5e1; --warn: #8f540a; --warn-soft: #fbefd6; --na: #616962;
   --primary: #1e4a2c; --primary-hover: #2c6340; --primary-ink: #ffffff;
   --side: #173a23; --side-text: #e7efe2; --side-muted: #a9bba9; --side-hover: rgba(255, 255, 255, 0.07);
   --side-on: #f4f2ea; --side-on-text: #173a23;
@@ -738,6 +738,9 @@ a { text-decoration-color: var(--control); }
   .sidebar, :root[data-theme="light"] .sidebar { background: var(--side); }
 }
 
+/* Menus and tabs take the theme greys, not the old fixed #bbbbbb / #555555. */
+nav a, :root[data-theme="light"] nav a, .tab, :root[data-theme="light"] .tab { color: var(--muted); }
+
 /* Top bar and model switch. */
 .topbar { background: var(--bg); border-bottom: 1px solid var(--line); -webkit-backdrop-filter: none; backdrop-filter: none; }
 .seg, :root[data-theme="light"] .seg { background: var(--sunk); }
@@ -783,7 +786,7 @@ a { text-decoration-color: var(--control); }
 .cal { display: grid; grid-template-columns: repeat(7, 34px); gap: 8px; text-align: center; }
 .cal .d { font-size: 11px; color: var(--faint); font-weight: 600; }
 .cal .c { width: 34px; height: 34px; border-radius: 999px; display: grid; place-items: center; font-size: 12px; color: var(--faint);
-  border: 1.5px solid var(--line); animation: fi-pop 420ms cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+  border: 1.5px solid var(--line); animation: fi-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .cal .c.won { background: var(--home); border-color: var(--home); color: var(--home-ink); }
 .cal .c.won svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 .cal .c.lost { border-color: var(--warn); }
