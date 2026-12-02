@@ -20,7 +20,7 @@ a tool or a lesson must survive the session. Keep it under 150 lines.
   marketing, biases and 18 animation rules). Use the `prediction-modeling` skill for what to log.
 - Work branches: `ccr-4d6bcf99-mmbgxo` and `claude/branche-higgsfield-974raq`; push both.
 
-## Skills in .claude/skills (146) — pick by theme
+## Skills in .claude/skills (147) — pick by theme
 
 38 come from master (marketingskills v2: copywriting, ad-creative, social, sms, offers,
 referrals, onboarding, analytics, aso…; skill-creator, brainstorming, deep-research…).
@@ -34,7 +34,7 @@ Where names overlapped, master's newer version was kept. Main ones added by us:
 | Video (Higgsfield) | seedance-video (our own), html-reel, video-to-superprompt, video-content-strategist, cinematic-scroll-site |
 | Marketing, copy, social | copywriting, copy-editing, content-strategy, content-humanizer, social-content, social-media-manager, social-media-analyzer, ad-creative, paid-ads, marketing-psychology, launch-strategy, referral-program, pricing-strategy, marketing-context, marketing-ideas |
 | Growth, product (PitUp) | decision-council (our own: 5 views + verdict), page-cro, signup-flow-cro, onboarding-cro, churn-prevention, ab-test-setup, analytics-tracking, campaign-analytics, local-seo-manager, app-store-optimization, product-discovery, product-analytics, roast |
-| Design, UI/UX, 3D | design-critic, design-system-creator, design-trend-analyzer (some_claude_skills), design-taste-frontend, no-ai-design-slop, audit-ai-design-slop, ui-design-system, ux-researcher-designer, landing-page, pricing-page, tailwindcss, gsap, animation-systems, build-awwwards-quality-sites, cinematic-scroll-storytelling, threejs, build-threejs-scroll-worlds, webgl-3d-object, 3d-orbit-inspect-demo, react-3d-web, design-first-ui-prompting |
+| Design, UI/UX, 3D | impeccable (Apache-2.0; audits, critiques, polish; its hooks stay off), design-critic, design-system-creator, design-trend-analyzer (some_claude_skills), design-taste-frontend, no-ai-design-slop, audit-ai-design-slop, ui-design-system, ux-researcher-designer, landing-page, pricing-page, tailwindcss, gsap, animation-systems, build-awwwards-quality-sites, cinematic-scroll-storytelling, threejs, build-threejs-scroll-worlds, webgl-3d-object, 3d-orbit-inspect-demo, react-3d-web, design-first-ui-prompting |
 | Code, data, deploy | python-pro, fastapi-expert, postgres-pro, sql-pro, database-designer, typescript-pro, javascript-pro, react-expert, nextjs-developer, react-native-expert, flutter-expert, api-designer, debugging-wizard, test-master, secure-code-guardian, devops-engineer, docker-development, ci-cd-pipeline-builder, data-quality-auditor |
 
 Handoffs: skill `handoff-notes` writes notes to `.claude/handoffs/` (committed). Read the
@@ -82,7 +82,7 @@ newest one when the owner says "reprends où on s'est arrêtés". Project plugin
 | liveljack/soccer_prediction, 0ywfe/football-prediction-model, sktime/pytorch-forecasting, LightGBM, tinygrad, karpathy/micrograd, Gabvaztor/Consciences (2026-11-27) | Not installed; tested where useful (D99): soccer_prediction's national Elo settings and LightGBM give no gain over our models (LightGBM with odds = market level). Others: same XGBoost method, time-series tool, NN teaching libraries (neural nets tested in D98), old TensorFlow framework |
 | higgsfield-ai/higgsfield, o3de, ai-agent frameworks lists, aragondev/artex (2026-11-28) | Not relevant (GPU training framework; game engine — owner may revisit). artex: copy of BaaRai/ARTEX, AGPL-3.0, an LLM-driven penetration-testing platform (attack tools, Docker, own LLM key); legal only on systems he owns; not installed |
 | langchain-ai/lca-managed-agents (2026-11-27) | Not installed: LangChain course starter (design agent in Slack), needs a paid Anthropic key and LangSmith |
-| ranxianglei/billion-context + 13 reels (2026-11-30) | billion-context not installed: MIT proxy that reads and rewrites every request between the agent and the model API (certificate interception for some clients); Claude Code already compacts and cloud sessions cannot route through it. Skills reel: find-skills and Superpowers parts (brainstorming, dispatching-parallel-agents) already here; claude-mem rejected like ora-mcp; Impeccable (design) and the Watch skill + free Gemini key proposed. Open-source list: Chatwoot noted for PitUp chat. Marketing reels in pitup/MARKETING-ET-MOTION.md § 7 |
+| ranxianglei/billion-context + 13 reels (2026-11-30) | billion-context not installed: MIT proxy that reads and rewrites every request between the agent and the model API (certificate interception for some clients); Claude Code already compacts and cloud sessions cannot route through it. Skills reel: find-skills and Superpowers parts (brainstorming, dispatching-parallel-agents) already here; claude-mem rejected like ora-mcp; Impeccable installed 2026-12-02 (owner said yes); Watch skill + free Gemini key proposed. Open-source list: Chatwoot noted for PitUp chat. Marketing reels in pitup/MARKETING-ET-MOTION.md § 7 |
 | 3641397194-wq/gpt6-Astra, claude-code-best/claude-code, asgeirtj/system_prompts_leaks | Refused: jailbreak injector with unknown relay; unauthorised reconstruction of proprietary code; leaked confidential prompts |
 
 ## Owner's betting habits (betPawa; stated 2026-10-30)
