@@ -23,6 +23,7 @@ Tous les scripts sont dans `pitup/tools/`. Chaque script porte son mode d'emploi
 | Rendre la vidéo | `npx -y hyperframes@0.8.181 render . --quality high --fps 30 -o renders/x.mp4` |
 | Aperçu rapide d'images clés | `node frames.cjs page.html prefixe t1 t2…` (les vidéos ne jouent pas dans cet aperçu) |
 | Générer la voix | `vox_clone_texts.py` (recette validée) ; `vox_cont.py` (ancien mode, refusé) |
+| Transcrire une vidéo | `pip install faster-whisper`, puis passer l'audio décodé par ffmpeg (tableau numpy 16 kHz) : passer le fichier directement plante (`av.open() ... metadata_errors`). Script : `python3 -I pitup/tools/transcrire.py <fichiers>` |
 | Juger une prise de voix | transcription whisper, `phones.py` (phonèmes), `voice_human.py` (écart à la vraie voix), `voice_qa.sh` |
 | Mixer voix et musique | `motion_mix.py` (recette validée) ; `mix_duck_end.py` (ancien) |
 | Écouter un son sans oreilles | `cd /home/user/leonxlnx/earshot && .venv/bin/python -m earshot critique fichier.wav` |

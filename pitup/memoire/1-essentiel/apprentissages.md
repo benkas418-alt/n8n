@@ -4,6 +4,10 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-12-01
+
+- **13 reels Instagram (30 nov.) et le dépôt GitHub `billion-context` (1er déc.), envoyés sans commentaire.** Retenu (interprétation) : il veille sur deux sujets, **le motion de produit** (Pulse, CarePath) et **les outils qui rendent Claude meilleur** (skills, mémoire, vidéo en code). Les analyser, trier ce qui sert PitUp, et dire franchement ce qui ne sert pas (`billion-context` : ne pas installer). Rangé : `2-dossiers/references-motion.md`.
+
 ## 2026-11-29
 
 - **« Désolé, c'est peut-être moi qui comprends pas ce que veut dire ça. Mais moi, quand je parlais, c'était plus d'une vidéo de motion design. »** Pour lui, « un SaaS » voulait dire **une vidéo dans le style des pubs de SaaS** (interface animée, curseur, texte tapé, pastilles), pas un logiciel à vendre. Retenu : quand un mot technique peut désigner un style de vidéo, le lire d'abord comme un style de vidéo ; et poser la question avec cette option en premier. Livré : motion v1. Rangé : `2-dossiers/motion-saas.md`, `fondateur.md`.

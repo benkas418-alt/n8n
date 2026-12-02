@@ -71,3 +71,46 @@ Fichiers : `scratchpad/inbox/ig29/` (reel téléchargé avec `yt-dlp` ; carrouse
 
 - Pour le SaaS : un style « Étapes » (pastilles reliées par une ligne) colle à « tu choisis → tu commandes → on livre → tu paies ». Le texte derrière le sujet (détourage avec rembg) serait une option premium difficile à faire dans Canva.
 - Pour les films : varier les valeurs de plan (large puis serré) ; filmer en contre-plongée pour la fierté ; ne jamais poser le texte au centre sur un visage, mais dans l'espace libre, sur un chemin de lecture simple.
+
+## Lot du 30 nov. (13 liens Instagram, envoyés sans commentaire, `inbox/ig30/`)
+
+Tous téléchargés avec `yt-dlp` sans connexion. Transcriptions : `inbox/ig30/transcripts.txt` (faster-whisper small). Planches : `inbox/ig30/cs/`.
+Le lot mélange trois sujets : du motion de produit, des outils pour Claude, et de la stratégie de contenu.
+
+### Motion de produit (à imiter)
+
+| Vidéo | Ce qui la rend pro |
+|---|---|
+| Pulse (`DeOxEFsItr5`, Kendel.jpg, 52 s, 16:9, After Effects) | Problème en une question (« 22 leads… but which video sent them? This one? Or this one? ») → « Meet Pulse. » → l'appli en vrai. Fond blanc, **un seul vert d'accent**, mots isolés en très gros au centre (« And that's it », « Start »), le mot clé en vert (« makes you **the most** »). Le curseur glisse les sources dans l'appli. Notification « Email : Mike, Deal done » comme récompense. Écrans d'appli en gros plan, recadrés sur un seul chiffre. |
+| CarePath (`DfQBn-BBG1Y`, 16 s, carré) | Un seul écran de tableau de bord qui se construit bloc par bloc : cartes vides grises → le contenu arrive → les chiffres comptent (52 → 54, 70 % → 71 %), la jauge se remplit, la courbe se trace, un survol montre une infobulle. Fin : on dézoome pour voir l'écran entier. Gris clair et **un seul bleu**. Pas de texte ajouté. |
+| « Claude can what » (`DgVdaiJOBs4`, 23 s, 16:9) | Montage rapide sur une chanson : vraie personne à l'ordinateur → interfaces (tableau avec interrupteurs, carte de prix, conversation) → une phrase en blocs blancs sur fond bleu (« market / is telling / you »). Le vrai et l'interface alternent sur le temps. |
+
+Repris de chez nous : notre motion SaaS v1 fait déjà le curseur, le texte tapé, les pastilles. Ce qui manque (interprétation) :
+- **la mini-histoire du problème au début** (Pulse : une question, deux réponses possibles) ;
+- **un écran d'appli qui se construit et dont les chiffres bougent** (CarePath), au lieu de captures fixes qui glissent ;
+- **un seul mot d'accent coloré** dans les phrases géantes (Pulse).
+
+### Outils pour Claude (vus, triés)
+
+- `Df4cApthpdD` (Abyane, 7 dépôts GitHub pour des vidéos faites avec Claude) : **Video Shotcraft** est déjà disponible dans nos sessions (compétence `video-shotcraft` : captures d'appli → vidéo produit avec Remotion). Bang Motion et Claude Remotion Skill : même idée que notre chaîne HyperFrames. La vidéo elle-même est « écrite en code par Claude » : style cahier à spirale, papier crème, écriture à la main, post-it jaunes. Preuve que le code peut faire du chaleureux.
+- `DbDHNLwooBp` (5 skills : Find Skills, Superpowers, Claude Memory, Impeccable, Task Observer) : nous avons déjà l'équivalent de la mémoire et de l'auto-apprentissage (`pitup/memoire/` + `pitup-apprentissage`).
+- `DgVz5kApWAB` (skill Watch + Gemini) : nous faisons déjà la même chose à la main (`yt-dlp` + Whisper + planches).
+- `DgM09dUB_-m` (9 applis payantes et leur équivalent libre) : style « pixel art », fond violet. Pas utile pour PitUp.
+
+### Stratégie de contenu (idées à garder)
+
+- `DgVbOP_zh4S` (Alexandre) : « Si tu vends un produit ennuyeux, montre le problème qu'il résout. Si c'est consommable, montre pourquoi on y revient. » Pour PitUp : montrer le problème (chercher partout, se déplacer), pas l'appli seule.
+- `Df6h-9GRyuR` (Alexandre) : 35 idées de contenu de fondateur (pourquoi tu t'es lancé, premier client, moment où tu as failli abandonner, avant/après d'un client, coulisses…). Bonne réserve pour des vidéos face caméra du fondateur.
+- `DeE9glCs_gK` (Maureen) : reel-jeu « fais une capture au bon moment pour gagner un burger » (rétention par rejeu) ; produit montré dans plusieurs moments de vie ; objet inattendu qui arrête le défilement. Le jeu de la capture est faisable avec une boutique partenaire.
+- `DgAsddvMadD` (Tania) : hashtags et sons tendance n'ont plus d'effet ; carrousels et « reels d'essai » oui ; ne pas écrire les accroches avec l'IA.
+- `DgWScbjxhZe` (Maël) : republier une vidéo ratée en « reels d'essai » avec d'autres accroches, via un outil qui poste tout seul. Prudence : outil tiers qui publie à ta place.
+- `DfPvecTgowd` (Evann) : 15 accroches visuelles face caméra (zoom arrière rapide, marcher vers la caméra, écran retourné…).
+
+## Dépôt GitHub envoyé le 1er déc. : `ranxianglei/billion-context`
+
+Lu le 2 déc. (version 0.1.218, licence MIT + clause : citer le projet sur tout produit visible). C'est un **proxy** qui se place entre Claude Code et l'API et compresse la conversation pour tenir des sessions très longues.
+Verdict : **ne pas l'installer.**
+- Notre problème n'est pas une session trop longue, c'est l'oubli entre deux sessions ; la mémoire du dépôt le règle déjà.
+- Toute la conversation (et la clé) passe par un logiciel tiers.
+- D'après son README, il désactive Remote Control (piloter la session depuis le téléphone) tant qu'il tourne, et coupe la compaction intégrée.
+- Dans une session cloud, on ne peut pas faire passer le trafic du modèle par ce proxy.
