@@ -104,6 +104,8 @@ video() {
   # Motionsmith (MIT) par son propre installateur ; il trouve Playwright grâce à MOTION_NODE_MODULES.
   # Son compagnon motion-architect n'est pas utilisé (il appelle l'API Gemini et télécharge des vidéos).
   [ -e "$SK/motionsmith" ] || (cd "$V/manuvegax_motionsmith" && python3 install.py --claude >/dev/null)
+  # Ses outils Python tournent avec le venv son (NumPy, Pillow) ; OpenCV sert à watch_reference.py (analyse d'une vidéo de référence).
+  [ -x "$H/sonvenv/bin/python" ] && { "$H/sonvenv/bin/python" -c "import cv2" 2>/dev/null || "$H/sonvenv/bin/pip" install -q opencv-python-headless; }
   MOTION_NODE_MODULES=/opt/node-tools/node_modules node "$SK/motionsmith/scripts/kit/runtime.mjs" --probe 2>/dev/null | grep -q '"launch":true' \
     && echo "  Motionsmith : rendu prêt (exporter MOTION_NODE_MODULES=/opt/node-tools/node_modules)" || echo "  Motionsmith : Playwright introuvable"
   B="$H/ext/blender"; BV=5.2.5
