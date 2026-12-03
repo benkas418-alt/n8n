@@ -183,7 +183,7 @@ Recette qui en découle pour le prochain motion PitUp (interprétation) :
 | r04 Roshan Studio | pub Kinso sur écran, typo floue, carte inclinée, compteur | riser avant chaque bascule, whoosh très net sur le passage clé (+33 dB) |
 | r05 100xEngineers | galerie de motions faits avec Claude, style HUD | outil, pas DA |
 | r06 Miles Holden | interface Duolingo refaite et animée en code | sons tonals courts sur chaque élément d'interface (mix très compressé : à ne pas copier) |
-| r07 cre8.designq | prompt → produit 3D dans la main | **les 6 premières secondes sans musique** : clics et pops seuls sur le silence, puis la musique tombe sur la révélation. Dynamique 27 dB |
+| r07 cre8.designq | prompt → produit 3D dans la main | 6 premières secondes sans musique, puis la musique tombe. **Ses pops et clics d'ouverture sont des bruits de plateforme : refusés par le fondateur le 3 déc.** |
 | r08 Tohid Golkar | portfolio, point rouge, compteurs, trame | déclics secs calés sur les coupes (+35 à +39 dB) |
 | r09 Miles Holden | « Meet Sticky », croquis → interface | texte tapé, notes |
 | r10 Rui Fu | 10 dépôts GitHub pour faire de Claude un monteur (dont HyperFrames, Whisper, yt-dlp, Three.js) | déjà installés pour la plupart |

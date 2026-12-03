@@ -66,3 +66,5 @@ VoxCPM lit « lushois » « lu-ssois ». Écrire « louchois » dans le texte de
 ## Un nom propre au début d'une génération (28 nov.)
 
 VoxCPM rate souvent le premier mot d'une génération quand c'est un nom propre (« Pit-ap, le commerce… » donne « Étape », « qui tapent »). Le générer enchaîné après une phrase (« Fièrement congolais. Pit-ap, le commerce, simplement. »).
+
+- **Prononcer « Lubumbashi » (3 déc.)** : écrit « Lubumbashi », la voix de la sœur dit « Bombachi » (whisper entend « Allo Bombachi »). Écrire « À Louboumbachi » dans le texte donné à VoxCPM : 2 prises sur 3 sont entendues « à Lubumbashi ». Vérifier avec whisper sans `initial_prompt`.

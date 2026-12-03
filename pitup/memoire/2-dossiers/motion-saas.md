@@ -130,3 +130,17 @@ Script : `pitup/tools/build_saas5.py <voice.json de la v4>` ; mix des bruitages 
 - **Son** (schéma de r07) : voix et bruitages seuls au début, la musique tombe sur « d'ici ». 10 sons, chacun sur un geste : pop (logo qui se pose), whoosh (recul), sub (arrivée de la musique), whoosh (produits aspirés), clic (tap), pop (maillot qui sort), whoosh (maillot qui part), sub (vague), riser + stab (logo final). Tous tirés de ses références (`sfx/ref28`, `sfx/ig03` d'après r07).
 - Mesures : charte 0 erreur (attention : Raindance, 8e usage) ; −14,4 LUFS, crête −2 dB, dynamique 13,8 dB ; mouvement 0 coupe, saccade/mvt 0,11, mouvement moyen 1,6 s ; voix sur musique 11 à 21 dB.
 - Pièges : un premier aspirage en `power3.in` (0,75 s) laissait les produits derrière le téléphone : le passer à 0,6 s en `power2.in`, 0,6 s avant la ligne C. Le maillot qui montait à −330 px couvrait le texte : −200 px. Le mur de E en fondu de 3,5 s restait pâle : séparer l'opacité (0,7 s) du mouvement de caméra.
+
+## v5 refusée (3 déc.)
+
+« Les bruitages […] pas bon du tout. Tu as pris les parties liées au petit bruit de TikTok de chaque vidéo. […] La phrase du début n'est pas un bon hook. » Les pops et clics venaient de l'intro de r07 (premières 0,1 s, bruits de plateforme). « Derrière chaque logo, quelqu'un d'ici » n'accroche pas.
+
+## v6 (3 déc.) : l'accroche qui nomme la ville, 3 bruitages seulement
+
+Script : `pitup/tools/build_saas6.py audio/s6/voice.json`. Livré : `PitUp-Motion-SaaS-v6.mp4` (24,1 s).
+- Nouvelle 1re phrase : « À Lubumbashi, tout ce que tu cherches, une boutique d'ici l'a déjà. » (modèle : sa vidéo à 10K vues « À Lubumbashi, tu peux trouver tout ce que tu veux »). Le reste de la voix est celui de la v4, décalé de 0,49 s.
+- Image de l'accroche : 6 vrais articles de pi-tup.com (Jordan bleue, maillot Barça, vestes en cuir, mocassins, ensemble Diesel, Foamposite) foncent vers la caméra dès la 1re image ; le texte « À Lubumbashi, » est là dès la 1re image. Sur « une boutique d'ici », un logo, puis recul sur le mur des 14 boutiques.
+- Musique dès la 1re image (plus de silence d'ouverture).
+- 3 bruitages : whoosh au recul sur le mur, whoosh quand le maillot part (« nous livrons »), impact grave sur le logo PitUp. Tirés de r4 (7,45 s) et r5 (7,2 s) du lot du 27 nov., deux passages où le son est seul sur un quasi-silence.
+- Mesures : charte 0 erreur ; −14,0 LUFS, dynamique 10,8 dB ; 0 coupe, saccade/mvt 0,12.
+- Pièges : un produit à z +900 avec une perspective de 1100 px grossit ×5 et devient un fantôme flou : s'arrêter à z +380. Un `tl.set` à 0 ne s'affiche pas sur l'image 0 (seek(0)) : mettre l'état de la 1re image dans le CSS.
