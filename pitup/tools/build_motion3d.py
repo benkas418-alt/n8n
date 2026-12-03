@@ -66,16 +66,16 @@ print("D", D, "EXIT", EXIT, "music at", MUS_AT)
 
 # ---- sound: the music (its hit on the exit), the voice, and one whole sound per action
 FX = [("s8/typing_full.wav", T["dec0"] + .05, 5),        # "Lubumbashi" types itself (keyboard in the shot)
-      ("s10/swoosh.wav", EXIT - .12, -1),                 # the shoe leaves the screen
+      ("s10/swoosh.wav", EXIT - .12, 6),                   # the shoe leaves the screen
       ("s10/uipop.wav", T["tag"], -3),                    # its tag lands
       ("s10/glassshine.wav", W["dici"] - .02, -6),        # "d'ici." appears
-      *[("s10/scroll.wav", c[3] - .02, -3) for c in CAT], # the menu arrow steps to each category she names
-      ("s10/swoosh.wav", T["phin"] - .1, -4),             # the phone flies into the room
-      ("s10/uistart.wav", T["tap"], -2),                  # the tap on "Acheter maintenant"
+      *[("s10/scroll.wav", c[3] - .02, 0) for c in CAT], # the menu arrow steps to each category she names
+      ("s10/swoosh.wav", T["phin"] - .1, 5),              # the phone flies into the room
+      ("s10/uistart.wav", T["tap"], 2),                   # the tap on "Acheter maintenant"
       ("s10/uipop.wav", W["ecmd"] + .1, -5),              # first "Nouvelle commande" notification
       ("s10/uipop.wav", W["gran"] + .05, -5),             # second one
       ("s8/typing_full.wav", T["logo"] - .45, 5),         # "PitUp" types itself
-      ("s10/flash.wav", T["logo"] + .05, -2)]             # the logo lands
+      ("s10/flash.wav", T["logo"] + .05, 1)]             # the logo lands
 if os.environ.get("NOFX"): FX = []
 if not os.environ.get("NOSOUND"):
     import glob, numpy as np, soundfile as sf

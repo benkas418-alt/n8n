@@ -193,3 +193,32 @@ Script : `pitup/tools/build_saas7.py audio/s7/voice.json`. Livré : `PitUp-Motio
 - Mixage : `MM_DEPTH=-14 MM_NORIDE=1` (la musique n'est plus aplatie, le coup ressort d'environ 19 dB). Voix au-dessus de la musique : 20 dB.
 - Contrôle earshot sur le fichier livré : chaque son est entendu à son moment (clics, « fast air whoosh », « bubble pop », « ding »).
 - Dynamique 8,8 dB, sous la règle des 10 dB : sur 5,6 s de voix presque continue, la mesure n'a que 14 fenêtres.
+
+## Motion 3D v1, vidéo complète dans la scène 3D (3 déc.), `PitUp-Motion-3D-v1.mp4`
+
+- Demande : « Ok, fais la vidéo complète dans cette scène » (après l'accroche 3D).
+- Script : `pitup/tools/build_motion3d.py` + `pitup/tools/motion3d_scene.js` (projet `hf/videos/pitup-motion3d`). Voix v9 (sœur). 25 s.
+- Une seule scène continue : écran sur le bureau, clavier, caméra à la main. Ce qui se passe à l'écran :
+  - l'accroche (la basket sort de l'écran) ;
+  - le menu des 4 catégories avec un vrai produit et sa boutique (Soulier d'or, MekorStore, Natty boutique, KY SHOP Accessories) ;
+  - le mur des logos des boutiques, puis « créée par des jeunes *lushois.* » ;
+  - le téléphone entre dans la pièce (modèle three.js, pas `phone()`), l'appui sur « Acheter maintenant » ;
+  - le trajet MekorStore vers « Chez toi » ;
+  - deux notifications « Nouvelle commande » ;
+  - le logo, les badges des magasins d'applications.
+- Son : un son entier par action, tiré de ses banques :
+  - typing (Lubumbashi, PitUp) ;
+  - swoosh (la basket sort, le téléphone arrive) ;
+  - UI Pop (l'étiquette, les notifications) ;
+  - Glass Shine (« d'ici ») ;
+  - scroll (la flèche du menu) ;
+  - UI start (l'appui) ;
+  - flash (le logo).
+- Musique : BALOTELLI à partir de 105,02 s, coup sur la sortie de la basket.
+- Mixage :
+  - `MM_DEPTH=-22` avec suivi de la voix : dynamique 12,5 dB ;
+  - −14 LUFS, crête vraie −1,1 dBTP après encodage AAC. Le premier mixage (−14, sans suivi) donnait +1,3 dBTP et la charte l'a bloqué.
+- earshot sur le fichier livré :
+  - entendus : UI Pop (« liquid bloop »), notifications (« liquid bloop / bubbles »), flèche du menu (« camera shutter click / ratchet »), appui (« enter key press / notification ding ») ;
+  - mal reconnus : les deux swooshs (sous le coup de musique et sous la voix, earshot entend « enter key / quick swipe » et « buzz / impact ») et le flash (« squelch »). Même en montant leur gain, la lecture ne change pas : la voix et la musique dominent ces 0,7 s.
+- Limites : la basket est une photo détourée sur un plan ; le téléphone est un modèle three.js, pas le `phone()` réaliste ; écritures de l'écran à 1080 px puis vues de loin, donc petites au début.
