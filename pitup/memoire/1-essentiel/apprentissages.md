@@ -6,6 +6,8 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-03
 
+- **Retour sur Motion 3D v1 : « Il y avait, oui, 3D, tout de temps 3D, mais notre manière de faire la vidéo »** (message dicté, peut-être coupé). (interprétation, à confirmer) la 3D est présente du début à la fin, mais la vidéo ne suit pas « notre manière » de faire : la 3D devrait servir des moments précis au lieu d'être tout le film. Question posée au fondateur avant de refaire. Rangé dans `2-dossiers/motion-saas.md` quand la réponse arrive.
+
 - **Accroche 3D validée : « Ok, fais la vidéo complète dans cette scène. »** Retenu : la vraie 3D (pièce, écran, objets qui sortent de l'écran, caméra à la main) est la direction qu'il accepte après les refus v7-v9. Garder une seule scène continue, un son entier par action. Fait : `PitUp-Motion-3D-v1.mp4`. Rangé dans `2-dossiers/motion-saas.md` (Motion 3D v1).
 
 - **Après l'analyse du lot ig03b, il demande : « Essaye d'abord de faire en 3D toi-même pour voir ce que ça va donner. »** Retenu : il préfère voir un essai concret plutôt que de répondre à une question (filmer son écran). Fait : une accroche de 5,6 s en vraie 3D (three.js), en attente de son avis. Rangé dans `2-dossiers/motion-saas.md` (accroche 3D) et `3-atelier/outils.md`.
