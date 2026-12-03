@@ -160,3 +160,8 @@ Script : `pitup/tools/build_saas7.py audio/s7/voice.json`. Livré : `PitUp-Motio
 - Une goutte par article qui apparaît dans l'accroche (6) et par produit qui se pose dans la grille (4). Rien d'autre : plus de whoosh ni d'impact. Échantillons par défaut : écriture n° 3, gouttes n° 9 et 6 de la planche (à remplacer par ses numéros : variables TYPE et DROP).
 - Accroche : 2 articles déjà en vol à l'image 0 (muets), puis 6 qui arrivent avec leur goutte. Z1 ramené à 220 (moins de fantômes flous).
 - Mesures : charte 0 erreur ; −14,6 LUFS, dynamique 10,4 dB ; 0 coupe, saccade/mvt 0,13.
+
+## v7 refusée sur le son, v8 (3 déc.)
+
+- v7 : « bruits de marteau… fake ». Mes sons venaient d'une vidéo finie (coups de la musique). Version sans bruitage aussi rendue : `PitUp-Motion-SaaS-v7-sans-bruitage.mp4` (`NOFX=1`).
+- v8 = même image et même voix que la v7, sons tirés de ses banques : une touche du « typing » une lettre sur deux pendant que le texte s'écrit, un « UI Pop » par article qui arrive. Livré : `PitUp-Motion-SaaS-v8.mp4` ; −14,4 LUFS ; charte 0 erreur. earshot entend les gouttes comme « water drop / bubble pop ».

@@ -50,9 +50,11 @@ PA, PZ = round(EV["c"] - .35, 3), round(EV["e"] - .45, 3)   # the phone is on sc
 TAP, LIFT, GONE = round(EV["cmd"] + .3, 3), round(EV["livr"] - .35, 3), round(EV["e"] - .62, 3)
 
 # ---- sound effects follow the picture (his rule of 3 Dec.): typing while a line writes itself, one drop per product that arrives.
-# The samples are his choice from the numbered board (sfx/s7c, cut from his video "Hello / I'm Luca Radez"); env TYPE / DROP override them.
-TYPE = os.environ.get("TYPE", "s7c/type_3.43.wav,s7c/type_8.76.wav").split(",")
-DROP = os.environ.get("DROP", "s7c/pop_12.49.wav,s7c/pop_10.36.wav").split(",")
+# v7 cut its sounds out of finished motions (music hits under them): he called them "fake", "bruits de marteau".
+# v8 takes them from the sound packs he sent (sfx/s8, off the repo): named sounds played alone on silence.
+# typing = 4 single key presses of the "typing" sound (pack t3); drop = "UI Pop" (pack u4, a bubble pop). Env TYPE / DROP override them.
+TYPE = os.environ.get("TYPE", "s8/key0.wav,s8/key1.wav,s8/key2.wav,s8/key3.wav").split(",")
+DROP = os.environ.get("DROP", "s8/uipop.wav").split(",")
 CPS = .045                                         # one letter every 45 ms when a line writes itself
 TYPED = ["A1", "A2", "D"]                          # the lines that write themselves (bold part only)
 FLY = ["g_am95b", "g_corteiz", "shox", "g_samba", "g_halfzip", "balen", "g_penny", "g_teesg"]
@@ -308,14 +310,15 @@ tl.set({{}},{{}},D); window.__timelines=window.__timelines||{{}}; window.__timel
 </script></body></html>'''
 open(f"{P}/index.html", "w").write(doc)
 # typing: one key per letter of each typed line, the samples alternate; a drop when each product appears (hook) or lands (B)
+NOFX = bool(os.environ.get("NOFX"))   # 3 Dec.: the effects cut from his videos sounded "fake" (music hits, not effects): deliver without
 if not os.environ.get("NOSOUND"):
-    for n, a_, b_, s0, *_r in LN:
+    for n, a_, b_, s0, *_r in ([] if NOFX else LN):
         if n not in TYPED: continue
         keys = [j for j, c in enumerate(a_) if c != " "][::2]   # one key every other letter (~90 ms), as in his reference
         for n_, j in enumerate(keys): FX.append((TYPE[n_ % len(TYPE)], s0 + .05 + j * CPS, 0.0, -12 + (n_ % 3) * -1.5))
-    for k, t in enumerate(FT):
+    for k, t in enumerate([] if NOFX else FT):
         if t > 0: FX.append((DROP[k % len(DROP)], t + .04, 0.0, -9))
-    for k, t in enumerate([EV["chau"], EV["mail"], EV["parf"], EV["lun"]]): FX.append((DROP[k % len(DROP)], t + .2, 0.0, -9))
+    for k, t in enumerate([] if NOFX else [EV["chau"], EV["mail"], EV["parf"], EV["lun"]]): FX.append((DROP[k % len(DROP)], t + .2, 0.0, -9))
     subprocess.run([f"/home/user/voxcpm/.venv/bin/python", f"{TOOLS}/fx_mix.py", f"{A}/mix_lin.wav.raw.wav", f"{A}/mix.wav",
                     json.dumps([[f"{SFX}/{f}", t - o, g] for f, t, o, g in FX])], check=True)
 print("FX", len(FX), "FT", FT)
