@@ -95,6 +95,8 @@ Une règle ne se supprime que si le fondateur dit le contraire ; noter alors la 
 - **Le son vient de la musique, pas d'une banque collée sur l'image** (2 déc., motion SaaS v2 jugé « dégueulasse » côté son). Les vidéos qu'il aime n'ont aucun bruitage ajouté (« point », « glass », « survol » : musique + voix) ou prennent leurs clics dans la musique elle-même (« congolais » : l'animation suit les sons du morceau). Avant d'ajouter un seul son : relire « Trois sons seulement » ci-dessous ; jamais une touche sur chaque lettre ni un pop sur chaque clic. Pour une vidéo sans voix : choisir une musique dont les percussions portent déjà les gestes, et caler les gestes sur elles.
 - **Jamais d'amapiano.** Musique actuelle : Tems « Me & U » (fichier du fondateur, hors dépôt).
 
+- **Bruitages tirés des références, avec discernement** (3 déc., v5 refusée : « pas bon du tout ») : jamais un son pris dans la première seconde d'un reel (petits bruits de plateforme) ni dans un passage de frappe d'interface. Chercher dans toutes ses références de motion design les sons propres et isolés (whoosh, impact, montée), et les poser seulement aux 3 ou 4 moments clés.
+
 ## Mouvement (2 déc.)
 
 - **Pas de mécanique** : pas de scènes qui repartent à zéro tous les 6 temps avec la même coupe floue ; pas de gestes d'interface identiques répétés (curseur, clic, onde) ; pas de mouvement de 0,2 s au métronome. Ce qu'il aime : un fil continu qui porte l'œil d'une scène à l'autre (le point bleu de « point » devient interrupteur, puis recherche, puis trajet), une caméra qui glisse longtemps (« survol » : 3D, très près), des matières (verre dépoli, métal liquide), des ressorts doux (`back.out`, `elastic` léger) sur les objets.
@@ -104,6 +106,8 @@ Une règle ne se supprime que si le fondateur dit le contraire ; noter alors la 
 - **Du vrai, pas du générique** : vrais produits détourés (sneakers, ensemble Nike Tech, veste en cuir), vraies boutiques avec leurs logos, vraie page `/marketplace`. Les cartes « Boutique partenaire », les écrans de suivi inventés et les tableaux de bord font « SaaS générique » et « IA ».
 
 ## Structure d'une pub (14 nov.)
+
+- **L'accroche nomme Lubumbashi et promet quelque chose au spectateur** (3 déc.) : modèle qui a fait plus de 10K vues et 850 likes : « À Lubumbashi, tu peux trouver tout ce que tu veux ». Refusé : une phrase abstraite ou poétique (« Derrière chaque logo, quelqu'un d'ici »). Test : la phrase dit-elle au spectateur ce qu'il y gagne, dans sa ville, dès la première seconde ?
 
 - **La marque dans les 3 premières secondes** (19 nov.) : « une nouvelle personne… comment il va savoir que c'est PitUp ? En regardant jusqu'à la fin. » Nommer PitUp dans la 1re ou 2e phrase et montrer le logo 2D dès la première image.
 

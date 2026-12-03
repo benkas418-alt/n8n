@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-03
 
+- **Motion SaaS v5 refusé sur le son et l'accroche : « Les bruitages que tu as utilisés, ce n'est pas bon du tout, pas bon du tout, pas bon du tout. Tu as pris les parties liées au petit bruit là de TikTok, de chaque vidéo TikTok. Et tu as pris certains trucs bizarres alors que j'ai envoyé beaucoup de motion. Moi, je voulais juste récupérer et utiliser sagement et utilement leur bruitage à des moments clés. La phrase du début n'est pas une belle phrase, c'est pas un bon hook. […] La vidéo que l'on avait postée, « À Lubumbashi, tu peux trouver tout ce que tu veux » : ça avait matché, plus de 10K vues et presque 850 likes. Maintenant, rien. »** Retenu :
+  - j'ai pris les sons d'ouverture des reels (pops et clics de l'intro de r07, les premières 0,1 s) : ce sont les petits bruits de plateforme, pas du sound design. Jamais de son pris dans la première seconde d'un reel ni dans un passage « interface qui tape » ;
+  - il a envoyé beaucoup de motions : chercher les bruitages dans **toutes** ses références de motion design, garder les plus propres (whoosh, impact, montée) et les poser **seulement aux moments clés** (3 ou 4), pas 10 ;
+  - « Derrière chaque logo, quelqu'un d'ici » n'accroche pas. Une accroche qui marche chez lui : elle nomme **Lubumbashi** et fait une **promesse concrète au spectateur** (« tu peux trouver tout ce que tu veux »). Une phrase poétique ou abstraite ne retient personne ;
+  - son repère de résultat : 10K vues / 850 likes. Il juge une vidéo sur ce qu'elle fera en ligne, pas seulement sur sa beauté.
+  Rangé : `regles.md` (Son, Structure d'une pub), `2-dossiers/motion-saas.md`.
 - **Motion SaaS v4 : « Pour la vidéo je te mets un 6/10, tu peux faire encore mieux que les autres et jouer sur le son (effets sonores) et des animations plus sophistiquées. »** Il envoie 11 reels Instagram avec ce message. Retenu :
   - l'angle « boutiques d'ici » passe (pas de refus du fond) ; le manque est dans la **finition** : le son et la richesse des animations ;
   - il **veut des effets sonores**. Ce n'est pas contradictoire avec le refus de la v2 (« bruitages dégueulasses ») : la v2 collait des touches de clavier et des pops sur chaque lettre. Il veut un sound design de qualité, des sons qui donnent du poids aux gestes (interprétation, à vérifier sur les références) ;
