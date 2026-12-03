@@ -56,7 +56,8 @@
     {"titre": "Sleepy Hallow - Anxiety (ft. Doechii)", "fichier": "anxiety", "videos": ["motion drench v1-v7 (à partir de 13,58 s)"]},
     {"titre": "Jorja Smith - Blue Lights", "fichier": "bluelights", "videos": ["motion magazine v1 (à partir de 39,87 s)"]},
     {"titre": "Sam Recks - Visa", "fichier": "visa", "videos": ["film de lancement v3"]},
-    {"titre": "Dave & Tems - Raindance", "fichier": "raindance", "videos": ["motion duo v1", "motion solo v1-v2 et motion v3 (à partir de 36,873 s)", "motion SaaS v2 (chanson avec la voix de Tems, refrain à partir de 54,126 s ; fichier renvoyé par le fondateur le 2 déc.)", "motion SaaS v3 (même passage, sous la voix de la sœur, 2 déc.)"]}
+    {"titre": "Dave & Tems - Raindance", "fichier": "raindance", "videos": ["motion duo v1", "motion solo v1-v2 et motion v3 (à partir de 36,873 s)", "motion SaaS v2 (chanson avec la voix de Tems, refrain à partir de 54,126 s ; fichier renvoyé par le fondateur le 2 déc.)", "motion SaaS v3 (même passage, sous la voix de la sœur, 2 déc.)"]},
+    {"titre": "Thizzy52 - BALOTELLI", "fichier": "balotelli", "videos": ["accroche 3D test (à partir de 104,97 s)", "motion 3D v1 (à partir de 105,02 s, coup de 107,67 s sur la sortie de la basket)"]}
   ],
   "musiques_bannies": ["amapiano", "Obsessed With You"]
 }

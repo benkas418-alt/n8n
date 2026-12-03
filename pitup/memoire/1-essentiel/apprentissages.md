@@ -6,6 +6,8 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-03
 
+- **Accroche 3D validée : « Ok, fais la vidéo complète dans cette scène. »** Retenu : la vraie 3D (pièce, écran, objets qui sortent de l'écran, caméra à la main) est la direction qu'il accepte après les refus v7-v9. Garder une seule scène continue, un son entier par action. Fait : `PitUp-Motion-3D-v1.mp4`. Rangé dans `2-dossiers/motion-saas.md` (Motion 3D v1).
+
 - **Après l'analyse du lot ig03b, il demande : « Essaye d'abord de faire en 3D toi-même pour voir ce que ça va donner. »** Retenu : il préfère voir un essai concret plutôt que de répondre à une question (filmer son écran). Fait : une accroche de 5,6 s en vraie 3D (three.js), en attente de son avis. Rangé dans `2-dossiers/motion-saas.md` (accroche 3D) et `3-atelier/outils.md`.
 
 - **Motion SaaS v9 refusée : « tu m'as reproduit la même chose au niveau du bruitage […] l'animation, le truc n'était pas très ouf […] c'est bas de gamme. Tu n'as pas répondu au résultat que je voulais. »** Il renvoie 4 reels Instagram (lot `ig03b`) et demande de regarder : l'entrée en matière, la présentation des choses, les hooks visuels, le mouvement, et « chaque bruitage. Pas des bruitages que tu fabriques […] qui tape et qui casse dans l'oreille, mais des bons sons qui apparaissent au bon moment pour représenter les bonnes choses ». Retenu :
