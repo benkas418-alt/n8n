@@ -71,6 +71,8 @@ NEWS: list[tuple[str, str]] = [
     ("2026-12-02", ("Le site s'installe comme une appli sur le téléphone (icône sur l'écran d'accueil) et garde "
                    "une copie des pages déjà ouvertes : sans réseau, il montre les derniers tickets et matchs "
                    "avec la mention « Hors connexion ».")),
+    ("2026-12-03", ("La page Bilan du site revient : une cote mal relevée (match déjà en cours) la bloquait "
+                   "depuis le 3 décembre. Cette cote est maintenant ignorée.")),
 ]
 
 
