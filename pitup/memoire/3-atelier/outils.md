@@ -7,6 +7,7 @@ bash pitup/memoire/3-atelier/installer.sh etat     # ce qui est là, ce qui manq
 bash pitup/memoire/3-atelier/installer.sh skills   # compétences (testé le 15 nov. : 55 remises en place)
 bash pitup/memoire/3-atelier/installer.sh voix     # VoxCPM2 + faster-whisper (environ 3 Go ; non re-testé sur conteneur neuf)
 bash pitup/memoire/3-atelier/installer.sh son      # earshot (environ 3 Go ; non re-testé sur conteneur neuf)
+bash pitup/memoire/3-atelier/installer.sh sondesign # compétences sound, sound-effects, free-audio + venv /home/user/sonvenv (testé le 3 déc.)
 ```
 
 N'installer que le module utile à la demande : la voix et le son pèsent 3 Go chacun et le disque est petit.
@@ -36,7 +37,7 @@ Tous les scripts sont dans `pitup/tools/`. Chaque script porte son mode d'emploi
 
 - **Texte, script, description** : `pitup-content-engine`, `conversion-copywriting-engine`, `viral-psychology-strategist`.
 - **Vidéo** : `hyperframes`, `gsap-timeline`, `kinetic-typography`, `mockup-device-3d`, `frame-logo-outro`, `design-motion-principles`.
-- **Son** : `earshot`, `real-sound`, `hyperframes-audio`.
+- **Son** : `pitup-son` d'abord (elle dit l'ordre), puis `real-sound`, `earshot`, `free-audio`, `sound-effects`, `sound`. Détail : `2-dossiers/atelier-son.md`.
 - **Apprentissage** : `pitup-apprentissage` (toujours).
 
 ## Contrôles avant chaque livraison
@@ -144,3 +145,9 @@ Tous les scripts sont dans `pitup/tools/`. Chaque script porte son mode d'emploi
 - HyperFrames 0.8.181 fait bien le rendu WebGL (GPU logiciel). Dessiner la scène dans un `onUpdate` de la timeline GSAP, à partir de `tl.time()`. N'inscrire `window.__timelines` qu'après le chargement des polices et des images (`await document.fonts.load`).
 - `motion_mix.py` : `MM_DEPTH` (baisse de la musique sous la voix, −20 dB par défaut) et `MM_NORIDE=1` (garde les coups de la musique au lieu de les aplatir).
 
+
+## Atelier de sound design (3 déc.)
+
+- Chaîne complète, audit et architecture : `2-dossiers/atelier-son.md`. Mode d'emploi : compétence `pitup-son`.
+- Contrôles ajoutés : `/home/user/sonvenv/bin/python pitup/tools/son_qa.py mesure|compare|masque` ; registre des licences : `python3 pitup/tools/son_registre.py ajoute|liste|verifie`.
+- Recherche : `node ~/.claude/skills/free-audio/scripts/audio.mjs search "<mots>" --sfx --cc0` ; Mixkit : `python3 -I /home/user/ext/sound/sxhzju_sfx/skills/sfx-sources/scripts/sfx.py mixkit <mot>`.

@@ -82,6 +82,7 @@ Une règle ne se supprime que si le fondateur dit le contraire ; noter alors la 
 
 ## Son
 
+- **Mission « système de production audio » (3 déc., remplace les règles de provenance plus bas quand elles se contredisent).** Ordre pour chaque effet : 1) enregistrement à licence connue (CC0, Mixkit SFX Free, CC BY avec crédit) ; 2) sinon synthèse ; 3) ou un mélange des deux ; 4) traitement ; 5) plusieurs variantes. **Jamais un son dont les conditions d'utilisation sont inconnues dans une vidéo publiée** : ses packs TikTok/Instagram (`sfx/s8`, `sfx/s10`) sont « licence inconnue » tant qu'il n'a pas donné leur source et leurs conditions. Toute caractéristique annoncée doit être mesurée. Chaîne et outils : compétence `pitup-son`, dossier `2-dossiers/atelier-son.md`. Les règles du 19 et 26 nov. (« jamais fabriqués par programme », « aucun bruitage de banque ») restent l'historique de ses refus : un son synthétique ou de banque doit passer le contrôle (`earshot realness`, écoute par lui) avant d'être livré.
 - **Jamais ElevenLabs.**
 - Deux voix seulement : la **sœur** (voix actuelle) et la « jumelle ». Jamais mélangées.
 - Recette de voix de référence : voir `2-dossiers/voix-off.md` (recette « Motion point », validée le 14 nov.).

@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-03
 
+- **Mission « amélioration du système de production audio »** (4 dépôts envoyés). Il demande : analyser chaque son de référence (durée, intensité, enveloppe, spectre, couches, enregistré ou synthétique, calage), chercher d'abord un enregistrement à licence connue, sinon synthétiser ou mélanger, faire plusieurs variantes, contrôler avec earshot et les mesures, documenter licences et crédits, « jamais un son dont les conditions d'utilisation sont inconnues pour un projet commercial », « ne réinvente pas les fonctionnalités déjà disponibles ». Retenu :
+  - c'est une nouvelle règle de provenance, qui passe avant « aucun bruitage de banque » (26 nov.) ;
+  - (constaté) `real-sound`, déjà installée, faisait déjà l'essentiel et je ne l'utilisais pas : toujours relire les compétences installées avant de bricoler un script ;
+  - (constaté) ses packs TikTok/Instagram n'ont pas de licence connue : à lui demander.
+  - Rangé dans : `1-essentiel/regles.md` (son), `2-dossiers/atelier-son.md`, compétence `pitup-son`, `3-atelier/outils.md`.
+
 - **Précision sur Motion 3D v1 : « Il y avait cette manière de faire par rapport à la 3D. Mais il y avait d'autres pistes que tu ne les avais pas proposées. Tu m'as juste dit, je peux d'abord essayer avec la 3D. […] je t'ai donné beaucoup de pistes pour que tu puisses faire monter plusieurs vidéos. »** Retenu :
   - ses lots de références sont une réserve de **plusieurs vidéos**, pas une seule direction à corriger. Après un lot, proposer plusieurs pistes distinctes (une par famille de références) et en monter plusieurs ;
   - ne pas réduire la réponse à la dernière idée qu'il a validée (la 3D) ;

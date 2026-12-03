@@ -1,0 +1,94 @@
+{
+ "sons": {
+  "fondpack_swoosh": {
+   "fichier": "sfx/s10/swoosh.wav",
+   "source": "pack-t3",
+   "url": "",
+   "auteur": "",
+   "licence": "inconnue",
+   "conditions": "INCONNUES : ne pas utiliser dans une vidéo publiée",
+   "note": "extrait d'une vidéo « SFX pack » envoyée par le fondateur (TikTok/Instagram, 3 déc.) ; auteur et conditions du pack non connus",
+   "ajoute_le": "2026-12-03"
+  },
+  "fondpack_uipop": {
+   "fichier": "sfx/s10/uipop.wav",
+   "source": "pack-u4",
+   "url": "",
+   "auteur": "",
+   "licence": "inconnue",
+   "conditions": "INCONNUES : ne pas utiliser dans une vidéo publiée",
+   "note": "extrait d'une vidéo « SFX pack » envoyée par le fondateur (TikTok/Instagram, 3 déc.) ; auteur et conditions du pack non connus",
+   "ajoute_le": "2026-12-03"
+  },
+  "fondpack_glassshine": {
+   "fichier": "sfx/s10/glassshine.wav",
+   "source": "pack-u1",
+   "url": "",
+   "auteur": "",
+   "licence": "inconnue",
+   "conditions": "INCONNUES : ne pas utiliser dans une vidéo publiée",
+   "note": "extrait d'une vidéo « SFX pack » envoyée par le fondateur (TikTok/Instagram, 3 déc.) ; auteur et conditions du pack non connus",
+   "ajoute_le": "2026-12-03"
+  },
+  "fondpack_scroll": {
+   "fichier": "sfx/s10/scroll.wav",
+   "source": "pack-u4",
+   "url": "",
+   "auteur": "",
+   "licence": "inconnue",
+   "conditions": "INCONNUES : ne pas utiliser dans une vidéo publiée",
+   "note": "extrait d'une vidéo « SFX pack » envoyée par le fondateur (TikTok/Instagram, 3 déc.) ; auteur et conditions du pack non connus",
+   "ajoute_le": "2026-12-03"
+  },
+  "fondpack_uistart": {
+   "fichier": "sfx/s10/uistart.wav",
+   "source": "pack-u4",
+   "url": "",
+   "auteur": "",
+   "licence": "inconnue",
+   "conditions": "INCONNUES : ne pas utiliser dans une vidéo publiée",
+   "note": "extrait d'une vidéo « SFX pack » envoyée par le fondateur (TikTok/Instagram, 3 déc.) ; auteur et conditions du pack non connus",
+   "ajoute_le": "2026-12-03"
+  },
+  "fondpack_flash": {
+   "fichier": "sfx/s10/flash.wav",
+   "source": "pack-u1",
+   "url": "",
+   "auteur": "",
+   "licence": "inconnue",
+   "conditions": "INCONNUES : ne pas utiliser dans une vidéo publiée",
+   "note": "extrait d'une vidéo « SFX pack » envoyée par le fondateur (TikTok/Instagram, 3 déc.) ; auteur et conditions du pack non connus",
+   "ajoute_le": "2026-12-03"
+  },
+  "fondpack_typing_full": {
+   "fichier": "sfx/s10/typing_full.wav",
+   "source": "pack-t3",
+   "url": "",
+   "auteur": "",
+   "licence": "inconnue",
+   "conditions": "INCONNUES : ne pas utiliser dans une vidéo publiée",
+   "note": "extrait d'une vidéo « SFX pack » envoyée par le fondateur (TikTok/Instagram, 3 déc.) ; auteur et conditions du pack non connus",
+   "ajoute_le": "2026-12-03"
+  },
+  "clavier_mixkit1387": {
+   "fichier": "sfx (Mixkit 1387)",
+   "source": "mixkit",
+   "url": "https://mixkit.co/free-sound-effects/",
+   "auteur": "",
+   "licence": "Mixkit-SFX-Free",
+   "conditions": "usage commercial permis, pas de crédit ; interdit de redistribuer le son seul (donc jamais dans le dépôt)",
+   "note": "clavier admis dans la charte",
+   "ajoute_le": "2026-12-03"
+  },
+  "test_whoosh_qubodup": {
+   "fichier": "son/test/whoosh_q.wav",
+   "source": "freesound",
+   "url": "https://freesound.org/people/qubodup/sounds/60026",
+   "auteur": "qubodup",
+   "licence": "CC0-1.0",
+   "conditions": "aucune condition",
+   "note": "aperçu mp3 128 kb/s via Openverse ; essai de la chaîne, 3 déc.",
+   "ajoute_le": "2026-12-03"
+  }
+ }
+}
