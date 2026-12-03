@@ -53,8 +53,10 @@ TAP, LIFT, GONE = round(EV["cmd"] + .3, 3), round(EV["livr"] - .35, 3), round(EV
 # v7 cut its sounds out of finished motions (music hits under them): he called them "fake", "bruits de marteau".
 # v8 takes them from the sound packs he sent (sfx/s8, off the repo): named sounds played alone on silence.
 # typing = 4 single key presses of the "typing" sound (pack t3); drop = "UI Pop" (pack u4, a bubble pop). Env TYPE / DROP override them.
-TYPE = os.environ.get("TYPE", "s8/key0.wav,s8/key1.wav,s8/key2.wav,s8/key3.wav").split(",")
-DROP = os.environ.get("DROP", "s8/uipop.wav").split(",")
+# v8 was refused too ("tu n'as pas reproduit fidèlement"): the keys were chopped into 90 ms bits and every effect sat 6-7 dB under
+# the music. v9 lays each sound whole, as recorded in his pack, and ducks the music under it so the sound is heard as it is.
+TYPE = os.environ.get("TYPE", "s8/typing_full.wav").split(",")   # one whole "typing" per line that writes itself
+DROP = os.environ.get("DROP", "s8/uipop_full.wav").split(",")    # one whole "UI Pop" per product that arrives
 CPS = .045                                         # one letter every 45 ms when a line writes itself
 TYPED = ["A1", "A2", "D"]                          # the lines that write themselves (bold part only)
 FLY = ["g_am95b", "g_corteiz", "shox", "g_samba", "g_halfzip", "balen", "g_penny", "g_teesg"]
@@ -65,8 +67,7 @@ if not os.environ.get("NOSOUND"):
     bed = f"{P}/bed.wav"   # silence until T0, then the music from its downbeat
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(OFF), "-t", str(D + 0.5 - T0), "-i", BED, "-af",
                     f"afade=t=in:d=0.02,adelay={int(T0 * 1000)}:all=1,afade=t=out:st={D - 2.0}:d=2.0", "-ar", "48000", "-ac", "2", bed], check=True)
-    subprocess.run(["python3", f"{TOOLS}/motion_mix.py", bed, f"{A}/mix_lin.wav", json.dumps([[x["f"], x["at"]] for x in V])], check=True)
-    pass   # the effects are laid after the timings below are known (end of file)
+    # voice + music + effects are mixed at the end of the file, once every effect time is known (the music ducks under each effect)
 
 # ---- the wall: 14 real shop logos on a plane, rows of 4 and 3; logo 5 is the one the camera opens on
 COLS = [[150, 410, 670, 930], [280, 540, 800]]
@@ -310,15 +311,24 @@ tl.set({{}},{{}},D); window.__timelines=window.__timelines||{{}}; window.__timel
 </script></body></html>'''
 open(f"{P}/index.html", "w").write(doc)
 # typing: one key per letter of each typed line, the samples alternate; a drop when each product appears (hook) or lands (B)
-NOFX = bool(os.environ.get("NOFX"))   # 3 Dec.: the effects cut from his videos sounded "fake" (music hits, not effects): deliver without
+NOFX = bool(os.environ.get("NOFX"))   # 3 Dec.: deliver without effects when asked
 if not os.environ.get("NOSOUND"):
-    for n, a_, b_, s0, *_r in ([] if NOFX else LN):
-        if n not in TYPED: continue
-        keys = [j for j, c in enumerate(a_) if c != " "][::2]   # one key every other letter (~90 ms), as in his reference
-        for n_, j in enumerate(keys): FX.append((TYPE[n_ % len(TYPE)], s0 + .05 + j * CPS, 0.0, -12 + (n_ % 3) * -1.5))
-    for k, t in enumerate([] if NOFX else FT):
-        if t > 0: FX.append((DROP[k % len(DROP)], t + .04, 0.0, -9))
-    for k, t in enumerate([] if NOFX else [EV["chau"], EV["mail"], EV["parf"], EV["lun"]]): FX.append((DROP[k % len(DROP)], t + .2, 0.0, -9))
+    import numpy as np, soundfile as sf
+    if not NOFX:
+        for n, a_, b_, s0, *_r in LN:
+            # sparse clicks: peak-normalised at -2 most clicks were masked by the voice; at +5 most clear the mix by 3-19 dB
+            if n in TYPED: FX.append((TYPE[0], s0 + .05, 0.0, float(os.environ.get("TYPEG", "5"))))
+        for k, t in enumerate(FT):
+            if t > 0: FX.append((DROP[k % len(DROP)], t + .04, 0.0, -3))
+        for k, t in enumerate([EV["chau"], EV["mail"], EV["parf"], EV["lun"]]): FX.append((DROP[k % len(DROP)], t + .2, 0.0, -3))
+    # duck the music by 9 dB under every effect (20 ms ramps), so the effect is heard whole and not masked by the beat
+    b, sr = sf.read(f"{P}/bed.wav", dtype="float32"); g = np.ones(len(b), np.float32)
+    for f, t, o, _g in FX:
+        ln = sf.info(f"{SFX}/{f}").duration; i0, i1 = int((t - o - .03) * sr), int((t - o + ln) * sr)
+        g[max(0, i0):max(0, i1)] = np.minimum(g[max(0, i0):max(0, i1)], 10 ** (-9 / 20))
+    k = int(.02 * sr); g = np.convolve(g, np.ones(k) / k, mode="same").astype(np.float32)
+    sf.write(f"{P}/bed_duck.wav", b * g[:, None], sr)
+    subprocess.run(["python3", f"{TOOLS}/motion_mix.py", f"{P}/bed_duck.wav", f"{A}/mix_lin.wav", json.dumps([[x["f"], x["at"]] for x in V])], check=True)
     subprocess.run([f"/home/user/voxcpm/.venv/bin/python", f"{TOOLS}/fx_mix.py", f"{A}/mix_lin.wav.raw.wav", f"{A}/mix.wav",
                     json.dumps([[f"{SFX}/{f}", t - o, g] for f, t, o, g in FX])], check=True)
 print("FX", len(FX), "FT", FT)

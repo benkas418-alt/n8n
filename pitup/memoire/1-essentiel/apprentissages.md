@@ -6,6 +6,14 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-03
 
+- **Motion SaaS v8 refusée : « Tu n'as pas reproduit fidèlement des sons. C'est vraiment autre chose. […] Ne parle même pas de 0 erreur. […] Utilise Earshot pour écouter les sons. »** Retenu :
+  - cause mesurée : la couche de bruitages était 6 à 7 dB sous le mixage, masquée par le beat ; le typing était coupé en bouts de 90 ms et l'UI Pop raccourci avec un fondu. Ce n'était donc plus le même son ;
+  - règle : poser le son **entier et non retouché** (gain pur seulement), et baisser la musique sous chaque bruitage (9 dB) ;
+  - un son clairsemé (clics de clavier) normalisé au pic reste trop faible : régler son gain à part et vérifier **clic par clic** qu'il dépasse voix + musique ;
+  - vérifier à l'oreille d'earshot l'extrait du **fichier livré**, comparé à l'original seul, avant de livrer ; ne jamais présenter « 0 erreur » (contrôle de charte) comme une preuve de qualité du son ;
+  - (interprétation) « retire les sons de chaque musique, à chaque partie » peut vouloir dire « prends-les tels quels dans tes vidéos » ou « enlève-les » : la v9 est livrée avec et sans bruitage.
+  - Rangé dans : `2-dossiers/motion-saas.md` (v9), `1-essentiel/regles.md`.
+
 - **Motion SaaS v7 refusée sur le son : « Tu m'as mis des bruits de marteau, des bruits bizarres […] Le bruitage est fake. Tu l'as très mal réalisé. »** Puis il envoie 4 vidéos et 3 liens TikTok de banques de sons (« SFX pack », « SFX breakdown » : UI Pop, Toggle, typing, Digital Click, Glass Shine, Whoosh…). Retenu :
   - mes extraits de la v7 venaient d'une vidéo finie sur une musique « glitch hop / percussions orchestrales » : j'ai découpé des coups de la musique, pas des bruitages. D'où le « marteau » ;
   - j'ai livré avec mes numéros par défaut sans attendre son choix sur la planche : erreur ;

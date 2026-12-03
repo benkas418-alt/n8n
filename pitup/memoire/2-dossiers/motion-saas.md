@@ -165,3 +165,10 @@ Script : `pitup/tools/build_saas7.py audio/s7/voice.json`. Livré : `PitUp-Motio
 
 - v7 : « bruits de marteau… fake ». Mes sons venaient d'une vidéo finie (coups de la musique). Version sans bruitage aussi rendue : `PitUp-Motion-SaaS-v7-sans-bruitage.mp4` (`NOFX=1`).
 - v8 = même image et même voix que la v7, sons tirés de ses banques : une touche du « typing » une lettre sur deux pendant que le texte s'écrit, un « UI Pop » par article qui arrive. Livré : `PitUp-Motion-SaaS-v8.mp4` ; −14,4 LUFS ; charte 0 erreur. earshot entend les gouttes comme « water drop / bubble pop ».
+
+## v8 refusée (« pas reproduit fidèlement »), v9 (3 déc.)
+
+- Cause v8 : bruitages 6-7 dB sous le mixage (masqués par Raindance), typing découpé en touches de 90 ms, UI Pop raccourci.
+- v9 : `typing_full.wav` (t3, 16,80 s + 0,83 s, son entier) au début de chaque ligne écrite, gain +5 dB (`TYPEG`) ; `uipop_full.wav` (u4, 0,995 s + 0,45 s, entier) à chaque produit, −3 dB ; musique baissée de 9 dB sous chaque bruitage. Seul un fondu de 20 ms en fin de son.
+- Vérification earshot : UI Pop seul = « bubble pop / liquid bloop » ; dans le mixage = « liquid bloop / mouth pop / water drop » (fidèle). Typing seul = « key click » (lecture faible, z 2,4) ; dans le mixage, lecture brouillée par la voix (« footsteps / enter key »), mais 3 frappes sur 4 environ dépassent voix + musique de 3 à 19 dB.
+- Livrés : `PitUp-Motion-SaaS-v9.mp4` et `PitUp-Motion-SaaS-v9-sans-bruitage.mp4` (même image, son `NOFX=1`).
