@@ -1644,3 +1644,5 @@ def test_power_margin_gives_more_to_favourites_than_proportional():
     assert power[0] > prop[0] and power[2] < prop[2]  # margin taken more from the outsider
     assert fair_probs([2.0, 2.0]) == [0.5, 0.5]  # no margin: only normalised
     assert fair_probs([1.0, 3.0]) is None and fair_probs([]) is None
+    # 3/12/2026: prices near 1 (match in play or feed error) stopped the Bilan page.
+    assert fair_probs([1.005, 1.005, 15.0]) is None
