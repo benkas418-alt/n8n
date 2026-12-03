@@ -31,7 +31,7 @@ Ces fichiers sont à redemander au fondateur (liste dans `3-atelier/outils.md`, 
 
 ## Index des dossiers
 
-- `2-dossiers/motion-saas.md` : motion design façon pub de SaaS (curseur, texte tapé, interrupteur, vraie appli), v1 le 29 nov., v2 le 2 déc. (problème d'abord, suivi de commande vivant).
+- `2-dossiers/motion-saas.md` : motion design façon pub de SaaS ; v4 (boutiques d'ici en vedette) notée 6/10 le 3 déc., v5 livrée le 3 déc. (caméra 3D, bruitages tirés des références).
 - `2-dossiers/saas-motion.md` : prototype de logiciel « Bouge » né d'un malentendu (il voulait une vidéo), en réserve.
 - `2-dossiers/film-fierte.md` : film « fierté » (émotion d'abord : patriotisme, technologie d'ici, côté pratique), 28 nov., voix v5 validée, film v1 monté avec des plans Pexels.
 - `2-dossiers/references-motion.md` : analyse des vidéos de référence envoyées (lot r1-r9 du 27 nov., lots Instagram des 28, 29 et 30 nov.) et avis sur le dépôt `billion-context` (à ne pas installer).

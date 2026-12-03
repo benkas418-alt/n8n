@@ -115,3 +115,18 @@ La suite : voir l'analyse des 7 vidéos dans `references-motion.md` (lot du 2 d�
 - Une capture de produit avec étiquettes ou numéros de téléphone (boîtes d'iPhone) : l'écarter.
 - Livré : `PitUp-Motion-SaaS-v4.mp4`, 23,6 s, −13,6 LUFS, crête −1,7 dB, charte 0 erreur (1 attention : Raindance). 0 coupe, saccade/mouvement 0,14, mouvement moyen 2,2 s, dynamique du son 13,7 dB. Voix au-dessus de la musique : 13 à 16 dB, sauf la phrase 2 (9,3 dB) et la signature (7,5 dB).
 - `charte_lint.py` ne reconnaissait que l'icône blanche : il accepte maintenant `icon_blue.png` aussi (fausse alerte « logo PitUp absent »).
+
+## v4 notée 6/10 (3 déc.)
+
+« Tu peux faire encore mieux que les autres et jouer sur le son (effets sonores) et des animations plus sophistiquées. » L'angle passe ; la finition manque.
+
+## v5 (3 déc.) : même voix, même angle, finition refaite
+
+Script : `pitup/tools/build_saas5.py <voice.json de la v4>` ; mix des bruitages : `pitup/tools/fx_mix.py`. Livré : `PitUp-Motion-SaaS-v5.mp4` (23,6 s).
+- **Caméra 3D sur le mur** : ouverture serrée sur un seul logo (Chris Gold Boutique), recul et bascule du mur en profondeur (rotateX 36°, rangées du fond fondues par un masque), glissé lent. Au retour (E), le mur revient d'en haut ; sur « grandir », une vague part du centre.
+- **Produits** : ils arrivent du fond (z −1500, rotation Y ±38°) avec un ressort doux, puis ils sont aspirés dans le téléphone qui monte.
+- **Téléphone** `phone()` de launch3 : logos des boutiques en orbite 3D autour (devant : par-dessus, derrière : dessous, flou de profondeur). Il se met de face pour un seul tap sur le vrai bouton « Acheter maintenant ».
+- **Le maillot sort de l'écran** (« tu commandes »), puis quitte le cadre (« nous livrons »).
+- **Son** (schéma de r07) : voix et bruitages seuls au début, la musique tombe sur « d'ici ». 10 sons, chacun sur un geste : pop (logo qui se pose), whoosh (recul), sub (arrivée de la musique), whoosh (produits aspirés), clic (tap), pop (maillot qui sort), whoosh (maillot qui part), sub (vague), riser + stab (logo final). Tous tirés de ses références (`sfx/ref28`, `sfx/ig03` d'après r07).
+- Mesures : charte 0 erreur (attention : Raindance, 8e usage) ; −14,4 LUFS, crête −2 dB, dynamique 13,8 dB ; mouvement 0 coupe, saccade/mvt 0,11, mouvement moyen 1,6 s ; voix sur musique 11 à 21 dB.
+- Pièges : un premier aspirage en `power3.in` (0,75 s) laissait les produits derrière le téléphone : le passer à 0,6 s en `power2.in`, 0,6 s avant la ligne C. Le maillot qui montait à −330 px couvrait le texte : −200 px. Le mur de E en fondu de 3,5 s restait pâle : séparer l'opacité (0,7 s) du mouvement de caméra.

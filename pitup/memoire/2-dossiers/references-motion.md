@@ -172,3 +172,21 @@ Recette qui en découle pour le prochain motion PitUp (interprétation) :
 - un mot géant à la fois, Poppins + Instrument Serif italique pour l'accent, un seul mot en bleu ;
 - une lumière ou une matière (ombre de fenêtre, verre, reflet) au lieu de fonds unis ;
 - musique + voix de la sœur ; zéro bruitage, ou au plus un son sur le moment clé ; ne pas écraser le mix (garder plus de 10 dB de dynamique).
+
+## Lot du 3 déc. (11 liens Instagram avec le 6/10 de la v4, `inbox/ig03/r01` à `r11`)
+
+| Reel | Contenu | Ce qu'on en tire |
+|---|---|---|
+| r01 Jason Murray | « taxonomie des visuels », direction artistique | une idée visuelle par message, pas une esthétique |
+| r02 Lasagadadam | 6 sites gratuits (Freesound, Filmgrab, Brandfetch…) | sources ; texte en flou qui se met au point |
+| r03 Milad Aslani | montage face caméra + typo, icônes 3D, verre | sub sur chaque révélation |
+| r04 Roshan Studio | pub Kinso sur écran, typo floue, carte inclinée, compteur | riser avant chaque bascule, whoosh très net sur le passage clé (+33 dB) |
+| r05 100xEngineers | galerie de motions faits avec Claude, style HUD | outil, pas DA |
+| r06 Miles Holden | interface Duolingo refaite et animée en code | sons tonals courts sur chaque élément d'interface (mix très compressé : à ne pas copier) |
+| r07 cre8.designq | prompt → produit 3D dans la main | **les 6 premières secondes sans musique** : clics et pops seuls sur le silence, puis la musique tombe sur la révélation. Dynamique 27 dB |
+| r08 Tohid Golkar | portfolio, point rouge, compteurs, trame | déclics secs calés sur les coupes (+35 à +39 dB) |
+| r09 Miles Holden | « Meet Sticky », croquis → interface | texte tapé, notes |
+| r10 Rui Fu | 10 dépôts GitHub pour faire de Claude un monteur (dont HyperFrames, Whisper, yt-dlp, Three.js) | déjà installés pour la plupart |
+| r11 sanzxcreates | pub Unsiloed, fond clair rose : documents épars → logo → pile 3D isométrique → compteur 88.0 | riser 4,6-5,4 s puis balayage descendant sur la bascule ; DA claire + 3D sobre, très proche de la nôtre |
+
+Ce que le son a de commun : du **silence ou presque** avant les moments forts, un riser qui annonce, un impact grave (sub) quand ça arrive, des clics brefs seulement sur des gestes d'interface. Jamais un son par lettre. Appliqué à la v5 du motion SaaS.

@@ -4,6 +4,15 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-12-03
+
+- **Motion SaaS v4 : « Pour la vidéo je te mets un 6/10, tu peux faire encore mieux que les autres et jouer sur le son (effets sonores) et des animations plus sophistiquées. »** Il envoie 11 reels Instagram avec ce message. Retenu :
+  - l'angle « boutiques d'ici » passe (pas de refus du fond) ; le manque est dans la **finition** : le son et la richesse des animations ;
+  - il **veut des effets sonores**. Ce n'est pas contradictoire avec le refus de la v2 (« bruitages dégueulasses ») : la v2 collait des touches de clavier et des pops sur chaque lettre. Il veut un sound design de qualité, des sons qui donnent du poids aux gestes (interprétation, à vérifier sur les références) ;
+  - « mieux que les autres » : la barre est de dépasser toutes nos vidéos précédentes, pas de corriger la dernière.
+  Fait : analyse des 11 reels (son : silence puis chute de la musique, riser, sub, clics seulement sur les gestes) ; v5 livrée avec 10 bruitages tirés de ses références, chacun sur un geste, la musique qui tombe sur « d'ici », caméra 3D sur le mur, logos en orbite, maillot qui sort de l'écran. La règle « au plus un bruitage » (2 déc.) est assouplie par sa demande : plusieurs sons, mais toujours un par geste, jamais un par lettre (interprétation, à confirmer par son retour).
+  Rangé : `2-dossiers/motion-saas.md`, `2-dossiers/references-motion.md`, `3-atelier/outils.md`.
+
 ## 2026-12-02
 
 - **« Ok »** à la proposition « les boutiques d'ici en vedette ». Il n'a pas donné les quartiers. Retenu (interprétation) : un « Ok » vaut feu vert sur l'angle ; une donnée demandée mais pas fournie se remplace par ce qui est vérifiable, et je le dis à la livraison. Livré : motion SaaS v4. Rangé : `2-dossiers/motion-saas.md`.

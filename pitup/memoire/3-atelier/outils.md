@@ -129,3 +129,6 @@ Tous les scripts sont dans `pitup/tools/`. Chaque script porte son mode d'emploi
 - Repérer : `/home/user/leonxlnx/earshot/.venv/bin/earshot timeline <video> --detail low`. Il liste les événements, avec leur étiquette et leur hauteur au-dessus de la musique. Garder ceux à +18 dB ou plus, dans un passage sans voix.
 - Découper avec ffmpeg (fondu de 5 ms au début, court fondu à la fin), puis vérifier avec `earshot describe <fichier>`. Écarter tout extrait où l'AudioSet entend « Speech ».
 - Banque actuelle : `scratchpad/sfx/ref28/` (key, whoosh, stab, riser, sub). Hors dépôt (sons de tiers).
+- Lot du 3 déc. : `scratchpad/sfx/ig03/` (pop_a, pop_c, tog_a, clk_a d'après l'intro sans musique de r07 ; les essais tirés des stems demucs de r04 et r03 gardent trop de musique, écartés). Hors dépôt.
+- Poser les bruitages : `pitup/tools/fx_mix.py <mix.raw.wav> <out.wav> '[[son, début_s, gain_dB], …]'` (crête de chaque son à −4 dBFS + gain, −14 LUFS, limiteur à −2 dBFS ; affiche la dynamique). Viser +1,9 dB avant le limiteur pour sortir à −14,4 LUFS.
+- Ne pas passer par une banque (Epidemic Sound via Higgsfield, etc.) : règle « aucun bruitage de banque » (26 nov.).
