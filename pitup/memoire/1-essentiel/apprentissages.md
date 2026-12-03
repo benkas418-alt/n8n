@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-03
 
+- **Retours du soir sur le son, son PC et le téléphone.** Ce qu'il a dit (au plus près) : packs de bruitage « si tu peux arriver à les reproduire, tant mieux, mais si tu n'y arrives pas, laisse tomber » ; clé Freesound « sers-t'en, c'est gratuit, ils autorisent » ; grosse bibliothèque : il va me connecter à son PC pour y télécharger les gros fichiers, « ça viendra pour après » ; il a 3 ou 4 vidéos tournées en studio (400 Mo à 1 Go) que son PC (6 Go de RAM) n'arrive pas à ouvrir ; synthétiseur « ça peut toujours servir » ; téléphone : « comme quand on les mettait avant en 3D, pas celui qui a une forme comme carré ». Retenu :
+  - une prudence sur une licence se signale une fois, puis c'est lui qui décide ; ne pas répéter le refus ;
+  - j'avais déjà la règle « ne jamais réécrire un téléphone » et je l'ai enfreinte dans la Motion 3D v1 (modèle three.js) : relire `regles.md` (Image) avant toute scène 3D ;
+  - ses vidéos de studio sont des fichiers de tiers : jamais dans le dépôt.
+  - Rangé dans : `1-essentiel/regles.md` (Son, Image), `2-dossiers/atelier-son.md`.
+
 - **Réponses : PitUp a « une dizaine » de salariés ; After Effects « non non » ; « Quelles pistes ? » ; « Position pour le son ? »** Retenu :
   - plus de 3 salariés : Remotion demande une licence entreprise payante. On ne rend pas avec Remotion ; HyperFrames reste le moteur (ses compétences restent lisibles pour leurs règles de métier) ;
   - pas d'After Effects : la compétence `after-effects` reste non installée ;
