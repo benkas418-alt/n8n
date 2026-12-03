@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-03
 
+- **Motion SaaS v9 refusée : « tu m'as reproduit la même chose au niveau du bruitage […] l'animation, le truc n'était pas très ouf […] c'est bas de gamme. Tu n'as pas répondu au résultat que je voulais. »** Il renvoie 4 reels Instagram (lot `ig03b`) et demande de regarder : l'entrée en matière, la présentation des choses, les hooks visuels, le mouvement, et « chaque bruitage. Pas des bruitages que tu fabriques […] qui tape et qui casse dans l'oreille, mais des bons sons qui apparaissent au bon moment pour représenter les bonnes choses ». Retenu :
+  - le problème n'est pas que le son : toute la mise en scène est jugée bas de gamme. Corriger le mixage ne suffit pas, il faut changer la manière de présenter ;
+  - un bruitage représente une chose précise à l'écran (son de l'objet ou du geste), il n'est pas un « clic » posé sur un minutage ;
+  - (interprétation) mes sons « typing / UI Pop » en boucle sur chaque produit et chaque ligne restent des sons d'interface répétés : c'est ce qu'il entend comme « qui tape et qui casse l'oreille ».
+  - Rangé dans : `2-dossiers/references-motion.md` (lot ig03b), `2-dossiers/motion-saas.md`.
+
 - **Motion SaaS v8 refusée : « Tu n'as pas reproduit fidèlement des sons. C'est vraiment autre chose. […] Ne parle même pas de 0 erreur. […] Utilise Earshot pour écouter les sons. »** Retenu :
   - cause mesurée : la couche de bruitages était 6 à 7 dB sous le mixage, masquée par le beat ; le typing était coupé en bouts de 90 ms et l'UI Pop raccourci avec un fondu. Ce n'était donc plus le même son ;
   - règle : poser le son **entier et non retouché** (gain pur seulement), et baisser la musique sous chaque bruitage (9 dB) ;

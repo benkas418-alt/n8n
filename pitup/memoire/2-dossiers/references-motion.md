@@ -190,3 +190,20 @@ Recette qui en découle pour le prochain motion PitUp (interprétation) :
 | r11 sanzxcreates | pub Unsiloed, fond clair rose : documents épars → logo → pile 3D isométrique → compteur 88.0 | riser 4,6-5,4 s puis balayage descendant sur la bascule ; DA claire + 3D sobre, très proche de la nôtre |
 
 Ce que le son a de commun : du **silence ou presque** avant les moments forts, un riser qui annonce, un impact grave (sub) quand ça arrive, des clics brefs seulement sur des gestes d'interface. Jamais un son par lettre. Appliqué à la v5 du motion SaaS.
+
+## Lot du 3 déc., soir (4 liens Instagram après le refus de la v9, `inbox/ig03b/q1` à `q4`)
+
+q2 a d'abord été bloqué par Instagram (erreur 429), puis téléchargé au 3e essai.
+
+| Reel | Ce qu'on voit | Le son (earshot) |
+|---|---|---|
+| q1 Noflex Studio, pub Plnty (40 s) | Le motion est **filmé sur un vrai écran**, avec le clavier au premier plan. Texte qui se décode à partir de symboles colorés (« <n>&#$ » → « Introducing » → « Plnty.app »). Une image 2D d'un bureau, et le **casque 3D sort du cadre**. Menu qui défile, avec une flèche sur l'option choisie. Main qui clique sur « edit-image » dans un cadre en pointillés qui bouge. « Creating… 45 % → 100 % ». Images qui s'éparpillent, étiquette « gpt-image-2.5 » qui se pose penchée puis se redresse. Clic sur « Publish ». Le logo se décode. | Fond de nappe ambiante mystérieuse. Rafale de clics pendant le décodage du texte (2,07-2,33 s). Grave (kick ou boom) quand le logo est lisible (4,6 s). Montée inversée avant que le casque sorte (6,4 s). **Un tic par option du menu** (9,2-11,5 s). Bulle ou goutte quand l'étiquette se pose (16,2 s et 18,8 s). |
+| q2 Miles Holden, échiquier 3D (15 s) | Scène 3D sombre et chaude : pion en bois, fil vert, téléphone, compteur à volets 001 → 365, roi qui tombe. Présenté dans une fenêtre de chat au-dessus d'un portable. | Pas de bruitages séparés : musique d'entreprise inspirante, dont les coups (stabs, kicks) tombent sur les changements de plan. |
+| q3 Prince Gupta, Reanimate (58 s) | Voix off avec sous-titres **mot par mot**. Le mot clé est encadré d'une boîte bleue ou écrit en serif italique. Pile isométrique d'écrans, cylindre de cartes qui tourne, nœuds reliés par des fils, tableau qui se remplit. | Musique jazz-funk. Bulles (« chat pop ») quand une carte arrive (4,3 s). Montée avant chaque révélation (2,8 s et 5,2 s). Whoosh sur la transition (5,9 s). Impact sur le changement de fond. |
+| q4 Yassine, site Plume (10 s) | Caméra 3D qui vole au ras d'une page web en perspective. Titre géant flou en profondeur, cartes qui montent. Filmé sur l'écran d'After Effects. | Beat lo-fi. Les **stabs orchestraux** (4,0 s et 7,0 s) tombent sur les changements de section. Pas d'autre bruitage. |
+
+Ce que les 4 ont en commun (ce qui manquait à la v9) :
+- **Le montage est coupé sur la musique** : les gros coups de la musique tombent sur les changements. Les bruitages séparés sont rares.
+- **Chaque bruitage représente une action précise** : décodage → rafale de clics ; révélation → montée puis impact ; option choisie → tic ; étiquette qui se pose → goutte. Jamais le même son répété sur une liste de produits.
+- **Accroches visuelles** : texte qui se décode, objet 3D qui sort de son cadre 2D, caméra 3D qui vole au-dessus d'un écran, cadres en pointillés qui bougent, mot clé encadré.
+- **Ancrage dans le réel** : trois reels sur quatre montrent l'animation sur un vrai écran ou un vrai portable filmé. Cela fait « produit réel ».
