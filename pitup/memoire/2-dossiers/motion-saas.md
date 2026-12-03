@@ -172,3 +172,24 @@ Script : `pitup/tools/build_saas7.py audio/s7/voice.json`. Livré : `PitUp-Motio
 - v9 : `typing_full.wav` (t3, 16,80 s + 0,83 s, son entier) au début de chaque ligne écrite, gain +5 dB (`TYPEG`) ; `uipop_full.wav` (u4, 0,995 s + 0,45 s, entier) à chaque produit, −3 dB ; musique baissée de 9 dB sous chaque bruitage. Seul un fondu de 20 ms en fin de son.
 - Vérification earshot : UI Pop seul = « bubble pop / liquid bloop » ; dans le mixage = « liquid bloop / mouth pop / water drop » (fidèle). Typing seul = « key click » (lecture faible, z 2,4) ; dans le mixage, lecture brouillée par la voix (« footsteps / enter key »), mais 3 frappes sur 4 environ dépassent voix + musique de 3 à 19 dB.
 - Livrés : `PitUp-Motion-SaaS-v9.mp4` et `PitUp-Motion-SaaS-v9-sans-bruitage.mp4` (même image, son `NOFX=1`).
+
+## Accroche en vraie 3D, essai (3 déc.), `PitUp-Accroche-3D-test.mp4`
+
+- Script : `pitup/tools/build_hook3d.py` (projet `hf/videos/pitup-hook3d`). Aperçus fixes : `node pitup/tools/preview_hook3d.cjs <projet> <préfixe> t1 t2…`.
+- Scène three.js : pièce sombre, bureau clair, écran avec barre lumineuse, clavier au premier plan (touches claires et quelques foncées), caméra « téléphone à la main » qui avance doucement, flou de profondeur (BokehPass) qui passe de l'écran à la basket.
+- À l'écran (dessiné sur un canvas) :
+  - en-tête PitUp visible dès la 1re image ;
+  - « Lubumbashi » se forme à partir de symboles pendant que la voix le dit ;
+  - carte produit Nike Shox TL (pi-tup.com p161) ;
+  - à 2,70 s, la basket sort de l'écran et flotte devant (une photo détourée sur un plan : pas un vrai modèle 3D), avec son ombre ;
+  - cadre en pointillés et étiquette penchée qui se redresse ;
+  - « tu le trouves dans / une boutique *d'ici.* »
+- Son, un seul par action, chacun entier :
+  - le texte se forme : typing (t3) ;
+  - la basket sort : swoosh (t3, 13,54 s) ;
+  - l'étiquette se pose : UI Pop ;
+  - « d'ici » : Glass Shine (u1).
+- Musique : Thizzy52 « BALOTELLI », à partir de 104,97 s. Son coup à 107,67 s (+24 dB après une montée) tombe sur la sortie de la basket.
+- Mixage : `MM_DEPTH=-14 MM_NORIDE=1` (la musique n'est plus aplatie, le coup ressort d'environ 19 dB). Voix au-dessus de la musique : 20 dB.
+- Contrôle earshot sur le fichier livré : chaque son est entendu à son moment (clics, « fast air whoosh », « bubble pop », « ding »).
+- Dynamique 8,8 dB, sous la règle des 10 dB : sur 5,6 s de voix presque continue, la mesure n'a que 14 fenêtres.

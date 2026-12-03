@@ -1,9 +1,10 @@
 # Adds the égérie's lines at fixed times over a motion video's music.
 # Under each line the music glides down (raised-cosine curve in dB, starting 0.6 s early) to about -20 dB,
 # its 300 Hz-4 kHz band is carved a further 8 dB, then it glides back over 1 s. Final gain is linear (no squashing).
-import sys, json, subprocess, numpy as np, soundfile as sf
+import os, sys, json, subprocess, numpy as np, soundfile as sf
 music, out, places = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])
-SR = 48000; PRE, POST, DEPTH, GAP = 0.6, 1.2, -20.0, 5.0
+SR = 48000; PRE, POST, DEPTH, GAP = 0.6, 1.2, float(os.environ.get("MM_DEPTH", -20.0)), 5.0
+NORIDE = bool(os.environ.get("MM_NORIDE"))   # keep the music's own hits (motion ads cut on the beat)
 def load(f, af=None):
     cmd = ["ffmpeg", "-v", "error", "-i", f] + (["-af", af] if af else []) + ["-ac", "2", "-ar", str(SR), "-f", "f32le", "-"]
     return np.frombuffer(subprocess.run(cmd, capture_output=True).stdout, np.float32).reshape(-1, 2)
@@ -31,7 +32,7 @@ def smooth(x, sec):
     return np.concatenate([np.full(k // 2, y[0]), y, np.full(len(x) - len(y) - k // 2, y[-1])])
 env = np.sqrt(smooth((bed ** 2).mean(1), 0.4)) + 1e-6
 ref = np.median(env[w > 0.99]) if (w > 0.99).any() else np.median(env)
-ride = np.clip(ref / env, 10 ** (-14 / 20), 10 ** (6 / 20)); ride = smooth(ride, 0.25)
+ride = np.ones(len(env)) if NORIDE else smooth(np.clip(ref / env, 10 ** (-14 / 20), 10 ** (6 / 20)), 0.25)
 g = 10 ** (DEPTH * w / 20) * (1 + w * (ride - 1))
 mus = bed * g[:, None]
 mix = mus + vox
