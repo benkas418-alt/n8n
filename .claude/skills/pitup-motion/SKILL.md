@@ -32,7 +32,7 @@ Quand deux compétences se contredisent, la plus haute dans cette liste gagne. C
 | Son | **`pitup-son`** seulement | les outils son des compétences vidéo ne décident pas |
 
 Pas disponible ici, ne pas prétendre l'utiliser : Rive (éditeur graphique et compte), Blender MCP (il faut Blender ouvert avec son extension),
-After Effects. Remotion fonctionne mais attend la réponse du fondateur sur sa licence (gratuite jusqu'à 3 salariés).
+After Effects (le fondateur ne l'utilise pas). **Remotion : ne pas rendre avec** : PitUp a une dizaine de salariés, il faudrait la licence entreprise payante (réponse du 3 déc.). Ses compétences et les fiches de `video-shotcraft` servent de règles de métier, à transposer en HyperFrames.
 
 ## 3. Les 6 phases (aucune n'est sautée)
 

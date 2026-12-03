@@ -6,6 +6,13 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-03
 
+- **Réponses : PitUp a « une dizaine » de salariés ; After Effects « non non » ; « Quelles pistes ? » ; « Position pour le son ? »** Retenu :
+  - plus de 3 salariés : Remotion demande une licence entreprise payante. On ne rend pas avec Remotion ; HyperFrames reste le moteur (ses compétences restent lisibles pour leurs règles de métier) ;
+  - pas d'After Effects : la compétence `after-effects` reste non installée ;
+  - il ne se souvenait plus des pistes : les redonner en une ligne chacune, sans renvoyer à un fichier ;
+  - il attend mon avis sur le son, pas une liste de questions : donner une recommandation pour chaque point en suspens.
+  - Rangé dans : `2-dossiers/atelier-video.md` (décision Remotion), `pitup-motion`.
+
 - **Il colle un plan complet « Architecture de production Motion Design » (rédigé pour Windows), avec dépôts, prompt maître et ordre de déploiement.** Retenu :
   - (interprétation) il veut que l'environnement soit monté selon ce plan ; je l'applique dans le conteneur et je dis ce que je n'applique pas et pourquoi (licence absente, outil graphique, Windows) ;
   - ses exigences de méthode : analyser avant de coder, séparer l'observé du supposé, direction artistique avant la construction, prévisualiser puis corriger avant de livrer, garder les sources, documenter les licences, « ne livre pas une production médiocre sous prétexte que le code fonctionne » ;
