@@ -23,7 +23,7 @@ Conflits trouvés :
 - Ses packs TikTok/Instagram (`sfx/s8`, `sfx/s10`, utilisés dans la v9 et la 3D v1) n'ont ni auteur ni conditions connus : bloqués par le registre (`son_registre.py verifie`) tant qu'il n'a pas donné leur source.
 
 Ce qui manque :
-- Originaux Freesound en WAV : il faut une clé API Freesound gratuite (compte). Sans elle : aperçus (mp3 128 kb/s par Openverse, ogg HQ par real-sound).
+- Originaux Freesound en WAV : la clé API est gratuite, mais les conditions de l'API (freesound.org/help/tos_api, lues le 3 déc.) disent que l'usage commercial de l'API « sera négocié au cas par cas » avec l'UPF. Position : **pas de clé API** pour PitUp. On travaille avec les aperçus (ogg HQ par real-sound, mp3 128 kb/s par Openverse) et les WAV de Mixkit ; si un son précis exige l'original, le fondateur le télécharge lui-même sur le site avec un compte, sous la licence du son.
 - FSD50K (6 718 enregistrements CC0 triés) : 2,9 Go à télécharger, 7,2 Go en tout, à refaire à chaque nouveau conteneur. À son accord.
 - Surge XT et les instruments échantillonnés (`music-production`, 1 à 12 Go) : seulement pour les sons tonals qui sonnent longtemps. Pas installé.
 - Packs Kenney (CC0) : à télécharger par lui, puis `sfx.py samples --add`.
