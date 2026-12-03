@@ -6,7 +6,11 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-03
 
-- **Retour sur Motion 3D v1 : « Il y avait, oui, 3D, tout de temps 3D, mais notre manière de faire la vidéo »** (message dicté, peut-être coupé). (interprétation, à confirmer) la 3D est présente du début à la fin, mais la vidéo ne suit pas « notre manière » de faire : la 3D devrait servir des moments précis au lieu d'être tout le film. Question posée au fondateur avant de refaire. Rangé dans `2-dossiers/motion-saas.md` quand la réponse arrive.
+- **Précision sur Motion 3D v1 : « Il y avait cette manière de faire par rapport à la 3D. Mais il y avait d'autres pistes que tu ne les avais pas proposées. Tu m'as juste dit, je peux d'abord essayer avec la 3D. […] je t'ai donné beaucoup de pistes pour que tu puisses faire monter plusieurs vidéos. »** Retenu :
+  - ses lots de références sont une réserve de **plusieurs vidéos**, pas une seule direction à corriger. Après un lot, proposer plusieurs pistes distinctes (une par famille de références) et en monter plusieurs ;
+  - ne pas réduire la réponse à la dernière idée qu'il a validée (la 3D) ;
+  - (interprétation) le meilleur format : un court essai par piste, livrés ensemble, puis la vidéo complète pour celles qu'il choisit.
+  - Rangé dans : `2-dossiers/pistes-video.md` (le menu des pistes).
 
 - **Accroche 3D validée : « Ok, fais la vidéo complète dans cette scène. »** Retenu : la vraie 3D (pièce, écran, objets qui sortent de l'écran, caméra à la main) est la direction qu'il accepte après les refus v7-v9. Garder une seule scène continue, un son entier par action. Fait : `PitUp-Motion-3D-v1.mp4`. Rangé dans `2-dossiers/motion-saas.md` (Motion 3D v1).
 

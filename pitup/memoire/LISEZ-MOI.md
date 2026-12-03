@@ -31,6 +31,7 @@ Ces fichiers sont à redemander au fondateur (liste dans `3-atelier/outils.md`, 
 
 ## Index des dossiers
 
+- `2-dossiers/pistes-video.md` : le menu des pistes vidéo tirées de ses références (3 déc.), un court essai par piste avant la vidéo complète.
 - `2-dossiers/motion-saas.md` : motion design façon pub de SaaS ; v5 refusée le 3 déc. (bruitages, accroche), v6 livrée le 3 déc. (accroche « À Lubumbashi… », 3 bruitages).
 - `2-dossiers/saas-motion.md` : prototype de logiciel « Bouge » né d'un malentendu (il voulait une vidéo), en réserve.
 - `2-dossiers/film-fierte.md` : film « fierté » (émotion d'abord : patriotisme, technologie d'ici, côté pratique), 28 nov., voix v5 validée, film v1 monté avec des plans Pexels.
