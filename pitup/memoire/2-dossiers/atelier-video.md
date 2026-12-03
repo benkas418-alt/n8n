@@ -46,6 +46,26 @@ flowchart LR
 
 Blender ne remplace pas HyperFrames : il fabrique un plan (un téléphone, un sac, un colis éclairé comme en vrai) rendu en images, que HyperFrames monte avec le texte, le logo et le son. Pas encore testé : rendu avec fond transparent puis import dans HyperFrames.
 
+## 2e lot : son plan « MotionStudio » (3 déc., le soir)
+
+Il a collé un plan complet (architecture, dépôts, installation Windows, structure de dossiers, prompt maître, ordre de déploiement).
+Ce qui en a été fait :
+
+| Élément du plan | Décision | Raison |
+|---|---|---|
+| `iart-ai/motion-design-skills`, HyperFrames | déjà installés (1er lot) | — |
+| `greensock/gsap-skills` (MIT, officiel) | **installé** : 8 compétences `gsap-*` | timelines, plugins (SplitText, Flip, MotionPath), performances |
+| `manuvegax/motionsmith` (MIT, 5 nov.) | **installé** par son installateur (`install.py --claude`, vérifié avec `--check`) | code lu : outils locaux, aucun appel réseau dans le module principal. Test : recette `promo-sequence` rendue (8 s, 1080×1920, 60 i/s) et images regardées ; tests JS 5/5 passent ; tests Python : voir plus bas. Il faut `MOTION_NODE_MODULES=/opt/node-tools/node_modules` pour qu'il trouve Playwright. Son compagnon `motion-architect` n'est pas utilisé (API Gemini, téléchargement de vidéos) |
+| `remotion-dev/skills` (14 compétences) | **pas installé** | Remotion attend la réponse sur la licence ; sa compétence `remotion-license` ne contient que 3 liens |
+| `kevinbadi/blender-skills` | **pas installé** | aucun fichier de licence (donc aucun droit accordé) et il exige Blender MCP. On pilote Blender directement par script `bpy`, testé. Les textures et HDRI de Poly Haven (CC0) restent utilisables, à vérifier au moment de s'en servir |
+| Blender MCP | non | il faut Blender ouvert avec son extension ; inutile ici, le script fait le même travail |
+| Rive | non | éditeur graphique et compte ; rien à faire depuis le conteneur. Utile plus tard pour l'appli, pas pour les vidéos |
+| Commandes Windows (PowerShell, `npx skills add`) | non appliquées | la session tourne dans un conteneur Linux ; l'équivalent est dans `installer.sh video`. Copie des dossiers plutôt que le sélecteur `npx skills add` (le dépôt HyperFrames avertit qu'un `--all` mal placé efface des dossiers) |
+| Dossier `MotionStudio/` et un 2e `CLAUDE.md` | non | le dépôt est public (pas d'audio ni de vidéo dedans) et `CLAUDE.md` existe déjà. Correspondance : références → `2-dossiers/`, marque → `pitup/charte/`, composants → `pitup/tools/` et `pitup/shared-assets/`, médias lourds → brouillon ou `/home/user/ext` |
+| Prompt maître | **repris** dans la compétence `pitup-motion` (`.claude/skills/pitup-motion/SKILL.md`) | adapté : ses règles et la charte passent avant, outils réellement présents seulement, 6 phases avec les commandes |
+
+Nouveau conflit : les recettes Motionsmith font « respirer » le plan tenu ; `motion-doctrine` l'interdit. Même décision que le point 1 ci-dessus.
+
 ## Test HyperFrames 0.10.10 (3 déc.)
 
 Projet : Motion 3D v1 (749 images, WebGL), copié dans le brouillon, rendu avec 0.10.10 pour le comparer au rendu livré en 0.8.181.

@@ -1,0 +1,67 @@
+---
+name: pitup-motion
+description: Chaîne de production motion design PitUp (publicités, films de marque, séquences cinématiques, 3D, typographie animée, animations d'interface). À charger avant toute vidéo ou animation PitUp, avant d'analyser une vidéo de référence du fondateur, et avant de choisir entre HyperFrames, Motionsmith, GSAP, three.js, Blender ou Remotion. Dit qui décide en premier, quel outil fait quoi, les 6 phases obligatoires et ce qui bloque une livraison.
+---
+
+# Motion design PitUp
+
+Cette compétence n'ajoute pas d'outil : elle range ceux qui sont installés (`installer.sh video`) et fixe la méthode.
+Tu travailles comme directeur artistique, motion designer et développeur. Générer du code n'est pas faire de la qualité :
+une vidéo n'est finie que quand elle a été regardée, corrigée et revérifiée.
+
+## 1. Qui décide, dans cet ordre
+
+1. Le fondateur : `pitup/memoire/1-essentiel/regles.md`, `fondateur.md`, `apprentissages.md`, `pitup/charte/charte.json`.
+2. Le dossier du projet dans `pitup/memoire/2-dossiers/` (ce qui a été validé ou refusé).
+3. Cette compétence.
+4. `motion-art-direction` (langage de mouvement, énergie, retenue), puis `motionsmith` (brief en 6 blocs, finition, contrôles).
+5. Les techniques : `motion-doctrine`, `cut-the-curve`, `seam-craft`, `gsap-*`, `animation-principles`, `shot-composition`, `color-motion`, etc.
+
+Quand deux compétences se contredisent, la plus haute dans cette liste gagne. Conflits déjà tranchés : `2-dossiers/atelier-video.md`.
+
+## 2. Quel outil pour quoi (ce qui existe vraiment ici)
+
+| Besoin | Outil principal | Appui |
+|---|---|---|
+| Publicité, film de marque, rendu final | **HyperFrames 0.8.181** (`livrer.sh`) | `hyperframes`, `hyperframes-registry`, `motion-doctrine`, `seam-craft` |
+| Plan « héros » très fini (flou de mouvement réel, bloom, verre, typo variable) | **Motionsmith** (Canvas/WebGL rendu image par image) | ses recettes ; export vers HyperFrames (`scripts/hyperframes.py`) |
+| Typographie animée | GSAP 3.14.2 + SplitText | `gsap-timeline`, `gsap-plugins`, `cut-the-curve`, recette `kinetic-quote` de Motionsmith |
+| Interface et appli à l'écran | GSAP (Flip, MotionPath) | `oversized-cursor`, `design-motion-principles`, `video-shotcraft` |
+| 3D dans la page (caméra, objets qui sortent de l'écran) | three.js 0.170 | `motion-background`, dossier `motion-saas.md` (Motion 3D v1) |
+| Objet 3D réaliste (matière, lumière, reflets) | **Blender 5.2.5**, Cycles CPU, piloté par script `bpy` | rendu en images, monté ensuite dans HyperFrames |
+| Son | **`pitup-son`** seulement | les outils son des compétences vidéo ne décident pas |
+
+Pas disponible ici, ne pas prétendre l'utiliser : Rive (éditeur graphique et compte), Blender MCP (il faut Blender ouvert avec son extension),
+After Effects. Remotion fonctionne mais attend la réponse du fondateur sur sa licence (gratuite jusqu'à 3 salariés).
+
+## 3. Les 6 phases (aucune n'est sautée)
+
+1. **Analyse de la référence.** Images clés (`ffmpeg -ss`), planche (`motionsmith/scripts/contact_sheet.py` ou `reverse-any-video`),
+   durées de chaque plan, mouvements de caméra, transitions, typo, lumière, rythme et son (`pitup-son` étape 1).
+   Écrire une fiche `REFERENCE.md` : séparer **observé** (mesuré, visible sur une image) et **supposé**.
+   On reprend les principes, jamais la composition exacte ni les éléments d'un autre (règle « pas de recréation »).
+2. **Direction artistique.** Brief en 6 blocs de Motionsmith (concept, interdits, grille de tempo, revue par temps fort),
+   palette et polices de la charte, langage de mouvement, découpage seconde par seconde, accroche et marque dans les 3 premières secondes.
+   Proposer **plusieurs pistes** quand il envoie un lot de références (règle du 3 déc.).
+3. **Construction.** Une scène à la fois. GSAP pour le mouvement, three.js ou Blender pour la 3D, son calé sur les temps forts.
+   Réutiliser d'abord : `pitup/tools/`, `pitup/shared-assets/`, recettes Motionsmith, blocs `hyperframes-registry`.
+4. **Prévisualisation.** Images à chaque temps fort et toutes les 0,5 s (`motionsmith/scripts/sample_frames.mjs` ou `ffmpeg`),
+   les **regarder** : lisibilité, chevauchements, cadrage téléphone, rythme, transitions sans flash blanc.
+5. **Correction.** Mouvements raides (courbes), synchronisation, lumière, profondeur, textures. Nouveau rendu, nouvelles images.
+6. **Livraison.** `livrer.sh` (−14 LUFS, crête sous −1 dBTP après AAC, dynamique > 10 dB), résolution et images par seconde vérifiées,
+   description prête à copier, licences des polices, textures, modèles et sons notées (`son_registre.py verifie`).
+
+## 4. Bloquant avant livraison
+
+- Une phase non faite, ou un contrôle annoncé sans avoir été lancé.
+- Une ressource dont la licence commerciale n'est pas établie (son, police, texture, modèle 3D, musique).
+- Un fichier audio, vidéo de tiers ou capture de vrais utilisateurs dans le dépôt (le dépôt est public).
+- Les règles de texte de la charte (pas de phrase qui commence par « PitUp » sauf la signature parlée, seul chiffre « +100 boutiques locales », pas de prix).
+
+## 5. Bibliothèque qui grandit
+
+Après chaque vidéo validée par le fondateur, ranger ce qui resservira :
+- code de scène, transition ou effet réutilisable : `pitup/tools/` (avec une ligne dans `3-atelier/outils.md`) ;
+- le style validé et ses réglages : le dossier du projet dans `2-dossiers/` ;
+- ses retours : `1-essentiel/apprentissages.md` (compétence `pitup-apprentissage`).
+Les médias lourds restent hors dépôt (brouillon ou `/home/user/ext`).

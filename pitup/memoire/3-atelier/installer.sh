@@ -17,7 +17,7 @@ etat() {
   echo "Compétences : $(ls "$SK" 2>/dev/null | wc -l) dans $SK"
   [ -x "$H/ext/blender/blender-5.2.5-linux-x64/blender" ] && ok "Blender 5.2.5 LTS : $H/ext/blender" || ko "Blender : lancer « installer.sh video »"
   # gsap-timeline, kinetic-typography et mockup-device-3d venaient d'iart-ai/motion-skills (11 nov.) ; aucun module ne les réinstalle.
-  for s in pitup-content-engine conversion-copywriting-engine viral-psychology-strategist earshot real-sound hyperframes video-shotcraft sound sound-effects free-audio motion-doctrine animation-principles remotion-motion-graphics; do
+  for s in pitup-content-engine conversion-copywriting-engine viral-psychology-strategist earshot real-sound hyperframes video-shotcraft sound sound-effects free-audio motion-doctrine animation-principles remotion-motion-graphics gsap-timeline motionsmith; do
     [ -f "$SK/$s/SKILL.md" ] && ok "$s" || ko "$s"
   done
   echo "Disque libre : $(df -h / | awk 'NR==2{print $4}') (HyperFrames refuse de rendre sous 1 Go)"
@@ -80,10 +80,10 @@ sondesign() {
 
 # Atelier vidéo (3 déc.) : compétences de iart-ai/motion-design-skills, haidrrrry/claude-remotion-skill et des compétences
 # internes du dépôt HyperFrames, plus Blender 5.2.5 LTS (binaire officiel vérifié par SHA-256, rendu sans écran).
-# Remotion et GSAP ne s'installent pas ici : Remotion par projet (version exacte, licence à vérifier), GSAP est dans pitup/shared-assets.
+# Plus les compétences GSAP officielles et Motionsmith (3 déc., 2e lot). Remotion et la bibliothèque GSAP ne s'installent pas ici : Remotion par projet (version exacte, licence à vérifier), GSAP est dans pitup/shared-assets.
 video() {
   mkdir -p "$SK" "$H/ext/video"
-  for r in iart-ai/motion-design-skills haidrrrry/claude-remotion-skill heygen-com/hyperframes; do
+  for r in iart-ai/motion-design-skills haidrrrry/claude-remotion-skill heygen-com/hyperframes greensock/gsap-skills manuvegax/motionsmith; do
     d="$H/ext/video/$(echo "$r" | tr / _)"
     [ -d "$d" ] || git clone -q --depth 1 "https://github.com/$r.git" "$d" || echo "  échec du clonage : $r"
   done
@@ -99,6 +99,13 @@ video() {
     # Son déclencheur d'origine (« chaque vidéo ») prendrait la main sur HyperFrames : on le limite aux projets Remotion.
     sed -i 's|^description:.*|description: Motion design rules and patterns for Remotion (React video). PitUp scope - use ONLY when a video is built with Remotion, which needs the Remotion licence check first (see pitup/memoire/2-dossiers/atelier-video.md). PitUp videos are built with HyperFrames by default; for those, read references/design-rules.md and motion-patterns.md as craft rules only. Covers springs and easing, staggered entrances, the five-layer scene stack, Ken Burns, grain, and the render-look-fix loop.|' "$SK/remotion-motion-graphics/SKILL.md"
   fi
+  # Les 8 compétences officielles GSAP (MIT).
+  for s in "$V"/greensock_gsap-skills/skills/*/; do n=$(basename "$s"); [ -e "$SK/$n" ] || cp -r "$s" "$SK/$n"; done
+  # Motionsmith (MIT) par son propre installateur ; il trouve Playwright grâce à MOTION_NODE_MODULES.
+  # Son compagnon motion-architect n'est pas utilisé (il appelle l'API Gemini et télécharge des vidéos).
+  [ -e "$SK/motionsmith" ] || (cd "$V/manuvegax_motionsmith" && python3 install.py --claude >/dev/null)
+  MOTION_NODE_MODULES=/opt/node-tools/node_modules node "$SK/motionsmith/scripts/kit/runtime.mjs" --probe 2>/dev/null | grep -q '"launch":true' \
+    && echo "  Motionsmith : rendu prêt (exporter MOTION_NODE_MODULES=/opt/node-tools/node_modules)" || echo "  Motionsmith : Playwright introuvable"
   B="$H/ext/blender"; BV=5.2.5
   if [ ! -x "$B/blender-$BV-linux-x64/blender" ]; then
     mkdir -p "$B" && (cd "$B" && curl -sS -O "https://download.blender.org/release/Blender5.2/blender-$BV-linux-x64.tar.xz" &&

@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-03
 
+- **Il colle un plan complet « Architecture de production Motion Design » (rédigé pour Windows), avec dépôts, prompt maître et ordre de déploiement.** Retenu :
+  - (interprétation) il veut que l'environnement soit monté selon ce plan ; je l'applique dans le conteneur et je dis ce que je n'applique pas et pourquoi (licence absente, outil graphique, Windows) ;
+  - ses exigences de méthode : analyser avant de coder, séparer l'observé du supposé, direction artistique avant la construction, prévisualiser puis corriger avant de livrer, garder les sources, documenter les licences, « ne livre pas une production médiocre sous prétexte que le code fonctionne » ;
+  - il veut une bibliothèque qui grandit d'un projet à l'autre (styles validés, composants, retours).
+  - Rangé dans : compétence `pitup-motion`, `2-dossiers/atelier-video.md` (2e lot), `3-atelier/installer.sh`.
+
 - **7 dépôts vidéo envoyés (Blender, three.js, Remotion, GSAP, claude-remotion-skill, iart-ai motion-design-skills, HyperFrames), et sur le son : « Pour ce qui est du son, je te reviens. Parce que je ne sais même pas comment tu as installé l'histoire en partie. »** Retenu :
   - (interprétation) même travail que pour le son : audit, installation sans rien retirer, test réel de chaque outil, architecture ;
   - il n'a pas compris l'installation « en partie » du son : expliquer sans jargon ce qui est installé, ce qui ne l'est pas et pourquoi, à chaque installation partielle ;

@@ -8,7 +8,7 @@ bash pitup/memoire/3-atelier/installer.sh skills   # compétences (testé le 15 
 bash pitup/memoire/3-atelier/installer.sh voix     # VoxCPM2 + faster-whisper (environ 3 Go ; non re-testé sur conteneur neuf)
 bash pitup/memoire/3-atelier/installer.sh son      # earshot (environ 3 Go ; non re-testé sur conteneur neuf)
 bash pitup/memoire/3-atelier/installer.sh sondesign # compétences sound, sound-effects, free-audio + venv /home/user/sonvenv (testé le 3 déc.)
-bash pitup/memoire/3-atelier/installer.sh video     # 14 compétences motion + Blender 5.2.5 LTS dans /home/user/ext/blender (testé le 3 déc.)
+bash pitup/memoire/3-atelier/installer.sh video     # 23 compétences motion (dont GSAP officiel et Motionsmith) + Blender 5.2.5 LTS dans /home/user/ext/blender (testé le 3 déc.)
 ```
 
 N'installer que le module utile à la demande : la voix et le son pèsent 3 Go chacun et le disque est petit.
@@ -37,7 +37,7 @@ Tous les scripts sont dans `pitup/tools/`. Chaque script porte son mode d'emploi
 ## Compétences à charger selon la demande
 
 - **Texte, script, description** : `pitup-content-engine`, `conversion-copywriting-engine`, `viral-psychology-strategist`.
-- **Vidéo** : `hyperframes` (moteur), puis `motion-art-direction` → `motion-doctrine`, `cut-the-curve`, `seam-craft` (transitions) ; selon le besoin `shot-composition`, `animation-principles`, `color-motion`, `logo-animation`, `motion-background`, `beat-sync-editing`, `captions-overlay`, `oversized-cursor`, `design-motion-principles`, `video-shotcraft`. Remotion (`remotion-video`, `remotion-motion-graphics`) seulement après le contrôle de licence. Détail : `2-dossiers/atelier-video.md`.
+- **Vidéo** : `pitup-motion` d'abord (elle dit l'ordre), `hyperframes` (moteur), `motionsmith` (brief, finition, contrôles), `gsap-*`, puis `motion-art-direction` → `motion-doctrine`, `cut-the-curve`, `seam-craft` (transitions) ; selon le besoin `shot-composition`, `animation-principles`, `color-motion`, `logo-animation`, `motion-background`, `beat-sync-editing`, `captions-overlay`, `oversized-cursor`, `design-motion-principles`, `video-shotcraft`. Remotion (`remotion-video`, `remotion-motion-graphics`) seulement après le contrôle de licence. Détail : `2-dossiers/atelier-video.md`.
 - **Son** : `pitup-son` d'abord (elle dit l'ordre), puis `real-sound`, `earshot`, `free-audio`, `sound-effects`, `sound`. Détail : `2-dossiers/atelier-son.md`.
 - **Apprentissage** : `pitup-apprentissage` (toujours).
 
