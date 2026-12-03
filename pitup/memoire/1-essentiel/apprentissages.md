@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-03
 
+- **7 dépôts vidéo envoyés (Blender, three.js, Remotion, GSAP, claude-remotion-skill, iart-ai motion-design-skills, HyperFrames), et sur le son : « Pour ce qui est du son, je te reviens. Parce que je ne sais même pas comment tu as installé l'histoire en partie. »** Retenu :
+  - (interprétation) même travail que pour le son : audit, installation sans rien retirer, test réel de chaque outil, architecture ;
+  - il n'a pas compris l'installation « en partie » du son : expliquer sans jargon ce qui est installé, ce qui ne l'est pas et pourquoi, à chaque installation partielle ;
+  - les réponses sur le son (licence de ses packs, FSD50K, clé Freesound) sont en attente : ne pas relancer avant son retour.
+  - Rangé dans : `2-dossiers/atelier-video.md`, `3-atelier/installer.sh` (module `video`), `3-atelier/outils.md`.
+
 - **Mission « amélioration du système de production audio »** (4 dépôts envoyés). Il demande : analyser chaque son de référence (durée, intensité, enveloppe, spectre, couches, enregistré ou synthétique, calage), chercher d'abord un enregistrement à licence connue, sinon synthétiser ou mélanger, faire plusieurs variantes, contrôler avec earshot et les mesures, documenter licences et crédits, « jamais un son dont les conditions d'utilisation sont inconnues pour un projet commercial », « ne réinvente pas les fonctionnalités déjà disponibles ». Retenu :
   - c'est une nouvelle règle de provenance, qui passe avant « aucun bruitage de banque » (26 nov.) ;
   - (constaté) `real-sound`, déjà installée, faisait déjà l'essentiel et je ne l'utilisais pas : toujours relire les compétences installées avant de bricoler un script ;

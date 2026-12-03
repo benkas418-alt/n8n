@@ -8,6 +8,7 @@ bash pitup/memoire/3-atelier/installer.sh skills   # compétences (testé le 15 
 bash pitup/memoire/3-atelier/installer.sh voix     # VoxCPM2 + faster-whisper (environ 3 Go ; non re-testé sur conteneur neuf)
 bash pitup/memoire/3-atelier/installer.sh son      # earshot (environ 3 Go ; non re-testé sur conteneur neuf)
 bash pitup/memoire/3-atelier/installer.sh sondesign # compétences sound, sound-effects, free-audio + venv /home/user/sonvenv (testé le 3 déc.)
+bash pitup/memoire/3-atelier/installer.sh video     # 14 compétences motion + Blender 5.2.5 LTS dans /home/user/ext/blender (testé le 3 déc.)
 ```
 
 N'installer que le module utile à la demande : la voix et le son pèsent 3 Go chacun et le disque est petit.
@@ -36,7 +37,7 @@ Tous les scripts sont dans `pitup/tools/`. Chaque script porte son mode d'emploi
 ## Compétences à charger selon la demande
 
 - **Texte, script, description** : `pitup-content-engine`, `conversion-copywriting-engine`, `viral-psychology-strategist`.
-- **Vidéo** : `hyperframes`, `gsap-timeline`, `kinetic-typography`, `mockup-device-3d`, `frame-logo-outro`, `design-motion-principles`.
+- **Vidéo** : `hyperframes` (moteur), puis `motion-art-direction` → `motion-doctrine`, `cut-the-curve`, `seam-craft` (transitions) ; selon le besoin `shot-composition`, `animation-principles`, `color-motion`, `logo-animation`, `motion-background`, `beat-sync-editing`, `captions-overlay`, `oversized-cursor`, `design-motion-principles`, `video-shotcraft`. Remotion (`remotion-video`, `remotion-motion-graphics`) seulement après le contrôle de licence. Détail : `2-dossiers/atelier-video.md`.
 - **Son** : `pitup-son` d'abord (elle dit l'ordre), puis `real-sound`, `earshot`, `free-audio`, `sound-effects`, `sound`. Détail : `2-dossiers/atelier-son.md`.
 - **Apprentissage** : `pitup-apprentissage` (toujours).
 
@@ -151,3 +152,10 @@ Tous les scripts sont dans `pitup/tools/`. Chaque script porte son mode d'emploi
 - Chaîne complète, audit et architecture : `2-dossiers/atelier-son.md`. Mode d'emploi : compétence `pitup-son`.
 - Contrôles ajoutés : `/home/user/sonvenv/bin/python pitup/tools/son_qa.py mesure|compare|masque` ; registre des licences : `python3 pitup/tools/son_registre.py ajoute|liste|verifie`.
 - Recherche : `node ~/.claude/skills/free-audio/scripts/audio.mjs search "<mots>" --sfx --cc0` ; Mixkit : `python3 -I /home/user/ext/sound/sxhzju_sfx/skills/sfx-sources/scripts/sfx.py mixkit <mot>`.
+
+## Atelier vidéo (3 déc.)
+
+- Blender 5.2.5 LTS : `/home/user/ext/blender/blender-5.2.5-linux-x64/blender -b -noaudio --python scene.py -- <sortie> <moteur>`. Les arguments du script vont **après** `--` ; un `-f` placé après `--` est ignoré (le rendu ne part pas). Lancer le rendu dans le script (`bpy.ops.render.render(write_still=True)`).
+- Cycles sur processeur : 5 s pour une image 540×960 à 32 échantillons. Eevee passe par Mesa (lent, 32 s la première image, messages `EGL_BAD_MATCH` sans effet) et demande `libegl1`.
+- Remotion 4.0.548 rend avec le navigateur déjà présent : `--browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`. Licence à vérifier avant tout usage pour PitUp.
+

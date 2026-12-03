@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Remet en place les outils PitUp qui vivent HORS du dépôt (ils disparaissent avec le conteneur).
-# usage : bash pitup/memoire/3-atelier/installer.sh etat|skills|voix|son|sondesign|tout
+# usage : bash pitup/memoire/3-atelier/installer.sh etat|skills|voix|son|sondesign|video|tout
 # Chaque module ne fait rien si l'outil est déjà là. Aucun secret, aucune dépense.
 set -u
 H=/home/user; SK=${SKILLS_DIR:-$HOME/.claude/skills}
@@ -15,7 +15,9 @@ etat() {
   command -v ffmpeg >/dev/null && ok "ffmpeg" || ko "ffmpeg"
   command -v npx >/dev/null && ok "npx (HyperFrames se lance par npx, rien à installer)" || ko "npx"
   echo "Compétences : $(ls "$SK" 2>/dev/null | wc -l) dans $SK"
-  for s in pitup-content-engine conversion-copywriting-engine viral-psychology-strategist earshot real-sound hyperframes gsap-timeline mockup-device-3d kinetic-typography video-shotcraft sound sound-effects free-audio; do
+  [ -x "$H/ext/blender/blender-5.2.5-linux-x64/blender" ] && ok "Blender 5.2.5 LTS : $H/ext/blender" || ko "Blender : lancer « installer.sh video »"
+  # gsap-timeline, kinetic-typography et mockup-device-3d venaient d'iart-ai/motion-skills (11 nov.) ; aucun module ne les réinstalle.
+  for s in pitup-content-engine conversion-copywriting-engine viral-psychology-strategist earshot real-sound hyperframes video-shotcraft sound sound-effects free-audio motion-doctrine animation-principles remotion-motion-graphics; do
     [ -f "$SK/$s/SKILL.md" ] && ok "$s" || ko "$s"
   done
   echo "Disque libre : $(df -h / | awk 'NR==2{print $4}') (HyperFrames refuse de rendre sous 1 Go)"
@@ -76,8 +78,40 @@ sondesign() {
   [ -d "$H/leonxlnx/earshot/.venv" ] || echo "  earshot manque : lancer « installer.sh son »"
 }
 
+# Atelier vidéo (3 déc.) : compétences de iart-ai/motion-design-skills, haidrrrry/claude-remotion-skill et des compétences
+# internes du dépôt HyperFrames, plus Blender 5.2.5 LTS (binaire officiel vérifié par SHA-256, rendu sans écran).
+# Remotion et GSAP ne s'installent pas ici : Remotion par projet (version exacte, licence à vérifier), GSAP est dans pitup/shared-assets.
+video() {
+  mkdir -p "$SK" "$H/ext/video"
+  for r in iart-ai/motion-design-skills haidrrrry/claude-remotion-skill heygen-com/hyperframes; do
+    d="$H/ext/video/$(echo "$r" | tr / _)"
+    [ -d "$d" ] || git clone -q --depth 1 "https://github.com/$r.git" "$d" || echo "  échec du clonage : $r"
+  done
+  V="$H/ext/video"
+  # after-effects (iart-ai) est laissé de côté : pas d'After Effects dans le conteneur.
+  for s in animation-principles beat-sync-editing logo-animation motion-art-direction shot-composition color-motion motion-background remotion-video; do
+    [ -e "$SK/$s" ] || cp -r "$V/iart-ai_motion-design-skills/skills/$s" "$SK/$s"; done
+  # changelog-video (HyperFrames) est laissé de côté : polices sous licence et musique maison.
+  for s in motion-doctrine cut-the-curve seam-craft captions-overlay oversized-cursor; do
+    [ -e "$SK/$s" ] || cp -r "$V/heygen-com_hyperframes/.claude/skills/$s" "$SK/$s"; done
+  if [ ! -e "$SK/remotion-motion-graphics" ]; then
+    cp -r "$V/haidrrrry_claude-remotion-skill/remotion-motion-graphics" "$SK/"
+    # Son déclencheur d'origine (« chaque vidéo ») prendrait la main sur HyperFrames : on le limite aux projets Remotion.
+    sed -i 's|^description:.*|description: Motion design rules and patterns for Remotion (React video). PitUp scope - use ONLY when a video is built with Remotion, which needs the Remotion licence check first (see pitup/memoire/2-dossiers/atelier-video.md). PitUp videos are built with HyperFrames by default; for those, read references/design-rules.md and motion-patterns.md as craft rules only. Covers springs and easing, staggered entrances, the five-layer scene stack, Ken Burns, grain, and the render-look-fix loop.|' "$SK/remotion-motion-graphics/SKILL.md"
+  fi
+  B="$H/ext/blender"; BV=5.2.5
+  if [ ! -x "$B/blender-$BV-linux-x64/blender" ]; then
+    mkdir -p "$B" && (cd "$B" && curl -sS -O "https://download.blender.org/release/Blender5.2/blender-$BV-linux-x64.tar.xz" &&
+      curl -sS -O "https://download.blender.org/release/Blender5.2/blender-$BV.sha256" &&
+      grep linux-x64.tar.xz "blender-$BV.sha256" | sha256sum -c - && tar -xJf "blender-$BV-linux-x64.tar.xz" && rm "blender-$BV-linux-x64.tar.xz")
+  fi
+  # Eevee a besoin d'EGL (rendu logiciel Mesa) ; Cycles en CPU marche sans.
+  ldconfig -p | grep -q libEGL.so.1 || apt-get install -y -q libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 >/dev/null 2>&1 || echo "  EGL manque : Eevee ne rendra pas (Cycles marche)"
+  "$B/blender-$BV-linux-x64/blender" --version 2>/dev/null | head -1
+}
+
 case "${1:-etat}" in
-  etat) etat ;; skills) skills ;; voix) voix ;; son) son ;; sondesign) sondesign ;;
-  tout) skills; voix; son; sondesign; etat ;;
+  etat) etat ;; skills) skills ;; voix) voix ;; son) son ;; sondesign) sondesign ;; video) video ;;
+  tout) skills; voix; son; sondesign; video; etat ;;
   *) echo "usage : installer.sh etat|skills|voix|son|sondesign|tout"; exit 2 ;;
 esac
