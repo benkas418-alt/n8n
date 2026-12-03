@@ -16,14 +16,18 @@ from scipy.optimize import brentq
 
 
 def fair_probs(prices: Sequence[float]) -> list[float] | None:
-    """Fair probabilities from decimal prices, in the same order. None when a price is missing
-    or not above 1. Prices without a margin are only normalised."""
+    """Fair probabilities from decimal prices, in the same order. None when a price is missing,
+    not above 1, or the prices are not a usable market. Prices without a margin are only normalised."""
     if not prices or any(p is None or p <= 1 for p in prices):
         return None
     q = [1 / p for p in prices]
     total = sum(q)
     if total <= 1.0001:
         return [x / total for x in q]
+    # Prices this close to 1 are not a real pre-match market (a feed error or a match in play):
+    # no k up to 50 brings the sum down to 1.
+    if sum(x ** 50 for x in q) >= 1:
+        return None
     k = brentq(lambda k: sum(x ** k for x in q) - 1, 1.0, 50.0)
     out = [x ** k for x in q]
     s = sum(out)
