@@ -43,3 +43,7 @@ Filigrane TikTok : en haut à gauche jusqu'à 5,2 s, puis en bas à droite.
 ## Étalonnage
 
 `pitup/tools/grade.py entrée sortie` : même rendu de couleur pour tous les plans d'une vidéo.
+
+## Produits mis en avant : son goût (3 déc.)
+
+Refusé : articles voyants aux couleurs criardes (Jordan bleue, maillot du Barça, Foamposite, ensemble Diesel dans l'accroche de la v6) : « pas flatteur ». Voulu : baskets clean et propres, rendu sophistiqué, couleurs autour du noir, du gris et du blanc ; pas seulement des baskets blanches. Il envoie des photos de référence : les ranger ici dès réception.

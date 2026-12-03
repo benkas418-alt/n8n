@@ -144,3 +144,10 @@ Script : `pitup/tools/build_saas6.py audio/s6/voice.json`. Livré : `PitUp-Motio
 - 3 bruitages : whoosh au recul sur le mur, whoosh quand le maillot part (« nous livrons »), impact grave sur le logo PitUp. Tirés de r4 (7,45 s) et r5 (7,2 s) du lot du 27 nov., deux passages où le son est seul sur un quasi-silence.
 - Mesures : charte 0 erreur ; −14,0 LUFS, dynamique 10,8 dB ; 0 coupe, saccade/mvt 0,12.
 - Pièges : un produit à z +900 avec une perspective de 1100 px grossit ×5 et devient un fantôme flou : s'arrêter à z +380. Un `tl.set` à 0 ne s'affiche pas sur l'image 0 (seek(0)) : mettre l'état de la 1re image dans le CSS.
+
+## Retour sur la v6 (3 déc.)
+
+- Voix : la 1re phrase (générée à part, ~5,3 syllabes/s) part plus vite que les phrases de la v4 et la prononciation du début accroche. Refaire la voix entière dans un même lot, débit égal.
+- Bruitages : les 2 whoosh et l'impact « servent à rien » et tombent « au mauvais moment ». À faire : son « writing » quand un texte s'écrit, petites gouttes quand les éléments arrivent, rien ailleurs.
+- Repérage fait (earshot) : sons « bubble pop / water drop » surtout dans `ref27/2edb7430` (14), `ig29/DeOjbuGoumT`, `ref27/b1b51251` ; sons de frappe dans `ref28/r2`, `ref28/r3`, `ig03/r08` (21,5–22,5 s). La plupart sont posés sur la musique : un extrait brut emporte la musique avec lui.
+- Produits de l'accroche : à remplacer par des baskets sobres (noir, gris, blanc) d'après ses photos.
