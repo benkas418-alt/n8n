@@ -73,6 +73,8 @@ NEWS: list[tuple[str, str]] = [
                    "avec la mention « Hors connexion ».")),
     ("2026-12-03", ("La page Bilan du site revient : une cote mal relevée (match déjà en cours) la bloquait "
                    "depuis le 3 décembre. Cette cote est maintenant ignorée.")),
+    ("2026-12-03", ("La page Aujourd'hui ne s'ouvrait plus quand le jour même n'avait aucun ticket. Elle montre "
+                   "maintenant les tickets du prochain jour qui en a.")),
 ]
 
 
