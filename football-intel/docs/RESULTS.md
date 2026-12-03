@@ -870,3 +870,42 @@ Registre betPawa du cycle du 27/11 (artefact `betpawa-ledger`, run 46042691716),
 | **Toutes** | **55** | **−3,7 %** | **22 %** | **82 %** | **72 %** |
 
 Coupons (valeur avec le Bonus Gagnant, D67) : 8 sélections −4 % (gagné), 9 sélections −44 % (gagné), 9 sélections +10 % (gagné), 6 sélections +17 % (perdu), 8 sélections −28 % (perdu), 15 sélections −26 % (perdu). Mises 14 000 FC, gains 93 663 FC. Six coupons ne permettent pas de juger un résultat : la valeur attendue reste négative.
+
+## Règles de fabrication des tickets (3/12/2026, D128)
+
+`python scripts/ticket_rules_check.py <dossier des fichiers football-data>` (fichiers non versionnés). Règles fixées avant le calcul dans le script. Retour = ce que rendent 1 000 FC misés sur chaque ticket, bonus gagnant compris, avec l'intervalle à 95 %. Série = plus longue série de tickets perdus attendue (médiane de 2 000 tirages).
+
+```
+3141 matches of the owner's teams on 562 match days
+
+rule | tickets | announced % | won % | return of 1000 FC | longest losing run
+2,5 en 3-4   faible marge           |  316 |  29.2 |  28.5 |    857 [708-1018] | 14
+2,5 en 3-4   sans BTTS oui ni 2UP   |  316 |  29.9 |  29.6 |    884 [728-1040] | 12
+2,5 en 3-4   tous                   |  316 |  33.6 |  35.1 |    985 [840-1132] | 13
+D site       faible marge           |  424 |  33.1 |  32.5 |    901 [780-1029] | 15
+D site       sans BTTS oui ni 2UP   |  424 |  33.2 |  32.5 |    901 [780-1028] | 15
+D site       tous                   |  424 |  36.3 |  36.0 |    938 [825-1056] | 16
+5 en 3-5     faible marge           |  316 |  14.8 |  14.4 |    860 [641-1106] | 30
+5 en 3-5     sans BTTS oui ni 2UP   |  316 |  14.9 |  15.2 |    922 [678-1190] | 30
+5 en 3-5     tous                   |  316 |  18.5 |  14.8 |    769 [581-960] | 25
+5 en 5       faible marge           |  244 |  14.8 |  12.5 |    759 [517-1023] | 30
+5 en 5       sans BTTS oui ni 2UP   |  244 |  15.2 |  14.3 |    902 [642-1183] | 22
+5 en 5       tous                   |  244 |  16.6 |  14.3 |    853 [608-1121] | 30
+A site       faible marge           |  244 |   7.9 |   9.6 |   1160 [741-1596] | 42
+A site       sans BTTS oui ni 2UP   |  244 |   7.9 |   6.9 |    824 [485-1202] | 33
+A site       tous                   |  244 |   8.8 |   8.6 |    952 [585-1338] | 32
+B site       faible marge           |  225 |   8.0 |   9.1 |   1106 [700-1559] | 53
+B site       sans BTTS oui ni 2UP   |  225 |   8.0 |   9.6 |   1175 [751-1645] | 31
+B site       tous                   |  225 |   8.4 |   6.3 |    771 [416-1174] | 50
+C site       faible marge           |   92 |   1.4 |   0.7 |    305 [0-823] | 79
+C site       sans BTTS oui ni 2UP   |   92 |   1.6 |   2.4 |    829 [99-1810] | 69
+C site       tous                   |   92 |   1.5 |   2.1 |   1060 [160-2420] | 77
+20 en 12-15  faible marge           |   92 |   1.3 |   2.5 |   1023 [0-2372] | 64
+20 en 12-15  sans BTTS oui ni 2UP   |   92 |   1.6 |   2.0 |    769 [0-1796] | 79
+20 en 12-15  tous                   |   92 |   1.4 |   1.7 |    899 [0-2238] | 90
+20 en 6-9    faible marge           |  225 |   4.1 |   1.3 |    312 [52-640] | 79
+20 en 6-9    sans BTTS oui ni 2UP   |  225 |   4.0 |   2.0 |    492 [135-955] | 79
+20 en 6-9    tous                   |  225 |   4.3 |   6.4 |   1503 [819-2263] | 49
+```
+
+Aucune des 27 règles ne bat ni ne perd contre les tickets du site selon la règle fixée (comparaison complète dans la sortie du script). Les chances annoncées collent aux chances réalisées.
