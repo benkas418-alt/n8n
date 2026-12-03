@@ -75,8 +75,9 @@ DIST = {k: math.hypot(WALL[k][0] - HX, WALL[k][1] - HY) for k in range(len(WALL)
 # the hook: real PitUp products (pi-tup.com, cut out) fly from deep space past the camera on "tout ce que tu cherches"
 FPOS = [(300, 1080), (790, 980), (290, 1460), (800, 1440), (540, 1250), (330, 820), (780, 1650), (560, 760)]
 FEND = EV["logo"] - .05
-FS = round((FEND - .5 - FS0) / (len(FLY) - 1), 3)  # the products arrive one by one until "une boutique"
-FT = [round(FS0 + k * FS, 3) for k in range(len(FLY))]
+PRE = 2                                            # two products are already on their way at frame 0 (silent): the first frame is never empty
+FS = round((FEND - .5 - FS0) / (len(FLY) - PRE - 1), 3)  # the others arrive one by one until "une boutique", each with its drop
+FT = [-.7, -.35] + [round(FS0 + k * FS, 3) for k in range(len(FLY) - PRE)]
 ORB = ["w00", "w03", "w07", "w09", "w12", "w13"]   # logos that orbit the phone
 # ---- four real products of four real shops (pi-tup.com, cut out): product, shop name, shop logo or None
 CAR = [("weston3", "Soulier d’or", None), ("rdc", "MekorStore", "w12"), ("kayali", "Natty boutique", None), ("rb3", "KY SHOP Accessories", "w11")]
@@ -129,7 +130,7 @@ i.s{{font-family:S,serif;font-style:italic;font-weight:400;letter-spacing:0;colo
 .ln b{{display:block;font-weight:800;font-size:89px;letter-spacing:-.035em;line-height:1.05}}
 .ln i.s{{display:block;font-size:144px;line-height:1;margin-top:-4px;opacity:0}}
 #ln0{{opacity:1}} #ln0 i.s{{font-size:89px;margin-top:6px}} #ln1 i.s{{font-size:89px;margin-top:6px}}
-.ch{{opacity:0}} .cur{{display:inline-block;width:6px;height:78px;margin-left:6px;vertical-align:-8px;background:#1f88c9;opacity:0}}
+.ch{{display:none}} .cur{{display:inline-block;width:6px;height:78px;margin-left:6px;vertical-align:-8px;background:#1f88c9;opacity:0}}
 #lnB{{position:absolute;left:0;right:0;top:250px;text-align:center;z-index:26;opacity:0}}
 #lnB b{{display:block;font-weight:800;font-size:89px;letter-spacing:-.035em;line-height:1.05}}
 #lnB i.s{{position:absolute;left:0;right:0;top:89px;font-size:144px;line-height:1;opacity:0}}
@@ -212,7 +213,7 @@ LN.forEach(([a,b,o],k)=>{{
   if(TYPEDK.includes(k)){{   // the bold part writes itself, letter by letter, with a cursor
     if(a>0) tl.set("#ln"+k,{{opacity:1}},a);
     const CH=[...document.querySelectorAll("#ln"+k+" .ch")], CU=document.querySelector("#ln"+k+" .cur");
-    tl.set(CU,{{opacity:1}},a); CH.forEach((c,j)=>{{ tl.set(c,{{opacity:1}},a+.05+j*CPS); }});
+    tl.set(CU,{{opacity:1}},a); CH.forEach((c,j)=>{{ tl.set(c,{{display:"inline"}},a+.05+j*CPS); }});
     tl.to(CU,{{opacity:0,duration:.08}},a+.05+CH.length*CPS+.25);
   }} else if(a>0) tl.fromTo("#ln"+k,{{opacity:0,y:34,filter:"blur(8px)"}},E({{opacity:1,y:0,filter:"blur(0px)",duration:.5,ease:"power3.out"}}),a);
   tl.fromTo("#ln"+k+" i",{{opacity:0,y:28,filter:"blur(8px)"}},E({{opacity:1,y:0,filter:"blur(0px)",duration:.55,ease:"power3.out"}}),b);
@@ -220,12 +221,13 @@ LN.forEach(([a,b,o],k)=>{{
 // A. the camera: close on one shop logo, then it pulls back and tilts the wall into depth, then glides
 gsap.set("#wall",{{transformOrigin:"{HX}px {HY}px",transformPerspective:1700}});
 // the hook: the products of the shops fly toward the camera, already moving on the first frame
-const FL=[...document.querySelectorAll(".fly")], FD={FD}, FT={json.dumps(FT)}, FEND={FEND}, Z0=-2600, Z1=380;
-FL.forEach((el,k)=>{{ let t=FT[k], z0=Z0, d=FD;
+const FL=[...document.querySelectorAll(".fly")], FD={FD}, FT={json.dumps(FT)}, FEND={FEND}, Z0=-2600, Z1=220;
+FL.forEach((el,k)=>{{ let t=FT[k], z0=Z0, d=FD, t0=t;
+  if(t<0){{ z0=Z0+(Z1-Z0)*(-t/FD); d=FD+t; t=0; }}
   d=Math.min(d,FEND-t);
   tl.fromTo(el,{{z:z0,rotationY:(k%2?-24:24),rotationZ:(k%2?8:-8),transformPerspective:1100}},
     {{z:z0+(Z1-Z0)*(d/FD),rotationY:0,rotationZ:0,duration:d,ease:"none"}},t);
-  tl.fromTo(el,{{opacity:0}},{{opacity:1,duration:.2,ease:"sine.out"}},t);
+  tl.fromTo(el,{{opacity:t0<0?1:0}},{{opacity:1,duration:t0<0?.05:.2,ease:"sine.out"}},t);
   tl.to(el,{{opacity:0,duration:.3,ease:"sine.in"}},t+d-.3); }});
 tl.fromTo("#wall",{{scale:2.3,rotationX:0,y:-80}},E({{scale:2.15,duration:.4,ease:"sine.out"}}),EV.logo-.3);
 tl.fromTo("#lg{HERO}",{{opacity:0,scale:.55}},E({{opacity:1,scale:1,duration:.45,ease:"back.out(1.7)"}}),EV.logo-.3);
@@ -309,9 +311,10 @@ open(f"{P}/index.html", "w").write(doc)
 if not os.environ.get("NOSOUND"):
     for n, a_, b_, s0, *_r in LN:
         if n not in TYPED: continue
-        for j, c in enumerate(a_):
-            if c != " ": FX.append((TYPE[j % len(TYPE)], s0 + .05 + j * CPS, 0.0, -13 + (j % 3) * -1.5))
-    for k, t in enumerate(FT): FX.append((DROP[k % len(DROP)], t + .04, 0.0, -9))
+        keys = [j for j, c in enumerate(a_) if c != " "][::2]   # one key every other letter (~90 ms), as in his reference
+        for n_, j in enumerate(keys): FX.append((TYPE[n_ % len(TYPE)], s0 + .05 + j * CPS, 0.0, -12 + (n_ % 3) * -1.5))
+    for k, t in enumerate(FT):
+        if t > 0: FX.append((DROP[k % len(DROP)], t + .04, 0.0, -9))
     for k, t in enumerate([EV["chau"], EV["mail"], EV["parf"], EV["lun"]]): FX.append((DROP[k % len(DROP)], t + .2, 0.0, -9))
     subprocess.run([f"/home/user/voxcpm/.venv/bin/python", f"{TOOLS}/fx_mix.py", f"{A}/mix_lin.wav.raw.wav", f"{A}/mix.wav",
                     json.dumps([[f"{SFX}/{f}", t - o, g] for f, t, o, g in FX])], check=True)

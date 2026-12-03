@@ -151,3 +151,12 @@ Script : `pitup/tools/build_saas6.py audio/s6/voice.json`. Livré : `PitUp-Motio
 - Bruitages : les 2 whoosh et l'impact « servent à rien » et tombent « au mauvais moment ». À faire : son « writing » quand un texte s'écrit, petites gouttes quand les éléments arrivent, rien ailleurs.
 - Repérage fait (earshot) : sons « bubble pop / water drop » surtout dans `ref27/2edb7430` (14), `ig29/DeOjbuGoumT`, `ref27/b1b51251` ; sons de frappe dans `ref28/r2`, `ref28/r3`, `ig03/r08` (21,5–22,5 s). La plupart sont posés sur la musique : un extrait brut emporte la musique avec lui.
 - Produits de l'accroche : à remplacer par des baskets sobres (noir, gris, blanc) d'après ses photos.
+
+## v7 (3 déc.) : sons calés sur l'image, voix d'un seul lot, ses photos dans l'accroche
+
+Script : `pitup/tools/build_saas7.py audio/s7/voice.json`. Livré : `PitUp-Motion-SaaS-v7.mp4` (25 s).
+- Voix : un seul lot VoxCPM (prises retenues v_1, v_6, v_7, v_10, w_1, w_4 ; 5,0 à 5,9 syll./s, hauteur 202–218 Hz). Accroche : « À Lubumbashi, tout ce que tu cherches, tu le trouves dans une boutique d'ici. » (« l'a déjà » était entendu « là déjà »).
+- Texte qui s'écrit (A1, A2, « Tu commandes, ») : une lettre toutes les 45 ms, curseur bleu ; lettres cachées en `display:none` pour que le texte centré grandisse depuis le milieu (avec `opacity:0`, le curseur restait au bout de la ligne). Un son de frappe une lettre sur deux.
+- Une goutte par article qui apparaît dans l'accroche (6) et par produit qui se pose dans la grille (4). Rien d'autre : plus de whoosh ni d'impact. Échantillons par défaut : écriture n° 3, gouttes n° 9 et 6 de la planche (à remplacer par ses numéros : variables TYPE et DROP).
+- Accroche : 2 articles déjà en vol à l'image 0 (muets), puis 6 qui arrivent avec leur goutte. Z1 ramené à 220 (moins de fantômes flous).
+- Mesures : charte 0 erreur ; −14,6 LUFS, dynamique 10,4 dB ; 0 coupe, saccade/mvt 0,13.
