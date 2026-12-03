@@ -69,4 +69,8 @@ Nouveau conflit : les recettes Motionsmith font « respirer » le plan tenu ; `m
 ## Test HyperFrames 0.10.10 (3 déc.)
 
 Projet : Motion 3D v1 (749 images, WebGL), copié dans le brouillon, rendu avec 0.10.10 pour le comparer au rendu livré en 0.8.181.
-Résultat : voir la ligne ajoutée à la fin de ce dossier.
+Résultat (mesuré le 3 déc.) :
+- le rendu passe sans erreur ; même format (1080×1920, 30 i/s), 24,97 s au lieu de 24,93 s (une image de plus à la fin) ;
+- ressemblance image par image (SSIM) : 0,9989 en moyenne ; l'image la plus différente (n° 415) est identique à l'œil, côte à côte ; écarts de l'ordre de l'arrondi d'encodage ;
+- durée : 27 min contre 23,5 min, mais la machine rendait Motionsmith et des tests en même temps : comparaison de vitesse non valable.
+Décision : **on garde 0.8.181** pour les projets en cours (aucun gain constaté). Passer à 0.10.10 seulement au début d'un nouveau projet, et vérifier la durée finale.
