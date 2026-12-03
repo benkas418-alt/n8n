@@ -1490,7 +1490,9 @@ async function today() {
     get("/bilan").catch(() => null)]);
   learnMine(d.matches);
   const now = localToday();
-  const tday = (t?.days || []).find((x) => x.date >= now);
+  // The first day with tickets; a day without any (too few matches of the owner's teams) is skipped (3/12).
+  const nextDays = (t?.days || []).filter((x) => x.date >= now);
+  const tday = nextDays.find((x) => x.tickets?.length) || nextDays[0];
   const mine = d.matches.filter(upcomingOnly).filter((m) => m.p_home != null && isMine(m));
   const firstDay = mine.map((m) => m.kickoff_date).sort()[0];
   const myDay = mine.filter((m) => m.kickoff_date === firstDay);
@@ -1513,7 +1515,7 @@ async function today() {
   const hour = new Date().getHours();
   const parts = [nToday ? `<b>${nToday} match${nToday > 1 ? "s" : ""}</b> de vos équipes` : "aucun match de vos équipes aujourd'hui",
     nTickets ? `<b>${nTickets} ticket${nTickets > 1 ? "s" : ""}</b> prêt${nTickets > 1 ? "s" : ""}${esc(when)}` : ""].filter(Boolean);
-  const copyFirst = firstCopy != null
+  const copyFirst = firstCopy != null && tday.tickets.length
     ? `<button class="btn copy-btn" type="button" data-copy="${firstCopy}" data-tag="${esc(tday.tickets[0].tag)}"><span class="copy-a">${ICON_COPY}Copier le ticket ${esc(tday.tickets[0].tag)}</span><span class="copy-b" aria-hidden="true">Copié</span></button>`
     : "";
   const head = `<div class="hello"><div><h1>${hour < 5 || hour >= 18 ? "Bonsoir" : "Bonjour"}</h1>
