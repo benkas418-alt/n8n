@@ -142,8 +142,28 @@ video2() {
   done
 }
 
+contenu() {
+  # Studio de contenu (4 déc.) : audit dans 2-dossiers/studio-contenu.md ; chef d'orchestre = compétence pitup-studio.
+  mkdir -p "$SK" "$H/ext/contenu"; C="$H/ext/contenu"
+  for r in vyralcontent/content-skills yaxeen/storytelling-skills Ootto-AI/claude-virality-skill marcosmodly/marketing-skill Nocyl/instagram-agent-skills rediumvex/viral-hooks-skill; do
+    d="$C/$(echo "$r" | tr / _)"; [ -d "$d" ] || git clone -q --depth 1 "https://github.com/$r.git" "$d" || echo "  échec du clonage : $r"
+  done
+  for s in "$C"/vyralcontent_content-skills/skills/*/; do n=$(basename "$s"); [ -e "$SK/$n" ] || cp -r "$s" "$SK/$n"; done
+  for n in storytelling-hooks retention-audit wireframe-writer wireframe-reviewer carousel-narratives; do
+    [ -e "$SK/$n" ] || cp -r "$C/yaxeen_storytelling-skills/skills/$n" "$SK/$n"; done
+  [ -e "$SK/virality" ] || cp -r "$C/Ootto-AI_claude-virality-skill/virality" "$SK/virality"
+  # Même nom que viral-hooks (vyral) : renommé pour que les deux restent appelables.
+  [ -e "$SK/hook-formulas" ] || { mkdir -p "$SK/hook-formulas"; cp -r "$C"/rediumvex_viral-hooks-skill/* "$SK/hook-formulas/"; sed -i "0,/^name:.*/s//name: hook-formulas/" "$SK/hook-formulas/SKILL.md"; }
+  # Pas de short-form-video (doublon avec iart, rendu et publication automatiques), ni publish-pipeline, full-pipeline, e-mails, montage, SEO.
+  for n in ad-copy-generator competitor-research content-repurposer visual-brief-generator content-calendar; do
+    [ -e "$SK/$n" ] || cp -r "$C/marcosmodly_marketing-skill/skills/$n" "$SK/$n"; done
+  # Nocyl : scripts locaux sans réseau ; lancer avec python -I depuis le dossier de la compétence.
+  for n in ig-reel ig-caption ig-viral ig-human ig-audit ig-plan ig-carousel; do
+    [ -e "$SK/$n" ] || cp -r "$C/Nocyl_instagram-agent-skills/skills/$n" "$SK/$n"; done
+}
+
 case "${1:-etat}" in
-  etat) etat ;; skills) skills ;; voix) voix ;; son) son ;; sondesign) sondesign ;; video) video ;; video2) video2 ;;
-  tout) skills; voix; son; sondesign; video; video2; etat ;;
-  *) echo "usage : installer.sh etat|skills|voix|son|sondesign|video|video2|tout"; exit 2 ;;
+  etat) etat ;; skills) skills ;; voix) voix ;; son) son ;; sondesign) sondesign ;; video) video ;; video2) video2 ;; contenu) contenu ;;
+  tout) skills; voix; son; sondesign; video; video2; contenu; etat ;;
+  *) echo "usage : installer.sh etat|skills|voix|son|sondesign|video|video2|contenu|tout"; exit 2 ;;
 esac

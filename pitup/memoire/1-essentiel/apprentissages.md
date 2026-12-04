@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Après la Motion Pro v2 : une recommandation collée pour 6 dépôts (vyralcontent, yaxeen, Ootto-AI, Nocyl, marcosmodly, rediumvex) organisés en « Content Intelligence Studio », sans « une compétence géante », en vérifiant les doublons.** Retenu :
+  - une compétence chef d'orchestre (`pitup-studio`) qui renvoie aux autres, étape par étape ; les règles PitUp passent avant les conseils génériques (prix, urgence, listes à l'écran) ;
+  - doublons : une seule installation par rôle ; `short-form-video` de marcosmodly écarté, le `viral-hooks` de rediumvex renommé `hook-formulas` ;
+  - (interprétation) l'amélioration continue n'est réelle qu'avec ses statistiques ; je les lui demanderai après chaque publication.
+  - Rangé dans : `2-dossiers/studio-contenu.md`, `.claude/skills/pitup-studio/`, `3-atelier/installer.sh` (module `contenu`).
+
 - **Après la Motion Pro v2 : « Ajoute aussi les 3 packs iart : pubs, e-commerce, TikTok. Ajoute ceux de Remotion comme pour un individu. Utilise toutes ces compétences, skills et leçons de manière optimale. » Puis : « quand il fallait énumérer certaines choses […] tu utilises un point bleu, tu les mets dans une petite carte […] C'est ça qui rend ce côté générique IA que je ne veux pas. »** Retenu :
   - Remotion : il décide d'en installer les compétences sous la licence gratuite « individu ». J'ai signalé une fois que PitUp compte une dizaine de salariés (licence entreprise prévue par Remotion) ; c'est sa décision, je ne la répète pas ;
   - avant chaque vidéo, choisir les compétences qui servent (liste dans `2-dossiers/atelier-video.md`) et appliquer les leçons de `1-essentiel/` ;

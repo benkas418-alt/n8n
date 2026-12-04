@@ -31,10 +31,11 @@ Ces fichiers sont à redemander au fondateur (liste dans `3-atelier/outils.md`, 
 
 ## Index des dossiers
 
+- `2-dossiers/studio-contenu.md` : le studio de contenu (4 déc.) : audit des 6 dépôts d'écriture et de viralité, ce qui est installé ; chef d'orchestre = compétence `pitup-studio`.
 - `2-dossiers/atelier-video.md` : l'atelier vidéo et motion (3 déc.) : audit des 7 dépôts puis de son plan « MotionStudio », Blender, Motionsmith et GSAP installés, Remotion en attente de licence ; mode d'emploi dans la compétence `pitup-motion`.
 - `2-dossiers/atelier-son.md` : l'atelier de sound design (3 déc.) : audit, architecture, licences, premières mesures ; mode d'emploi dans la compétence `pitup-son`.
 - `2-dossiers/pistes-video.md` : le menu des pistes vidéo tirées de ses références (3 déc.), un court essai par piste avant la vidéo complète.
-- `2-dossiers/motion-pro.md` : motion « juste pro » (4 déc.), même voix v9, typographie calée sur la voix, vrais produits et vrai téléphone, sans décor 3D ; v1 livrée.
+- `2-dossiers/motion-pro.md` : motion « juste pro » (4 déc.), même voix v9, typographie calée sur la voix, vrais produits et vrai téléphone, sans décor 3D ; v3 livrée (sans petites cartes).
 - `2-dossiers/motion-saas.md` : motion design façon pub de SaaS ; v5 refusée le 3 déc. (bruitages, accroche), v6 livrée le 3 déc. (accroche « À Lubumbashi… », 3 bruitages).
 - `2-dossiers/saas-motion.md` : prototype de logiciel « Bouge » né d'un malentendu (il voulait une vidéo), en réserve.
 - `2-dossiers/film-fierte.md` : film « fierté » (émotion d'abord : patriotisme, technologie d'ici, côté pratique), 28 nov., voix v5 validée, film v1 monté avec des plans Pexels.
