@@ -119,8 +119,25 @@ video() {
   "$B/blender-$BV-linux-x64/blender" --version 2>/dev/null | head -1
 }
 
+video2() {
+  # 2e lot de dépôts motion (4 déc.) : audit dans 2-dossiers/atelier-video.md, section « 3e lot ».
+  mkdir -p "$SK" "$H/ext/video2"; V="$H/ext/video2"
+  for r in frankxai/awesome-motion-design-agent-skills jangles-byte/atelier iart-ai/motion-skills kiselas/every-frame-is-code VisualxIntelligence/motion-tools-and-skills Hmzbo/animation-skills; do
+    d="$V/$(echo "$r" | tr / _)"; [ -d "$d" ] || git clone -q --depth 1 "https://github.com/$r.git" "$d" || echo "  échec du clonage : $r"
+  done
+  [ -e "$SK/motion-kit" ] || { cp -r "$V/kiselas_every-frame-is-code" "$SK/motion-kit"; rm -rf "$SK/motion-kit/.git"; }
+  # Noms génériques (motion, color, critique…) préfixés pour ne pas se déclencher à la place d'autres compétences.
+  for s in typography-and-layout motion critique color design-direction; do
+    [ -e "$SK/atelier-$s" ] || { cp -r "$V/jangles-byte_atelier/skills/$s" "$SK/atelier-$s"; sed -i "0,/^name:.*/s//name: atelier-$s/" "$SK/atelier-$s/SKILL.md"; }; done
+  # saas-motion-video : ne pas lancer tools/fal_shots.py (API payante fal.ai). talking-head-b-roll : transcription locale seulement, jamais son option ElevenLabs.
+  for s in saas-motion-video product-launch-motion motion-design-principles talking-head-b-roll ffmpeg-skill color-grade hyperframes-motion-reel; do
+    [ -e "$SK/$s" ] || cp -r "$V/VisualxIntelligence_motion-tools-and-skills/skills/$s" "$SK/$s"; done
+  [ -e "$SK/gsap-motion" ] || cp -r "$V/Hmzbo_animation-skills/skills/proprietary-free/gsap-motion" "$SK/gsap-motion"
+  [ -e "$SK/motion-director" ] || cp -r "$V/frankxai_awesome-motion-design-agent-skills/skills/motion-director" "$SK/motion-director"
+}
+
 case "${1:-etat}" in
-  etat) etat ;; skills) skills ;; voix) voix ;; son) son ;; sondesign) sondesign ;; video) video ;;
-  tout) skills; voix; son; sondesign; video; etat ;;
-  *) echo "usage : installer.sh etat|skills|voix|son|sondesign|tout"; exit 2 ;;
+  etat) etat ;; skills) skills ;; voix) voix ;; son) son ;; sondesign) sondesign ;; video) video ;; video2) video2 ;;
+  tout) skills; voix; son; sondesign; video; video2; etat ;;
+  *) echo "usage : installer.sh etat|skills|voix|son|sondesign|video|video2|tout"; exit 2 ;;
 esac

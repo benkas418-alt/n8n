@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Après la Motion Pro v1 : « Vérifier les prononciations de mots : chaque,... Si possible reprenons » et 6 nouveaux dépôts à ajouter.** Retenu :
+  - whisper ne suffit pas pour contrôler une prononciation : il corrige vers le mot attendu (« Chaque » transcrit juste alors qu'on entend « cha-keu »). Contrôler chaque prise aux phonèmes (`phones.py`), mot par mot, avant de livrer ;
+  - (interprétation) « reprenons » : refaire seulement les phrases fautives, avec la même voix et le même débit, puis remonter la vidéo ;
+  - dépôts : même méthode d'audit que le 3 déc. (lecture, licence, sécurité, installation choisie).
+  - Rangé dans : `2-dossiers/voix-off.md`, `2-dossiers/motion-pro.md`, `2-dossiers/atelier-video.md` (3e lot).
+
 - **Après la Motion 3D v2 : « Bon, un autre style de motion avec la même voix et tout. Pas comme ça. Pas 3D, 3D, 3D, 3D à fond. Hein. Non. Un motion juste pro. »** Retenu :
   - la 3D « à fond » (pièce, bureau, objets qui sortent de l'écran) n'est pas la direction par défaut ; il ne l'a pas validée pour la v2 ;
   - même voix (v9, `audio/s7/voice.json`), autre style : un motion « pro », sobre (interprétation : typographie propre calée sur la voix, vrais écrans, mouvements doux, pas de décor 3D) ;

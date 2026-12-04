@@ -74,3 +74,22 @@ Résultat (mesuré le 3 déc.) :
 - ressemblance image par image (SSIM) : 0,9989 en moyenne ; l'image la plus différente (n° 415) est identique à l'œil, côte à côte ; écarts de l'ordre de l'arrondi d'encodage ;
 - durée : 27 min contre 23,5 min, mais la machine rendait Motionsmith et des tests en même temps : comparaison de vitesse non valable.
 Décision : **on garde 0.8.181** pour les projets en cours (aucun gain constaté). Passer à 0.10.10 seulement au début d'un nouveau projet, et vérifier la durée finale.
+
+## 3e lot : 6 dépôts motion (4 déc.)
+
+Clones (lecture seule) dans `/home/user/ext/video2` ; remise en place : `bash pitup/memoire/3-atelier/installer.sh video2`.
+
+| Dépôt (commit) | Ce que c'est | Licence | Décision |
+|---|---|---|---|
+| `VisualxIntelligence/motion-tools-and-skills` (`e26528d`) | compilation de 163 dépôts : 39 compétences, guides, gabarits, chaque dossier avec sa licence d'origine et un `NOTES.md` | MIT + licences d'origine | **7 installées** : `saas-motion-video` (HyperFrames, méthode en 7 étapes), `product-launch-motion`, `motion-design-principles` (LottieFiles), `hyperframes-motion-reel`, `ffmpeg-skill`, `color-grade` (LUT), `talking-head-b-roll` (pour ses interviews de studio). `video-shotcraft` était déjà là. Le reste en référence (`docs/techniques.md` en premier) |
+| `kiselas/every-frame-is-code` (`603357f`) | « motion-kit » : 18 fiches de règles (typo animée, transitions, son calé, contrôle du rendu) | MIT | **installé** sous `motion-kit` |
+| `jangles-byte/atelier` (`058576a`) | 7 compétences de design (typo, couleur OKLCH, critique chiffrée, mouvement) | MIT | **5 installées**, renommées `atelier-*` (noms d'origine trop génériques : `motion`, `color`…) : typography-and-layout, motion, critique, color, design-direction. Pas `generative-motion` ni `performance-craft` (art génératif, interfaces web) |
+| `Hmzbo/animation-skills` (`42dd41e`) | manim, motion-canvas, three.js, shaders wgpu, Remotion, GSAP | MIT ; Remotion = licence Remotion | **`gsap-motion` installée**. Pas `remotion` (licence entreprise). manim, motion-canvas, wgpu : pas notre besoin, en référence |
+| `frankxai/awesome-motion-design-agent-skills` (`eb9767e`) | liste commentée + 5 compétences | CC0 | **`motion-director` installée**. Les 4 autres visent les sites web ou Remotion |
+| `iart-ai/motion-skills` (`e8ba1f4`) | index des 19 packs iart (pas de compétence dans ce dépôt) | MIT | rien à installer ici. Packs utiles pour nous, à cloner si besoin : `ad-video-skills`, `ecommerce-video-skills`, `tiktok-video-skills` |
+
+Contrôle de sécurité (lecture, rien exécuté) :
+- `saas-motion-video/tools/fal_shots.py` appelle fal.ai (payant) : ne pas le lancer.
+- `talking-head-b-roll/scripts/transcribe.mjs` : whisper.cpp local (télécharge le modèle depuis Hugging Face) ou l'API ElevenLabs : **jamais l'option ElevenLabs**.
+- `motion-kit/runtime/film.js` charge une carte du monde depuis jsdelivr (seulement pour les scènes de carte).
+- Ordre de décision inchangé : charte (`1-essentiel/`), puis `motion-art-direction`, puis les techniques. Les nouvelles compétences sont des règles de métier ; HyperFrames reste le moteur.
