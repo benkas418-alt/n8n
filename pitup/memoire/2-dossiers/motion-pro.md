@@ -68,3 +68,7 @@ Retour : « tu utilises un point bleu, tu les mets dans une petite carte […] C
 - 1er rendu v3 regardé avant envoi : le logo Ray-Ban se lisait sur les lunettes agrandies (interdit : logo de grande marque visible ; déjà là en petit dans v1-v2). Logo effacé par `cv2.inpaint` dans `assets/prod/rb3.png` du projet pitup-pro2 ; image source de 371 px : lunettes réduites à 420 px de haut pour rester nettes. Un produit sort maintenant 0,3 s avant le mot suivant (le nom de la boutique précédente restait visible sous le suivant).
 - Leçon : agrandir un produit = revérifier marques et netteté ; ce qui passe en vignette ne passe plus en grand.
 - Livrée le 4 déc. : `PitUp-Motion-Pro-v3.mp4`, 25,4 s, −14,8 LUFS, crête −1,0 dB, charte 0 erreur 0 attention ; 11 images du fichier vérifiées (lunettes sans logo). Description : la même que la v1.
+
+## v4 A et B (4 déc.) : deux accroches
+
+Détail dans `2-dossiers/studio-contenu.md` (section « Accroches proposées »). A : Dubaï barré puis Lubumbashi. B : le marché, la chaussure sur « ta paire ». Même suite que la v3.
