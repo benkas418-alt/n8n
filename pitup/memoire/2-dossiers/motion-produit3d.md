@@ -39,3 +39,24 @@ Demandes : le logo entier quand il tourne, ses propres photos d'articles, des v�
 - Articles : ses photos `g_halfzip`, `g_brogue`, `g_teesg`, `g_penny`, `g_pantalons`. Écartées : les modèles où un grand logo se voit (swoosh des Air Max, Adidas, New Balance) et `g_corteiz`.
 - Volume : `pitup/tools/depth_maps.py` (Depth Anything V2 Small, Apache-2.0, environnement voxcpm) donne la profondeur. Ensuite, `pitup/tools/height_maps.py` arrondit le bord (quart de cercle sur 6 % de la taille). Blender bâtit une face avant (relief ×0,05 à ×0,16 de la taille) et une face arrière qui se rejoignent au contour : un objet fermé, éclairé comme un vrai.
 - Bulles remplacées par 11 colis kraft fermés par un ruban bleu PitUp. Sens : la livraison (« nous te livrons »), comme les bulles de la canette disaient la boisson.
+
+## Retour sur l'essai 2 (4 déc.) : « c'est bien, mais la vidéo est trop courte »
+Il demande d'autres histoires, et le bloc de fin (logo et stores) doit glisser du haut vers le centre.
+
+## Version longue v1 (19,6 s) : en cours
+Chaque plan a un sens :
+
+| Temps | Plan | Ce que ça dit | Texte |
+|---|---|---|---|
+| 0-2 s | A, macro sur le logo | la marque d'abord | — |
+| 2-4,6 s | B, le téléphone, l'envol des articles et des colis | tout est dans l'appli | — |
+| 4,6-6,2 s | C, le décor seul | la promesse | « Les boutiques d'ici, dans ta poche. » |
+| 6,2-9,2 s | D, gros plan tournant sur les derbies, mocassins flous derrière | le choix | « Tu choisis ton style. » |
+| 9,2-12,2 s | E, les t-shirts et le pull entrent dans un carton PitUp ouvert, rabats, ruban | la commande préparée | « On prépare ta commande. » |
+| 12,2-14,7 s | F, le colis fermé traverse le jardin et se pose devant nous | la livraison | « Livrée chez toi. » |
+| 14,7-16,1 s | fin du plan B | tout réuni | — |
+| 16,1-19,6 s | G, le décor, des colis au loin | les livraisons continuent | logo, signature et stores en haut, puis le bloc glisse au centre |
+
+- Colis : `make_box()` dans `b3d_produit.py`. Les rabats sont articulés sur les arêtes du haut : les petits se ferment d'abord, puis les grands. Le ruban bleu se déroule, et l'étiquette PitUp est sur la face avant.
+- Piège : un objet gardé d'un plan à l'autre garde ses images clés (l'envol rétrécissait les derbies). `solo()` efface les clés avant d'en poser d'autres. `DBG=1` affiche la caméra et les articles sans lancer le rendu.
+- Son : 2 whoosh (l'envol à 2,45 s, le colis qui arrive vers 13,3 s), −13,8 LUFS.

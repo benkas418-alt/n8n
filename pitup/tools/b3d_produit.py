@@ -232,6 +232,96 @@ for ob in prods + bits:
         for kp in fc.keyframe_points:
             if int(kp.co.x) == S(T_BURST): kp.interpolation = 'EXPO'; kp.easing = 'EASE_OUT'
 
+# ======== extra shots of the long version (4 Dec., "la vidéo est trop courte… rajouter d'autres histoires")
+SHOT = os.environ.get("SHOT", "")
+def off(objs):
+    for o in objs:
+        if o.animation_data: o.animation_data_clear()
+        o.hide_render = True
+def solo(keep):
+    off([o for o in [ph] + list(ph.children_recursive) + prods + bits + list(sum([list(b.children) for b in bits], [])) if o not in keep])
+    for m in list(sc.timeline_markers): sc.timeline_markers.remove(m)
+    for o in keep:   # the kept objects start clean: no key left from the burst of shot B
+        if o.animation_data: o.animation_data_clear()
+        o.scale = (1, 1, 1)
+
+def make_box(W, D, H, open_):
+    """kraft parcel on the origin of its root; four flaps hinged on the top edges (side ones under the long ones);
+    blue PitUp tape across the top; PitUp label on the front"""
+    root = bpy.data.objects.new("box", None); sc.collection.objects.link(root); T = .008
+    def plate(name, sx, sy, sz, loc, parent):
+        bpy.ops.mesh.primitive_cube_add(size=1); o = bpy.context.object; o.name = name
+        o.scale = (sx, sy, sz); bpy.ops.object.transform_apply(scale=True); o.location = loc; o.parent = parent
+        b = o.modifiers.new("b", 'BEVEL'); b.width = .002; o.data.materials.append(kraft); return o
+    plate("bot", W, D, T, (0, 0, T/2), root)
+    for sx, sy, x, y in ((W, T, 0, -D/2), (W, T, 0, D/2), (T, D, -W/2, 0), (T, D, W/2, 0)):
+        plate("side", sx, sy, H, (x, y, H/2), root)
+    flaps = []   # (pivot, axis, sign, long)
+    for name, hinge, size, axis, sign, off_ in (
+            ("fl_l", (-W/2, 0, H), (W/2 - .004, D - .01, T), 1, 1, (W/4, 0, T/2)),
+            ("fl_r", (W/2, 0, H), (W/2 - .004, D - .01, T), 1, -1, (-W/4, 0, T/2)),
+            ("fl_f", (0, -D/2, H + T), (W, D/2, T), 0, -1, (0, D/4, T/2)),
+            ("fl_b", (0, D/2, H + T), (W, D/2, T), 0, 1, (0, -D/4, T/2))):
+        pv = bpy.data.objects.new(name, None); sc.collection.objects.link(pv); pv.parent = root; pv.location = hinge
+        plate(name + "_p", *size, off_, pv); flaps.append((pv, axis, sign, name in ("fl_f", "fl_b")))
+    tp = bpy.data.objects.new("tape_pv", None); sc.collection.objects.link(tp); tp.parent = root; tp.location = (-W/2 - .004, 0, H + T * 2.2)
+    bpy.ops.mesh.primitive_cube_add(size=1); t = bpy.context.object; t.scale = (W + .008, .07, .003); bpy.ops.object.transform_apply(scale=True)
+    t.location = ((W + .008) / 2, 0, 0); t.parent = tp; t.data.materials.append(tape)
+    lab = face("label", .22, .1375, .012); lab.data.materials.append(img_mat("lab", f"{TEX}/label.jpg"))
+    lab.parent = root; lab.location = (W * .18, -D/2 - .0045, H * .55)
+    def set_open(f, k, which="all"):   # k = 1 open, 0 closed; which = "all", "side" or "long"
+        for pv, axis, sign, long_ in flaps:
+            if which == "side" and long_ or which == "long" and not long_: continue
+            r = [0, 0, 0]; r[axis] = -sign * math.radians(118) * k
+            pv.rotation_euler = r; pv.keyframe_insert("rotation_euler", frame=f)
+    return root, set_open, flaps, tp
+
+if SHOT == "D":   # "Tu choisis ton style.": a slow close orbit on the derbies, the loafers out of focus behind
+    brog, peny = prods[1], prods[3]; solo([brog, peny])
+    for o, l0, l1, r0, r1 in ((brog, (0, 0, .05), (0, 0, .08), (6, 0, -22), (3, 0, 10)), (peny, (.42, 1.1, -.18), (.38, 1.1, -.12), (4, 0, 18), (2, 0, 4))):
+        key(o, 1, loc=l0, rot=[math.radians(v) for v in r0], scl=(1, 1, 1)); key(o, 91, loc=l1, rot=[math.radians(v) for v in r1], scl=(1, 1, 1))
+    cD = cam("D", 70, 2.4, 2.2); cD.data.dof.focus_object = brog
+    for f, loc in ((1, (.25, -2.45, .32)), (91, (-.1, -2.05, .22))):
+        cD.location = loc; look(cD, (0, 0, .02)); cD.keyframe_insert("location", frame=f); cD.keyframe_insert("rotation_euler", frame=f)
+    sc.camera = cD
+elif SHOT == "E":   # "On prépare ta commande.": the tees and the half-zip go into an open PitUp parcel, the flaps close, the tape runs
+    tees, hz = prods[2], prods[0]; solo([tees, hz])
+    root, set_open, flaps, tp = make_box(.62, .46, .34, True); root.location = (0, 0, -.42)
+    set_open(1, 1); set_open(40, 1, "side"); set_open(52, 0, "side"); set_open(48, 1, "long"); set_open(62, 0, "long")
+    tp.scale = (0, 1, 1); tp.keyframe_insert("scale", frame=64); tp.scale = (1, 1, 1); tp.keyframe_insert("scale", frame=80)
+    for o, f0, f1, z0 in ((tees, 4, 30, 1.25), (hz, 12, 38, 1.45)):
+        key(o, 1, loc=(0, 0, z0 + .3), rot=(math.radians(-80), 0, math.radians(8)), scl=(.62, .62, .62))
+        key(o, f0, loc=(0, 0, z0), rot=(math.radians(-80), 0, math.radians(8)), scl=(.62, .62, .62))
+        key(o, f1, loc=(0, 0, -.2 + (.05 if o is hz else 0)), rot=(math.radians(-90), 0, 0), scl=(.55, .55, .55))
+    cE = cam("E", 50, 2.8, 2.4); cE.data.dof.focus_object = root
+    for f, loc in ((1, (.95, -2.0, 1.25)), (91, (.75, -1.75, 1.05))):
+        cE.location = loc; look(cE, (0, 0, -.25)); cE.keyframe_insert("location", frame=f); cE.keyframe_insert("rotation_euler", frame=f)
+    sc.camera = cE
+elif SHOT == "F":   # "Livrée chez toi.": the closed parcel flies in across the garden and settles in front of us
+    solo([])
+    root, set_open, flaps, tp = make_box(.62, .46, .34, False); set_open(1, 0)
+    key(root, 1, loc=(-1.6, 3.2, 1.1), rot=(math.radians(-30), math.radians(40), math.radians(-70)))
+    key(root, 34, loc=(0, 0, -.2), rot=(math.radians(-6), 0, math.radians(-18)))
+    key(root, 76, loc=(0, -.05, -.14), rot=(math.radians(-4), 0, math.radians(-8)))
+    for fc in fcurves(root):
+        for kp in fc.keyframe_points:
+            if int(kp.co.x) == 1: kp.interpolation = 'EXPO'; kp.easing = 'EASE_OUT'
+    cF = cam("F", 50, 2.8, 2.6); cF.data.dof.focus_object = root
+    for f, loc in ((1, (.2, -2.75, .45)), (76, (0, -2.45, .3))):
+        cF.location = loc; look(cF, (0, 0, -.05)); cF.keyframe_insert("location", frame=f); cF.keyframe_insert("rotation_euler", frame=f)
+    sc.camera = cF
+elif SHOT == "G":   # the end plate: the garden, parcels on their way far behind, the camera rises slowly
+    solo(bits + [c for b_ in bits for c in b_.children])
+    for o in bits:
+        o.animation_data_clear(); x, z, y = random.uniform(-1.2, 1.2), random.uniform(-.8, .6), random.uniform(1.5, 4)
+        key(o, 1, loc=(x, y, z), scl=(1, 1, 1)); key(o, 106, loc=(x + random.choice((-.5, .5)), y + .4, z + .1), scl=(1, 1, 1))
+        for fc in fcurves(o):
+            for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    cG = cam("G", 50, 2.0, 1.5)
+    for f, loc, at in ((1, (0, -3, .1), (0, 0, .35)), (106, (0, -2.9, .2), (0, 0, .6))):
+        cG.location = loc; look(cG, at); cG.keyframe_insert("location", frame=f); cG.keyframe_insert("rotation_euler", frame=f)
+    sc.camera = cG
+
 # SHOT=C: the title plate of the reference, the blurred garden alone with a few bits drifting past (1.6 s)
 if os.environ.get("SHOT") == "C":
     for o in [ph] + list(ph.children_recursive) + prods: o.hide_render = True
@@ -247,6 +337,10 @@ if os.environ.get("SHOT") == "C":
             for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 sc.frame_start, sc.frame_end = 1, S(T_END)
 a, _, b = FR.partition("-")
+if os.environ.get("DBG"):   # print the camera and the products at that frame instead of rendering
+    sc.frame_set(int(a)); c = sc.camera; print("CAM", c.name, c.data.lens, [round(v, 2) for v in c.matrix_world.translation])
+    for o in prods: print("OBJ", o.name, o.hide_render, [round(v, 2) for v in o.matrix_world.translation], [round(v, 2) for v in o.dimensions])
+    raise SystemExit
 if b:
     sc.frame_start, sc.frame_end = int(a), int(b); sc.render.filepath = OUT + "_####"
     bpy.ops.render.render(animation=True)

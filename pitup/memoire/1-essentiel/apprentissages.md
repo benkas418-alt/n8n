@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Film produit 3D, essai 2 : « Ok, c'est bien, mais la vidéo est trop courte. Si tu pouvais rajouter d'autres histoires. »** Et pour le dernier plan (logo PitUp, badges App Store et Play Store) : « il faudrait qu'il quitte le haut vers le centre pour se centraliser ». Retenu :
+  - l'essai 2 est validé sur le fond (ses articles en relief, les colis, le logo entier) ;
+  - il faut une version plus longue, avec plusieurs petites histoires ;
+  - le bloc de fin part du haut et glisse jusqu'au centre de l'écran.
+  - Rangé dans : `2-dossiers/motion-produit3d.md`.
+
 - **Film produit 3D, essai 1 : « C'est plutôt beau. »** Quatre demandes :
   1. « Quand on monte le PitUp et tout, et qu'il tourne, il faudrait qu'on le voie entièrement. » Dans le plan macro, le logo était coupé : il doit rester entier pendant qu'il tourne.
   2. « On ne retourne pas seulement sur les mêmes accessoires que l'on a vus sur l'autre vidéo. Je t'avais envoyé moi-même des photos d'accessoires. » Utiliser ses photos (`scratchpad/work/s7/cut/g_*.png`), pas le maillot, le parfum et les lunettes de la v7.
