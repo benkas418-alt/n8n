@@ -81,7 +81,7 @@ html = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name
 #hd{{position:absolute;left:88px;top:96px;display:flex;align-items:center;gap:16px}} #hd .ic{{height:64px}} #hd .wd{{height:40px;margin-top:6px}}
 #hd2{{position:absolute;right:88px;top:116px;font:600 30px P;color:#8a8f96}}
 .cap{{position:absolute;left:88px;width:904px}}
-.ln{{font-weight:700;font-size:96px;line-height:1.12;letter-spacing:-.035em;white-space:nowrap}}
+.ln{{font-weight:700;font-size:89px;line-height:1.12;letter-spacing:-.035em;white-space:nowrap}}
 .w{{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .08em;margin-bottom:-.08em}}
 .w .i{{display:inline-block;transform:translateY(115%)}}
 .w.box{{position:relative;padding:0 .14em .08em}} .w.box .i{{color:#fff;position:relative;z-index:1}}
@@ -91,7 +91,7 @@ html = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name
 #row{{position:absolute;left:88px;top:980px;display:flex;gap:26px}}
 .lg{{width:160px;height:160px;border-radius:40px;background:#fff;box-shadow:0 18px 40px rgba(13,27,42,.10);overflow:hidden;opacity:0}}
 .lg img{{width:100%;height:100%;object-fit:cover}}
-#pill{{position:absolute;left:88px;top:1190px;font:600 34px P;color:#1f88c9;background:#e6f2fa;border-radius:40px;padding:14px 30px;opacity:0}}
+#pill{{position:absolute;left:88px;top:1190px;font:600 34px P;color:#1f88c9;background:#e4eef7;border-radius:40px;padding:14px 30px;opacity:0}}
 #grid{{position:absolute;left:88px;top:860px;width:904px;display:grid;grid-template-columns:1fr 1fr;gap:28px}}
 .pc{{background:#fff;border-radius:40px;padding:22px 22px 28px;box-shadow:0 24px 60px rgba(13,27,42,.10);opacity:0}}
 .pc .ph{{height:240px;border-radius:26px;background:#f1efeb;display:flex;align-items:center;justify-content:center}}
@@ -112,7 +112,7 @@ html = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name
 .nt b{{display:block;font:700 34px P}} .nt i{{font:600 28px P;color:#8a8f96;font-style:normal}}
 #lockup{{position:absolute;left:0;width:1080px;top:820px;display:flex;justify-content:center;align-items:center;gap:36px;opacity:0}}
 #lockup .ic{{height:220px}} #lockup .wm{{overflow:hidden}} #lockup .wm img{{height:130px;display:block;margin-top:14px}}
-#tag{{position:absolute;left:0;width:1080px;top:1120px;text-align:center}} #tag .ln{{font-size:84px}}
+#tag{{position:absolute;left:0;width:1080px;top:1120px;text-align:center}} #tag .ln{{font-size:89px}}
 #bdg{{position:absolute;left:0;width:1080px;top:1420px;text-align:center;opacity:0}} #bdg p{{font:600 32px P;color:#8a8f96;margin:0 0 22px}}
 #bdg img{{height:110px;margin:0 16px}}
 </style></head><body>
@@ -131,7 +131,7 @@ html = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name
 <div class="nt" id="n1" style="left:120px;top:760px"><b>Nouvelle commande</b><i>maillot Congo DRC</i></div>
 <div class="nt" id="n2" style="left:430px;top:1330px"><b>Nouvelle commande</b><i>maillot USA</i></div>
 <div id="lockup"><img class="ic" src="assets/icon_blue.png"><div class="wm"><img src="assets/logo_word_navy.png"></div></div>
-<div id="tag"><div class="ln"><span class="w" data-at="{T["com"]}"><span class="i">le commerce,</span></span> <span class="w ser" data-at="{T["simp"]}"><span class="i">simplement.</span></span></div></div>
+<div id="tag"><div class="ln"><span class="w" data-at="{T["com"]}"><span class="i">le commerce,</span></span></div><div class="ln"><span class="w ser" data-at="{T["simp"]}"><span class="i">simplement.</span></span></div></div>
 <div id="bdg"><p>Disponible sur</p><img src="assets/appstore.svg"><img src="assets/Google_Play_Store_badge_EN.svg"></div>
 <audio id="bgm" src="assets/mix.wav" data-start="0" data-duration="{D}" data-track-index="11"></audio></div>
 <script>

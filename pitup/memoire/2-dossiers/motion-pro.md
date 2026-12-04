@@ -27,6 +27,7 @@ Après la Motion 3D v2 : « Bon, un autre style de motion avec la même voix et 
 ## Pièges rencontrés
 
 - La voix v9 est dense (presque pas de silences) : la dynamique du mélange plafonne vers 9 dB, quel que soit le creusement sous la voix (−20, −24, −26 : 8,7 à 8,9 dB ; sans suivi du niveau, pire : 7,3 dB). Ce qui la fait passer au-dessus de 10 dB : laisser la musique monter à la fin, sur le logo (+7 dB : 10,1 dB).
+- 1er rendu bloqué par la charte : fond de pastille #e6f2fa (pris #e4eef7), textes à 96 et 84 px (échelle 34/55/89/144/233 : tout à 89). À 89 px, « le commerce, simplement. » touche les bords : slogan sur deux lignes.
 - Voir aussi `3-atelier/outils.md` : `preview_tl.cjs`, `seek(t, false)`, `y:0` dans les `fromTo`.
 
 ## Livraisons
