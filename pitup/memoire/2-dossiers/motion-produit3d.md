@@ -62,3 +62,13 @@ Chaque plan a un sens :
 - Son : 2 whoosh (l'envol à 2,45 s, le colis qui arrive vers 13,3 s), −13,8 LUFS.
 - Livré : `PitUp-Film-Produit-3D-v1.mp4`, 1080×1920, 30 i/s, −13,7 LUFS, crête −3,4 dB, 0 erreur de charte. Contrôlé sur planche : les trois légendes sont lisibles, le bloc de fin part du haut et finit centré.
 - À surveiller s'il réagit : dans le plan E, le t-shirt qui tombe passe un instant près du mot « On ».
+
+## Retour sur la version longue v1 (4 déc.) : « c'est bien fait », plus une tablette, un PC et une figurine
+Plan H (4,5 s, 14,7-19,2 s), remplace la fin du plan B ; film v2 = 22,7 s.
+- Sens : le téléphone, la tablette et le PC montrent la même appli (l'appli sur tous les écrans). La figurine, c'est le client d'ici, bien habillé : il arrive, se pose à côté du téléphone et nous regarde.
+- Écrans : `pitup/tools/b3d_screens_multi.py` compose les écrans à partir des vraies captures. La tablette (portrait) montre la page produit du maillot Congo. Le PC montre côte à côte le Marché, MekorStore et le produit. La bannière de MekorStore est floutée parce qu'elle montre des sponsors de clubs.
+- Figurine : `pitup/tools/b3d_figurine.py`. C'est un jouet en vinyle aux pièces rigides sur pivots. Il porte une coupe afro (sphère déplacée), un polo crème (#EEE2C8, un peu plus chaud que l'image #F6EFDF pour que le crème survive au rendu), un baggy jean noir avec des plis sur les baskets blanches, et il a les yeux, les sourcils et un sourire. Il mesure 1,04 unité, contre 1,47 pour le téléphone.
+- Animation : 2 cycles de marche procéduraux (la distance suit l'amplitude, les pieds ne glissent pas), puis il se tourne, la tête d'abord. Pose : sa main gauche se pose sur le bord du téléphone et la droite va dans la poche ; la tête penche, puis un petit hochement.
+- Sol : un plan « shadow catcher » donne les ombres de contact sur le jardin flou.
+- `CLOSE=1 SHOT=H` rend un gros plan de contrôle sur la figurine.
+- Piège : « tout carré » veut dire « soigné » en argot, pas « en forme de cube ».

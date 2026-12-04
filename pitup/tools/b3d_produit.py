@@ -322,6 +322,57 @@ elif SHOT == "G":   # the end plate: the garden, parcels on their way far behind
         cG.location = loc; look(cG, at); cG.keyframe_insert("location", frame=f); cG.keyframe_insert("rotation_euler", frame=f)
     sc.camera = cG
 
+elif SHOT == "H":   # founder, 4 Dec.: the phone with a tablet and a PC; a figurine walks in, poses by the phone, looks at us
+    solo([ph] + list(ph.children_recursive))
+    for k, s in screens.items(): s.hide_render = k != "market"
+    ph.location = (-.08, -.32, PH / 2); ph.rotation_euler = (math.radians(-3), 0, math.radians(-8))
+    gnd = bpy.data.objects.new("ground", bpy.data.meshes.new("g")); sc.collection.objects.link(gnd)
+    gnd.data.from_pydata([(-30, -30, 0), (30, -30, 0), (30, 30, 0), (-30, 30, 0)], [], [(0, 1, 2, 3)]); gnd.is_shadow_catcher = True
+    alu = mat("alu", (.56, .58, .62), metal=1, rough=.3); blk = mat("bezel", (.004, .004, .005), rough=.06, coat=1)
+    # tablet, portrait, leaning back on a small foot: the product page of the Congo jersey
+    TW, TH, TD = 1.78, 2.47, .062
+    tab = bpy.data.objects.new("tablet", None); sc.collection.objects.link(tab)
+    tb = slab("tab_body", TW, TH, TD, .13, bevel=.01); tb.parent = tab; tb.data.materials.append(alu)
+    tg = slab("tab_glass", TW - .01, TH - .01, .004, .125); tg.parent = tab; tg.location.y = -TD/2 - .001; tg.data.materials.append(blk)
+    ts = face("tab_scr", TW - .12, TH - .12, .07); ts.parent = tab; ts.location.y = -TD/2 - .0035
+    ts.data.materials.append(img_mat("m_tab", f"{TEX}/tablet_p.jpg", emit=float(os.environ.get("EMIT", "1.0"))))
+    tab.location = (-1.02, .8, TH / 2 * math.cos(math.radians(12)) + .02); tab.rotation_euler = (math.radians(-12), 0, math.radians(14))
+    ft = slab("tab_foot", .9, .06, .5, .02); ft.location = (-1.02 + .1, 1.12, .03); ft.rotation_euler = (0, 0, math.radians(14)); ft.data.materials.append(alu)
+    # laptop, open at 105 degrees: the Marché, a shop and a product side by side
+    LW, LD, LT = 3.0, 2.05, .055
+    lap = bpy.data.objects.new("laptop", None); sc.collection.objects.link(lap)
+    base = slab("lap_base", LW, LD, LT, .1, bevel=.008); base.parent = lap; base.rotation_euler = (math.radians(90), 0, 0); base.location = (0, 0, LT / 2)
+    base.data.materials.append(alu)
+    kb = face("keys", LW - .5, LD * .42, .03); kb.parent = lap; kb.rotation_euler = (math.radians(-90), 0, 0); kb.location = (0, .18, LT + .001)
+    kb.data.materials.append(mat("keys", (.02, .02, .022), rough=.6))
+    tpad = face("pad", LW * .36, LD * .3, .04); tpad.parent = lap; tpad.rotation_euler = (math.radians(-90), 0, 0); tpad.location = (0, -.6, LT + .001)
+    tpad.data.materials.append(mat("pad", (.48, .5, .54), metal=1, rough=.4))
+    hinge = bpy.data.objects.new("hinge", None); sc.collection.objects.link(hinge); hinge.parent = lap; hinge.location = (0, LD / 2 - .02, LT)
+    hinge.rotation_euler = (math.radians(-15), 0, 0)
+    lid = slab("lid", LW, 1.98, .035, .1, bevel=.006); lid.parent = hinge; lid.location = (0, .02, .99); lid.data.materials.append(alu)
+    lg = face("lid_glass", LW - .02, 1.96, .09); lg.parent = hinge; lg.location = (0, .02 - .0185, .99); lg.data.materials.append(blk)
+    lsc = face("lap_scr", 2.82, 1.7625, 0); lsc.parent = hinge; lsc.location = (0, .02 - .02, 1.02)
+    lsc.data.materials.append(img_mat("m_lap", f"{TEX}/laptop.jpg", emit=float(os.environ.get("EMIT", "1.0"))))
+    lap.location = (.42, 2.0, 0); lap.rotation_euler = (0, 0, math.radians(-6))
+    # the figurine
+    sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[sys.argv.index("--python") + 1])))
+    import b3d_figurine as fg
+    F = fg.build(sc, mat); F["root"].scale = (.9, .9, .9)
+    cH = cam("H", 35, 4.0, 4.)
+    cpos = ((1, (.5, -6.4, 2.0), (.15, .5, .95)), (135, (.3, -2.75, .95), (.2, -.3, .74)))
+    tgt = math.degrees(math.atan2(.3 - .57, 2.75 - .3))   # heading that turns -Y toward where the camera ends
+    fg.animate(F, 8, 62, ((2.1, -.2), (.57, -.3)), tgt, 78, 92, 135)
+    fH = bpy.data.objects.new("focusH", None); sc.collection.objects.link(fH)
+    key(fH, 1, loc=(.2, .1, .8)); key(fH, 135, loc=(.35, -.32, .7)); cH.data.dof.focus_object = fH
+    for f, loc, at in cpos:
+        cH.location = loc; look(cH, at); cH.keyframe_insert("location", frame=f); cH.keyframe_insert("rotation_euler", frame=f)
+    cH.data.dof.aperture_fstop = 4.0; cH.data.dof.keyframe_insert("aperture_fstop", frame=1)
+    cH.data.dof.aperture_fstop = 2.6; cH.data.dof.keyframe_insert("aperture_fstop", frame=135)
+    area("keyH", (-2.4, -2.6, 3.4), (45, 0, -42), 3, 300, (1, .94, .86))
+    sc.camera = cH
+    if os.environ.get("CLOSE"):   # check the figurine up close
+        cc = cam("close", 50, 8, 1.2); cc.location = (.45, -1.6, .65); look(cc, (.5, -.3, .55)); sc.camera = cc
+
 # SHOT=C: the title plate of the reference, the blurred garden alone with a few bits drifting past (1.6 s)
 if os.environ.get("SHOT") == "C":
     for o in [ph] + list(ph.children_recursive) + prods: o.hide_render = True

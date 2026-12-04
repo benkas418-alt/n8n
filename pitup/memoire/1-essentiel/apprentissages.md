@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Film produit 3D, version longue v1 : « C'est bien fait et tout. »** Deux ajouts demandés :
+  1. « En plus du téléphone, rajouter une tablette et un PC. » Les écrans peuvent montrer l'appli, mais ce n'est pas obligatoire (« ce que je dis, c'est déjà bon »).
+  2. Un personnage façon figurine, d'après une illustration qu'il envoie : un jeune à la coupe afro, vu de dos, au trait noir sur fond crème. Il le veut « bien sapé, à la manière d'un jeune, tout carré », avec un baggy jean noir et un polo de la couleur de l'image (crème, mesuré à #F6EFDF). Il marche normalement, puis prend la pose à côté du téléphone et regarde la caméra. Il est plus petit que le téléphone.
+  - Retenu : la version longue est validée sur le fond. Un personnage peut porter la marque si c'est un jouet ou une figurine, pas un humain photoréaliste (interprétation).
+  - Rangé dans : `2-dossiers/motion-produit3d.md`.
+
 - **Film produit 3D, essai 2 : « Ok, c'est bien, mais la vidéo est trop courte. Si tu pouvais rajouter d'autres histoires. »** Et pour le dernier plan (logo PitUp, badges App Store et Play Store) : « il faudrait qu'il quitte le haut vers le centre pour se centraliser ». Retenu :
   - l'essai 2 est validé sur le fond (ses articles en relief, les colis, le logo entier) ;
   - il faut une version plus longue, avec plusieurs petites histoires ;
