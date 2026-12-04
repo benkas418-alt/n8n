@@ -57,3 +57,4 @@ Retour : « Vérifier les prononciations de mots : chaque,... Si possible repren
 - « simplement » (w_4) : « s ɑ̃ p l ə m ɑ̃ ». Écrit « sim-plement », VoxCPM donne « s ɛ̃ p l ə m ɑ̃ » (`s8/r_7`), mais whisper entend « Téléchargez » dans cette prise (piège connu). Donc collage dans le silence après « commerce, » : début de w_4 (0–2,40 s) + « simplement » de r_7 (2,86 s à la fin, −3,2 dB, fondu 20 ms) = `s9/fin.wav`, contrôlé « … k o m ɛ ʁ s s ɛ̃ p l ə m ɑ̃ ».
 - Voix : `scratchpad/audio/s9/voice.json`. Vidéo 25,4 s, dynamique 12,2 dB.
 - Recette : pour un mot mal dit en fin de phrase, après une pause, recoller seulement ce mot plutôt que refaire la phrase.
+- Livrée le 4 déc. : `PitUp-Motion-Pro-v2.mp4`, 25,4 s, −14,8 LUFS, crête −1,0 dB, charte 0 erreur 0 attention ; 7 images du fichier vérifiées. Description : la même que la v1.
