@@ -29,7 +29,7 @@ const img = s => new Promise(r => { const i = new Image(); i.onload = () => r(i)
 
   // ---- A: the shops of Lubumbashi
   if (qa('.lg').length) tl.fromTo('.lg', { y: 60, opacity: 0, scale: .92 }, { y: 0, opacity: 1, scale: 1, duration: .6, ease: 'power3.out', stagger: .07 }, T.ici - .5);
-  if (qa('.lg').length) out(['#row'], T.b - .3);
+  if (qa('.lg').length) out(['#row'], T.rowout);
   // ---- B: one real product per category she names, with its shop
   // one product at a time, large, on its word; the previous one leaves upward
   T.cat.forEach((t, i) => {
@@ -37,7 +37,8 @@ const img = s => new Promise(r => { const i = new Image(); i.onload = () => r(i)
     if (i < T.cat.length - 1) tl.to('#pc' + i, { y: -90, opacity: 0, scale: .96, duration: .22, ease: 'power2.in' }, T.cat[i + 1] - .3);
   });
   // the last one is pulled into the phone that rises
-  tl.to('#pc3', { y: 260, scale: .3, opacity: 0, duration: .5, ease: 'power2.in' }, T.c - .42);
+  if (T.pc3out) tl.to('#pc3', { y: -90, opacity: 0, scale: .96, duration: .22, ease: 'power2.in' }, T.pc3out);   // a bridge line comes before the phone
+  else tl.to('#pc3', { y: 260, scale: .3, opacity: 0, duration: .5, ease: 'power2.in' }, T.c - .42);
   // ---- C, D: the phone of build_launch3.py, slightly turned; it settles slowly while it is on screen
   tl.fromTo('#ph', { y: 1250, rotationY: -34, rotationX: 14, rotationZ: -4 }, { y: 0, scale: 1.12, rotationY: -16, rotationX: 6, rotationZ: -2, duration: .9, ease: 'power3.out' }, T.c - .3);
   tl.to('#ph', { rotationY: -7, rotationX: 3, rotationZ: 0, duration: T.nous - T.c - .8, ease: 'sine.inOut' }, T.c + .6);

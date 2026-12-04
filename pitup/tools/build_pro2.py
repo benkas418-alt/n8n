@@ -18,6 +18,7 @@ V = json.load(open(sys.argv[1]))
 st = lambda i, j: round(V[i]["w"][j][1], 3)
 end = lambda i: round(V[i]["w"][-1][2], 3)
 D = round(end(5) + 3.2, 2)
+BR = len(V) > 6   # 4 Dec.: line 6 is the bridge "Tout ça, tu le trouves dans les boutiques d'ici." said between the products and "Aujourd'hui"
 
 # ---- the captions: (display word, voice line, voice word index, style). Style: "" plain, "box" blue box, "ser" blue serif italic.
 def L(*words): return list(words)
@@ -51,7 +52,7 @@ CAPS = [] + {
         L(("Elle", 0, 10, ""), ("était", 0, 11, ""), ("dans", 0, 12, "")),
         L(("une", 0, 13, ""), ("boutique", 0, 14, ""), ("d’ici.", 0, 15, "ser"))])],
 }[HOOK] + [
-    dict(id="B", top=300, out=st(2, 0) - .25, lines=[
+    dict(id="B", top=300, out=(st(6, 0) if BR else st(2, 0)) - .25, lines=[
         L(("des", 1, 0, ""), ("chaussures,", 1, 1, "")), L(("des", 1, 2, ""), ("maillots,", 1, 3, "")),
         L(("des", 1, 4, ""), ("parfums,", 1, 5, "")), L(("des", 1, 6, ""), ("lunettes.", 1, 7, ""))]),
     dict(id="C1", top=250, out=st(2, 8) - .25, lines=[
@@ -67,6 +68,10 @@ CAPS = [] + {
         L(("une", 4, 4, ""), ("boutique", 4, 5, "")), L(("de", 4, 6, ""), ("chez", 4, 7, ""), ("nous.", 4, 8, "ser"))]),
     dict(id="F", top=300, out=D + 1, cls=" ctr", lines=[L(("Télécharge", 5, 0, ""), ("l’appli,", 5, 1, ""))]),
 ]
+# founder: "il manque un pont" between the new hook and "Aujourd'hui, ces boutiques…"
+if BR: CAPS.insert(next(i for i, c in enumerate(CAPS) if c["id"] == "B") + 1, dict(id="P", top=300, out=st(2, 0) - .25, lines=[
+    L(("Tout", 6, 0, ""), ("ça,", 6, 1, ""), ("tu", 6, 2, "")), L(("le", 6, 3, ""), ("trouves", 6, 4, ""), ("dans", 6, 5, "")),
+    L(("les", 6, 6, ""), ("boutiques", 6, 7, "box")), L(("d’ici.", 6, 8, "ser"))]))
 for c in CAPS:
     for ln in c["lines"]:
         for k, (txt, li, wi, sty) in enumerate(ln): ln[k] = dict(t=txt, at=st(li, wi), s=sty)
@@ -77,6 +82,8 @@ T = dict(a=st(0, 0), ici=st(0, {"": 13, "A": 13, "B": 15, "C": 18}[HOOK]), b=st(
 CAT = [["Chaussures", "prod/weston3.png", "Soulier d’or"], ["Maillots", "prod/rdc.png", "MekorStore"],
        ["Parfums", "prod/kayali.png", "Natty boutique"], ["Lunettes", "prod/rb3.png", "KY SHOP Accessories"]]
 ROW = [0, 3, 4, 5, 11]          # 5 real shop logos (pi-tup.com, Lubumbashi) under "une boutique d'ici"
+T["rowout"] = (st(2, 0) if BR else st(1, 0)) - .3
+if BR: T["ici"] = st(6, 7); T["pc3out"] = st(6, 0) - .3   # the shop logos come with the bridge, not with the hook
 if HOOK == "B": ROW = []; T["cat"][0] = st(0, 8)   # the shoe takes their place, from "ta paire"
 
 # ---- assets
@@ -117,7 +124,7 @@ html = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name
 .cap.ctr{{text-align:center}}
 .w.strk{{position:relative}} .w.strk .sk{{position:absolute;left:-.04em;right:-.04em;top:.56em;height:.09em;background:#0d1b2a;border-radius:.05em;transform:scaleX(0);transform-origin:0 50%;z-index:2}}
 .w.ser .i{{font-family:S;font-style:italic;font-weight:400;color:#1f88c9;letter-spacing:-.01em;font-size:1.12em;line-height:.95}}
-#row{{position:absolute;left:88px;top:{ {"A": 1160, "C": 1250}.get(HOOK, 980) }px;display:flex;gap:26px}}
+#row{{position:absolute;left:88px;top:{ 1080 if BR else {"A": 1160, "C": 1250}.get(HOOK, 980) }px;display:flex;gap:26px}}
 .lg{{width:160px;height:160px;border-radius:40px;background:#fff;box-shadow:0 18px 40px rgba(13,27,42,.10);overflow:hidden;opacity:0}}
 .lg img{{width:100%;height:100%;object-fit:cover}}
 #grid{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
