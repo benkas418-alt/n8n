@@ -222,3 +222,16 @@ Script : `pitup/tools/build_saas7.py audio/s7/voice.json`. Livré : `PitUp-Motio
   - entendus : UI Pop (« liquid bloop »), notifications (« liquid bloop / bubbles »), flèche du menu (« camera shutter click / ratchet »), appui (« enter key press / notification ding ») ;
   - mal reconnus : les deux swooshs (sous le coup de musique et sous la voix, earshot entend « enter key / quick swipe » et « buzz / impact ») et le flash (« squelch »). Même en montant leur gain, la lecture ne change pas : la voix et la musique dominent ces 0,7 s.
 - Limites : la basket est une photo détourée sur un plan ; le téléphone est un modèle three.js, pas le `phone()` réaliste ; écritures de l'écran à 1080 px puis vues de loin, donc petites au début.
+
+## Motion 3D v2 (4 déc.), `PitUp-Motion-3D-v2.mp4`
+
+- Demande : « Montre-moi une vidéo de motion » (après l'installation des compétences vidéo), et ses retours du 3 déc. sur la v1 : téléphone « carré » refusé, sons de ses packs à remplacer par des sons à licence connue.
+- Script : `pitup/tools/build_motion3d2.py` + `pitup/tools/motion3d2_scene.js` (projet `hf/videos/pitup-motion3d2`). Même scène, même voix v9 (`audio/s7/voice.json`), 24,96 s.
+- Ce qui change :
+  - **téléphone** : celui de `build_launch3.py` (`phone3d.py`, couches CSS) posé dans la pièce 3D par un `CSS3DRenderer` calé sur la caméra, ombre portée sur le bureau. Angle final 22° (tranche visible). Il sort par la droite au lieu de traverser le bureau ;
+  - **appui** : le rond tombe maintenant sur « Acheter maintenant » (centre mesuré 954, 2443 dans la capture de 1290 px) ; dans la v1 il tombait à côté (760, 2327) ;
+  - **sons** : 3 seulement, un par geste réel, tous Mixkit (licence « Mixkit SFX Free », notés au registre) : whoosh 1490 (le téléphone entre), clic 1113 (le doigt appuie), pop 2357 (« Commande envoyée »). Plus de typing, scroll, glass shine ni flash ;
+  - **musique** : le remix « Olise » (`inbox/mus27/…OLISE_Remix…`), pas encore utilisé. Son coup à 26,49 s (+19 dB mesuré par tranches de 10 ms) tombe sur la sortie de la basket (2,65 s), donc extrait à partir de 23,84 s.
+- Choix des sons (mesures du 4 déc., `son_qa compare` et `earshot`) : le whoosh 1489 ressemble le plus au swoosh du pack (« fast whoosh ») mais il est grave (centre 191 Hz), inaudible sur un haut-parleur de téléphone ; le 1490 (centre 3,2 kHz) a été préféré. Le Liquid bubble 3000 imite mieux l'UI Pop du pack mais il est grave (403 Hz) : pris le 2357.
+- Mixage : `MM_DEPTH=-22`, musique baissée de 7 dB sous chaque son, dynamique 13,3 dB. Whoosh à +4 dB.
+- earshot sur le mixage : clic reconnu (93 % contre voix et musique), pop reconnu (> 99 %). Whoosh : `son_qa masque --telephone` le mesure 18,8 dB au-dessus du fond dans la bande 2 kHz, mais earshot ne le nomme pas « whoosh » (il entend le rythme de la musique), comme dans la v1.

@@ -89,6 +89,36 @@
    "conditions": "aucune condition",
    "note": "aperçu mp3 128 kb/s via Openverse ; essai de la chaîne, 3 déc.",
    "ajoute_le": "2026-12-03"
+  },
+  "whoosh_mixkit1490": {
+   "fichier": "sfx (Mixkit 1490, Fast whoosh transition)",
+   "source": "mixkit",
+   "url": "https://mixkit.co/free-sound-effects/",
+   "auteur": "",
+   "licence": "Mixkit-SFX-Free",
+   "conditions": "usage commercial permis, pas de crédit ; interdit de redistribuer le son seul (donc jamais dans le dépôt)",
+   "note": "remplace swoosh du pack (le sien est trop grave pour un haut-parleur de téléphone : centre 3,2 kHz contre 108 Hz)",
+   "ajoute_le": "2026-12-04"
+  },
+  "clic_mixkit1113": {
+   "fichier": "sfx (Mixkit 1113, Mouse click close)",
+   "source": "mixkit",
+   "url": "https://mixkit.co/free-sound-effects/",
+   "auteur": "",
+   "licence": "Mixkit-SFX-Free",
+   "conditions": "usage commercial permis, pas de crédit ; interdit de redistribuer le son seul (donc jamais dans le dépôt)",
+   "note": "remplace uistart du pack : le doigt qui appuie",
+   "ajoute_le": "2026-12-04"
+  },
+  "pop_mixkit2357": {
+   "fichier": "sfx (Mixkit 2357, Bubble pop up alert notification)",
+   "source": "mixkit",
+   "url": "https://mixkit.co/free-sound-effects/",
+   "auteur": "",
+   "licence": "Mixkit-SFX-Free",
+   "conditions": "usage commercial permis, pas de crédit ; interdit de redistribuer le son seul (donc jamais dans le dépôt)",
+   "note": "remplace uipop du pack : la commande envoyée",
+   "ajoute_le": "2026-12-04"
   }
  }
 }

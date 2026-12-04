@@ -145,6 +145,7 @@ Tous les scripts sont dans `pitup/tools/`. Chaque script porte son mode d'emploi
 - three.js 0.170 installé dans `/home/user/ext/npm/node_modules/three` (`npm install three@0.170.0`). Le build copie `build/three.module.js` et les dossiers `examples/jsm` utiles dans `assets/three/` et les déclare avec un `importmap`.
 - HyperFrames 0.8.181 fait bien le rendu WebGL (GPU logiciel). Dessiner la scène dans un `onUpdate` de la timeline GSAP, à partir de `tl.time()`. N'inscrire `window.__timelines` qu'après le chargement des polices et des images (`await document.fonts.load`).
 - `motion_mix.py` : `MM_DEPTH` (baisse de la musique sous la voix, −20 dB par défaut) et `MM_NORIDE=1` (garde les coups de la musique au lieu de les aplatir).
+- **Le vrai téléphone dans une scène three.js (4 déc.)** : `pitup/tools/phone3d.py` (`phone_css()`, `phone_html(écran)`) = le `phone()` de `build_launch3.py` en un seul bloc DOM. Dans la scène, `CSS3DObject` + `CSS3DRenderer` (copier `examples/jsm/renderers`) calés sur la caméra, et un corps three.js invisible (`colorWrite:false`) pour l'ombre. Piège : dessiner le calque CSS dans une copie de la scène **×1000** (`renderCSS()` de `motion3d2_scene.js`) ; en mètres, les couches du téléphone ne sont qu'à 0,0002 px les unes des autres et Chrome affiche le dos devant l'écran. Le calque CSS passe toujours devant le WebGL : faire sortir le téléphone sur le côté, jamais à travers le bureau.
 
 
 ## Atelier de sound design (3 déc.)
