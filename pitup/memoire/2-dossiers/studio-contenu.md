@@ -70,3 +70,4 @@ Retour : « La musique en fond ne s'écoute pas très bien. Ça donne une certai
 - `motion_mix.py` : deux réglages ajoutés, `MM_RIDEMAX` (remontée maximale d'un passage calme de la musique, 6 dB par défaut) et `MM_LAST_DB` (creux de plus sous la dernière phrase).
 - À −10, « Télécharge » semblait se perdre ; contrôle phrase seule : même transcription dans le mixage et dans la voix seule. Le doute venait de whisper sur le fichier entier.
 - Son final : +2,3 dB puis limiteur −4 dB → −15,0 LUFS, crête AAC −2,8 dB, dynamique 11,3 dB.
+- Livrée le 4 déc. : `PitUp-Motion-Pro-v7-musique.mp4`, 30,4 s, −15,0 LUFS (limite basse de la charte : viser −14,6 la prochaine fois), crête −2,8 dB, charte 0 erreur.
