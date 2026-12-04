@@ -58,3 +58,10 @@ Retour : « Vérifier les prononciations de mots : chaque,... Si possible repren
 - Voix : `scratchpad/audio/s9/voice.json`. Vidéo 25,4 s, dynamique 12,2 dB.
 - Recette : pour un mot mal dit en fin de phrase, après une pause, recoller seulement ce mot plutôt que refaire la phrase.
 - Livrée le 4 déc. : `PitUp-Motion-Pro-v2.mp4`, 25,4 s, −14,8 LUFS, crête −1,0 dB, charte 0 erreur 0 attention ; 7 images du fichier vérifiées. Description : la même que la v1.
+
+## v3 (4 déc.) : sans petites cartes
+
+Retour : « tu utilises un point bleu, tu les mets dans une petite carte […] C'est ça qui rend ce côté générique IA. »
+- Fabrication : `pitup/tools/build_pro2.py` + `pro2_scene.js` (projet `hf/videos/pitup-pro2`), même voix (`audio/s9/voice.json`) et même son.
+- Enlevé : la pastille « Boutiques de Lubumbashi », la grille de 4 cartes produits, la carte « Livraison en cours », la carte boutique et les 2 notifications à point bleu, la feuille « Commande envoyée ».
+- À la place : chaque produit seul, détouré, 560 px de haut, sur son mot, avec le nom de sa boutique en petit dessous ; le dernier part dans le téléphone. Le bouton « Acheter maintenant » devient lui-même « Commande envoyée ». La boutique : son logo rond grandit à chaque mot (« commande » puis « grandir ») et une courbe bleue monte derrière, sans carte.
