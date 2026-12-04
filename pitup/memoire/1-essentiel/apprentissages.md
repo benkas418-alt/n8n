@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Motion « Le problème d'abord » v1 : « C'est plutôt bof ta vidéo. »** Il envoie en référence une pub 3D de 20 s faite avec « Blender + Claude code » : une canette « ÉCLAT » photoréaliste. Elle montre un gros plan macro sur le liquide, puis le titre « L'ÉNERGIE QUI ÉCLATE. », puis des fruits qui volent autour de la canette devant une mer floue avec des palmiers, et finit sur « RÉVEILLE TON ÉCLAT. ». Pas de voix, seulement de la musique. Il envoie aussi un lien Instagram (`instagram.com/share/_rHay1lls`), non lisible ici, probablement la même vidéo. Retenu :
+  - la typographie seule sur fond blanc paraît « bof » à côté d'un vrai rendu produit (interprétation) ;
+  - le niveau attendu : un objet héros en 3D photoréaliste, de la matière, de la lumière, de la profondeur de champ, une caméra qui bouge comme au cinéma ;
+  - ce n'est pas la « 3D à fond » refusée le 3 déc. (une pièce et un bureau, des objets qui sortent d'un écran), mais un film produit (interprétation).
+  - Rangé dans : `2-dossiers/motion-probleme.md`, `2-dossiers/references-motion.md`.
+
 - **Après les carrousels 3:4 : « Okay. On rentre dans les motions. »** Aucune remarque sur les carrousels (interprétation : acceptés). Choix de la motion suivante : piste E, « Le problème d'abord ».
   - Rangé dans : `2-dossiers/motion-probleme.md`.
 
