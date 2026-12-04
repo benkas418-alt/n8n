@@ -6,6 +6,11 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Après les accroches v4 A et B : « au lieu de commander à Dubaï seulement, parle aussi de Chine, de Tanzanie et tout. »** Retenu :
+  - l'accroche A (« Pas besoin de commander à… ») lui parle ; il veut qu'elle couvre toutes les filières d'achat à l'étranger que ses clients connaissent, pas une seule ville ;
+  - (interprétation) l'ordre et les noms : Chine, Dubaï, Tanzanie, chacun barré quand il est dit ; « et tout » = d'autres pays possibles, à lui de les nommer s'il en veut d'autres.
+  - Rangé dans : `2-dossiers/studio-contenu.md`.
+
 - **Après la Motion Pro v2 : une recommandation collée pour 6 dépôts (vyralcontent, yaxeen, Ootto-AI, Nocyl, marcosmodly, rediumvex) organisés en « Content Intelligence Studio », sans « une compétence géante », en vérifiant les doublons.** Retenu :
   - une compétence chef d'orchestre (`pitup-studio`) qui renvoie aux autres, étape par étape ; les règles PitUp passent avant les conseils génériques (prix, urgence, listes à l'écran) ;
   - doublons : une seule installation par rôle ; `short-form-video` de marcosmodly écarté, le `viral-hooks` de rediumvex renommé `hook-formulas` ;

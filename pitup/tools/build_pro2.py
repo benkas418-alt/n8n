@@ -35,6 +35,14 @@ CAPS = [] + {
           dict(id="A2", top=720, out=st(1, 0) - .3, lines=[
         L(("Ce", 0, 6, ""), ("que", 0, 7, ""), ("tu", 0, 8, ""), ("cherches", 0, 9, "")),
         L(("est", 0, 10, ""), ("déjà", 0, 11, ""), ("à", 0, 12, "")), L(("Lubumbashi.", 0, 13, "box"))])],
+    # 4 Dec., founder: "parle aussi de Chine, de Tanzanie": the three places are struck out one by one
+    "C": [dict(id="A1", top=300, out=st(0, 18) - .3, lines=[
+        L(("Pas", 0, 0, ""), ("besoin", 0, 1, "")), L(("de", 0, 2, ""), ("commander", 0, 3, "")),
+        L(("en", 0, 4, ""), ("Chine,", 0, 5, "strk"), ("à", 0, 6, ""), ("Dubaï", 0, 7, "strk")),
+        L(("ou", 0, 8, ""), ("en", 0, 9, ""), ("Tanzanie.", 0, 10, "strk"))]),
+          dict(id="A2", top=820, out=st(1, 0) - .3, lines=[
+        L(("Ce", 0, 11, ""), ("que", 0, 12, ""), ("tu", 0, 13, ""), ("cherches", 0, 14, "")),
+        L(("est", 0, 15, ""), ("déjà", 0, 16, ""), ("à", 0, 17, "")), L(("Lubumbashi.", 0, 18, "box"))])],
     # the shoe comes in large on "ta paire" and stays for "des chaussures"
     "B": [dict(id="A1", top=300, out=st(0, 10) - .25, lines=[
         L(("Tu", 0, 0, ""), ("as", 0, 1, ""), ("fait", 0, 2, "")), L(("tout", 0, 3, ""), ("le", 0, 4, ""), ("marché", 0, 5, "")),
@@ -63,7 +71,7 @@ for c in CAPS:
     for ln in c["lines"]:
         for k, (txt, li, wi, sty) in enumerate(ln): ln[k] = dict(t=txt, at=st(li, wi), s=sty)
 
-T = dict(a=st(0, 0), ici=st(0, {"": 13, "A": 13, "B": 15}[HOOK]), b=st(1, 0), cat=[st(1, j) for j in (1, 3, 5, 7)], c=st(2, 0), appli=st(2, 7), lush=st(2, 12),
+T = dict(a=st(0, 0), ici=st(0, {"": 13, "A": 13, "B": 15, "C": 18}[HOOK]), b=st(1, 0), cat=[st(1, j) for j in (1, 3, 5, 7)], c=st(2, 0), appli=st(2, 7), lush=st(2, 12),
          d=st(3, 0), cmd=st(3, 1), tap=round(st(3, 1) + .3, 3), sheet=round(st(3, 1) + .75, 3), nous=st(3, 5), e=st(4, 0),
          ecmd=st(4, 1), gran=st(4, 3), f=st(5, 0), pit=st(5, 3), com=st(5, 6), simp=st(5, 7), fend=end(5), D=D)
 CAT = [["Chaussures", "prod/weston3.png", "Soulier d’or"], ["Maillots", "prod/rdc.png", "MekorStore"],
@@ -109,7 +117,7 @@ html = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name
 .cap.ctr{{text-align:center}}
 .w.strk{{position:relative}} .w.strk .sk{{position:absolute;left:-.04em;right:-.04em;top:.56em;height:.09em;background:#0d1b2a;border-radius:.05em;transform:scaleX(0);transform-origin:0 50%;z-index:2}}
 .w.ser .i{{font-family:S;font-style:italic;font-weight:400;color:#1f88c9;letter-spacing:-.01em;font-size:1.12em;line-height:.95}}
-#row{{position:absolute;left:88px;top:{1160 if HOOK == "A" else 980}px;display:flex;gap:26px}}
+#row{{position:absolute;left:88px;top:{ {"A": 1160, "C": 1250}.get(HOOK, 980) }px;display:flex;gap:26px}}
 .lg{{width:160px;height:160px;border-radius:40px;background:#fff;box-shadow:0 18px 40px rgba(13,27,42,.10);overflow:hidden;opacity:0}}
 .lg img{{width:100%;height:100%;object-fit:cover}}
 #grid{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
