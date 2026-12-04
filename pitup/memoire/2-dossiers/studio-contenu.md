@@ -53,3 +53,11 @@ Retour : « au lieu de commander à Dubaï seulement, parle aussi de Chine, de T
 - Montage `HOOK=C` (projet `pitup-pro2-c`) : 4 lignes, chaque pays barré juste après être dit ; « Ce que tu cherches est déjà à Lubumbashi » dessous, puis les logos. Vidéo 27,3 s.
 - Crête AAC à +0,4 dB sur le premier mixage : même correction que B (+0,9 dB, limiteur −4 dB) → −2,1 dB, −14,9 LUFS, dynamique 10,2 dB. Corriger la crête AVANT le rendu : encoder le mix en AAC et mesurer.
 - Livrée le 4 déc. : `PitUp-Motion-Pro-v5-Chine-Dubai-Tanzanie.mp4`, 27,3 s, −14,9 LUFS, crête −2,1 dB, charte 0 erreur ; 9 images du fichier vérifiées.
+
+## v6 (4 déc.) : le pont
+
+Retour : « Il manque un pont » entre l'accroche et « Aujourd'hui, ces boutiques… ».
+- Phrase ajoutée après la liste : « Tout ça, tu le trouves dans les boutiques d'ici. » (« boutiques » dans le cadre bleu, « d'ici » en italique bleu), logos des 5 boutiques sur « boutiques » (retirés de l'accroche).
+- Voix `audio/s12/p_3.wav` (193 Hz, « t u s a … b u t i k d i s i ») ; `p_2` disait « Dou ça », `p_0` mangeait « Tout ça ».
+- Fabrication : la phrase pont est la ligne 6 de `voice_cp.json` (ajoutée à la fin pour ne pas décaler les numéros des lignes) ; `build_pro2.py` la détecte (`BR`). Vidéo 30,5 s.
+- Crête AAC : +1,5 dB puis limiteur −4 dB → −14,6 LUFS, crête −3,3 dB, dynamique 11 dB.
