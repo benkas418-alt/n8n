@@ -61,3 +61,4 @@ Retour : « Il manque un pont » entre l'accroche et « Aujourd'hui, ces boutiqu
 - Voix `audio/s12/p_3.wav` (193 Hz, « t u s a … b u t i k d i s i ») ; `p_2` disait « Dou ça », `p_0` mangeait « Tout ça ».
 - Fabrication : la phrase pont est la ligne 6 de `voice_cp.json` (ajoutée à la fin pour ne pas décaler les numéros des lignes) ; `build_pro2.py` la détecte (`BR`). Vidéo 30,5 s.
 - Crête AAC : +1,5 dB puis limiteur −4 dB → −14,6 LUFS, crête −3,3 dB, dynamique 11 dB.
+- Livrée le 4 déc. : `PitUp-Motion-Pro-v6-pont.mp4`, 30,4 s, −14,6 LUFS, crête −3,3 dB, charte 0 erreur ; 9 images du fichier vérifiées.
