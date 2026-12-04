@@ -10,7 +10,7 @@ Le fondateur a renvoyé `PitUp-Motion-point-voix.mp4` : « Celle-ci, elle est cl
 2. **Trois prises par phrase.** Garder celle dont le texte est exact (transcription whisper) et dont la hauteur reste entre 195 et 220 Hz. Écarter les prises à 245–275 Hz. **Puis contrôler aux phonèmes** (`pitup/tools/phones.py prise.wav 0 durée`) : whisper corrige vers le mot attendu et laisse passer une syllabe en trop (4 déc. : « Chaque » dit « cha-keu »).
 3. **Aucun traitement** : ni débruitage, ni égaliseur, ni pause ajoutée. Voix brute.
 4. **Silences entre phrases** : 0,3 s dans un même sujet, 0,55 à 0,6 s entre deux sujets.
-5. **Mixage** : `pitup/tools/motion_mix.py bed.wav out.wav places.json` (phrases au même niveau, musique à −20 dB d'un seul tenant, bande 300 Hz–4 kHz creusée de 8 dB, gain linéaire).
+5. **Mixage** : `pitup/tools/motion_mix.py bed.wav out.wav places.json` (phrases au même niveau, musique d'un seul tenant, à environ 10–15 dB sous la voix depuis le 4 déc. (avant : −20 à −24 dB, jugé « morose »), bande 300 Hz–4 kHz creusée de 8 dB, gain linéaire).
 6. Caler l'image sur les mots (temps des mots par whisper).
 
 ## Ce qui a été refusé

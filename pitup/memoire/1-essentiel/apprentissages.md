@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Après la v6 : « La musique en fond ne s'écoute pas très bien. Ça donne une certaine morosité à la vidéo. Tout est bon, mais il faudrait qu'on écoute un peu plus la musique en fond. »** Retenu :
+  - sous la voix, la musique était trop basse : 19 à 30 dB sous la voix (mesure pleine bande), presque inaudible ;
+  - nouveau réglage : environ 10 à 15 dB sous la voix (`MM_DEPTH=-12`, `MM_RIDEMAX=10` pour que le début calme de l'instrumental remonte), et −4 dB de plus sous la dernière phrase (`MM_LAST_DB=-4`) pour que l'appel à l'action reste net ;
+  - contrôle : chaque phrase transcrite à part, dans le mixage et dans la voix seule, doit donner le même texte.
+  - Rangé dans : `1-essentiel/regles.md` (Son), `2-dossiers/studio-contenu.md`.
+
 - **Après la v5 (Chine, Dubaï, Tanzanie) : « Il manque un petit pont entre aujourd'hui, tous ces articles sont sur les boutiques d'ici [...] entre ça et la phrase d'introduction. Il manque un pont. »** Retenu :
   - changer l'accroche casse l'enchaînement : « Aujourd'hui, ces boutiques… » renvoyait à « une boutique d'ici » de l'ancienne accroche ; après la liste des articles, plus rien ne présente les boutiques ;
   - (interprétation) pont ajouté après la liste : « Tout ça, tu le trouves dans les boutiques d'ici. », avec les logos des vraies boutiques ;

@@ -62,3 +62,11 @@ Retour : « Il manque un pont » entre l'accroche et « Aujourd'hui, ces boutiqu
 - Fabrication : la phrase pont est la ligne 6 de `voice_cp.json` (ajoutée à la fin pour ne pas décaler les numéros des lignes) ; `build_pro2.py` la détecte (`BR`). Vidéo 30,5 s.
 - Crête AAC : +1,5 dB puis limiteur −4 dB → −14,6 LUFS, crête −3,3 dB, dynamique 11 dB.
 - Livrée le 4 déc. : `PitUp-Motion-Pro-v6-pont.mp4`, 30,4 s, −14,6 LUFS, crête −3,3 dB, charte 0 erreur ; 9 images du fichier vérifiées.
+
+## v7 (4 déc.) : musique plus présente
+
+Retour : « La musique en fond ne s'écoute pas très bien. Ça donne une certaine morosité. »
+- Mesure v6 (pleine bande, voix moins musique) : 19 à 30 dB. v7 : environ 11 à 15 dB (`MM_DEPTH=-12`, `MM_RIDEMAX=10`, `MM_LAST_DB=-4`, `OUTRO_DB=9.5`), soit une musique environ 12 dB plus forte.
+- `motion_mix.py` : deux réglages ajoutés, `MM_RIDEMAX` (remontée maximale d'un passage calme de la musique, 6 dB par défaut) et `MM_LAST_DB` (creux de plus sous la dernière phrase).
+- À −10, « Télécharge » semblait se perdre ; contrôle phrase seule : même transcription dans le mixage et dans la voix seule. Le doute venait de whisper sur le fichier entier.
+- Son final : +2,3 dB puis limiteur −4 dB → −15,0 LUFS, crête AAC −2,8 dB, dynamique 11,3 dB.

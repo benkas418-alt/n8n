@@ -32,8 +32,13 @@ def smooth(x, sec):
     return np.concatenate([np.full(k // 2, y[0]), y, np.full(len(x) - len(y) - k // 2, y[-1])])
 env = np.sqrt(smooth((bed ** 2).mean(1), 0.4)) + 1e-6
 ref = np.median(env[w > 0.99]) if (w > 0.99).any() else np.median(env)
-ride = np.ones(len(env)) if NORIDE else smooth(np.clip(ref / env, 10 ** (-14 / 20), 10 ** (6 / 20)), 0.25)
+RIDEMAX = float(os.environ.get("MM_RIDEMAX", 6))   # how far a quiet passage of the music may be raised under the voice (dB)
+ride = np.ones(len(env)) if NORIDE else smooth(np.clip(ref / env, 10 ** (-14 / 20), 10 ** (RIDEMAX / 20)), 0.25)
 g = 10 ** (DEPTH * w / 20) * (1 + w * (ride - 1))
+LAST = float(os.environ.get("MM_LAST_DB", 0))   # extra dip under the last line only (the call to action must stay clear)
+if LAST:
+    a, b = max(spans, key=lambda x: x[0]); wl = np.minimum(np.clip((t - (a - .4)) / .4, 0, 1), np.clip(((b + .2) - t) / .4, 0, 1))
+    g = g * 10 ** (LAST * wl / 20)
 mus = bed * g[:, None]
 mix = mus + vox
 sf.write(out + ".raw.wav", mix, SR, subtype="FLOAT"); sf.write(out + ".mus.wav", mus, SR, subtype="FLOAT"); sf.write(out + ".vox.wav", vox, SR, subtype="FLOAT")
