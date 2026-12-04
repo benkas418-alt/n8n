@@ -28,3 +28,12 @@ Origine : la motion « Le problème d'abord » v1 a été jugée « plutôt bof 
 - Piège : l'outil `preview_tl.cjs` ne fait pas avancer une `<video>` de fond : vérifier sur le rendu.
 - Charte : « Disponible sur » au-dessus des badges, couleurs seulement de la palette (gris de texte `#3b4a63`).
 - Si la direction plaît : la version complète (environ 20 s) demande environ 1 h 30 de rendu de plus. Le rendu à 60 % ou plus serait plus net.
+
+## Retour sur l'essai 1 (4 déc.) : « C'est plutôt beau »
+Demandes : le logo entier quand il tourne, ses propres photos d'articles, des vêtements en volume, rien au hasard (les bulles ne voulaient rien dire).
+
+## Essai 2 (en cours)
+- Plan A : caméra de 50 mm à environ 1,2 de l'écran (au lieu de 85 mm à 0,5) et logo agrandi sur l'écran de démarrage (230 px de haut dans la capture) : le logo reste entier pendant que le téléphone tourne de −32° à −6°.
+- Articles : ses photos `g_halfzip`, `g_brogue`, `g_teesg`, `g_penny`, `g_pantalons`. Écartées : les modèles où un grand logo se voit (swoosh des Air Max, Adidas, New Balance) et `g_corteiz`.
+- Volume : `pitup/tools/depth_maps.py` (Depth Anything V2 Small, Apache-2.0, environnement voxcpm) donne la profondeur. Ensuite, `pitup/tools/height_maps.py` arrondit le bord (quart de cercle sur 6 % de la taille). Blender bâtit une face avant (relief ×0,05 à ×0,16 de la taille) et une face arrière qui se rejoignent au contour : un objet fermé, éclairé comme un vrai.
+- Bulles remplacées par 11 colis kraft fermés par un ruban bleu PitUp. Sens : la livraison (« nous te livrons »), comme les bulles de la canette disaient la boisson.
