@@ -31,6 +31,7 @@ Ces fichiers sont à redemander au fondateur (liste dans `3-atelier/outils.md`, 
 
 ## Index des dossiers
 
+- `2-dossiers/carrousel-acheteurs.md` : carrousel acheteurs 4:3 (4 déc.), même message que la Motion Pro v7, 11 diapositives, en attente de retour.
 - `2-dossiers/studio-contenu.md` : le studio de contenu (4 déc.) : audit des 6 dépôts d'écriture et de viralité, ce qui est installé ; chef d'orchestre = compétence `pitup-studio`.
 - `2-dossiers/atelier-video.md` : l'atelier vidéo et motion (3 déc.) : audit des 7 dépôts puis de son plan « MotionStudio », Blender, Motionsmith et GSAP installés, Remotion en attente de licence ; mode d'emploi dans la compétence `pitup-motion`.
 - `2-dossiers/atelier-son.md` : l'atelier de sound design (3 déc.) : audit, architecture, licences, premières mesures ; mode d'emploi dans la compétence `pitup-son`.

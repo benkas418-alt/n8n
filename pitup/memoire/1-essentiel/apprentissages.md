@@ -6,6 +6,9 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Après la validation de la v7 : « Avant de passer à un autre motion, il me faut des carrousels. »** Choix : acheteurs, même message que la vidéo ; un seul, en 4:3 paysage. Retenu : un carrousel reprend le récit validé de la vidéo, une idée par diapositive, sans le chiffre « +100 boutiques » (réservé aux vendeurs).
+  - Rangé dans : `2-dossiers/carrousel-acheteurs.md`.
+
 - **Sur la v7 (musique plus présente) : « C'est bon. »** Validation : la Motion Pro v7 (accroche Chine, Dubaï, Tanzanie, pont, musique à 11–15 dB sous la voix) est la version retenue. Le niveau de musique devient la référence.
   - Rangé dans : `2-dossiers/studio-contenu.md`, `2-dossiers/motion-pro.md`.
 
