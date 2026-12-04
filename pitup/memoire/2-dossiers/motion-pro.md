@@ -47,3 +47,13 @@ Après la Motion 3D v2 : « Bon, un autre style de motion avec la même voix et 
 > 💬 Écris en commentaire ce que tu cherches à Lubumbashi.
 >
 > #Lubumbashi #RDC #Congo #Lushi #PitUp
+
+## v2 (4 déc.) : prononciations corrigées
+
+Retour : « Vérifier les prononciations de mots : chaque,... Si possible reprenons. »
+- Contrôle aux phonèmes (`phones.py`) de chaque prise ; whisper ne voit pas ces fautes (il retombe sur le mot attendu).
+- « Chaque » (w_1) : « ʃ a k a k o m », une voyelle en trop. Remplacé par `s7/v_12` (même lot, propre : « ʃ a k ɔ m ɑ̃ », 5,9 syll./s, 208 Hz).
+- « créée » (v_7) : « k e », sans le r. Nouvelle prise `s8/r_2` (« k ʁ e e », 5,5 syll./s, 218 Hz, comme v_7). Résultat moins net sur une fenêtre courte : la reconnaissance des sons est instable sur 0,5 s.
+- « simplement » (w_4) : « s ɑ̃ p l ə m ɑ̃ ». Écrit « sim-plement », VoxCPM donne « s ɛ̃ p l ə m ɑ̃ » (`s8/r_7`), mais whisper entend « Téléchargez » dans cette prise (piège connu). Donc collage dans le silence après « commerce, » : début de w_4 (0–2,40 s) + « simplement » de r_7 (2,86 s à la fin, −3,2 dB, fondu 20 ms) = `s9/fin.wav`, contrôlé « … k o m ɛ ʁ s s ɛ̃ p l ə m ɑ̃ ».
+- Voix : `scratchpad/audio/s9/voice.json`. Vidéo 25,4 s, dynamique 12,2 dB.
+- Recette : pour un mot mal dit en fin de phrase, après une pause, recoller seulement ce mot plutôt que refaire la phrase.
