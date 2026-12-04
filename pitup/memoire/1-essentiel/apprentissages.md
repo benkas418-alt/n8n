@@ -6,6 +6,9 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Après le premier carrousel : « Il m'en faut même 5. »** Retenu : 5 carrousels acheteurs, chacun avec un angle différent (récit, boutiques, tenue, fierté, mode d'emploi) plutôt que 5 fois le même message (interprétation, appuyée sur la règle de la plus-value du 2 déc.).
+  - Rangé dans : `2-dossiers/carrousel-acheteurs.md`.
+
 - **Après la validation de la v7 : « Avant de passer à un autre motion, il me faut des carrousels. »** Choix : acheteurs, même message que la vidéo ; un seul, en 4:3 paysage. Retenu : un carrousel reprend le récit validé de la vidéo, une idée par diapositive, sans le chiffre « +100 boutiques » (réservé aux vendeurs).
   - Rangé dans : `2-dossiers/carrousel-acheteurs.md`.
 
