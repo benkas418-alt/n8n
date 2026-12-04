@@ -6,6 +6,15 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Film produit 3D, essai 1 : « C'est plutôt beau. »** Quatre demandes :
+  1. « Quand on monte le PitUp et tout, et qu'il tourne, il faudrait qu'on le voie entièrement. » Dans le plan macro, le logo était coupé : il doit rester entier pendant qu'il tourne.
+  2. « On ne retourne pas seulement sur les mêmes accessoires que l'on a vus sur l'autre vidéo. Je t'avais envoyé moi-même des photos d'accessoires. » Utiliser ses photos (`scratchpad/work/s7/cut/g_*.png`), pas le maillot, le parfum et les lunettes de la v7.
+  3. « Quand tu prends un vêtement, c'est mieux de le rendre le plus réaliste possible, pas juste comme une plaque 2D. » Un vêtement doit avoir du volume.
+  4. « Les bulles blanches et bleues, c'est intéressant, mais qu'est-ce que ça veut dire ? Rien ne doit être laissé au hasard, rien du tout. »
+  - Retenu (règle) : chaque élément à l'écran doit avoir un sens qu'on peut dire en une phrase ; pas de décor gratuit.
+  - Retenu (règle) : ne pas réutiliser les articles d'une vidéo dans la suivante.
+  - Rangé dans : `2-dossiers/motion-produit3d.md`, `1-essentiel/regles.md`.
+
 - **Motion « Le problème d'abord » v1 : « C'est plutôt bof ta vidéo. »** Il envoie en référence une pub 3D de 20 s faite avec « Blender + Claude code » : une canette « ÉCLAT » photoréaliste. Elle montre un gros plan macro sur le liquide, puis le titre « L'ÉNERGIE QUI ÉCLATE. », puis des fruits qui volent autour de la canette devant une mer floue avec des palmiers, et finit sur « RÉVEILLE TON ÉCLAT. ». Pas de voix, seulement de la musique. Il envoie aussi un lien Instagram (`instagram.com/share/_rHay1lls`), non lisible ici, probablement la même vidéo. Retenu :
   - la typographie seule sur fond blanc paraît « bof » à côté d'un vrai rendu produit (interprétation) ;
   - le niveau attendu : un objet héros en 3D photoréaliste, de la matière, de la lumière, de la profondeur de champ, une caméra qui bouge comme au cinéma ;

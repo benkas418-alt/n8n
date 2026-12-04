@@ -116,29 +116,58 @@ for k, side in ((0, 1), (1, 1), (2, -1)):   # side buttons
     b.location = (side * (PW/2 + .003), 0, .28 - .16 * k); b.data.materials.append(body.data.materials[0])
 
 
-# ---------- the products: real cutouts from the shops, as thin cards that turn a little (never edge-on)
-PROD = [("rdc.png", .6), ("weston3.png", .5), ("kayali.png", .44), ("rb3.png", .48)]
-prods = []
-for i, (f, size) in enumerate(PROD):
-    im = bpy.data.images.load(f"{TEX}/{f}"); a = im.size[0] / im.size[1]
-    w, h = (size, size / a) if a >= 1 else (size * a, size)
-    p = face("p_" + f, w, h, 0); p.data.materials.append(img_mat("pm_" + f, f"{TEX}/{f}", alpha=True))
-    p.data.materials[0].node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .6
-    m = p.modifiers.new("s", 'SOLIDIFY'); m.thickness = .004
-    prods.append(p)
+# ---------- the products: the founder's own photos (4 Dec.), rebuilt in relief.
+# Depth Anything V2 Small (Apache-2.0) gives the depth; work/height_maps.py rounds it to zero at the silhouette,
+# so a front surface (pushed toward the camera) and a back surface (pushed away) meet at the edge: a closed volume.
+import numpy as np
+DEP = os.environ.get("DEP", TEX + "/../depth")
+PROD = [("g_halfzip", .66, .09, .06), ("g_brogue", .56, .16, .10), ("g_teesg", .62, .07, .05),
+        ("g_penny", .56, .16, .10), ("g_pantalons", .62, .05, .04)]   # name, size (long side), front and back relief (x size)
+def relief(name, size, fa, ba, N=170):
+    img = bpy.data.images.load(f"{DEP}/{name}_h.png"); W, H = img.size
+    hp = np.array(img.pixels[:], dtype=np.float32).reshape(H, W, 4)[:, :, 0]   # rows from the bottom
+    sc_ = size / max(W, H); nx, nz = (N, max(2, round(N * H / W))) if W >= H else (max(2, round(N * W / H)), N)
+    xs, zs = np.linspace(0, W - 1, nx), np.linspace(0, H - 1, nz)
+    g = hp[np.ix_(zs.round().astype(int), xs.round().astype(int))]
+    inside = g > .004
+    me = bpy.data.meshes.new(name); bm = bmesh.new(); uv = bm.loops.layers.uv.new()
+    for side, amp in ((-1, fa), (1, ba)):
+        vid = {}
+        for j in range(nz):
+            for i in range(nx):
+                if inside[j, i] or (j and inside[j-1, i]) or (i and inside[j, i-1]) or (j and i and inside[j-1, i-1]) \
+                   or (j < nz-1 and inside[j+1, i]) or (i < nx-1 and inside[j, i+1]):
+                    vid[j, i] = bm.verts.new(((xs[i] - W/2) * sc_, side * g[j, i] * amp * size, (zs[j] - H/2) * sc_))
+        for j in range(nz - 1):
+            for i in range(nx - 1):
+                if inside[j, i] and inside[j+1, i] and inside[j, i+1] and inside[j+1, i+1]:
+                    q = [vid[j, i], vid[j, i+1], vid[j+1, i+1], vid[j+1, i]]
+                    f = bm.faces.new(q if side > 0 else q[::-1])
+                    for l in f.loops: l[uv].uv = (l.vert.co.x / (W * sc_) + .5, l.vert.co.z / (H * sc_) + .5)
+    bmesh.ops.remove_doubles(bm, verts=[v for v in bm.verts if abs(v.co.y) < 1e-4], dist=1e-4)
+    bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    ob = bpy.data.objects.new(name, me); sc.collection.objects.link(ob)
+    m = img_mat("pm_" + name, f"{DEP}/{name}.png", alpha=True)
+    m.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = .62 if fa < .12 else .38
+    ob.data.materials.append(m); return ob
+prods = [relief(*p) for p in PROD]
 
-# small glossy bits in the brand colours, the "bubbles" of the reference
+# ---------- the parcels: kraft boxes closed with PitUp blue tape. They stand for the delivery ("nous te livrons"),
+# where the reference had the drink's bubbles. Nothing on screen without a meaning (founder, 4 Dec.).
 import random; random.seed(7)
-BLUE, NAVY = (.012, .25, .58), (.006, .02, .05)
+BLUE = (.012, .25, .58)
+kraft = mat("kraft", (.42, .27, .14), rough=.78); tape = mat("tape", BLUE, rough=.35, coat=.4)
 bits = []
-for i in range(26):
-    big = random.random() < .35
-    if big: bpy.ops.mesh.primitive_cube_add(size=.07)
-    else: bpy.ops.mesh.primitive_uv_sphere_add(radius=random.uniform(.012, .03), segments=24, ring_count=12)
-    o = bpy.context.object; bpy.ops.object.shade_smooth()
-    if big: o.modifiers.new("b", 'BEVEL').width = .018
-    o.data.materials.append(mat(f"bit{i}", BLUE if i % 3 else (.9, .92, .95), rough=.12, coat=1))
-    bits.append(o)
+for i in range(11):
+    w_, d_, h_ = random.uniform(.09, .15), random.uniform(.07, .11), random.uniform(.06, .095)
+    box = bpy.data.objects.new(f"parcel{i}", None); sc.collection.objects.link(box)
+    bpy.ops.mesh.primitive_cube_add(size=1); c = bpy.context.object; c.scale = (w_, d_, h_); bpy.ops.object.transform_apply(scale=True)
+    bv = c.modifiers.new("b", 'BEVEL'); bv.width = .006; bv.segments = 3; c.data.materials.append(kraft); c.parent = box
+    bpy.ops.mesh.primitive_cube_add(size=1); t = bpy.context.object; t.scale = (w_ + .002, .026, h_ + .002); bpy.ops.object.transform_apply(scale=True)
+    t.data.materials.append(tape); t.parent = box
+    box.rotation_euler = [random.uniform(-.6, .6) for _ in range(3)]
+    bits.append(box)
 
 # ---------- lights: warm key, cool rim for the titanium edge
 def area(name, loc, rot, size, power, col):
@@ -154,8 +183,8 @@ def cam(name, lens, fstop, focus):
     c = bpy.data.cameras.new(name); c.lens = lens; c.dof.use_dof = True; c.dof.aperture_fstop = fstop
     c.dof.focus_distance = focus; c.sensor_width = 36
     o = bpy.data.objects.new(name, c); sc.collection.objects.link(o); return o
-camA = cam("A", 85, 2.8, .5); camB = cam("B", 50, 2.8, 3.)
-fA = bpy.data.objects.new("focusA", None); sc.collection.objects.link(fA); fA.parent = ph; fA.location = (0, -PD/2, .02)
+camA = cam("A", 50, 2.2, 1.2); camB = cam("B", 50, 2.8, 3.)
+fA = bpy.data.objects.new("focusA", None); sc.collection.objects.link(fA); fA.parent = ph; fA.location = (0, -PD/2, 0)
 camA.data.dof.focus_object = fA; camB.data.dof.focus_object = ph
 def look(o, at):
     d = Vector(at) - o.location; o.rotation_euler = d.to_track_quat('-Z', 'Y').to_euler()
@@ -163,18 +192,18 @@ def look(o, at):
 # ======== timeline (seconds)
 T_CUT, T_BURST, T_END = 2.0, 2.45, 6.0
 # A: macro, the camera slides down the right edge of the phone, the PitUp splash on the glass, the phone turns slightly
-for t, loc, at in ((0, (.42, -.52, .3), (.02, -.05, .06)), (T_CUT, (-.12, -.62, .1), (-.04, -.05, 0))):
+for t, loc, at in ((0, (.3, -1.25, .18), (0, -.05, 0)), (T_CUT, (-.12, -1.1, .05), (0, -.05, 0))):
     camA.location = loc; look(camA, at); camA.keyframe_insert("location", frame=S(t)); camA.keyframe_insert("rotation_euler", frame=S(t))
 # B: from a little higher and farther, pushes in slowly
-for t, loc in ((T_CUT, (.12, -3.7, .3)), (T_END, (0, -3.0, .1))):
+for t, loc in ((T_CUT, (.12, -3.9, .3)), (T_END, (0, -3.45, .1))):
     camB.location = loc; look(camB, (0, 0, .05)); camB.keyframe_insert("location", frame=S(t)); camB.keyframe_insert("rotation_euler", frame=S(t))
 mk = sc.timeline_markers.new("A", frame=1); mk.camera = camA
 mk = sc.timeline_markers.new("B", frame=S(T_CUT)); mk.camera = camB
 sc.camera = camA
 
 # phone: turned in the macro, then in B it settles from a turn to almost facing the camera
-key(ph, S(0), loc=(0, 0, 0), rot=(math.radians(4), 0, math.radians(-28)))
-key(ph, S(T_CUT) - 1, rot=(math.radians(2), 0, math.radians(-18)))
+key(ph, S(0), loc=(0, 0, 0), rot=(math.radians(6), 0, math.radians(-32)))
+key(ph, S(T_CUT) - 1, rot=(math.radians(2), 0, math.radians(-6)))
 key(ph, S(T_CUT), loc=(0, 0, 0), rot=(math.radians(8), 0, math.radians(-38)))
 key(ph, S(T_END), loc=(0, 0, .04), rot=(math.radians(3), math.radians(-3), math.radians(-12)))
 
@@ -184,7 +213,7 @@ for k, s in screens.items():
         s.hide_render = not vis; s.keyframe_insert("hide_render", frame=f)
 
 # burst: products and bits fly out from behind the phone at T_BURST (fast ease-out), then drift slowly
-SLOTS = [(-.5, -.75, .52, -18), (.52, -.55, .3, 14), (-.5, -.5, -.5, 10), (.48, -.85, -.58, -12)]
+SLOTS = [(-.52, -.7, .5, -20), (.5, -.55, .48, 16), (-.5, -.5, -.42, 14), (.52, -.8, -.12, -14), (-.02, -.55, -.98, 6)]
 for p, (x, y, z, rz) in zip(prods, SLOTS):
     key(p, S(0), loc=(0, .3, 0), rot=(0, 0, 0), scl=(.01, .01, .01))
     key(p, S(T_BURST), loc=(0, .3, 0), rot=(0, 0, 0), scl=(.01, .01, .01))
@@ -194,8 +223,9 @@ for o in bits:
     a = random.uniform(0, 2 * math.pi); r = random.uniform(.45, 1.1); el = random.uniform(-.95, .95)
     end = (r * math.cos(a), random.uniform(-1.6, .4), el)
     key(o, S(0), loc=(0, .25, 0), scl=(.01, .01, .01)); key(o, S(T_BURST), loc=(0, .25, 0), scl=(.01, .01, .01))
-    key(o, S(T_BURST + random.uniform(.4, .7)), loc=end, scl=(1, 1, 1))
-    key(o, S(T_END), loc=(end[0] * 1.12, end[1] - .15, end[2] + .2), scl=(1, 1, 1))
+    r0 = list(o.rotation_euler)
+    key(o, S(T_BURST + random.uniform(.4, .7)), loc=end, scl=(1, 1, 1), rot=r0)
+    key(o, S(T_END), loc=(end[0] * 1.12, end[1] - .15, end[2] + .2), scl=(1, 1, 1), rot=[v + random.uniform(-.5, .5) for v in r0])
 # fast ease-out on every burst segment (keys at T_BURST): EXPO out
 for ob in prods + bits:
     for fc in fcurves(ob):

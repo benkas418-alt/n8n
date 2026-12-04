@@ -25,6 +25,10 @@ Une règle ne se supprime que si le fondateur dit le contraire ; noter alors la 
 
 ## Image
 
+- **Rien au hasard** (4 déc.) : chaque élément à l'écran (objet, particule, effet, couleur) doit avoir un sens qu'on peut dire en une phrase. Les « bulles » décoratives ont été refusées : « qu'est-ce que ça veut dire ? ».
+- **Articles neufs d'une vidéo à l'autre** (4 déc.) : ne pas reprendre les articles de la vidéo précédente ; puiser d'abord dans ses propres photos (`work/s7/cut/g_*.png`).
+- **Vêtements en volume** (4 déc.) : en 3D, un vêtement n'est jamais une plaque plate ; il doit avoir du relief et tomber comme un vrai tissu.
+- **Logo entier** (4 déc.) : quand le logo est à l'écran et qu'il bouge, on le voit en entier.
 - **Carrousels Instagram : 3:4 portrait, 1080 × 1440** (4 déc. : le 4:3 était trop large sur son téléphone). Toutes les images d'un carrousel ont la même forme. À publier depuis l'appli Instagram ; un outil de programmation limite au 4:5 (1080 × 1350).
 - **Netteté d'abord** (14 nov.) : quand il dit « clair », il veut dire **net**. Un plan flou est refusé, même s'il est le seul à montrer Lubumbashi.
 - **Pas de plan déjà publié** (14 nov.) : il reconnaît les plans « vus et revus ». Aucun plan réutilisé dans une même vidéo.
