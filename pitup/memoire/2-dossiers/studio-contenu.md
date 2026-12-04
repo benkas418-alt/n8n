@@ -37,4 +37,7 @@ Proposées (environ 23 syllabes, pour tenir dans les 4,5 s de la phrase actuelle
 - A, conflit : « Pas besoin de commander à Dubaï. Ce que tu cherches est déjà à Lubumbashi. » Image : « Dubaï » s'écrit, se barre, « Lubumbashi » prend sa place dans le cadre bleu.
 - B, situation vécue : « Tu as fait tout le marché sans trouver ta paire. Elle était dans une boutique d'ici. » Image : la chaussure arrive en grand sur « ta paire ».
 Écartées : « Les boutiques de Lubumbashi viennent chez toi » (redit la livraison sans nouveauté) ; les formules avec « +100 boutiques » (chiffre réservé aux vendeurs) ; les questions (« question artificielle » interdite).
-En attente de son choix.
+Choix : « Fais les deux » (4 déc.).
+- Voix : `scratchpad/audio/s10/` (VoxCPM, même référence et même style que v9). A = `a_2` (195 Hz, 4,5 s, « l u b o m b a ʃ i », texte écrit « Doubaï » ; `a_0` mangeait le « à », `a_1` disait « le-bombash »). B = `b_0` (204 Hz, 3,8 s, « tʃa fe » pour « Tu as fait », naturel). Lignes suivantes décalées pour garder le même silence (0,55 s). `voice_a.json`, `voice_b.json`.
+- Montage : `HOOK=A|B` dans `build_pro2.py` (projets `pitup-pro2-a` et `-b`). A : « Dubaï » se barre et reste barré pendant « ce que tu cherches est déjà à », puis « Lubumbashi » dans le cadre bleu avec 5 logos de vraies boutiques. B : la chaussure arrive sur « ta paire » et reste pour « des chaussures ».
+- Défaut trouvé à l'aperçu : le haut d'un « d » dépassait sous son masque avant d'être dit. Les mots attendent maintenant à 140 % sous leur ligne (au lieu de 115 %).

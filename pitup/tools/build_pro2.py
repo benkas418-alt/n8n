@@ -29,10 +29,10 @@ CAPS = [] + {
         L(("tu", 0, 7, ""), ("le", 0, 8, ""), ("trouves", 0, 9, ""), ("dans", 0, 10, "")),
         L(("une", 0, 11, ""), ("boutique", 0, 12, ""), ("d’ici.", 0, 13, "ser"))])],
     # "Dubaï" is struck out, then "Lubumbashi" comes in its blue box
-    "A": [dict(id="A1", top=300, out=st(0, 6) - .25, lines=[
+    "A": [dict(id="A1", top=300, out=st(0, 13) - .3, lines=[
         L(("Pas", 0, 0, ""), ("besoin", 0, 1, "")), L(("de", 0, 2, ""), ("commander", 0, 3, "")),
         L(("à", 0, 4, ""), ("Dubaï.", 0, 5, "strk"))]),
-          dict(id="A2", top=300, out=st(1, 0) - .3, lines=[
+          dict(id="A2", top=720, out=st(1, 0) - .3, lines=[
         L(("Ce", 0, 6, ""), ("que", 0, 7, ""), ("tu", 0, 8, ""), ("cherches", 0, 9, "")),
         L(("est", 0, 10, ""), ("déjà", 0, 11, ""), ("à", 0, 12, "")), L(("Lubumbashi.", 0, 13, "box"))])],
     # the shoe comes in large on "ta paire" and stays for "des chaussures"
@@ -103,13 +103,13 @@ html = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name
 .cap{{position:absolute;left:88px;width:904px}}
 .ln{{font-weight:700;font-size:89px;line-height:1.12;letter-spacing:-.035em;white-space:nowrap}}
 .w{{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .08em;margin-bottom:-.08em}}
-.w .i{{display:inline-block;transform:translateY(115%)}}
+.w .i{{display:inline-block;transform:translateY(140%)}}
 .w.box{{position:relative;padding:0 .14em .08em}} .w.box .i{{color:#fff;position:relative;z-index:1}}
 .w.box .bx{{position:absolute;left:0;right:0;top:.1em;bottom:.04em;background:#1f88c9;border-radius:.14em;transform:scaleX(0);transform-origin:0 50%}}
 .cap.ctr{{text-align:center}}
-.w.strk{{position:relative;overflow:visible}} .w.strk .sk{{position:absolute;left:-.04em;right:-.04em;top:.56em;height:.09em;background:#0d1b2a;border-radius:.05em;transform:scaleX(0);transform-origin:0 50%;z-index:2}}
+.w.strk{{position:relative}} .w.strk .sk{{position:absolute;left:-.04em;right:-.04em;top:.56em;height:.09em;background:#0d1b2a;border-radius:.05em;transform:scaleX(0);transform-origin:0 50%;z-index:2}}
 .w.ser .i{{font-family:S;font-style:italic;font-weight:400;color:#1f88c9;letter-spacing:-.01em;font-size:1.12em;line-height:.95}}
-#row{{position:absolute;left:88px;top:980px;display:flex;gap:26px}}
+#row{{position:absolute;left:88px;top:{1160 if HOOK == "A" else 980}px;display:flex;gap:26px}}
 .lg{{width:160px;height:160px;border-radius:40px;background:#fff;box-shadow:0 18px 40px rgba(13,27,42,.10);overflow:hidden;opacity:0}}
 .lg img{{width:100%;height:100%;object-fit:cover}}
 #grid{{position:absolute;left:0;top:0;width:1080px;height:1920px}}
