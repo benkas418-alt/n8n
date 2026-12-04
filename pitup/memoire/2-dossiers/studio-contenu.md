@@ -44,3 +44,11 @@ Choix : « Fais les deux » (4 déc.).
 - Livrées le 4 déc. : `PitUp-Motion-Pro-v4-A-Dubai.mp4` (25,5 s, −14,9 LUFS, crête −1,5 dB) et `PitUp-Motion-Pro-v4-B-Marche.mp4` (24,8 s, −14,9 LUFS, crête −1,9 dB), charte 0 erreur ; 9 images de chaque fichier vérifiées.
 - Piège B : mixage à −2,0 dBFS, mais l'AAC remontait la crête à 0,0 dB (livraison bloquée). Corrigé : +0,9 dB puis limiteur suréchantillonné à −4 dB (`volume=0.9dB,aresample=192000,alimiter=limit=-4dB:attack=1:release=60:level=false,aresample=48000`), dynamique 10,6 → 10,2 dB. À refaire si une livraison bute sur la crête.
 - Suite : publier A et B, comparer la rétention des 3 premières secondes et le taux de complétion, ranger les chiffres dans `2-dossiers/statistiques.md`.
+
+## Accroche C (4 déc.) : Chine, Dubaï, Tanzanie
+
+Retour : « au lieu de commander à Dubaï seulement, parle aussi de Chine, de Tanzanie et tout. »
+- Texte : « Pas besoin de commander en Chine, à Doubaï ou en Tanzanie. Ce que tu cherches est déjà à Lubumbashi. » (« Doubaï » écrit pour la voix.)
+- 4 prises (`audio/s11/`) : `c_1` gardée (211 Hz, 6,4 s, « d u b aɪ », « t ɑ̃ z a n i », « l u b u m b a ʃ i ») ; `c_0` disait « Douba-ou », `c_2` « ou besoin », `c_3` « Dabai… le Bombachi ».
+- Montage `HOOK=C` (projet `pitup-pro2-c`) : 4 lignes, chaque pays barré juste après être dit ; « Ce que tu cherches est déjà à Lubumbashi » dessous, puis les logos. Vidéo 27,3 s.
+- Crête AAC à +0,4 dB sur le premier mixage : même correction que B (+0,9 dB, limiteur −4 dB) → −2,1 dB, −14,9 LUFS, dynamique 10,2 dB. Corriger la crête AVANT le rendu : encoder le mix en AAC et mesurer.
