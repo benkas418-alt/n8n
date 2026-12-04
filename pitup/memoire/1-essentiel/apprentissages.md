@@ -4,6 +4,14 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-12-04
+
+- **Après la Motion 3D v2 : « Bon, un autre style de motion avec la même voix et tout. Pas comme ça. Pas 3D, 3D, 3D, 3D à fond. Hein. Non. Un motion juste pro. »** Retenu :
+  - la 3D « à fond » (pièce, bureau, objets qui sortent de l'écran) n'est pas la direction par défaut ; il ne l'a pas validée pour la v2 ;
+  - même voix (v9, `audio/s7/voice.json`), autre style : un motion « pro », sobre (interprétation : typographie propre calée sur la voix, vrais écrans, mouvements doux, pas de décor 3D) ;
+  - (interprétation) le téléphone `phone()` reste admis, juste incliné, sans scène autour.
+  - Rangé dans : `2-dossiers/motion-pro.md`.
+
 ## 2026-12-03
 
 - **Retours du soir sur le son, son PC et le téléphone.** Ce qu'il a dit (au plus près) : packs de bruitage « si tu peux arriver à les reproduire, tant mieux, mais si tu n'y arrives pas, laisse tomber » ; clé Freesound « sers-t'en, c'est gratuit, ils autorisent » ; grosse bibliothèque : il va me connecter à son PC pour y télécharger les gros fichiers, « ça viendra pour après » ; il a 3 ou 4 vidéos tournées en studio (400 Mo à 1 Go) que son PC (6 Go de RAM) n'arrive pas à ouvrir ; synthétiseur « ça peut toujours servir » ; téléphone : « comme quand on les mettait avant en 3D, pas celui qui a une forme comme carré ». Retenu :
