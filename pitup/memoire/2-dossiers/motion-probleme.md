@@ -19,7 +19,8 @@ Pas de carte : la carte de ville a été refusée sur la Motion SaaS (« C'est q
 - Son : instrumental LINKEDIN, reprise calée sur « Pourtant » ; niveau de musique de la v7 (`MM_DEPTH=-12`, `MM_RIDEMAX=10`, `MM_LAST_DB=-4`, `OUTRO_DB=9.5`) ; 2 bruitages (appui, « Commande envoyée »).
 - Voix : `scratchpad/audio/s13/` (3 prises par phrase).
 
-## v1 livrée le 4 déc. (en attente de retour)
+## v1 livrée le 4 déc. : « C'est plutôt bof ta vidéo. »
+Suite : `motion-produit3d.md` (essai en vraie 3D d'après la référence « ÉCLAT » qu'il a envoyée).
 - Fichier : `scratchpad/livrables/PitUp-Motion-Probleme-v1.mp4`, 23,9 s, 1080 × 1920, −14,1 LUFS, crête −1,9 dBTP après encodage AAC, charte : 0 erreur.
 - Prises retenues : l0_1, l1_2, l2_1, l3_0, l4_1, l5_2 (hauteur médiane 186 à 210 Hz, comme la v7). Écartées : l0_2 (intonation de question), l2_0 (« de la matinée »), l3_1 (« Pourtant » manquant), l4_2 (« des dixies »).
 - Piège : Whisper coupe « Aujourd 'hui » et « d 'ici » en deux mots. La ligne 4 compte 10 mots, pas 8 : les indices de la légende E en tiennent compte.

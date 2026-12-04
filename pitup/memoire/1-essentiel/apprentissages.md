@@ -10,7 +10,8 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
   - la typographie seule sur fond blanc paraît « bof » à côté d'un vrai rendu produit (interprétation) ;
   - le niveau attendu : un objet héros en 3D photoréaliste, de la matière, de la lumière, de la profondeur de champ, une caméra qui bouge comme au cinéma ;
   - ce n'est pas la « 3D à fond » refusée le 3 déc. (une pièce et un bureau, des objets qui sortent d'un écran), mais un film produit (interprétation).
-  - Rangé dans : `2-dossiers/motion-probleme.md`, `2-dossiers/references-motion.md`.
+  - Fait : un essai de 7,6 s en vraie 3D (Blender) dans cet esprit, avec le téléphone et les vrais articles.
+  - Rangé dans : `2-dossiers/motion-produit3d.md`.
 
 - **Après les carrousels 3:4 : « Okay. On rentre dans les motions. »** Aucune remarque sur les carrousels (interprétation : acceptés). Choix de la motion suivante : piste E, « Le problème d'abord ».
   - Rangé dans : `2-dossiers/motion-probleme.md`.

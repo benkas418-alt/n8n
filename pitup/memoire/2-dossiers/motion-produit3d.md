@@ -21,4 +21,10 @@ Origine : la motion « Le problème d'abord » v1 a été jugée « plutôt bof 
 - Montage dans HyperFrames (`scratchpad/hf/videos/pitup-produit3d`) : la vidéo 3D en fond, le titre « Les boutiques d'ici, dans ta poche. » sur le plan C, la fin (logo, « le commerce, simplement. ») sous un voile clair en haut.
 - Son : instrumental LINKEDIN, la reprise tombe sur l'envol des articles (2,45 s) ; un seul whoosh.
 
-## Essai 1 (accroche de 7,6 s) : en cours
+## Essai 1 (accroche de 7,6 s) : livré le 4 déc., en attente de retour
+- Fichier : `scratchpad/livrables/PitUp-Film-Produit-3D-essai1.mp4`, 1080 × 1920 (rendu 3D en 540 × 960, agrandi), −13,7 LUFS, crête −3,5 dBTP, charte : 0 erreur.
+- Déroulé : 0-2 s, macro sur le logo PitUp de l'écran de démarrage ; 2-4,6 s, le téléphone en entier, puis les articles et les perles qui jaillissent à 2,45 s sur la reprise de la musique ; 4,6-6,2 s, le plan titre « Les boutiques d'ici, dans ta poche. » ; 6,2-7,6 s, retour sur le téléphone, avec le logo, « le commerce, simplement. » et les stores.
+- Piège : dans HyperFrames, les mots montent avec `{ yPercent: 140, y: 0 }`. Sans `y: 0`, GSAP garde le décalage du CSS et le titre reste invisible.
+- Piège : l'outil `preview_tl.cjs` ne fait pas avancer une `<video>` de fond : vérifier sur le rendu.
+- Charte : « Disponible sur » au-dessus des badges, couleurs seulement de la palette (gris de texte `#3b4a63`).
+- Si la direction plaît : la version complète (environ 20 s) demande environ 1 h 30 de rendu de plus. Le rendu à 60 % ou plus serait plus net.
