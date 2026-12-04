@@ -6,6 +6,9 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Sur la v7 (musique plus présente) : « C'est bon. »** Validation : la Motion Pro v7 (accroche Chine, Dubaï, Tanzanie, pont, musique à 11–15 dB sous la voix) est la version retenue. Le niveau de musique devient la référence.
+  - Rangé dans : `2-dossiers/studio-contenu.md`, `2-dossiers/motion-pro.md`.
+
 - **Après la v6 : « La musique en fond ne s'écoute pas très bien. Ça donne une certaine morosité à la vidéo. Tout est bon, mais il faudrait qu'on écoute un peu plus la musique en fond. »** Retenu :
   - sous la voix, la musique était trop basse : 19 à 30 dB sous la voix (mesure pleine bande), presque inaudible ;
   - nouveau réglage : environ 10 à 15 dB sous la voix (`MM_DEPTH=-12`, `MM_RIDEMAX=10` pour que le début calme de l'instrumental remonte), et −4 dB de plus sous la dernière phrase (`MM_LAST_DB=-4`) pour que l'appel à l'action reste net ;

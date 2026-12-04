@@ -72,3 +72,7 @@ Retour : « tu utilises un point bleu, tu les mets dans une petite carte […] C
 ## v4 A et B (4 déc.) : deux accroches
 
 Détail dans `2-dossiers/studio-contenu.md` (section « Accroches proposées »). A : Dubaï barré puis Lubumbashi. B : le marché, la chaussure sur « ta paire ». Même suite que la v3.
+
+## Version retenue (4 déc.)
+
+`PitUp-Motion-Pro-v7-musique.mp4` validée (« C'est bon »). Détail des v4 à v7 dans `2-dossiers/studio-contenu.md`.
