@@ -30,7 +30,7 @@ const img = s => new Promise(r => { const i = new Image(); i.onload = () => r(i)
   // one product at a time, large, on its word; the previous one leaves upward
   T.cat.forEach((t, i) => {
     tl.fromTo('#pc' + i, { y: 90, opacity: 0, scale: .9 }, { y: 0, opacity: 1, scale: 1, duration: .5, ease: 'power3.out' }, t - .1);
-    if (i < T.cat.length - 1) tl.to('#pc' + i, { y: -90, opacity: 0, scale: .96, duration: .3, ease: 'power2.in' }, T.cat[i + 1] - .16);
+    if (i < T.cat.length - 1) tl.to('#pc' + i, { y: -90, opacity: 0, scale: .96, duration: .22, ease: 'power2.in' }, T.cat[i + 1] - .3);
   });
   // the last one is pulled into the phone that rises
   tl.to('#pc3', { y: 260, scale: .3, opacity: 0, duration: .5, ease: 'power2.in' }, T.c - .42);
