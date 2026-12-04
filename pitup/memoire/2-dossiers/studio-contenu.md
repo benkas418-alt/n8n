@@ -52,3 +52,4 @@ Retour : « au lieu de commander à Dubaï seulement, parle aussi de Chine, de T
 - 4 prises (`audio/s11/`) : `c_1` gardée (211 Hz, 6,4 s, « d u b aɪ », « t ɑ̃ z a n i », « l u b u m b a ʃ i ») ; `c_0` disait « Douba-ou », `c_2` « ou besoin », `c_3` « Dabai… le Bombachi ».
 - Montage `HOOK=C` (projet `pitup-pro2-c`) : 4 lignes, chaque pays barré juste après être dit ; « Ce que tu cherches est déjà à Lubumbashi » dessous, puis les logos. Vidéo 27,3 s.
 - Crête AAC à +0,4 dB sur le premier mixage : même correction que B (+0,9 dB, limiteur −4 dB) → −2,1 dB, −14,9 LUFS, dynamique 10,2 dB. Corriger la crête AVANT le rendu : encoder le mix en AAC et mesurer.
+- Livrée le 4 déc. : `PitUp-Motion-Pro-v5-Chine-Dubai-Tanzanie.mp4`, 27,3 s, −14,9 LUFS, crête −2,1 dB, charte 0 erreur ; 9 images du fichier vérifiées.
