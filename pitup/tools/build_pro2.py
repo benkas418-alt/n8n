@@ -10,7 +10,8 @@
 # usage: python3 build_pro1.py <voice.json>   (NOSOUND=1: picture only; then livrer.sh)
 import glob, json, os, re, shutil, subprocess, sys
 SP = "/tmp/claude-0/-home-user-n8n/3a1d2361-6d15-5131-aa88-7efcec5ec51a/scratchpad"
-P = f"{SP}/hf/videos/pitup-pro2"; A = f"{P}/assets"; TOOLS = os.path.dirname(os.path.abspath(__file__))
+HOOK = os.environ.get("HOOK", "")   # 4 Dec.: "" = v3 opening; "A" (Dubaï) or "B" (the market), the two new hooks
+P = f"{SP}/hf/videos/pitup-pro2" + (f"-{HOOK.lower()}" if HOOK else ""); A = f"{P}/assets"; TOOLS = os.path.dirname(os.path.abspath(__file__))
 S7 = f"{SP}/hf/videos/pitup-saas7/assets"; M3 = f"{SP}/hf/videos/pitup-motion3d2/assets"; SFX = f"{SP}/sfx"
 sys.path.insert(0, TOOLS); from phone3d import phone_css, phone_html
 V = json.load(open(sys.argv[1]))
@@ -20,13 +21,28 @@ D = round(end(5) + 3.2, 2)
 
 # ---- the captions: (display word, voice line, voice word index, style). Style: "" plain, "box" blue box, "ser" blue serif italic.
 def L(*words): return list(words)
-CAPS = [
-    dict(id="A", top=300, out=st(1, 0) - .3, lines=[
+CAPS = [] + {
+    "": [dict(id="A", top=300, out=st(1, 0) - .3, lines=[
         L(("À", 0, 0, ""), ("Lubumbashi,", 0, 1, "box")),
         L(("tout", 0, 2, ""), ("ce", 0, 3, ""), ("que", 0, 4, ""), ("tu", 0, 5, "")),
         L(("cherches,", 0, 6, "")),
         L(("tu", 0, 7, ""), ("le", 0, 8, ""), ("trouves", 0, 9, ""), ("dans", 0, 10, "")),
-        L(("une", 0, 11, ""), ("boutique", 0, 12, ""), ("d’ici.", 0, 13, "ser"))]),
+        L(("une", 0, 11, ""), ("boutique", 0, 12, ""), ("d’ici.", 0, 13, "ser"))])],
+    # "Dubaï" is struck out, then "Lubumbashi" comes in its blue box
+    "A": [dict(id="A1", top=300, out=st(0, 6) - .25, lines=[
+        L(("Pas", 0, 0, ""), ("besoin", 0, 1, "")), L(("de", 0, 2, ""), ("commander", 0, 3, "")),
+        L(("à", 0, 4, ""), ("Dubaï.", 0, 5, "strk"))]),
+          dict(id="A2", top=300, out=st(1, 0) - .3, lines=[
+        L(("Ce", 0, 6, ""), ("que", 0, 7, ""), ("tu", 0, 8, ""), ("cherches", 0, 9, "")),
+        L(("est", 0, 10, ""), ("déjà", 0, 11, ""), ("à", 0, 12, "")), L(("Lubumbashi.", 0, 13, "box"))])],
+    # the shoe comes in large on "ta paire" and stays for "des chaussures"
+    "B": [dict(id="A1", top=300, out=st(0, 10) - .25, lines=[
+        L(("Tu", 0, 0, ""), ("as", 0, 1, ""), ("fait", 0, 2, "")), L(("tout", 0, 3, ""), ("le", 0, 4, ""), ("marché", 0, 5, "")),
+        L(("sans", 0, 6, ""), ("trouver", 0, 7, "")), L(("ta", 0, 8, ""), ("paire.", 0, 9, "ser"))]),
+          dict(id="A2", top=300, out=st(1, 0) - .3, lines=[
+        L(("Elle", 0, 10, ""), ("était", 0, 11, ""), ("dans", 0, 12, "")),
+        L(("une", 0, 13, ""), ("boutique", 0, 14, ""), ("d’ici.", 0, 15, "ser"))])],
+}[HOOK] + [
     dict(id="B", top=300, out=st(2, 0) - .25, lines=[
         L(("des", 1, 0, ""), ("chaussures,", 1, 1, "")), L(("des", 1, 2, ""), ("maillots,", 1, 3, "")),
         L(("des", 1, 4, ""), ("parfums,", 1, 5, "")), L(("des", 1, 6, ""), ("lunettes.", 1, 7, ""))]),
@@ -47,22 +63,24 @@ for c in CAPS:
     for ln in c["lines"]:
         for k, (txt, li, wi, sty) in enumerate(ln): ln[k] = dict(t=txt, at=st(li, wi), s=sty)
 
-T = dict(a=st(0, 0), ici=st(0, 13), b=st(1, 0), cat=[st(1, j) for j in (1, 3, 5, 7)], c=st(2, 0), appli=st(2, 7), lush=st(2, 12),
+T = dict(a=st(0, 0), ici=st(0, {"": 13, "A": 13, "B": 15}[HOOK]), b=st(1, 0), cat=[st(1, j) for j in (1, 3, 5, 7)], c=st(2, 0), appli=st(2, 7), lush=st(2, 12),
          d=st(3, 0), cmd=st(3, 1), tap=round(st(3, 1) + .3, 3), sheet=round(st(3, 1) + .75, 3), nous=st(3, 5), e=st(4, 0),
          ecmd=st(4, 1), gran=st(4, 3), f=st(5, 0), pit=st(5, 3), com=st(5, 6), simp=st(5, 7), fend=end(5), D=D)
 CAT = [["Chaussures", "prod/weston3.png", "Soulier d’or"], ["Maillots", "prod/rdc.png", "MekorStore"],
        ["Parfums", "prod/kayali.png", "Natty boutique"], ["Lunettes", "prod/rb3.png", "KY SHOP Accessories"]]
 ROW = [0, 3, 4, 5, 11]          # 5 real shop logos (pi-tup.com, Lubumbashi) under "une boutique d'ici"
+if HOOK == "B": ROW = []; T["cat"][0] = st(0, 8)   # the shoe takes their place, from "ta paire"
 
 # ---- assets
 os.makedirs(f"{A}/fonts", exist_ok=True)
 for f in ("poppins-500.woff2", "poppins-600.woff2", "poppins-700.woff2", "instrument-serif-italic.woff2"): shutil.copy(f"{S7}/fonts/{f}", f"{A}/fonts/")
 for f in ("gsap.min.js", "icon_blue.png", "logo_word_navy.png", "appstore.svg", "Google_Play_Store_badge_EN.svg"): shutil.copy(f"{S7}/{f}", f"{A}/")
-for d, src in (("prod", S7), ("app", S7), ("logo", M3)):
+for d, src in (("prod", f"{SP}/hf/videos/pitup-pro2/assets" if HOOK else S7), ("app", S7), ("logo", M3)):   # pitup-pro2 holds rb3.png without its logo
     if not os.path.exists(f"{A}/{d}"): shutil.copytree(f"{src}/{d}", f"{A}/{d}")
 
 def word(w):
-    cls = {"box": "w box", "ser": "w ser"}.get(w["s"], "w"); bx = '<span class="bx"></span>' if w["s"] == "box" else ""
+    cls = {"box": "w box", "ser": "w ser", "strk": "w strk"}.get(w["s"], "w")
+    bx = '<span class="bx"></span>' if w["s"] == "box" else '<span class="sk"></span>' if w["s"] == "strk" else ""
     return f'<span class="{cls}" data-at="{w["at"]}">{bx}<span class="i">{w["t"]}</span></span>'
 caps = "".join(f'<div class="cap{c.get("cls", "")}" id="cap{c["id"]}" data-out="{c["out"]}" style="top:{c["top"]}px">' +
                "".join('<div class="ln">' + " ".join(word(w) for w in ln) + "</div>" for ln in c["lines"]) + "</div>" for c in CAPS)
@@ -89,6 +107,7 @@ html = f'''<!doctype html><html lang="fr"><head><meta charset="UTF-8"><meta name
 .w.box{{position:relative;padding:0 .14em .08em}} .w.box .i{{color:#fff;position:relative;z-index:1}}
 .w.box .bx{{position:absolute;left:0;right:0;top:.1em;bottom:.04em;background:#1f88c9;border-radius:.14em;transform:scaleX(0);transform-origin:0 50%}}
 .cap.ctr{{text-align:center}}
+.w.strk{{position:relative;overflow:visible}} .w.strk .sk{{position:absolute;left:-.04em;right:-.04em;top:.56em;height:.09em;background:#0d1b2a;border-radius:.05em;transform:scaleX(0);transform-origin:0 50%;z-index:2}}
 .w.ser .i{{font-family:S;font-style:italic;font-weight:400;color:#1f88c9;letter-spacing:-.01em;font-size:1.12em;line-height:.95}}
 #row{{position:absolute;left:88px;top:980px;display:flex;gap:26px}}
 .lg{{width:160px;height:160px;border-radius:40px;background:#fff;box-shadow:0 18px 40px rgba(13,27,42,.10);overflow:hidden;opacity:0}}

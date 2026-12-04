@@ -18,14 +18,18 @@ const img = s => new Promise(r => { const i = new Image(); i.onload = () => r(i)
     const at = +w.dataset.at - .06;
     tl.fromTo(w.querySelector('.i'), { yPercent: 115, y: 0 }, { yPercent: 0, y: 0, duration: .55, ease: 'power4.out' }, at);   // y:0 clears the CSS start offset GSAP reads as px
     const bx = w.querySelector('.bx'); if (bx) tl.fromTo(bx, { scaleX: 0 }, { scaleX: 1, duration: .45, ease: 'power3.out' }, at + .08);
+    const sk = w.querySelector('.sk'); if (sk) {   // a word struck out once it has been said
+      tl.fromTo(sk, { scaleX: 0 }, { scaleX: 1, duration: .35, ease: 'power3.inOut' }, at + .55);
+      tl.to(w.querySelector('.i'), { color: '#8a8f96', duration: .3 }, at + .6);
+    }
   }
   // ---- each caption leaves upward with a short blur when the next idea starts
   for (const c of qa('.cap')) tl.to(c, { y: -46, opacity: 0, filter: 'blur(8px)', duration: .32, ease: 'power2.in' }, +c.dataset.out);
   const out = (els, at) => tl.to(els, { y: -46, opacity: 0, filter: 'blur(8px)', duration: .32, ease: 'power2.in' }, at);
 
   // ---- A: the shops of Lubumbashi
-  tl.fromTo('.lg', { y: 60, opacity: 0, scale: .92 }, { y: 0, opacity: 1, scale: 1, duration: .6, ease: 'power3.out', stagger: .07 }, T.ici - .5);
-  out(['#row'], T.b - .3);
+  if (qa('.lg').length) tl.fromTo('.lg', { y: 60, opacity: 0, scale: .92 }, { y: 0, opacity: 1, scale: 1, duration: .6, ease: 'power3.out', stagger: .07 }, T.ici - .5);
+  if (qa('.lg').length) out(['#row'], T.b - .3);
   // ---- B: one real product per category she names, with its shop
   // one product at a time, large, on its word; the previous one leaves upward
   T.cat.forEach((t, i) => {
