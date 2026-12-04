@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Après la Motion Pro v2 : « Ajoute aussi les 3 packs iart : pubs, e-commerce, TikTok. Ajoute ceux de Remotion comme pour un individu. Utilise toutes ces compétences, skills et leçons de manière optimale. » Puis : « quand il fallait énumérer certaines choses […] tu utilises un point bleu, tu les mets dans une petite carte […] C'est ça qui rend ce côté générique IA que je ne veux pas. »** Retenu :
+  - Remotion : il décide d'en installer les compétences sous la licence gratuite « individu ». J'ai signalé une fois que PitUp compte une dizaine de salariés (licence entreprise prévue par Remotion) ; c'est sa décision, je ne la répète pas ;
+  - avant chaque vidéo, choisir les compétences qui servent (liste dans `2-dossiers/atelier-video.md`) et appliquer les leçons de `1-essentiel/` ;
+  - (interprétation) le point bleu en carte vise la vidéo : cartes produits, « Nouvelle commande » à point bleu, carte de livraison. Interdit ajouté dans `regles.md` (Image). Je limite aussi les listes à puces dans mes réponses.
+  - Rangé dans : `1-essentiel/regles.md`, `2-dossiers/atelier-video.md`, `2-dossiers/motion-pro.md`.
+
 - **Après la Motion Pro v1 : « Vérifier les prononciations de mots : chaque,... Si possible reprenons » et 6 nouveaux dépôts à ajouter.** Retenu :
   - whisper ne suffit pas pour contrôler une prononciation : il corrige vers le mot attendu (« Chaque » transcrit juste alors qu'on entend « cha-keu »). Contrôler chaque prise aux phonèmes (`phones.py`), mot par mot, avant de livrer ;
   - (interprétation) « reprenons » : refaire seulement les phrases fautives, avec la même voix et le même débit, puis remonter la vidéo ;

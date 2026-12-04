@@ -93,3 +93,9 @@ Contrôle de sécurité (lecture, rien exécuté) :
 - `talking-head-b-roll/scripts/transcribe.mjs` : whisper.cpp local (télécharge le modèle depuis Hugging Face) ou l'API ElevenLabs : **jamais l'option ElevenLabs**.
 - `motion-kit/runtime/film.js` charge une carte du monde depuis jsdelivr (seulement pour les scènes de carte).
 - Ordre de décision inchangé : charte (`1-essentiel/`), puis `motion-art-direction`, puis les techniques. Les nouvelles compétences sont des règles de métier ; HyperFrames reste le moteur.
+
+### Ajouts du 4 déc. (suite)
+
+- Packs iart (MIT) : `ad-video-skills` (`cc80716`) : `ad-creative-video`, `testimonial-video`, et `launch-video` installée sous `iart-launch-video` (le nom était pris) ; `ecommerce-video-skills` (`a430fbb`) : `promo-video`, `photo-slideshow`, `product-demo-video` ; `tiktok-video-skills` (`88e7152`) : `short-form-video`, `caption-animation`, `countdown-video`, `lower-thirds`. Scripts lus : pas d'appel réseau.
+- `remotion-dev/skills` (`10b5cd0`, pas de fichier de licence, compétences officielles de Remotion) : les 14 `remotion-*` installées. **Décision du fondateur (4 déc.) : Remotion utilisé « comme pour un individu »** (licence gratuite). Signalé une fois : la licence Remotion demande une licence entreprise au-delà de 3 salariés. HyperFrames reste le moteur par défaut ; Remotion devient possible quand une compétence ou un effet le justifie.
+- `promo-video` parle de prix barrés et de codes promo : **jamais de prix** chez PitUp, n'en garder que le rythme.

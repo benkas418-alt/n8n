@@ -134,6 +134,12 @@ video2() {
     [ -e "$SK/$s" ] || cp -r "$V/VisualxIntelligence_motion-tools-and-skills/skills/$s" "$SK/$s"; done
   [ -e "$SK/gsap-motion" ] || cp -r "$V/Hmzbo_animation-skills/skills/proprietary-free/gsap-motion" "$SK/gsap-motion"
   [ -e "$SK/motion-director" ] || cp -r "$V/frankxai_awesome-motion-design-agent-skills/skills/motion-director" "$SK/motion-director"
+  # Packs iart (pubs, e-commerce, TikTok) et compétences officielles Remotion (décision du 4 déc. : licence « individu »).
+  for r in iart-ai/ad-video-skills iart-ai/ecommerce-video-skills iart-ai/tiktok-video-skills remotion-dev/skills; do
+    d="$V/$(echo "$r" | tr / _)"; [ -d "$d" ] || git clone -q --depth 1 "https://github.com/$r.git" "$d" || echo "  échec du clonage : $r"
+    for s in "$d"/skills/*/; do n=$(basename "$s"); t=$n; [ "$n" = launch-video ] && [ "$r" = iart-ai/ad-video-skills ] && t=iart-launch-video
+      [ -e "$SK/$t" ] || { cp -r "$s" "$SK/$t"; [ "$t" != "$n" ] && sed -i "0,/^name:.*/s//name: $t/" "$SK/$t/SKILL.md"; }; done
+  done
 }
 
 case "${1:-etat}" in
