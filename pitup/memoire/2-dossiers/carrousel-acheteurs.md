@@ -33,3 +33,10 @@ Quatre de plus, chacun avec un angle neuf (règle du 2 déc. : chaque contenu ap
 Fabrication : `python3 pitup/tools/build_carrousel_acheteurs.py <dossier> <nom>` (noms : acheteurs, boutiques, tenue, fierte, mode-emploi).
 Corrigé à l'aperçu : retours à la ligne ratés sur 3 couvertures, texte qui touchait le logo (fierté 3), lunettes coupées au bord (hauteur 330 px).
 Livrés : `scratchpad/livrables/carrousel-<nom>/`, 2880 × 2160. En attente de son retour.
+
+## Passage en 3:4 portrait (4 déc.)
+Retour : « Le 4/3 ne passe pas très bien… sur l'axe des X, c'est assez long… j'aurais aimé que ça prenne toute la hauteur du téléphone. Fais ce que tu vois, et fais des recherches sur les protocoles d'Instagram. »
+- Recherche : Instagram accepte en fil des photos de 1,91:1 (paysage) à 3:4 (portrait) ; le 3:4 (1080 × 1440) est le plus haut possible et c'est aussi la forme de la grille du profil depuis 2025. Il ne passe que si on publie depuis l'appli Instagram : l'API de Meta (outils de programmation) s'arrête au 4:5 (1080 × 1350). Toutes les images d'un carrousel doivent avoir la même forme, sinon Instagram recadre.
+- Choix : 3:4, exporté à 1080 × 1440 exactement (largeur qu'Instagram garde).
+- Mise en page portrait : texte en haut, visuel en dessous ; le téléphone monte du bas et est coupé par le bord (plus grand qu'en paysage) ; couvertures recoupées en 4-5 lignes.
+- Livré : `scratchpad/livrables/carrousels-3x4/<nom>/` et `PitUp-carrousels-3x4.zip` (40 images). En attente de son retour.

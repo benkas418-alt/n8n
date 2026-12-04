@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-# Buyers carousels (4 Dec.), 4:3 landscape 1440 x 1080 (the format the founder asked for).
+# Buyers carousels (4 Dec.), 3:4 portrait 1080 x 1440: the 4:3 landscape was too wide on his phone; 3:4 is the tallest
+# ratio Instagram accepts for a carousel posted from the app, and the shape of the profile grid.
 # Five carousels, each with its own angle (rule of 2 Dec.: every piece must bring something new):
 #   acheteurs   = the validated Motion Pro v7 story ("Pas besoin de commander en Chine, à Dubaï ou en Tanzanie…")
 #   boutiques   = meet some real shops of Lubumbashi, one per slide
@@ -28,8 +29,8 @@ NEXT = '<div class="nx"><i></i></div>'
 def strike(w): return f'<span class="k">{w}</span>'
 def BX(w): return f'<span class="bx">{w}</span>'
 def SE(w): return f'<span class="se">{w}</span>'
-def phone(img, cls=""): return f'<div class="R"><div class="ph {cls}">{phone_html(f"<img class=\'scr3\' src=\'assets/app/{img}\'>")}</div></div>'
-def prod(img, h=600): return f'<div class="R"><img class="pr" style="height:{h}px" src="assets/prod/{img}"></div>'
+def phone(img, cls=""): return f'<div class="R side"><div class="ph {cls}">{phone_html(f"<img class=\'scr3\' src=\'assets/app/{img}\'>")}</div></div>'
+def prod(img, h=600): return f'<div class="R"><img class="pr" style="height:{min(h, 520)}px" src="assets/prod/{img}"></div>'
 def logos(ks): return '<div class="R lg">' + "".join(f'<img src="assets/logo/w{k:02d}.jpg">' for k in ks) + '</div>'
 def left(h, sh="", cls="L"): return f'<div class="{cls}"><h1>{h}</h1>' + (f'<p class="sh">{sh}</p>' if sh else "") + '</div>'
 def cover(h, sh=""): return left(h, sh, "L big")
@@ -42,7 +43,7 @@ def end(tag="le commerce,<br>" + SE("simplement."), flag=False):
 
 C = {}
 C["acheteurs"] = [
-    cover(f'Pas besoin de commander<br>en {strike("Chine,")} à {strike("Dubaï")}<br>ou en {strike("Tanzanie.")}'),
+    cover(f'Pas besoin<br>de commander<br>en {strike("Chine,")}<br>à {strike("Dubaï")}<br>ou en {strike("Tanzanie.")}'),
     left(f'Ce que<br>tu cherches<br>est déjà à<br>{BX("Lubumbashi.")}') + logos([0, 3, 4, 5, 11]),
     left("Des<br>chaussures,", "chez <b>Soulier d’or</b>,<br>à Lubumbashi.") + prod("weston3.png", 640),
     left("des maillots,", "chez <b>MekorStore</b>,<br>à Lubumbashi.") + prod("rdc.png"),
@@ -57,7 +58,7 @@ C["acheteurs"] = [
     end()]
 # shop facts come from their own logos or from products already shown with their shop (nothing invented)
 C["boutiques"] = [
-    cover(f'Des boutiques d’ici<br>que tu ne connais<br>{BX("pas encore.")}'),
+    cover(f'Des boutiques<br>d’ici que tu<br>ne connais<br>{BX("pas encore.")}'),
     shop(12, "MekorStore", "Les maillots,<br>dont celui du " + SE("Congo.")),
     shop(9, "Hussein<br>Fashion", "La boutique " + SE("pour hommes.")),
     shop(1, "MaLingerie", "La lingerie, " + SE("à Lubumbashi.")),
@@ -66,7 +67,7 @@ C["boutiques"] = [
     left(f'Elles sont<br>toutes sur<br>la même {BX("appli.")}', "Chaque boutique a sa page,<br>avec ses articles.") + phone("mekor.jpg"),
     end()]
 C["tenue"] = [
-    cover(f'Une tenue complète,<br>sans sortir de<br>{BX("Lubumbashi.")}'),
+    cover(f'Une tenue<br>complète, sans<br>sortir de<br>{BX("Lubumbashi.")}'),
     left("Le t-shirt.") + prod("g_teesg.png", 600),
     left("Le pull<br>demi-zip.") + prod("g_halfzip.png", 640),
     left("La veste<br>en cuir.") + prod("cuir.png", 620),
@@ -76,14 +77,14 @@ C["tenue"] = [
     left(f'Tout vient<br>des {BX("boutiques")}<br>{SE("d’ici.")}', "Tu les trouves sur l’appli.") + phone("market.jpg"),
     end()]
 C["fierte"] = [
-    cover(f'On dit souvent<br>que la technologie,<br>ça vient {SE("d’ailleurs.")}'),
+    cover(f'On dit souvent<br>que la<br>technologie,<br>ça vient<br>{SE("d’ailleurs.")}'),
     left(f'Et pourtant,<br>à {BX("Lubumbashi,")}<br>des jeunes Lushois<br>l’ont créée.') + ICON,
-    left('Des développeurs,<br>des passionnés<br>de marketing…', f'qui croient en {SE("leur ville.")}') + '<div class="R"><img class="wmb" src="assets/logo_word_navy.png"></div>',
+    left('Des<br>développeurs,<br>des passionnés<br>de marketing…', f'qui croient en {SE("leur ville.")}') + '<div class="R"><img class="wmb" src="assets/logo_word_navy.png"></div>',
     left(f'Les boutiques<br>de ta ville,<br>dans ton {BX("téléphone.")}') + phone("market.jpg"),
     left(f'Chaque {BX("commande")}<br>fait grandir<br>une boutique<br>{SE("d’ici.")}') + logos([0, 3, 4, 5, 13]),
     end(f'Fièrement {SE("lushois.")}<br>Fièrement {SE("congolais.")}', flag=True)]
 C["mode-emploi"] = [
-    cover(f'Trouver un article<br>sans faire {BX("le tour")}<br>de Lubumbashi.'),
+    cover(f'Trouver<br>un article<br>sans faire<br>{BX("le tour")} de<br>Lubumbashi.'),
     left(f'Ouvre<br>le {BX("Marché.")}', "Toutes les boutiques<br>au même endroit.") + phone("market.jpg"),
     left(f'Entre dans<br>une {BX("boutique.")}', "Sa page, ses articles,<br>ses photos.") + phone("mekor.jpg", "b"),
     left(f'Choisis ton<br>{BX("article.")}', "Ici, le maillot du Congo,<br>chez <b>MekorStore</b>.") + phone("rdc.jpg"),
@@ -96,32 +97,34 @@ html = f'''<!doctype html><html lang="fr"><head><meta charset="utf-8"><style>
 @font-face{{font-family:P;src:url(assets/fonts/poppins-700.woff2);font-weight:700}}
 @font-face{{font-family:S;src:url(assets/fonts/instrument-serif-italic.woff2);font-style:italic}}
 *{{box-sizing:border-box;margin:0;padding:0}} body{{background:#999;font-family:P,sans-serif;color:#0d1b2a}}
-.s{{width:1440px;height:1080px;position:relative;overflow:hidden;margin:0 0 20px;
+.s{{width:1080px;height:1440px;position:relative;overflow:hidden;margin:0 0 20px;
   background:radial-gradient(120% 80% at 90% 0%,#ffffff 0%,#f6f5f2 45%,#eeece7 100%)}}
-.hd{{position:absolute;left:96px;top:72px;display:flex;align-items:center;gap:14px}} .hd .ic{{height:56px}} .hd .wd{{height:34px;margin-top:6px}}
-.hd2{{position:absolute;right:96px;top:88px;font:600 26px P;color:#8a8f96}}
-.L{{position:absolute;left:96px;top:0;bottom:0;width:700px;display:flex;flex-direction:column;justify-content:center;padding-top:40px}}
+.hd{{position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:14px}} .hd .ic{{height:56px}} .hd .wd{{height:34px;margin-top:6px}}
+.hd2{{position:absolute;right:80px;top:88px;font:600 26px P;color:#8a8f96}}
+.L{{position:absolute;left:80px;right:80px;top:180px;height:580px;display:flex;flex-direction:column;justify-content:flex-end}}
+.s:has(.side) .L{{top:170px;height:560px}}
 h1{{font-weight:700;font-size:89px;line-height:1.1;letter-spacing:-.035em}}
 .sh{{font:600 34px P;color:#8a8f96;margin-top:40px;line-height:1.4}} .sh b{{color:#0d1b2a;font-weight:700}}
 .bx{{background:#1f88c9;color:#fff;padding:0 .14em .04em;border-radius:.14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}}
 .se{{font-family:S;font-style:italic;font-weight:400;color:#1f88c9;letter-spacing:-.01em;font-size:1.12em}}
 .k{{position:relative;color:#8a8f96}} .k:after{{content:"";position:absolute;left:-.04em;right:-.04em;top:.56em;height:.09em;background:#0d1b2a;border-radius:.05em}}
-.R{{position:absolute;left:760px;right:60px;top:150px;bottom:60px;display:flex;align-items:center;justify-content:center}}
-.pr{{max-width:600px;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(13,27,42,.16))}}
-.big{{width:1260px}} .big h1{{font-size:118px;line-height:1.08}}
+.R{{position:absolute;left:60px;right:60px;top:800px;bottom:130px;display:flex;align-items:center;justify-content:center}}
+.pr{{max-width:880px;object-fit:contain;filter:drop-shadow(0 40px 40px rgba(13,27,42,.16))}}
+.big{{top:0;bottom:0;height:auto;justify-content:center}} .big h1{{font-size:110px;line-height:1.06}}
+.R.side{{top:790px;bottom:auto;height:960px;align-items:flex-start}} .R.side .ph{{transform:none}}   /* the phone rises from the bottom edge, cut by it */
 .bigic{{height:420px;transform:rotate(-8deg);filter:drop-shadow(0 40px 50px rgba(13,27,42,.22))}}
-.wmb{{width:380px;margin-left:80px}}
-.shl{{width:460px;height:460px;border-radius:90px;object-fit:cover;box-shadow:0 34px 70px rgba(13,27,42,.18)}}
+.wmb{{width:520px}}
+.shl{{width:440px;height:440px;border-radius:90px;object-fit:cover;box-shadow:0 34px 70px rgba(13,27,42,.18)}}
 .lg{{flex-wrap:wrap;gap:34px;align-content:center;padding:0 40px}}
 .lg img{{width:170px;height:170px;border-radius:44px;object-fit:cover;box-shadow:0 22px 44px rgba(13,27,42,.14)}}
 .ph{{perspective:2600px;transform:scale(.92)}} .ph .p3{{transform:rotateY(-16deg) rotateX(6deg) rotateZ(-2deg)}}
 .ph.b .p3{{transform:rotateY(14deg) rotateX(5deg) rotateZ(2deg)}}
 .p3 img.scr3{{object-fit:cover;object-position:top}}
 {phone_css()}
-.gr{{position:absolute}} .gr svg{{position:absolute;left:0;bottom:0}}
+.gr svg{{position:absolute;left:50%;bottom:0;height:480px;width:auto;transform:translateX(-50%)}}
 .gr .lo{{position:relative;width:260px;height:260px;border-radius:50%;overflow:hidden;box-shadow:0 24px 48px rgba(13,27,42,.16);margin-top:-60px}}
-.gr .lo img{{width:100%;height:100%;object-fit:cover}} .gr b{{position:absolute;top:calc(50% + 120px);font:700 55px P}}
-.nx{{position:absolute;right:96px;bottom:70px;width:90px;height:4px;background:#1f88c9}}
+.gr .lo img{{width:100%;height:100%;object-fit:cover}} .gr b{{display:none}}   /* the logo already reads MekorStore; the label crossed the line */
+.nx{{position:absolute;right:80px;bottom:70px;width:90px;height:4px;background:#1f88c9}}
 .nx i{{position:absolute;right:-2px;top:-10px;width:22px;height:22px;border-right:4px solid #1f88c9;border-top:4px solid #1f88c9;transform:rotate(45deg)}}
 .end{{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}}
 .end .lk{{display:flex;align-items:center;gap:30px}} .end .lk .ic{{height:180px}} .end .lk .wm{{height:106px;margin-top:12px}}

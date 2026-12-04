@@ -6,6 +6,9 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-04
 
+- **Sur les carrousels 4:3 : « Le 4/3 ne passe pas très bien… c'est assez long en largeur… j'aurais aimé que ça prenne toute la hauteur du téléphone. »** Retenu : pour Instagram, carrousels en 3:4 portrait (1080 × 1440), le plus haut accepté ; à publier depuis l'appli Instagram (les outils de programmation passent par l'API, limitée au 4:5).
+  - Rangé dans : `2-dossiers/carrousel-acheteurs.md`, `1-essentiel/regles.md`.
+
 - **Après le premier carrousel : « Il m'en faut même 5. »** Retenu : 5 carrousels acheteurs, chacun avec un angle différent (récit, boutiques, tenue, fierté, mode d'emploi) plutôt que 5 fois le même message (interprétation, appuyée sur la règle de la plus-value du 2 déc.).
   - Rangé dans : `2-dossiers/carrousel-acheteurs.md`.
 
