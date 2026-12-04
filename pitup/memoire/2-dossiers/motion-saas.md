@@ -235,3 +235,6 @@ Script : `pitup/tools/build_saas7.py audio/s7/voice.json`. Livré : `PitUp-Motio
 - Choix des sons (mesures du 4 déc., `son_qa compare` et `earshot`) : le whoosh 1489 ressemble le plus au swoosh du pack (« fast whoosh ») mais il est grave (centre 191 Hz), inaudible sur un haut-parleur de téléphone ; le 1490 (centre 3,2 kHz) a été préféré. Le Liquid bubble 3000 imite mieux l'UI Pop du pack mais il est grave (403 Hz) : pris le 2357.
 - Mixage : `MM_DEPTH=-22`, musique baissée de 7 dB sous chaque son, dynamique 13,3 dB. Whoosh à +4 dB.
 - earshot sur le mixage : clic reconnu (93 % contre voix et musique), pop reconnu (> 99 %). Whoosh : `son_qa masque --telephone` le mesure 18,8 dB au-dessus du fond dans la bande 2 kHz, mais earshot ne le nomme pas « whoosh » (il entend le rythme de la musique), comme dans la v1.
+- Livré le 4 déc. : charte 0 erreur, 1080×1920, 30 i/s, 24,96 s, −14,6 LUFS, crête vraie −1,7 dBTP après AAC. Images clés regardées : téléphone avec tranche et boutons, appui sur le bon bouton, feuille « Commande envoyée ».
+- Défaut vu, non corrigé : vers 15,4 s, l'écran reste vide environ 0,2 s entre « et nous te livrons » et « Chaque commande » (déjà dans la v1). À corriger s'il le remarque.
+- En attente de son avis.
