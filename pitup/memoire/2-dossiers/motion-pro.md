@@ -32,4 +32,18 @@ Après la Motion 3D v2 : « Bon, un autre style de motion avec la même voix et 
 
 ## Livraisons
 
-- v1 : en cours de rendu (`PitUp-Motion-Pro-v1.mp4`).
+- v1 livrée le 4 déc. : `PitUp-Motion-Pro-v1.mp4`, 25,0 s, 1080×1920, −14,9 LUFS, crête −1,4 dB, dynamique 10,1 dB, charte 0 erreur 0 attention. 10 images du fichier vérifiées (texte calé, produits, téléphone et « Commande envoyée », boutique, logo et badges).
+- Description livrée :
+
+> À Lubumbashi, ce que tu cherches est dans une boutique d'ici 👇
+>
+> 👟 Chaussures, maillots, parfums, lunettes : +100 boutiques locales réunies dans une seule appli.
+> 📱 Tu choisis, tu commandes, nous livrons chez toi.
+> 🏪 Tu as une boutique ? Chaque commande fait grandir ton commerce. Rejoins-nous.
+>
+> Une appli créée par des jeunes lushois 🇨🇩
+>
+> 📲 Télécharge l'appli PitUp sur Play Store ou App Store.
+> 💬 Écris en commentaire ce que tu cherches à Lubumbashi.
+>
+> #Lubumbashi #RDC #Congo #Lushi #PitUp
