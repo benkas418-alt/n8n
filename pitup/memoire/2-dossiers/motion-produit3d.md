@@ -43,7 +43,7 @@ Demandes : le logo entier quand il tourne, ses propres photos d'articles, des v�
 ## Retour sur l'essai 2 (4 déc.) : « c'est bien, mais la vidéo est trop courte »
 Il demande d'autres histoires, et le bloc de fin (logo et stores) doit glisser du haut vers le centre.
 
-## Version longue v1 (19,6 s) : en cours
+## Version longue v1 (19,6 s) : livrée le 4 déc., en attente de retour
 Chaque plan a un sens :
 
 | Temps | Plan | Ce que ça dit | Texte |
@@ -60,3 +60,5 @@ Chaque plan a un sens :
 - Colis : `make_box()` dans `b3d_produit.py`. Les rabats sont articulés sur les arêtes du haut : les petits se ferment d'abord, puis les grands. Le ruban bleu se déroule, et l'étiquette PitUp est sur la face avant.
 - Piège : un objet gardé d'un plan à l'autre garde ses images clés (l'envol rétrécissait les derbies). `solo()` efface les clés avant d'en poser d'autres. `DBG=1` affiche la caméra et les articles sans lancer le rendu.
 - Son : 2 whoosh (l'envol à 2,45 s, le colis qui arrive vers 13,3 s), −13,8 LUFS.
+- Livré : `PitUp-Film-Produit-3D-v1.mp4`, 1080×1920, 30 i/s, −13,7 LUFS, crête −3,4 dB, 0 erreur de charte. Contrôlé sur planche : les trois légendes sont lisibles, le bloc de fin part du haut et finit centré.
+- À surveiller s'il réagit : dans le plan E, le t-shirt qui tombe passe un instant près du mot « On ».
