@@ -23,9 +23,18 @@ Déjà présentes dans le dépôt et gardées comme référence PitUp : `pitup-c
 ## Premier essai : l'accroche de la Motion Pro
 
 `ig-reel/hookscore.py` sur notre script : « À Lubumbashi, tout ce que tu cherches… » = 36/100, verdict faible, point le plus faible : l'enjeu (on ne dit pas ce que le spectateur perd ou gagne). Les autres phrases autour de 30, faibles en précision.
-Limite : c'est une grille de mots pensée pour l'anglais, pas une mesure de rétention. Elle sert à comparer deux versions d'une accroche, pas à prédire une vue.
+**Corrigé le 4 déc. : cette note ne vaut rien en français.** `hookscore.py` compte des mots anglais (listes `STAKES`, etc.) et son découpage `[A-Za-z…]` ignore les lettres accentuées. Toutes les accroches françaises tombent entre 23 et 39. Ne plus l'utiliser pour PitUp. Juger avec la grille de `viral-hooks` (nom concret, bénéfice visible, sens compris avant 3 s, image lisible sans le son) et les leviers de `storytelling-hooks`.
 
 ## Ce qui reste à faire
 
 - Obtenir ses statistiques réelles (durée moyenne, complétion, rétention seconde par seconde, partages, enregistrements, commandes) pour chaque vidéo publiée, et les ranger dans `2-dossiers/statistiques.md`. Sans elles, l'amélioration continue reste une hypothèse.
 - Prochaine vidéo : écrire 5 accroches avec `viral-hooks`, `hook-formulas` et `storytelling-hooks`, les noter, et lui en proposer 2.
+
+## Accroches proposées pour la Motion Pro (4 déc.)
+
+Actuelle : « À Lubumbashi, tout ce que tu cherches, tu le trouves dans une boutique d'ici. » Défaut : on ne sait pas quel problème elle règle ; elle ressemble à une phrase de présentation.
+Proposées (environ 23 syllabes, pour tenir dans les 4,5 s de la phrase actuelle et enchaîner sur « des chaussures, des maillots… ») :
+- A, conflit : « Pas besoin de commander à Dubaï. Ce que tu cherches est déjà à Lubumbashi. » Image : « Dubaï » s'écrit, se barre, « Lubumbashi » prend sa place dans le cadre bleu.
+- B, situation vécue : « Tu as fait tout le marché sans trouver ta paire. Elle était dans une boutique d'ici. » Image : la chaussure arrive en grand sur « ta paire ».
+Écartées : « Les boutiques de Lubumbashi viennent chez toi » (redit la livraison sans nouveauté) ; les formules avec « +100 boutiques » (chiffre réservé aux vendeurs) ; les questions (« question artificielle » interdite).
+En attente de son choix.

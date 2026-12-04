@@ -21,7 +21,7 @@ Interdits qui annulent un conseil générique : aucun prix ni promo (donc pas de
 |---|---|---|
 | 1. Objectif | Qui doit faire quoi après la vidéo (télécharger, commander, inscrire sa boutique) ? | `pitup-content-engine`, `viral-psychology-strategist` |
 | 2. Idées et angles | Quel angle concret, tiré de Lubumbashi, que personne n'a encore montré ? | `viral-short-form-ideas`, `ig-viral` (fichier de références classé par rapport à la moyenne du compte), `competitor-research` |
-| 3. Accroche (0–3 s) | Image + phrase + texte à l'écran qui arrêtent le pouce | `viral-hooks` (accroche en 3 couches), `hook-formulas` (100 formules), `storytelling-hooks`, `virality` ; noter chaque version avec `ig-reel/hookscore.py` (au moins 50/100) |
+| 3. Accroche (0–3 s) | Image + phrase + texte à l'écran qui arrêtent le pouce | `viral-hooks` (accroche en 3 couches), `hook-formulas` (100 formules), `storytelling-hooks`, `virality` ; juger avec la grille de `viral-hooks` (`ig-reel/hookscore.py` ne lit que l'anglais : inutilisable en français) |
 | 4. Histoire | Tension, montée, révélation ; une idée par phrase ; une boucle ouverte qui se ferme à la fin | `storytelling-hooks` (6 leviers), `viral-short-form` (accroche, montée, révélation, appel à l'action) |
 | 5. Rythme et rétention | Où le spectateur décroche-t-il ? Rien de plus long que ce qu'il faut | `ig-reel/beats.py` (minutage des phrases), `viral-tiktok-content`, `viral-instagram-reels`, `viral-youtube-shorts`, `short-form-video` |
 | 6. Image | Ce que l'on voit dit la moitié du message | `pitup-motion`, puis `motion-art-direction`, `motion-doctrine`, `saas-motion-video`, `product-launch-motion`, `motion-kit`, `atelier-typography-and-layout` |
