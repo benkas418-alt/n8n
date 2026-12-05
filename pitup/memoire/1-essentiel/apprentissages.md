@@ -6,6 +6,13 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-05
 
+- **Voix off du collage : « le speech que tu as choisi, ce n'est pas bon […] Tu tapes, je sais pas quoi, non. »** Ce qu'il a dit : « il faut pas aller dans des explications qui n'intéressent pas le client. Le client a besoin de savoir que quand il arrive sur l'application, il n'a qu'à chercher, il a le truc, il commande, c'est tout » ; « quand on comble le vide, on le comble proprement » ; « il faut un vrai speech. Je t'ai donné beaucoup de trucs de copywriting » ; « certaines prononciations ne sont pas ouf ». Retenu :
+  - une voix off de pub ne décrit pas l'interface (« tu tapes », « tu vois la vraie pièce ») : elle dit ce que le client gagne, en phrases courtes ;
+  - le parcours se dit en trois temps secs : chercher, trouver, commander ;
+  - écrire avec les outils de copywriting déjà installés (`pitup-content-engine`, `conversion-copywriting-engine`, `hook-formulas`) : tension dans l'accroche, rythme, bénéfice ;
+  - le silence entre deux phrases se laisse à la musique, il ne se remplit pas de mots creux ;
+  - prononciation : même les prises « justes » à la transcription peuvent sonner mal (« Ta tenue t'attend » se lit « t'as tenu ») ; éviter les enchaînements de sons proches et refaire plus de prises.
+
 - **Collage essai 3, révision 11 (pantalon re-détouré, fin dans le téléphone, 5 sons) : « Là, c'est très bien, c'est très bien. »** Image et sons validés : ne plus y toucher. Suite demandée : « la voix off, prépare un vrai speech, un vrai truc. On compte sur toi. » Retenu : écrire un texte qui suit les plans (accroche, matières, recherche, article, commande et livraison, téléphone, signature), puis la voix de la sœur selon la recette validée, sans changer le montage.
 
 - **Collage essai 3, révision 10 (tenue complète, sons discrets) : « là on se rapproche de l'image que j'ai en tête ».** Ses demandes : « détoure un peu mieux le pantalon » ; enlever la ligne du bas « les livraisons sont assurées par PitUp » (« le texte que tu avais déjà mis, livrée chez toi, c'était déjà bon ») ; à la fin, après l'appui sur Panier et avant les badges des stores, **tous les éléments visuels rentrent dans le téléphone**, et le téléphone montre juste l'écran PitUp ; sons : « c'est des bons effets sonores », mais « on ne met pas les effets sonores pour tout et pour rien […] ça fait trop. Tu ajustes, tu alternes ». Retenu :
