@@ -30,7 +30,7 @@ skills() {
   for d in "$(dirname "$0")/../../skills"/*/; do [ -f "$d/SKILL.md" ] && cp -r "$d" "$SK/" ; done
   for r in Leonxlnx/earshot charlie947/motion-graphics-skills kylezantos/design-motion-principles LottieFiles/motion-design-skill \
            dickwu/apple-design-skill nextlevelbuilder/ui-ux-pro-max-skill bradautomates/claude-video \
-           muratcankoylan/agent-skills-for-context-engineering Vincentwei1021/video-shotcraft; do
+           muratcankoylan/agent-skills-for-context-engineering Vincentwei1021/video-shotcraft ayghri/i-have-adhd; do
     d="$H/.skills-src/$(basename "$r")"
     [ -d "$d" ] || git clone -q --depth 1 "https://github.com/$r.git" "$d" || { echo "  échec du clonage : $r"; continue; }
     find "$d" -name SKILL.md -not -path '*/node_modules/*' | while read -r f; do
