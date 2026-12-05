@@ -57,7 +57,11 @@ After Effects (le fondateur ne l'utilise pas). **Remotion : ne pas rendre avec**
    Réutiliser d'abord : `pitup/tools/`, `pitup/shared-assets/`, recettes Motionsmith, blocs `hyperframes-registry`.
 4. **Prévisualisation.** Images à chaque temps fort et toutes les 0,5 s (`motionsmith/scripts/sample_frames.mjs` ou `ffmpeg`),
    les **regarder** : lisibilité, chevauchements, cadrage téléphone, rythme, transitions sans flash blanc.
-5. **Correction.** Passe de jury avec la grille `mg-styles/rubric.md` (noter chaque critère, corriger tout ce qui est sous la moyenne). Mouvements raides (courbes), synchronisation, lumière, profondeur, textures. Nouveau rendu, nouvelles images.
+5. **Notation de l'attention, puis correction** (demande du fondateur, 5 déc.) :
+   - contrôle d'accroche en 8 points de la compétence `virality` (image 0 qui bouge déjà, objet reconnu, élément principal ≥ 40 % du cadre, quelque chose d'extraordinaire avant 3 s, message à 1,2–1,6 s, lisible sans le son, parle du spectateur) ;
+   - relecteur **indépendant** (un agent qui n'a pas fabriqué la vidéo) avec la grille `mg-styles/rubric.md` : notes sur 10 (concept, mouvement, typo, finition, son, technique, rétention), corrections classées avec des valeurs ;
+   - corriger tout ce qui est sous 7, refaire le rendu, et donner les notes au fondateur avec la vidéo.
+   Puis : mouvements raides (courbes), synchronisation, lumière, profondeur, textures. Nouveau rendu, nouvelles images.
 6. **Livraison.** `livrer.sh` (−14 LUFS, crête sous −1 dBTP après AAC, dynamique > 10 dB), résolution et images par seconde vérifiées,
    description prête à copier, licences des polices, textures, modèles et sons notées (`son_registre.py verifie`).
 

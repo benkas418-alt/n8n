@@ -31,7 +31,7 @@ Ces fichiers sont à redemander au fondateur (liste dans `3-atelier/outils.md`, 
 
 ## Index des dossiers
 
-- `2-dossiers/motion-collage.md` : essais façon MhdLabss (5 déc.) : essai 1 (articles en relief) jugé « tu peux mieux faire » ; essai 2 (vraies photos, appli recadrée, Doechii) livré, en attente ; bilan des dépôts GitHub.
+- `2-dossiers/motion-collage.md` : essais façon MhdLabss (5 déc.) : essai 1 (relief) « tu peux mieux faire » ; essai 2 « pas ouf » (sons, animations, grisé) ; essai 3 (tenue, t-shirt de LA GRÂCE DIVINE, Visa, 21 s, relu par un relecteur indépendant) ; bilan des dépôts GitHub.
 - `2-dossiers/motion-produit3d.md` : film produit en vraie 3D (Blender), d'après la pub « ÉCLAT » (4 déc.) : le téléphone et les vrais articles qui jaillissent ; essai 1 « plutôt beau », essai 2 (ses photos en relief, colis, logo entier) jugé « bien mais trop court » ; version longue v1 validée (« c’est bien fait ») ; v2 avec figurine refusée (« retire la figurine ») ; v3 avec tablette et PC, sans figurine (21,2 s), livrée le 5 déc., en attente de retour.
 - `2-dossiers/motion-probleme.md` : motion « le problème d'abord » (4 déc., piste E) : le maillot des Léopards cherché de marché en marché, puis trouvé chez MekorStore sur l'appli ; v1 jugée « plutôt bof » le 4 déc.
 - `2-dossiers/carrousel-acheteurs.md` : 5 carrousels acheteurs, passés en 3:4 portrait 1080 × 1440 (4 déc.) : récit de la Motion Pro v7, boutiques, tenue, fierté, mode d'emploi ; en attente de retour.

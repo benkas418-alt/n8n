@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-05
 
+- **Collage essai 2 : « Les sons, les animations ne sont pas ouf. »** Ce qu'il a dit (au plus près) : pas besoin de griser des choses (comme la fonction panier) ; mettre des articles où on voit un seul article (les t-shirts, même plusieurs sur la photo, « ça suffisait bien ») au lieu des vestes en cuir en tas ; une vidéo de 20 à 25 s ; appliquer le système de notation de l'attention, et dans la manière de travailler. Retenu :
+  - aucun voile gris ni assombrissement sur un bouton ou un écran de l'appli : un appui = petit écrasement de la carte + anneau, rien d'autre ;
+  - une photo d'article = un article net, posé proprement (pas de pile en désordre) ;
+  - durée cible des pubs collage : 20 à 25 s ;
+  - avant de livrer : contrôle d'accroche en 8 points (`virality`) puis notation par un relecteur indépendant avec la grille `mg-styles/rubric.md` (scores sur 10, corrections classées), et correction de tout ce qui est sous 7.
+
 - **Collage essai 1 : « Tu peux mieux faire. »** Retenu :
   - pas d'articles en 3D (relief) : « ça se voit pas que c'est réaliste ». Les vraies photos des boutiques, détourées, avec une ombre douce et un reflet de lumière ;
   - l'appli ne se montre pas en entier : on recadre sur la partie utile (la barre de recherche, on clique, on tape ; puis seulement la carte de l'article), avec beaucoup de mouvements de caméra ;

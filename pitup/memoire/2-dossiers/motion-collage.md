@@ -33,3 +33,15 @@ Pas d'articles en 3D, appli recadrée sur l'utile, plus de mouvement, musique va
 - Musique : Doechii « Anxiety » (version solo), intro instrumentale à partir de 1,40 s (~129 BPM) ; le couplet a des paroles explicites. Même chanteuse que « Anxiety » de Sleepy Hallow (motion drench) : enregistrements différents, mais à lui signaler.
 - Bruitages Mixkit : clic 4,75 s, souffle sur le passage à la carte (pointe à 6,15 s), clic 8,47 s.
 - Limite : les photos des boutiques font environ 500 px ; demander les originaux pour aller plus loin en gros plan.
+
+## Retour sur l'essai 2 (5 déc.) : « les sons, les animations ne sont pas ouf »
+Pas de grisé sur l'appli, un seul article net par photo (les t-shirts conviennent), 20 à 25 s, notation de l'attention dans la méthode (détail dans `apprentissages.md`).
+
+## Essai 3 (5 déc., 21,3 s)
+- Projet : `scratchpad/hf/videos/pitup-mhd3/` (version avant relecture : `index_v1.html`) ; mix : `scratchpad/mhd3/mix3.sh`.
+- Articles : ses photos `g_teesg`, `g_halfzip`, `g_penny` (haute définition, sans logo) et le vrai t-shirt « sans griffe 100 % coton » de **LA GRÂCE DIVINE** (Lubumbashi), trouvé par la recherche « t-shirt » sur pi-tup.com (`scratchpad/mhd3/crops.cjs`, prix masqués ; la note « 0.0 » de la boutique retirée de la capture).
+- Déroulé : gros plan plein cadre sur les t-shirts qui recule, la tenue qui se construit sur les temps (« TA TENUE. », « dans les boutiques de Lubumbashi. ») ; COTON. / MAILLE. / CUIR. avec poussée de caméra dans la matière ; la tenue qui file dans la barre de recherche, « t-shirt » tapé ; la carte du résultat, le t-shirt qui sort de sa photo (× 1,15, ombre de contact) ; appui sur « Panier » (marqueur de doigt, sans grisé) ; la boutique, « Les livraisons sont assurées par PitUp » ; « Livrée / chez toi. » ; fin.
+- Musique : « Visa » (Sam Recks), instrumental séparé par demucs, à partir de 58,84 s (le film de lancement v3 utilisait le début, 6,54 s). Temps mesurés par librosa et écrits dans la page (`B[]`).
+- Bruitages (3 sortes) : appui (Mixkit 1109) à 9,03 et 14,21 s ; frappe réelle (Mixkit 1387, filtrée au-dessus de 2 kHz) de 9,15 à 9,8 s ; souffle (Mixkit 1490) sur la sortie du t-shirt. La musique baisse avant la plongée (2,65 s) et avant la sortie (11,25 s).
+- Piège : une coupe sèche au milieu d'un morceau fait une crête de +1,6 dB après l'AAC (première image) ; un fondu d'entrée de 20 ms la supprime.
+- Relecture indépendante 1 (grille `mg-styles` + accroche en 8 points) : 5,5/10 ; accroche, répétition des matières, écran de recherche vide, flèche de souris, t-shirt flou, frappe masquée. Corrigé avant envoi.
