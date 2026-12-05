@@ -122,3 +122,4 @@ Deux textes refusés : le premier décrivait l'interface (« Tu tapes… », « 
 Retour : il manquait une entrée qui délimite qui est concerné, les habitants de Lubumbashi. Nouvelle première phrase : « Toi qui vis à Lubumbashi, tu n'as plus besoin de faire toutes les boutiques pour t'habiller. » (texte VoxCPM : « Louboumbachi »).
 - 5 prises (`vo13/h_*`). Gardée : `h_1`, 211 Hz, 4,6 s, phonèmes [twa ki vi a lubumbaʃi]. Écartées : `h_0` « vais », `h_3` sans « Toi », `h_4` « viens le bomba », `h_2` [lubumbatʃi].
 - Placement : 0,1 s ; « Tous tes articles sont ici » décalé à 5,15 s. Le reste ne change pas (`mhd3/mix9.py`) : −14,2 LUFS, crête AAC −2,7 dB.
+- Livrée le 5 déc. : `livrables/PitUp-Collage-essai3-voix.mp4`, 21,6 s, charte conforme (0 erreur ; attention : musique Visa déjà utilisée). Transcription du fichier final conforme au texte, mot pour mot. En attente de son retour.
