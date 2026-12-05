@@ -17,3 +17,6 @@ TA / PAIRE. + « dans les boutiques de Lubumbashi. » (4 paires tombent sur les 
 
 ## Projet
 `scratchpad/hf/videos/pitup-shoes/` ; rendu `livrables/PitUp-Chaussures-essai1.mp4`.
+
+## État
+- Essai 1 livré le 5 déc. (22,2 s, 1080 × 1920, −13,8 LUFS, crête −2,9 dB, charte : 0 erreur). Pas encore passé par le relecteur indépendant (objectif 8/10). En attente de son retour.
