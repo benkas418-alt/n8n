@@ -22,3 +22,14 @@ Origine : deux liens Instagram envoyés le 5 déc. (MhdLabss et shiro_sns01, ana
 - `ClaudeAnimationBase` (MIT) : p5.js + p5.brush, rendu peint à la main. Pour plus tard.
 - `PDoomVideo` : pas de licence. Lecture seulement, rien réutilisé.
 - Recueils de prompts (`awesome-opus5-5-videos` MIT, `awesome-claude-5-5-videos` CC-BY-4.0, `opus-video-prompts` sans licence) : idées seulement.
+
+## Retour sur l'essai 1 (5 déc.) : « Tu peux mieux faire »
+Pas d'articles en 3D, appli recadrée sur l'utile, plus de mouvement, musique variée, dépôts intégrés à la méthode (détail dans `apprentissages.md`).
+
+## Essai 2 (5 déc., 16,5 s), livré, en attente de retour
+- Projet : `scratchpad/hf/videos/pitup-mhd2/` ; rendu `PitUp-Collage-essai2.mp4` (−14,4 LUFS, crête −3,2 dB, 0 erreur charte).
+- Découpage : la veste en cuir de GG Business (« LE CUIR. », la caméra recule sur chaque temps), les baskets brunes (« LE BRUN. », sur le bleu), le jean (« LE NOIR. », sur le marine), les trois ensemble puis plongée ; la barre de recherche seule (clic, « veste en cuir » tapé lettre par lettre) ; la carte de l'article qui se redresse en perspective, gros plan photo, clic sur « Panier » ; la carte de la boutique, la ligne « Les livraisons sont assurées par PitUp » ; « Livrée chez toi. » ; fin (logo, signature, magasins, glissement au centre).
+- Vraies photos détourées (ombre douce, reflet de lumière masqué sur l'article). Captures réelles de pi-tup.com, prix masqués (`scratchpad/mhd/crops.cjs`, téléphone × 4).
+- Musique : Doechii « Anxiety » (version solo), intro instrumentale à partir de 1,40 s (~129 BPM) ; le couplet a des paroles explicites. Même chanteuse que « Anxiety » de Sleepy Hallow (motion drench) : enregistrements différents, mais à lui signaler.
+- Bruitages Mixkit : clic 4,75 s, souffle sur le passage à la carte (pointe à 6,15 s), clic 8,47 s.
+- Limite : les photos des boutiques font environ 500 px ; demander les originaux pour aller plus loin en gros plan.

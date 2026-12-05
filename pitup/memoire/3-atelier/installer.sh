@@ -142,6 +142,31 @@ video2() {
   done
 }
 
+video3() {
+  # 3e lot (5 déc., dépôts cités dans le reel de shiro_sns01) : audit et usage dans 2-dossiers/motion-collage.md.
+  mkdir -p "$SK" "$H/ext/video3"; V="$H/ext/video3"
+  for r in lemomo-ai/lemo-opuscar Vincentwei1021/mg-styles-15 JohnHeibel/ClaudeAnimationBase yihui-dev/awesome-opus5-5-videos athemeroy/awesome-claude-5-5-videos; do
+    d="$V/${r#*/}"; [ -d "$d" ] || git clone -q --depth 1 "https://github.com/$r.git" "$d" || echo "  échec du clonage : $r"
+  done
+  # lemo-opuscar : 99 styles (STYLE.md) + méthode de réalisation (DIRECTOR.md). Docs CC BY-NC 4.0 avec permission de les suivre pour nos
+  # propres films, commerciaux compris ; ne jamais les copier dans ce dépôt public. Code MIT. Clawd (personnage d'Anthropic) exclu.
+  [ -e "$HOME/lemo-opuscar" ] || ln -s "$V/lemo-opuscar" "$HOME/lemo-opuscar"   # dossier par défaut de la compétence
+  [ -e "$SK/lemo-opuscar" ] || cp -r "$V/lemo-opuscar/plugin/skills/lemo-opuscar" "$SK/lemo-opuscar"
+  [ -d "$V/lemo-opuscar/node_modules/three" ] || (cd "$V/lemo-opuscar" && npm install --no-audit --no-fund --loglevel=error >/dev/null)
+  # mg-styles-15 (MIT) : 15 prompts de style + grille de notation ; petite compétence d'accès écrite par nous.
+  if [ ! -e "$SK/mg-styles" ]; then mkdir -p "$SK/mg-styles"; cat > "$SK/mg-styles/SKILL.md" <<EOF
+---
+name: mg-styles
+description: Reference prompts for 15 motion-graphics styles (flat vector, line art, isometric, 3D render, cel boil, collage, liquid, morph, Bauhaus, synthwave, aurora glass, paperclip, pixel, HUD) and a jury rubric to score and improve a finished film. Use to define the signature features of a style before building, and to review a render (independent jury pass, then a fix pass).
+---
+# mg-styles (Vincentwei1021/mg-styles-15, MIT)
+- Style prompts: $V/mg-styles-15/prompts/<nn-style>.md. Read "Signature features" and "How to work"; keep PitUp rules (charte, 9:16, French copy) over the prompt's defaults.
+- Jury rubric: $V/mg-styles-15/rubric.md. Step 1 = review a render as an outside jury (contact sheet every 0.5 s, scores 1-10, ranked fixes). Step 2 = apply the fixes.
+- Demo sources (window.renderAt(t) pages): $V/mg-styles-15/demos/.
+EOF
+  fi
+}
+
 contenu() {
   # Studio de contenu (4 déc.) : audit dans 2-dossiers/studio-contenu.md ; chef d'orchestre = compétence pitup-studio.
   mkdir -p "$SK" "$H/ext/contenu"; C="$H/ext/contenu"
@@ -163,7 +188,7 @@ contenu() {
 }
 
 case "${1:-etat}" in
-  etat) etat ;; skills) skills ;; voix) voix ;; son) son ;; sondesign) sondesign ;; video) video ;; video2) video2 ;; contenu) contenu ;;
-  tout) skills; voix; son; sondesign; video; video2; contenu; etat ;;
+  etat) etat ;; skills) skills ;; voix) voix ;; son) son ;; sondesign) sondesign ;; video) video ;; video2) video2 ;; video3) video3 ;; contenu) contenu ;;
+  tout) skills; voix; son; sondesign; video; video2; video3; contenu; etat ;;
   *) echo "usage : installer.sh etat|skills|voix|son|sondesign|video|video2|contenu|tout"; exit 2 ;;
 esac

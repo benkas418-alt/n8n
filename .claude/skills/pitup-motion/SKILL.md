@@ -30,6 +30,12 @@ Quand deux compétences se contredisent, la plus haute dans cette liste gagne. C
 | 3D dans la page (caméra, objets qui sortent de l'écran) | three.js 0.170 | `motion-background`, dossier `motion-saas.md` (Motion 3D v1) |
 | Objet 3D réaliste (matière, lumière, reflets) | **Blender 5.2.5**, Cycles CPU, piloté par script `bpy` | rendu en images, monté ensuite dans HyperFrames |
 | Son | **`pitup-son`** seulement | les outils son des compétences vidéo ne décident pas |
+| Choisir un style et le tenir | **`mg-styles`** (15 styles, MIT) : un prompt par style, `rubric.md` pour noter | `lemo-opuscar` : guides `STYLE.md` (vintage-collage, silkscreen-poster, risograph, living-screencast, glass-product…) et méthode `DIRECTOR.md` (regarder des références avant d'écrire) |
+| Rendu peint à la main | `ClaudeAnimationBase` (p5.js + p5.brush, MIT), dans `/home/user/ext/video3` | — |
+
+Dépôts de référence (`installer.sh video3`, clonés dans `/home/user/ext/video3`, hors dépôt) :
+- `lemo-opuscar` : code MIT, guides de style CC BY-NC avec permission de les suivre pour nos films. **On les suit, on ne les copie jamais dans le dépôt public.** Le personnage Clawd est exclu.
+- Recueils de prompts (`awesome-opus5-5-videos`, `awesome-claude-5-5-videos`) : idées seulement.
 
 Pas disponible ici, ne pas prétendre l'utiliser : Rive (éditeur graphique et compte), Blender MCP (il faut Blender ouvert avec son extension),
 After Effects (le fondateur ne l'utilise pas). **Remotion : ne pas rendre avec** : PitUp a une dizaine de salariés, il faudrait la licence entreprise payante (réponse du 3 déc.). Ses compétences et les fiches de `video-shotcraft` servent de règles de métier, à transposer en HyperFrames.
@@ -40,14 +46,18 @@ After Effects (le fondateur ne l'utilise pas). **Remotion : ne pas rendre avec**
    durées de chaque plan, mouvements de caméra, transitions, typo, lumière, rythme et son (`pitup-son` étape 1).
    Écrire une fiche `REFERENCE.md` : séparer **observé** (mesuré, visible sur une image) et **supposé**.
    On reprend les principes, jamais la composition exacte ni les éléments d'un autre (règle « pas de recréation »).
-2. **Direction artistique.** Brief en 6 blocs de Motionsmith (concept, interdits, grille de tempo, revue par temps fort),
+2. **Direction artistique.** Choisir un style dans `mg-styles` ou `lemo-opuscar` et écrire ses 3 signes distinctifs. Règles fixes du fondateur (5 déc.) :
+   - articles : **vraies photos** des boutiques, détourées, ombre douce, reflet de lumière ; pas de relief 3D sur un article (« ça se voit pas que c'est réaliste ») ; zoom ≤ 1,3 fois sur une photo de 500 px ;
+   - appli : **recadrer** sur l'élément utile (barre de recherche, clic, frappe lettre par lettre, puis la seule carte de l'article), caméra qui suit le curseur, beaucoup de déplacements ; captures réelles de pi-tup.com sans prix (`scratchpad/mhd/crops.cjs` comme modèle) ;
+   - musique : lire `musiques_deja_utilisees` dans la charte, prendre un titre pas encore utilisé, vérifier les paroles (faster-whisper), ajouter la ligne dans la charte à la livraison.
+   Brief en 6 blocs de Motionsmith (concept, interdits, grille de tempo, revue par temps fort),
    palette et polices de la charte, langage de mouvement, découpage seconde par seconde, accroche et marque dans les 3 premières secondes.
    Proposer **plusieurs pistes** quand il envoie un lot de références (règle du 3 déc.).
 3. **Construction.** Une scène à la fois. GSAP pour le mouvement, three.js ou Blender pour la 3D, son calé sur les temps forts.
    Réutiliser d'abord : `pitup/tools/`, `pitup/shared-assets/`, recettes Motionsmith, blocs `hyperframes-registry`.
 4. **Prévisualisation.** Images à chaque temps fort et toutes les 0,5 s (`motionsmith/scripts/sample_frames.mjs` ou `ffmpeg`),
    les **regarder** : lisibilité, chevauchements, cadrage téléphone, rythme, transitions sans flash blanc.
-5. **Correction.** Mouvements raides (courbes), synchronisation, lumière, profondeur, textures. Nouveau rendu, nouvelles images.
+5. **Correction.** Passe de jury avec la grille `mg-styles/rubric.md` (noter chaque critère, corriger tout ce qui est sous la moyenne). Mouvements raides (courbes), synchronisation, lumière, profondeur, textures. Nouveau rendu, nouvelles images.
 6. **Livraison.** `livrer.sh` (−14 LUFS, crête sous −1 dBTP après AAC, dynamique > 10 dB), résolution et images par seconde vérifiées,
    description prête à copier, licences des polices, textures, modèles et sons notées (`son_registre.py verifie`).
 

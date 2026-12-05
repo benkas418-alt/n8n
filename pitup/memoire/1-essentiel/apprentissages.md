@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-05
 
+- **Collage essai 1 : « Tu peux mieux faire. »** Retenu :
+  - pas d'articles en 3D (relief) : « ça se voit pas que c'est réaliste ». Les vraies photos des boutiques, détourées, avec une ombre douce et un reflet de lumière ;
+  - l'appli ne se montre pas en entier : on recadre sur la partie utile (la barre de recherche, on clique, on tape ; puis seulement la carte de l'article), avec beaucoup de mouvements de caméra ;
+  - les dépôts GitHub qu'il donne doivent être installés **et** intégrés à la méthode (compétence `pitup-motion`), pas seulement clonés ;
+  - varier la musique : il a remarqué que LINKEDIN et OLISE revenaient. Avant chaque vidéo, lire `musiques_deja_utilisees` dans la charte et prendre un titre pas encore utilisé.
+
 - **Film produit 3D v3 : « Ce qui s'affiche sur l'écran du téléphone, de la tablette et du PC est un peu flou, l'image est comme saturée. Elle doit être plus nette. »** Retenu :
   - un écran 3D est une source de lumière pure : pas de couleur diffuse éclairée par les lampes de la scène (sinon il blanchit sous AgX) ;
   - une vitre très légère par-dessus (reflet × 0,25), sinon elle fait un voile ;
