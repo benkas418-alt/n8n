@@ -6,6 +6,8 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-05
 
+- **« Un autre motion »** : à ma question, il a choisi le sujet **les chaussures** et **sans voix**. Retenu : un motion peut se passer de voix ; le texte à l'écran porte alors le message (accroche « TA PAIRE. », matières, « Livrée chez toi. »). Recette du collage rév. 11 reprise telle quelle. Rangé : `2-dossiers/motion-chaussures.md`.
+
 - **Voix off v2 (son texte) : « le gros problème, c'est qu'il n'y a pas mention pour dire que les habitants de Lubumbashi se sentent concernés […] dans le préambule, on est censé délimiter qui sont concernés. »** Retenu : la première phrase d'une pub **nomme la cible** (les habitants de Lubumbashi) pour que la personne se reconnaisse tout de suite. C'est une interpellation simple, en langage normal. Appliqué : « Toi qui vis à Lubumbashi, tu n'as plus besoin de faire toutes les boutiques pour t'habiller. »
 
 - **Deuxième texte refusé : « Plus besoin de faire tout le marché pour t'habiller. Ça veut rien dire. Parle normalement. »** Son texte à lui : « Tu n'as plus besoin de faire toutes les boutiques pour t'habiller. Tous tes articles sont ici. Tu cherches, tu trouves, tu commandes. On te livre chez toi et tu paies à la livraison. C'est tout. » Retenu : **parler comme on parle**, pas comme un slogan. Des phrases simples qu'un client dirait, sans image recherchée (« faire tout le marché », « dans ta poche »). Quand il dicte un texte, le prendre tel quel, sans le réécrire.

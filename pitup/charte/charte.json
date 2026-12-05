@@ -60,7 +60,8 @@
     {"titre": "LINKEDIN (titre de son catalogue du 27 nov.)", "fichier": "linkedin", "videos": ["motion pro v7", "film produit 3D v1 à v3.1"]},
     {"titre": "OLISE (remix)", "fichier": "olise", "videos": ["Paie à la livraison (7 nov., à partir de 39,8 s)", "collage essai 1 (5 déc., à partir de 39,8 s)"]},
     {"titre": "Doechii - Anxiety (version solo, différente de celle de Sleepy Hallow)", "fichier": "doechii", "videos": ["collage essai 2 (5 déc., intro instrumentale à partir de 1,40 s ; le couplet a des paroles explicites, inutilisable)"]},
-    {"titre": "Thizzy52 - BALOTELLI", "fichier": "balotelli", "videos": ["accroche 3D test (à partir de 104,97 s)", "motion 3D v1 (à partir de 105,02 s, coup de 107,67 s sur la sortie de la basket)"]}
+    {"titre": "Thizzy52 - BALOTELLI", "fichier": "balotelli", "videos": ["accroche 3D test (à partir de 104,97 s)", "motion 3D v1 (à partir de 105,02 s, coup de 107,67 s sur la sortie de la basket)"]},
+    {"titre": "Mixkit - Head Bang (n° 431, licence Stock Music Free)", "fichier": "headbang", "videos": ["motion chaussures essai 1 (5 déc., à partir de 13,70 s)"]}
   ],
   "musiques_bannies": ["amapiano", "Obsessed With You"]
 }
