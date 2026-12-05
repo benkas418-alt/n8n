@@ -6,6 +6,15 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-05
 
+- **Film produit 3D v3 : « Ce qui s'affiche sur l'écran du téléphone, de la tablette et du PC est un peu flou, l'image est comme saturée. Elle doit être plus nette. »** Retenu :
+  - un écran 3D est une source de lumière pure : pas de couleur diffuse éclairée par les lampes de la scène (sinon il blanchit sous AgX) ;
+  - une vitre très légère par-dessus (reflet × 0,25), sinon elle fait un voile ;
+  - la profondeur de champ ne doit pas flouter l'écran qu'on regarde (f/5,6 au lieu de f/2,6) ;
+  - le rendu doit être à 75 % ou plus.
+  - Vérifier sur un recadrage à 100 % avant de livrer.
+  - Rangé dans : `2-dossiers/motion-produit3d.md`.
+- **Nouvelles références (MhdLabss, Shiro) : « Fais un essai par rapport aux vidéos, et vois ce qu'on peut récupérer dans les dépôts GitHub. »** Essai « l'objet, puis l'appli qui le vend » en cours. Rangé dans : `2-dossiers/motion-collage.md`.
+
 - **Film produit 3D v2 : « Retire la figurine là. »** Il garde la tablette et le PC, mais pas le personnage. Retenu :
   - pas de personnage dans ce film ;
   - avant de construire un personnage, proposer d'abord une image fixe (interprétation) ;
