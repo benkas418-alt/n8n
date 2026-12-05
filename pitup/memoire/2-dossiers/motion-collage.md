@@ -67,3 +67,12 @@ Ce qui a fait monter la note (à réutiliser) :
 - Son : un vrai silence (−45 dB) avant la plongée ; un whoosh culmine 0,68 s après son début (Mixkit 1490) : le caler sur la crête, sinon il remplit le silence.
 - Jamais d'attente : chaque plan fixe reçoit une poussée lente (power1.inOut) ; le titre reste sur une couche fixe, seule la tenue pousse, et rien ne sort du cadre (vérifié par mesure des pixels sombres, y 185 à 1796).
 Reste : badges des magasins en anglais.
+
+## Révision 10 de l'essai 3 (5 déc.) : tenue complète, sons discrets
+
+Retour sur la révision 9 (jury 8/10) : « il faut proposer une tenue complète » et « les effets sonores bruyants n'ont pas leur place ».
+
+- Tenue : le demi-zip est remplacé par un pantalon beige (`assets/pants.png`, détouré de ses photos, scratchpad seulement). Mise à plat : t-shirts en haut à gauche, pantalon à droite sous l'ourlet, mocassins en bas. Même tenue dans l'accroche, les vignettes de recherche et la fin. La scène « MAILLE. » devient « COUPE. » (pantalon à taille native, poussée de caméra 1,18 au lieu de 1,9 pour ne pas flouter).
+- Son (`mix5.py`) : plus aucun whoosh. Pop Mixkit 2357 (déjà accepté dans Motion Pro v7) quand chaque vêtement se pose, clic doux Mixkit 1113 sur les deux taps (8,34 s et 12,38 s), clavier Mixkit 1387 naturel (sans filtre) pendant la frappe 8,45 à 9,0 s. Chaque effet est environ 5 à 6 dB sous la musique, qui baisse de moitié sous l'effet.
+- Correction de calage : l'ancien mix mettait le clic à 7,8 s, alors que le tap visible est à 8,34 s.
+- Leçon : le jury ne juge pas le goût du son. Ses demandes « plus de whoosh, plus fort » ont produit le rejet.
