@@ -75,6 +75,9 @@ NEWS: list[tuple[str, str]] = [
                    "depuis le 3 décembre. Cette cote est maintenant ignorée.")),
     ("2026-12-03", ("La page Aujourd'hui ne s'ouvrait plus quand le jour même n'avait aucun ticket. Elle montre "
                    "maintenant les tickets du prochain jour qui en a.")),
+    ("2026-12-05", ("Chaque match a maintenant une carte « Scénario et contre-scénario » : ce que les cotes attendent, "
+                   "ce qui pourrait les faire mentir, et ce que chaque signal a vraiment donné sur 11 saisons. "
+                   "Tes scénarios y sont testés, et le rapport du lundi dit quels retournements se sont réalisés.")),
 ]
 
 

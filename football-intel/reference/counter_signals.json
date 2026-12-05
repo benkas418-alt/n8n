@@ -1,0 +1,373 @@
+{
+ "_meta": {
+  "first_half_share": 0.4404,
+  "seasons": "2016-17 to 2026-27",
+  "matches": 18533,
+  "made": "2026-12-05",
+  "script": "scripts/counter_signals_check.py"
+ },
+ "fav_cold": {
+  "fav_win": {
+   "effect": 0.0189,
+   "lo": -0.0044,
+   "hi": 0.0426,
+   "n": 2252,
+   "halves": [
+    0.0131,
+    0.0238
+   ],
+   "expected": 0.5462,
+   "observed": 0.5639,
+   "status": "bruit"
+  },
+  "fav_ht_lead": {
+   "effect": 0.0173,
+   "lo": -0.0063,
+   "hi": 0.0403,
+   "n": 2251,
+   "halves": [
+    0.0023,
+    0.0309
+   ],
+   "expected": 0.4017,
+   "observed": 0.4198,
+   "status": "bruit"
+  }
+ },
+ "dog_hot": {
+  "fav_win": {
+   "effect": -0.002,
+   "lo": -0.0295,
+   "hi": 0.0251,
+   "n": 1408,
+   "halves": [
+    -0.0141,
+    0.0097
+   ],
+   "expected": 0.5869,
+   "observed": 0.5895,
+   "status": "bruit"
+  },
+  "dog_ht_lead": {
+   "effect": -0.0011,
+   "lo": -0.0221,
+   "hi": 0.0208,
+   "n": 1408,
+   "halves": [
+    -0.0123,
+    0.0101
+   ],
+   "expected": 0.1811,
+   "observed": 0.1754,
+   "status": "bruit"
+  },
+  "dog_scores": {
+   "effect": 0.0201,
+   "lo": -0.0047,
+   "hi": 0.0468,
+   "n": 1408,
+   "halves": [
+    -0.0072,
+    0.0464
+   ],
+   "expected": 0.6292,
+   "observed": 0.6591,
+   "status": "bruit"
+  }
+ },
+ "fav_lucky": {
+  "fav_win": {
+   "effect": -0.0339,
+   "lo": -0.0949,
+   "hi": 0.0259,
+   "n": 238,
+   "halves": [
+    -0.0091,
+    -0.0539
+   ],
+   "expected": 0.5733,
+   "observed": 0.5462,
+   "status": "piste"
+  }
+ },
+ "dog_unlucky": {
+  "fav_win": {
+   "effect": -0.0218,
+   "lo": -0.0872,
+   "hi": 0.0464,
+   "n": 224,
+   "halves": [
+    -0.038,
+    -0.0073
+   ],
+   "expected": 0.5967,
+   "observed": 0.5804,
+   "status": "piste"
+  },
+  "dog_scores": {
+   "effect": -0.0042,
+   "lo": -0.0693,
+   "hi": 0.0607,
+   "n": 224,
+   "halves": [
+    0.017,
+    -0.0236
+   ],
+   "expected": 0.6109,
+   "observed": 0.6205,
+   "status": "bruit"
+  }
+ },
+ "fav_leaky": {
+  "dog_scores": {
+   "effect": -0.0147,
+   "lo": -0.0435,
+   "hi": 0.0123,
+   "n": 1264,
+   "halves": [
+    -0.0487,
+    0.0171
+   ],
+   "expected": 0.6401,
+   "observed": 0.6392,
+   "status": "bruit"
+  },
+  "fav_win": {
+   "effect": -0.0015,
+   "lo": -0.0302,
+   "hi": 0.0294,
+   "n": 1264,
+   "halves": [
+    0.0212,
+    -0.0233
+   ],
+   "expected": 0.5565,
+   "observed": 0.5601,
+   "status": "bruit"
+  }
+ },
+ "dog_fast_start": {
+  "dog_ht_lead": {
+   "effect": 0.0054,
+   "lo": -0.0115,
+   "hi": 0.0237,
+   "n": 2181,
+   "halves": [
+    0.0044,
+    0.006
+   ],
+   "expected": 0.1788,
+   "observed": 0.1788,
+   "status": "bruit"
+  },
+  "dog_scores": {
+   "effect": 0.0129,
+   "lo": -0.0083,
+   "hi": 0.0341,
+   "n": 2181,
+   "halves": [
+    0.0301,
+    -0.0014
+   ],
+   "expected": 0.6312,
+   "observed": 0.6538,
+   "status": "bruit"
+  }
+ },
+ "fav_slow_start": {
+  "fav_ht_lead": {
+   "effect": 0.0007,
+   "lo": -0.024,
+   "hi": 0.0282,
+   "n": 1601,
+   "halves": [
+    -0.0107,
+    0.013
+   ],
+   "expected": 0.4067,
+   "observed": 0.4135,
+   "status": "bruit"
+  }
+ },
+ "fav_concedes_early": {
+  "dog_ht_lead": {
+   "effect": -0.0128,
+   "lo": -0.03,
+   "hi": 0.0044,
+   "n": 2288,
+   "halves": [
+    -0.0205,
+    -0.0062
+   ],
+   "expected": 0.1836,
+   "observed": 0.1687,
+   "status": "bruit"
+  },
+  "dog_scores": {
+   "effect": -0.0071,
+   "lo": -0.0291,
+   "hi": 0.0149,
+   "n": 2288,
+   "halves": [
+    -0.0277,
+    0.011
+   ],
+   "expected": 0.6259,
+   "observed": 0.6333,
+   "status": "bruit"
+  }
+ },
+ "close_odds": {
+  "ht_two_up": {
+   "effect": 0.0092,
+   "lo": -0.0024,
+   "hi": 0.0207,
+   "n": 7234,
+   "halves": [
+    0.0185,
+    -0.0003
+   ],
+   "expected": 0.1466,
+   "observed": 0.142,
+   "status": "bruit"
+  },
+  "ft_two_up": {
+   "effect": 0.0129,
+   "lo": -0.0052,
+   "hi": 0.0309,
+   "n": 7234,
+   "halves": [
+    0.0306,
+    -0.003
+   ],
+   "expected": 0.3377,
+   "observed": 0.3168,
+   "status": "bruit"
+  }
+ },
+ "fast_attack_vs_leaky": {
+  "team_ht_lead": {
+   "effect": -0.0154,
+   "lo": -0.0415,
+   "hi": 0.0085,
+   "n": 1570,
+   "halves": [
+    -0.0141,
+    -0.0178
+   ],
+   "expected": 0.4602,
+   "observed": 0.4459,
+   "status": "bruit"
+  },
+  "team_scores": {
+   "effect": -0.0123,
+   "lo": -0.0301,
+   "hi": 0.0051,
+   "n": 1570,
+   "halves": [
+    -0.0084,
+    -0.0157
+   ],
+   "expected": 0.863,
+   "observed": 0.8637,
+   "status": "bruit"
+  },
+  "over25": {
+   "effect": -0.0209,
+   "lo": -0.0448,
+   "hi": 0.0039,
+   "n": 1570,
+   "halves": [
+    -0.0108,
+    -0.0291
+   ],
+   "expected": 0.6187,
+   "observed": 0.6025,
+   "status": "piste"
+  }
+ },
+ "bl_outsider_vs_top": {
+  "dog_ht_lead": {
+   "effect": -0.0169,
+   "lo": -0.058,
+   "hi": 0.0249,
+   "n": 887,
+   "halves": [
+    -0.0461,
+    0.0118
+   ],
+   "expected": 0.1602,
+   "observed": 0.1477,
+   "status": "bruit"
+  },
+  "btts": {
+   "effect": -0.0073,
+   "lo": -0.053,
+   "hi": 0.0392,
+   "n": 887,
+   "halves": [
+    -0.0009,
+    -0.009
+   ],
+   "expected": 0.5513,
+   "observed": 0.5716,
+   "status": "bruit"
+  },
+  "fav_scores": {
+   "effect": 0.0032,
+   "lo": -0.027,
+   "hi": 0.035,
+   "n": 887,
+   "halves": [
+    -0.0077,
+    0.0131
+   ],
+   "expected": 0.8906,
+   "observed": 0.8997,
+   "status": "bruit"
+  }
+ },
+ "fast_attack_wasteful_vs_leaky": {
+  "over25": {
+   "effect": 0.0698,
+   "lo": 0.0098,
+   "hi": 0.1315,
+   "n": 323,
+   "halves": [
+    0.0253,
+    0.117
+   ],
+   "expected": 0.5859,
+   "observed": 0.6347,
+   "status": "confirmé"
+  }
+ },
+ "flat_track_bully": {
+  "team_points": {
+   "effect": -0.0458,
+   "lo": -0.1318,
+   "hi": 0.0336,
+   "n": 676,
+   "halves": [
+    -0.0835,
+    -0.016
+   ],
+   "expected": 1.0113,
+   "observed": 0.9556,
+   "status": "bruit"
+  },
+  "team_scores": {
+   "effect": -0.0011,
+   "lo": -0.0362,
+   "hi": 0.0329,
+   "n": 676,
+   "halves": [
+    0.0095,
+    -0.0095
+   ],
+   "expected": 0.6584,
+   "observed": 0.6716,
+   "status": "bruit"
+  }
+ }
+}

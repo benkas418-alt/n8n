@@ -864,3 +864,10 @@ nav a, :root[data-theme="light"] nav a, .tab, :root[data-theme="light"] .tab { c
 @media (max-width: 900px) { .toast { left: 16px; right: 16px; max-width: none; transform: none; border-radius: 18px;
   animation-name: fi-toast-m; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); } .toast .toast-t { flex: 1; } }
 @media (prefers-reduced-motion: reduce) { .meter i, .cal .c, .toast { animation: none; } }
+/* D129: scenario and counter-scenario card. */
+.counter-list, .counter-records { list-style: none; padding: 0; margin: 0; }
+.counter-item { padding: var(--space-3, 12px) 0; border-top: 1px solid var(--line); }
+.counter-item:first-child { border-top: 0; }
+.counter-item > p { margin: 0 0 var(--space-2, 8px); font-weight: 500; }
+.counter-records li { display: flex; gap: var(--space-2, 8px); align-items: baseline; font-size: var(--fs-sm); color: var(--muted); margin-top: 4px; }
+.counter-records .badge { flex: none; }

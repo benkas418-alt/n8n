@@ -144,4 +144,8 @@ def explain_match(row: dict, picks: list[dict], brief: dict | None) -> list[str]
            else "chances du modèle seul, sans cotes de bookmakers pour vérifier : moins sûr")
     out.append(f"   D'où vient le chiffre : {src}.")
     out += [f"   Ajustement : {n['text']}" for n in row.get("scenarios", [])]
+    if brief:
+        from footintel.analysis.counter import email_lines
+
+        out += email_lines(brief.get("reading"))  # D129
     return out
