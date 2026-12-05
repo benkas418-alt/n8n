@@ -352,6 +352,10 @@ def cmd_archive_tickets(args, settings, engine):
 
     data = tickets()
     print(f"{archive(settings.artifacts_dir, data, local_today())} ticket(s) archived")
+    from footintel.analysis.bilan import save_inputs
+    from footintel.api.dashboard import LAST_TICKET_INPUTS
+
+    print(f"ticket inputs kept in {save_inputs(settings.artifacts_dir, LAST_TICKET_INPUTS['hermes'], data)}")
     # D129: the morning's scenario and counter-scenario of the owner's matches, for the journal.
     from footintel.analysis import counter
     from footintel.api.dashboard import ticket_readings
@@ -359,6 +363,33 @@ def cmd_archive_tickets(args, settings, engine):
     entries = [counter.entry(x["match_id"], x["date"], x["home"], x["away"], x["reading"])
                for x in ticket_readings(data)]
     print(f"{counter.archive(settings.artifacts_dir, entries, local_today())} reading(s) archived")
+
+
+def _storage(settings):
+    from footintel.export.archive import Storage
+
+    if not settings.supabase_url or not settings.supabase_secret_key:
+        sys.exit("SUPABASE_URL and SUPABASE_SECRET_KEY are required")
+    return Storage(settings.supabase_url, settings.supabase_secret_key.get_secret_value())
+
+
+def cmd_archive_history(args, settings, engine):
+    """D130: copy today's history files to durable storage, read them back, check them."""
+    from footintel.export.archive import collect, upload_day
+    from footintel.notify.tickets import local_today
+
+    files = collect(settings.artifacts_dir)
+    if not files:
+        sys.exit("no history file found in the artifacts folder")
+    _print(upload_day(_storage(settings), files, local_today()))
+
+
+def cmd_restore_history(args, settings, engine):
+    from datetime import date as _date
+
+    from footintel.export.archive import restore_day
+
+    _print(restore_day(_storage(settings), _date.fromisoformat(args.day), args.dest))
 
 
 def cmd_email_tickets(args, settings, engine):
@@ -512,6 +543,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("archive-tickets", help="keep today's tickets for the Bilan (D76)").set_defaults(
         fn=cmd_archive_tickets)
+    sub.add_parser("archive-history", help="copy the decision and ticket history to durable storage (D130)"
+                   ).set_defaults(fn=cmd_archive_history)
+    rh = sub.add_parser("restore-history", help="write back one archived day (D130)")
+    rh.add_argument("day", help="YYYY-MM-DD")
+    rh.add_argument("dest", help="folder to write the files to")
+    rh.set_defaults(fn=cmd_restore_history)
 
     fd = sub.add_parser("fd-sync", help="football-data.co.uk downloads of one day (D123)")
     fd.add_argument("--day", help="Lubumbashi date YYYY-MM-DD (default: today)")

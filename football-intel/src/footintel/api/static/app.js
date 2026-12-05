@@ -1068,13 +1068,8 @@ const signedPts = (g) => `${g > 0 ? "+" : "−"}${Math.round(100 * Math.abs(g))}
 
 /* The owner's teams and the market he plays in each league (memory: betting habits).
    "*" means every team of the league. */
-const MY_TEAMS = {
-  "ENG-PL": { teams: "*", market: "fg" },
-  "GER-BL": { teams: "*", market: "btts" },
-  "ITA-SA": { teams: ["Lazio", "Inter", "Milan", "Como", "Bologna"], market: "fg" },
-  "ESP-LL": { teams: ["Barcelona", "Ath Madrid", "Real Madrid", "Villarreal", "Betis"], market: "fg" },
-  "FRA-L1": { teams: ["Paris SG"], market: "fg" },
-};
+// Filled from /settings (analysis/tickets.py), the only list of the owner's teams.
+let MY_TEAMS = {};
 const myPref = (m) => MY_TEAMS[m.competition];
 /* The owner's teams by name, learnt from their league matches, so Dortmund or Como count in
    the Champions League too. */
@@ -1087,9 +1082,7 @@ function learnMine(matches) {
   }
 }
 /* National teams (D83, D84): every match with bookmaker prices, and every match of these teams. */
-const NATIONAL_ALWAYS = new Set(["DR Congo", "France", "Spain", "Netherlands", "Italy", "Germany", "England",
-  "Portugal", "Argentina", "Uruguay", "United States", "Brazil", "Norway", "Denmark", "Switzerland", "Morocco",
-  "Egypt", "Senegal", "Nigeria", "Ivory Coast", "Algeria", "Japan", "Mexico", "Chile", "Greece"]);
+let NATIONAL_ALWAYS = new Set();
 const nationalMine = (m) => !!m.market || NATIONAL_ALWAYS.has(m.home) || NATIONAL_ALWAYS.has(m.away);
 function isMine(m) {
   if (String(m.competition).startsWith("INT-")) return nationalMine(m);
@@ -1875,4 +1868,11 @@ document.getElementById("menu-btn").onclick = (e) => {
   }, { passive: true });
 })();
 
-(window.fiReady || Promise.resolve()).then(route);
+async function loadSettings() {
+  try {
+    const c = await get("/settings");
+    MY_TEAMS = Object.fromEntries(Object.entries(c.followed).map(([k, t]) => [k, { teams: t, market: c.markets[k] || "fg" }]));
+    NATIONAL_ALWAYS = new Set(c.national_always);
+  } catch { /* the pages still open; "my teams" stays empty */ }
+}
+(window.fiReady || Promise.resolve()).then(loadSettings).then(route);

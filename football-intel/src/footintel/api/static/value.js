@@ -5,10 +5,9 @@ const SRC = root.dataset.src;
 const VIEW = (() => { try { return localStorage.getItem("fi_model") === "lightgbm" ? "lightgbm" : "hermes"; } catch { return "hermes"; } })();
 const STORE = "fi_value_odds";
 const state = { data: null, comp: "mine", q: "", odds: {}, coupon: [], eloMkt: "2UP" };
-/* The owner's teams (same list as MY_TEAMS in app.js), learnt by name from their league
+/* The owner's teams, from /settings (analysis/tickets.py), learnt by name from their league
    matches so they count in the cups too. */
-const MY_TEAMS = { "ENG-PL": "*", "GER-BL": "*", "ITA-SA": ["Lazio", "Inter", "Milan", "Como", "Bologna"],
-  "ESP-LL": ["Barcelona", "Ath Madrid", "Real Madrid", "Villarreal", "Betis"], "FRA-L1": ["Paris SG"] };
+let MY_TEAMS = {};
 const MINE = new Set();
 function learnMine(ms) {
   for (const m of ms) {
@@ -17,9 +16,7 @@ function learnMine(ms) {
   }
 }
 /* National teams (D83, D84): every match with bookmaker prices, and every match of these teams. */
-const NATIONAL_ALWAYS = new Set(["DR Congo", "France", "Spain", "Netherlands", "Italy", "Germany", "England",
-  "Portugal", "Argentina", "Uruguay", "United States", "Brazil", "Norway", "Denmark", "Switzerland", "Morocco",
-  "Egypt", "Senegal", "Nigeria", "Ivory Coast", "Algeria", "Japan", "Mexico", "Chile", "Greece"]);
+let NATIONAL_ALWAYS = new Set();
 const nationalMine = (m) => !!m.market || NATIONAL_ALWAYS.has(m.home) || NATIONAL_ALWAYS.has(m.away);
 const isMine = (m) => (String(m.competition).startsWith("INT-") ? nationalMine(m) : MINE.has(m.home) || MINE.has(m.away));
 const norm = (x) => String(x).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -301,14 +298,18 @@ document.addEventListener("click", (e) => {
   const saved = load();
   state.odds = saved.odds || {};
   try {
+    let conf;
     if (window.fiGet) {
       await window.fiReady;
-      state.data = await window.fiGet(VIEW === "lightgbm" ? "/value-board?model=lightgbm" : "/value-board");
+      [state.data, conf] = await Promise.all([window.fiGet(VIEW === "lightgbm" ? "/value-board?model=lightgbm" : "/value-board"),
+        window.fiGet("/settings").catch(() => null)]);
     } else {
       const r = await fetch(VIEW === "lightgbm" ? `${SRC}?model=lightgbm` : SRC);
       if (!r.ok) throw new Error(r.status);
       state.data = await r.json();
+      conf = await fetch(SRC.replace(/value-board$/, "settings")).then((x) => (x.ok ? x.json() : null)).catch(() => null);
     }
+    if (conf) { MY_TEAMS = conf.followed; NATIONAL_ALWAYS = new Set(conf.national_always); }
   } catch (err) {
     document.getElementById("stamp").textContent = "Prédictions indisponibles pour le moment.";
     return;

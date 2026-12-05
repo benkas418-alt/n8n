@@ -13,7 +13,7 @@ from pathlib import Path
 from sqlalchemy import Engine, text
 
 ARCHIVE = "tickets_archive.json"
-KEEP_DAYS = 60
+# D130: the archive is kept whole (it was cut at 60 days); a copy also goes to durable storage.
 
 
 def archive(artifacts_dir, payload: dict, today: date) -> int:
@@ -34,8 +34,6 @@ def archive(artifacts_dir, payload: dict, today: date) -> int:
             written += len(day["tickets"])
     if not written:
         return 0
-    cutoff = (today - timedelta(days=KEEP_DAYS)).isoformat()
-    data = {k: v for k, v in data.items() if k >= cutoff}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, default=str))
     return written
@@ -238,3 +236,26 @@ def day_results(engine: Engine, today: date, back: int = 3) -> dict:
                     "home": r.home, "away": r.away, "score": f"{r.home_goals}-{r.away_goals}", "result": res,
                     "model": model, "model_right": (max(range(3), key=lambda i: model[i]) == res) if model else None})
     return {"date": day.isoformat(), "matches": out}
+
+
+INPUTS_DIR = "ticket_inputs"
+
+
+def save_inputs(artifacts_dir, inputs: dict, output: dict) -> Path:
+    """D130: the inputs of the day's tickets and the tickets made from them, one file a day.
+    `tests/test_ticket_reference.py` rebuilds the tickets from such files."""
+    path = Path(artifacts_dir) / INPUTS_DIR / f"{inputs['today']}.json"
+    if path.exists():
+        return path  # the first version of the day wins, as for the archive
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps({"inputs": inputs, "days": output.get("days", [])}, default=str, ensure_ascii=False))
+    return path
+
+
+def rebuild(saved: dict) -> list[dict]:
+    """The tickets rebuilt from saved inputs (same code path as the site)."""
+    from footintel.analysis.tickets import day_tickets
+
+    inp = saved["inputs"]
+    journal = {(h, a, k): p for h, a, k, p in inp["journal"]}
+    return json.loads(json.dumps(day_tickets(inp["matches"], journal, date.fromisoformat(inp["today"])), default=str))

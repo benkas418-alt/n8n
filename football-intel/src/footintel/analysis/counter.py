@@ -333,7 +333,6 @@ def email_lines(rd: dict | None) -> list[str]:
 
 # --- Journal of reversals (D129, step 3) --------------------------------------------------
 ARCHIVE = "counter_archive.json"
-KEEP_DAYS = 60
 
 
 def archive(artifacts_dir, entries: list[dict], today) -> int:
@@ -347,8 +346,6 @@ def archive(artifacts_dir, entries: list[dict], today) -> int:
         if str(e["match_id"]) not in day:
             day[str(e["match_id"])] = e
             added += 1
-    cutoff = (today - pd.Timedelta(days=KEEP_DAYS)).isoformat() if hasattr(today, "isoformat") else ""
-    data = {k: v for k, v in data.items() if k >= cutoff}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, default=str), encoding="utf-8")
     return added
