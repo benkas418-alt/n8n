@@ -72,3 +72,4 @@ Plan H (4,5 s, 14,7-19,2 s), remplace la fin du plan B ; film v2 = 22,7 s.
 - Sol : un plan « shadow catcher » donne les ombres de contact sur le jardin flou.
 - `CLOSE=1 SHOT=H` rend un gros plan de contrôle sur la figurine.
 - Piège : « tout carré » veut dire « soigné » en argot, pas « en forme de cube ».
+- v2 livrée le 5 déc. : `PitUp-Film-Produit-3D-v2.mp4`, 22,7 s, −14,1 LUFS, crête −3,4 dB, 0 erreur de charte. Montage `seq4` : anim2 1-138, animc2, D, E, F, H 1-135, G. Le bloc de fin a été décalé de +3,07 s (19,32 à 20,32 s). Contrôlé sur planche : la marche, l'arrêt, la main sur le téléphone, le regard caméra, puis la fin centrée. En attente de retour.
