@@ -874,6 +874,12 @@ def test_side_model_predicts_apart_and_never_becomes_the_ticket_model(db, settin
     for path in ("/api/dash/home", "/api/dash/value-board", "/api/dash/tickets", f"/api/dash/match/{match_id}"):
         assert client.get(path).json()["view"] == "hermes"
         assert client.get(path, params={"model": "lightgbm"}).json()["view"] == "lightgbm"
+    # D129: the match page reads the match in two ways; the list carries the level for a badge.
+    dashboard.counter_facts.cache_clear()
+    rd = client.get(f"/api/dash/match/{match_id}").json()["reading"]
+    assert rd["main"].startswith("Synthetic FC 1 est favori") and [x["code"] for x in rd["signals"]] == ["close_odds"]
+    assert rd["signals"][0]["best"] == "bruit" and rd["level"] == "aucun"  # measured: it changes nothing
+    assert next(m for m in client.get("/api/dash/home").json()["matches"] if m["id"] == match_id)["counter"]["level"] == "aucun"
     # D109: the Hermès view takes LightGBM's goals (1X2 odds, no bookmaker over 2.5 yet).
     hv = client.get(f"/api/dash/match/{match_id}").json()["prediction"]
     assert hv["goals_source"] == "lightgbm" and hv["p_over_2_5"] == pytest.approx(side_over)

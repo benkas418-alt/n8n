@@ -672,6 +672,7 @@ function tabSummary(m, d, x, pr) {
           <div><span class="kpi-label">Score le plus probable</span><span class="kpi-value">${top ? top.score : "—"}</span><span class="kpi-note">${top ? pct(top.p) : ""}</span></div>
           <div><span class="kpi-label">Buts attendus</span><span class="kpi-value">${num(pr.exp_home_goals, 1)} – ${num(pr.exp_away_goals, 1)}</span><span class="kpi-note">${esc(goalsNote(pr))}${pr.sufficient_data ? "" : " Historique court : prudence."}</span></div>
         </div></section></div>
+    ${readingCard(d.reading)}
     ${modelsCard(m, d.models, pr)}
     <div class="grid two" style="margin-top:var(--space-4)">
       <div class="card"><h2>Les paris les plus sûrs</h2>
@@ -680,6 +681,26 @@ function tabSummary(m, d, x, pr) {
         <p class="meta"><b>Règle :</b> ne jouer que si la cote betPawa est <b>au-dessus</b> de la cote juste. En dessous, le pari perd de l'argent sur la durée, même s'il passe souvent. Le modèle est au niveau du marché, sans avantage démontré. <a href="value.html">Comparer avec vos cotes</a></p></div>
       <div class="card"><h2>Ce qu'il faut savoir</h2>${facts}
         <p class="meta">Détails : onglets Paris (tous les marchés), Moments du match, Joueurs.</p></div></div>`;
+}
+
+/* D129: the match in two readings. What the prices expect, then what could prove them wrong,
+   each signal with what it really did in 11 seasons: a story never comes without its record. */
+const READING_BADGE = { "confirmé": ["fact", "confirmé"], "piste": ["emerging", "piste"], "bruit": ["stable", "ne change rien"] };
+function readingCard(R) {
+  if (!R) return "";
+  const level = { "sérieux": "falling", "possible": "emerging", "aucun": "fact" }[R.level] || "stable";
+  const items = R.signals.map((s) => `<li class="counter-item"><p>${esc(s.text)}${s.owner ? ' <span class="badge na">ton scénario</span>' : ""}</p>
+      ${s.records.length ? `<ul class="counter-records">${s.records.map((r) => {
+        const [cls, label] = READING_BADGE[r.status] || READING_BADGE.bruit;
+        const txt = r.status === "bruit" ? `${r.text.split(" : ")[0]} (${r.n} matchs)` : r.text.replace(/ — .*$/, "");
+        return `<li><span class="badge ${cls}">${label}</span> ${esc(txt)}</li>`;
+      }).join("")}</ul>` : '<p class="small muted">Pas encore mesuré.</p>'}</li>`).join("");
+  return `<div class="card counter" style="margin-top:var(--space-4)"><h2>Scénario et contre-scénario</h2>
+      <p class="kpi-label">Ce que les cotes attendent</p><p>${esc(R.main)}</p>
+      <p class="kpi-label" style="margin-top:var(--space-4)">Ce qui pourrait faire mentir ce scénario</p>
+      ${items ? `<ul class="counter-list">${items}</ul>` : '<p class="muted">Aucun signal de retournement sur ce match.</p>'}
+      <p class="verdict" style="margin-top:var(--space-4)"><span class="badge ${level}">${esc(R.level === "aucun" ? "scénario attendu" : `contre-scénario ${R.level}`)}</span> ${esc(R.verdict)}</p>
+      <p class="meta">Chaque signal est mesuré sur 11 saisons des cinq grands championnats, contre ce que les cotes prévoyaient. « Ne change rien » : ce signal n'a jamais déplacé les résultats, on l'ignore. « Mène à la pause » remplace « marque en premier » : les données anciennes n'ont pas les minutes des buts.</p></div>`;
 }
 
 /* D105: the active model, LightGBM and the bookmakers side by side, and how often each
@@ -1164,6 +1185,10 @@ function staleNote(last) {
   const when = new Date(last).toLocaleString("fr-FR", { weekday: "long", day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   return `<div class="finding warn"><p><b>Pas à jour :</b> données du ${esc(when)}. Le calcul du matin n'a pas encore tourné.</p></div>`;
 }
+// D129: a counter-scenario measured in the past is flagged in the list; details on the match page.
+const counterTag = (m) => (m.counter && m.counter.level !== "aucun"
+  ? ` <span class="badge ${m.counter.level === "sérieux" ? "falling" : "emerging"}">contre-scénario ${esc(m.counter.level)}</span>` : "");
+
 function fixtureRow(m) {
   const time = m.kickoff_utc ? new Date(m.kickoff_utc).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "—";
   const has = m.p_home != null;
@@ -1180,7 +1205,7 @@ function fixtureRow(m) {
   return `<${tag} class="fixture"${href}>
     <span class="time">${time}</span>
     <span class="teams"><span class="match">${name(m.home, 0)} – ${name(m.away, 2)}</span>
-      <span class="comp">${esc(compName(m.competition, m.competition_name))}</span></span>
+      <span class="comp">${esc(compName(m.competition, m.competition_name))}${counterTag(m)}</span></span>
     ${has ? strip([m.p_home, m.p_draw, m.p_away], null, false, [m.home, "Nul", m.away]) : `<span class="nopred">Probabilités au prochain cycle du matin</span>`}
     ${flag}</${tag}>`;
 }

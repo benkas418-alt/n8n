@@ -367,6 +367,9 @@ def home(model: str = "hermes") -> dict:
               if m["market"] else None)
         m["fg_mkt"] = [mo["FG_1"], mo["FG_0"], mo["FG_2"]] if mo else None
         m["up1_mkt"] = [mo["1UP_1"], mo["1UP_2"]] if mo else None
+        # D129: how strong the counter-scenario is, for a badge in the match list.
+        rd = match_reading(m["id"], m["home"], m["away"], m["market"], overs.get(m["id"])) if m["market"] else None
+        m["counter"] = {"level": rd["level"], "n": len(rd["signals"])} if rd else None
         # The match page exists once the match has probabilities or is within a week.
         m["detail"] = m["p_home"] is not None or m["kickoff_date"] <= date.today() + timedelta(days=DETAIL_DAYS)
     status = _one("""SELECT (SELECT max(m.kickoff_date) FROM matches m JOIN match_outcomes o ON o.match_id = m.id)
@@ -477,6 +480,8 @@ def match(match_id: int, model: str = "hermes") -> dict:
                                              m["home"], m["away"]),
                           "safe_picks": safe_picks(out["markets"])}
     out["models"] = side_models_for(match_id, hermes)
+    out["reading"] = match_reading(match_id, m["home"], m["away"],
+                                   (out["prediction"] or {}).get("market") if out["prediction"] else None)
     before = m["kickoff_date"]
     out["sheets"] =[team_sheet(get_engine(), m["home_team_id"], m["home"], before).__dict__,
                      team_sheet(get_engine(), m["away_team_id"], m["away"], before).__dict__]
@@ -504,6 +509,68 @@ def side_models_for(match_id: int, pred) -> dict:
                   "version": pred["version"],
                   "p": [pred["p_home"], pred["p_draw"], pred["p_away"]], "predicted_at": pred["predicted_at"]}
     return {"active": active, "side": side, "record": side_record(datetime.now(UTC).date().isoformat())}
+
+
+@lru_cache(maxsize=2)
+def counter_facts(day: str) -> dict[int, dict]:
+    """D129: pre-match facts of both teams for every league match of the last 18 months and the
+    upcoming ones, by match id. Cached for the day: the export asks for every match."""
+    import pandas as pd
+
+    from footintel.analysis import counter as C
+    from footintel.analysis.demargin import fair_probs
+    from footintel.features.dataset import load_matches
+
+    df = load_matches(get_engine())
+    since = pd.Timestamp(day) - pd.Timedelta(days=550)
+    df = df[(df["competition_type"] == "league") & (pd.to_datetime(df["kickoff_date"]) >= since)].copy()
+    fair = [fair_probs([h, d, a]) if not any(pd.isna(x) for x in (h, d, a)) else None
+            for h, d, a in zip(df["odds_h"], df["odds_d"], df["odds_a"], strict=True)]
+    for i, col in enumerate(("p1", "px", "p2")):
+        df[col] = [f[i] if f else np.nan for f in fair]
+    df["home"], df["away"] = df["home_team_id"], df["away_team_id"]
+    cols = ["match_id", "kickoff_date", "season", "competition", "home", "away", "home_goals", "away_goals",
+            "ht_home_goals", "ht_away_goals", "home_sot", "away_sot", "p1", "px", "p2"]
+    facts = C.team_facts(df[cols])
+    return {int(r["match_id"]): r for r in facts.to_dict("records")}
+
+
+def match_reading(match_id: int, home: str, away: str, market: list | None, p_over=...) -> dict | None:
+    """D129: the match in two readings (the prices' scenario and the counter-signals with their
+    record). None for a match without bookmaker prices or outside the league data."""
+    from footintel.analysis import counter as C
+
+    if not market or any(x is None for x in market):
+        return None
+    facts = counter_facts(date.today().isoformat()).get(match_id)
+    if not facts:
+        return None
+    row = {**facts, "p1": float(market[0]), "px": float(market[1]), "p2": float(market[2]),
+           "p_over": _market_over_2_5([match_id]).get(match_id) if p_over is ... else p_over}
+    return C.reading(row, {"h": home, "a": away}, _counter_records())
+
+
+def ticket_readings(data: dict) -> list[dict]:
+    """D129: the readings of the owner's matches of the Tickets du jour data (bookmaker prices
+    only), with what the journal needs."""
+    out = []
+    for d in data.get("days", []):
+        for r in d.get("matches", []):
+            if r.get("source") != "marché" or not r.get("followed") or " – " not in r.get("match", ""):
+                continue
+            home, away = r["match"].split(" – ", 1)
+            p1, p2 = float(r["p1"]), float(r["p2"])
+            rd = match_reading(r["match_id"], home, away, [p1, 1 - p1 - p2, p2])
+            if rd:
+                out.append({"match_id": r["match_id"], "date": d["date"], "home": home, "away": away, "reading": rd})
+    return out
+
+
+@lru_cache(maxsize=1)
+def _counter_records() -> dict:
+    from footintel.analysis import counter as C
+
+    return C.load_records()
 
 
 @lru_cache(maxsize=2)
