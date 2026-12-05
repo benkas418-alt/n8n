@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-05
 
+- **Essai 3 (8/10 au relecteur) jugé sur deux points : « il faut proposer une tenue complète. Si tu proposes juste le haut, ça veut rien dire » ; « les effets sonores […] tu les fais au bon moment, certes, mais tu ne mets pas les bons effets sonores. C'est des effets sonores bruyants qui n'ont pas leur place. Moi, je ne les ai jamais vus dans des montages. […] À un moment, quand j'étais tout installé, tu faisais des histoires bien. Là, maintenant, c'est du n'importe quoi. »** Retenu :
+  - une « tenue » = haut + bas + chaussures. Ma tenue avait deux hauts (t-shirts + pull) et pas de pantalon ;
+  - le calage était bon, le **choix** des sons non : 5 whooshes « Fast whoosh transition » (Mixkit 1490), une frappe filtrée au-dessus de 2 kHz à +36 dB et un clic à +14 dB. Ces niveaux venaient des demandes du relecteur (« le clic est trop faible », « mets un whoosh sur chaque volet ») : **le relecteur ne juge pas le goût du son, le fondateur oui**. Une note de 8 ne valide pas le son ;
+  - revenir aux seuls sons qu'il a acceptés : frappe quand un texte s'écrit, petite goutte / bulle quand un élément arrive, clic doux sur un appui (Motion Pro v7, validée : clic et pop Mixkit à −4 dB, musique −7 dB dessous). Pas de whoosh de transition. Niveau discret : le son accompagne, il ne couvre pas la musique ;
+  - (interprétation) « quand j'étais tout installé » = la période où l'atelier son venait d'être installé (3-4 déc.), Motion Pro v7 et film produit 3D.
+
 - **Objectif de note** : le fondateur veut des vidéos notées **8/10** par le relecteur indépendant (« Je veux qu'on monte à huit »). Boucler corrections → rendu → nouvelle note jusqu'à 8 sur chaque critère avant de livrer, et lui donner l'évolution des notes. Recette qui a marché : `2-dossiers/motion-collage.md`, section « objectif 8/10 ».
 
 - **Collage essai 2 : « Les sons, les animations ne sont pas ouf. »** Ce qu'il a dit (au plus près) : pas besoin de griser des choses (comme la fonction panier) ; mettre des articles où on voit un seul article (les t-shirts, même plusieurs sur la photo, « ça suffisait bien ») au lieu des vestes en cuir en tas ; une vidéo de 20 à 25 s ; appliquer le système de notation de l'attention, et dans la manière de travailler. Retenu :
