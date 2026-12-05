@@ -45,3 +45,11 @@ Pas de grisé sur l'appli, un seul article net par photo (les t-shirts convienne
 - Bruitages (3 sortes) : appui (Mixkit 1109) à 9,03 et 14,21 s ; frappe réelle (Mixkit 1387, filtrée au-dessus de 2 kHz) de 9,15 à 9,8 s ; souffle (Mixkit 1490) sur la sortie du t-shirt. La musique baisse avant la plongée (2,65 s) et avant la sortie (11,25 s).
 - Piège : une coupe sèche au milieu d'un morceau fait une crête de +1,6 dB après l'AAC (première image) ; un fondu d'entrée de 20 ms la supprime.
 - Relecture indépendante 1 (grille `mg-styles` + accroche en 8 points) : 5,5/10 ; accroche, répétition des matières, écran de recherche vide, flèche de souris, t-shirt flou, frappe masquée. Corrigé avant envoi.
+
+### Essai 3 : notation indépendante, passes 2 et 3 (5 déc.)
+
+- Passe 2 (v2) : ~6/10. Passe 3 (v3) : ~6,5/10. Concept 6, mouvement 7, typo 7, finition 5, son 7, technique 7, rétention 6.
+- Corrigé en v3 : ouverture sans flou (échelle 1,7), vêtements qui claquent sur les temps avec un petit coup de caméra, barre de recherche entière (plus de zoom 1,25), les trois articles attendent au-dessus de la barre puis y entrent pendant la frappe, logo caché pendant les poussées de caméra, « Livrée chez toi. » écrit au-dessus de la boutique (plus de rangée morte), clic Panier +4 dB.
+- Piège : le fond sous le t-shirt soulevé fait avec la photo floutée garde un fantôme du t-shirt. Bon remède : une pièce de béton propre prise dans un coin de la photo, répétée en miroir, puis floutée 24 px et assombrie de 15 %.
+- Piège : relever le clic de 4 dB a fait passer la crête à +0,3 dBTP après AAC. Remède : limiteur à −5,5 dB (−14,4 LUFS, −2,9 dBTP).
+- Reste sous 7 : pas de moment « waouh » avant 3 s (le relecteur propose une tenue qui s'assemble à la verticale puis une plongée raccord dans le t-shirt blanc), finition limitée par les photos de boutique en basse définition, badges des magasins en anglais.
