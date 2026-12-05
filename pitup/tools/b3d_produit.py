@@ -355,19 +355,26 @@ elif SHOT == "H":   # founder, 4 Dec.: the phone with a tablet and a PC; a figur
     lsc.data.materials.append(img_mat("m_lap", f"{TEX}/laptop.jpg", emit=float(os.environ.get("EMIT", "1.0"))))
     lap.location = (.42, 2.0, 0); lap.rotation_euler = (0, 0, math.radians(-6))
     # the figurine
-    sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[sys.argv.index("--python") + 1])))
-    import b3d_figurine as fg
-    F = fg.build(sc, mat); F["root"].scale = (.9, .9, .9)
+    # FIG=0: no figurine (founder, 5 Dec.: "Retire la figurine"); the shot is then 3 s, a push-in on the three screens
+    FIG = os.environ.get("FIG", "1") != "0"; HN = 135 if FIG else 90
     cH = cam("H", 35, 4.0, 4.)
-    cpos = ((1, (.5, -6.4, 2.0), (.15, .5, .95)), (135, (.3, -2.75, .95), (.2, -.3, .74)))
-    tgt = math.degrees(math.atan2(.3 - .57, 2.75 - .3))   # heading that turns -Y toward where the camera ends
-    fg.animate(F, 8, 62, ((2.1, -.2), (.57, -.3)), tgt, 78, 92, 135)
+    if FIG:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[sys.argv.index("--python") + 1])))
+        import b3d_figurine as fg
+        F = fg.build(sc, mat); F["root"].scale = (.9, .9, .9)
+        cpos = ((1, (.5, -6.4, 2.0), (.15, .5, .95)), (HN, (.3, -2.75, .95), (.2, -.3, .74)))
+        tgt = math.degrees(math.atan2(.3 - .57, 2.75 - .3))   # heading that turns -Y toward where the camera ends
+        fg.animate(F, 8, 62, ((2.1, -.2), (.57, -.3)), tgt, 78, 92, HN)
+        fend = (.35, -.32, .7)
+    else:
+        cpos = ((1, (.4, -6.2, 1.95), (-.05, .5, .95)), (HN, (.05, -3.6, 1.15), (-.15, .2, .85)))
+        fend = (-.08, -.32, .8)
     fH = bpy.data.objects.new("focusH", None); sc.collection.objects.link(fH)
-    key(fH, 1, loc=(.2, .1, .8)); key(fH, 135, loc=(.35, -.32, .7)); cH.data.dof.focus_object = fH
+    key(fH, 1, loc=(.2, .1, .8)); key(fH, HN, loc=fend); cH.data.dof.focus_object = fH
     for f, loc, at in cpos:
         cH.location = loc; look(cH, at); cH.keyframe_insert("location", frame=f); cH.keyframe_insert("rotation_euler", frame=f)
     cH.data.dof.aperture_fstop = 4.0; cH.data.dof.keyframe_insert("aperture_fstop", frame=1)
-    cH.data.dof.aperture_fstop = 2.6; cH.data.dof.keyframe_insert("aperture_fstop", frame=135)
+    cH.data.dof.aperture_fstop = 2.6; cH.data.dof.keyframe_insert("aperture_fstop", frame=HN)
     area("keyH", (-2.4, -2.6, 3.4), (45, 0, -42), 3, 300, (1, .94, .86))
     sc.camera = cH
     if os.environ.get("CLOSE"):   # check the figurine up close

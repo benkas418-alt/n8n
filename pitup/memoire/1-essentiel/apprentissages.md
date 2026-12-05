@@ -4,6 +4,14 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-12-05
+
+- **Film produit 3D v2 : « Retire la figurine là. »** Il garde la tablette et le PC, mais pas le personnage. Retenu :
+  - pas de personnage dans ce film ;
+  - avant de construire un personnage, proposer d'abord une image fixe (interprétation) ;
+  - le code reste disponible (`FIG=1`), au cas où.
+  - Rangé dans : `2-dossiers/motion-produit3d.md`.
+
 ## 2026-12-04
 
 - **Film produit 3D, version longue v1 : « C'est bien fait et tout. »** Deux ajouts demandés :
