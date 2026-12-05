@@ -116,3 +116,9 @@ Deux textes refusés : le premier décrivait l'interface (« Tu tapes… », « 
 - Placement : 0,15 / 4,3 / 8,25 (« cherches » à l'appui sur la barre) / 13,35 (« livre » avec « Livrée chez toi. ») / 17,05 / 18,4 s.
 - Piège : « C'est tout » posé sur le pop de 16,83 s était entendu « C'est toi ». Déplacé à 17,05 s, après le pop.
 - Son : `mhd3/mix8.py`, +11 dB, limiteur à −6,5 dB → −14,9 LUFS, crête AAC −2,7 dB.
+
+## Voix off v3 (5 déc.) : la cible nommée d'entrée
+
+Retour : il manquait une entrée qui délimite qui est concerné, les habitants de Lubumbashi. Nouvelle première phrase : « Toi qui vis à Lubumbashi, tu n'as plus besoin de faire toutes les boutiques pour t'habiller. » (texte VoxCPM : « Louboumbachi »).
+- 5 prises (`vo13/h_*`). Gardée : `h_1`, 211 Hz, 4,6 s, phonèmes [twa ki vi a lubumbaʃi]. Écartées : `h_0` « vais », `h_3` sans « Toi », `h_4` « viens le bomba », `h_2` [lubumbatʃi].
+- Placement : 0,1 s ; « Tous tes articles sont ici » décalé à 5,15 s. Le reste ne change pas (`mhd3/mix9.py`) : −14,2 LUFS, crête AAC −2,7 dB.
