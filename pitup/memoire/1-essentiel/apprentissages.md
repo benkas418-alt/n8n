@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-05
 
+- **Collage essai 3, révision 10 (tenue complète, sons discrets) : « là on se rapproche de l'image que j'ai en tête ».** Ses demandes : « détoure un peu mieux le pantalon » ; enlever la ligne du bas « les livraisons sont assurées par PitUp » (« le texte que tu avais déjà mis, livrée chez toi, c'était déjà bon ») ; à la fin, après l'appui sur Panier et avant les badges des stores, **tous les éléments visuels rentrent dans le téléphone**, et le téléphone montre juste l'écran PitUp ; sons : « c'est des bons effets sonores », mais « on ne met pas les effets sonores pour tout et pour rien […] ça fait trop. Tu ajustes, tu alternes ». Retenu :
+  - pop / clic doux / frappe = les bons types de sons (validé) ;
+  - pas un son sur chaque geste : en choisir un sur deux ou trois, alterner les types, laisser des gestes muets ;
+  - une ligne d'information sous le visuel (encart « livraisons assurées par… ») n'apporte rien quand le titre le dit déjà : un message, une fois ;
+  - fin de pub = les articles retournent dans le téléphone, écran PitUp, puis les badges.
+
 - **Essai 3 (8/10 au relecteur) jugé sur deux points : « il faut proposer une tenue complète. Si tu proposes juste le haut, ça veut rien dire » ; « les effets sonores […] tu les fais au bon moment, certes, mais tu ne mets pas les bons effets sonores. C'est des effets sonores bruyants qui n'ont pas leur place. Moi, je ne les ai jamais vus dans des montages. […] À un moment, quand j'étais tout installé, tu faisais des histoires bien. Là, maintenant, c'est du n'importe quoi. »** Retenu :
   - une « tenue » = haut + bas + chaussures. Ma tenue avait deux hauts (t-shirts + pull) et pas de pantalon ;
   - le calage était bon, le **choix** des sons non : 5 whooshes « Fast whoosh transition » (Mixkit 1490), une frappe filtrée au-dessus de 2 kHz à +36 dB et un clic à +14 dB. Ces niveaux venaient des demandes du relecteur (« le clic est trop faible », « mets un whoosh sur chaque volet ») : **le relecteur ne juge pas le goût du son, le fondateur oui**. Une note de 8 ne valide pas le son ;
