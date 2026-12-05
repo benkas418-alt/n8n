@@ -76,3 +76,12 @@ Retour sur la révision 9 (jury 8/10) : « il faut proposer une tenue complète 
 - Son (`mix5.py`) : plus aucun whoosh. Pop Mixkit 2357 (déjà accepté dans Motion Pro v7) quand chaque vêtement se pose, clic doux Mixkit 1113 sur les deux taps (8,34 s et 12,38 s), clavier Mixkit 1387 naturel (sans filtre) pendant la frappe 8,45 à 9,0 s. Chaque effet est environ 5 à 6 dB sous la musique, qui baisse de moitié sous l'effet.
 - Correction de calage : l'ancien mix mettait le clic à 7,8 s, alors que le tap visible est à 8,34 s.
 - Leçon : le jury ne juge pas le goût du son. Ses demandes « plus de whoosh, plus fort » ont produit le rejet.
+
+## Révision 11 de l'essai 3 (5 déc., 21,6 s)
+
+Retour sur la révision 10 : « on se rapproche de l'image que j'ai en tête ».
+
+- Pantalon re-détouré (`/tmp/.../scratchpad/cutp/cut.py`, OpenCV) : GrabCut amorcé par la couleur beige, contour lissé et tracé anti-crénelé à 4×, rentré d'1 px pour ne pas garder le mur. La ceinture est complète (l'ancien découpage la coupait), le bord du haut est droit à y = 329, les pinces du cintre sont retirées (rectangle de ceinture reconstruit et couleur repeinte). Le bouton et les passants restent intacts.
+- Ligne « livraisons assurées par… » sous la boutique supprimée : le titre « Livrée chez toi. » suffit.
+- Nouvelle fin : à B26 (16,23 s), le vrai téléphone (`phone3d.py`) monte, écran bleu PitUp (icône et nom en blanc). Les mocassins, le pantalon, les t-shirts, le titre, puis la barre de recherche, la carte et la boutique sont aspirés dans l'écran (décalés de 0,04 à 0,06 s, 0,4 à 0,5 s chacun). À B27, l'icône bat une fois. Ensuite l'écran PitUp reste seul jusqu'à B29 (18,25 s), le téléphone sort par le bas, et la carte de fin avec les badges dure jusqu'à 21,6 s.
+- Sons (`mix6.py`) : 5 au lieu de 8, en alternant les types : pop (1,83 s, quand le pantalon se pose), frappe (8,45 s), clic (12,38 s, Panier), pop (14,21 s), pop (16,83 s, tout est entré). Les autres gestes restent muets.
