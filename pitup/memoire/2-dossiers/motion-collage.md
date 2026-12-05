@@ -85,3 +85,24 @@ Retour sur la révision 10 : « on se rapproche de l'image que j'ai en tête ».
 - Ligne « livraisons assurées par… » sous la boutique supprimée : le titre « Livrée chez toi. » suffit.
 - Nouvelle fin : à B26 (16,23 s), le vrai téléphone (`phone3d.py`) monte, écran bleu PitUp (icône et nom en blanc). Les mocassins, le pantalon, les t-shirts, le titre, puis la barre de recherche, la carte et la boutique sont aspirés dans l'écran (décalés de 0,04 à 0,06 s, 0,4 à 0,5 s chacun). À B27, l'icône bat une fois. Ensuite l'écran PitUp reste seul jusqu'à B29 (18,25 s), le téléphone sort par le bas, et la carte de fin avec les badges dure jusqu'à 21,6 s.
 - Sons (`mix6.py`) : 5 au lieu de 8, en alternant les types : pop (1,83 s, quand le pantalon se pose), frappe (8,45 s), clic (12,38 s, Panier), pop (14,21 s), pop (16,83 s, tout est entré). Les autres gestes restent muets.
+
+## Voix off de l'essai 3 (5 déc.), sur la révision 11 validée
+
+Demande : « prépare un vrai speech, un vrai truc ». Le montage n'est pas modifié.
+
+Texte, calé sur les plans (temps de début dans le film) :
+- 0,2 s (accroche « TA TENUE. ») : « Ta tenue t'attend dans les boutiques de Lubumbashi. »
+- 3,25 s (COTON, COUPE, CUIR) : « Le coton qui tient, la coupe qui tombe bien, » (pause de 0,45 s) « le cuir qui dure. »
+- 7,82 s (barre de recherche, frappe) : « Tu tapes ce que tu cherches. »
+- 9,8 s (fiche, le t-shirt sort de la photo) : « Et tu vois la vraie pièce, chez une boutique d'ici. »
+- 12,68 s (après l'appui sur Panier, « Livrée chez toi. ») : « Tu commandes, elle est livrée chez toi, et tu paies à la livraison. »
+- 16,22 s (tout rentre dans le téléphone) : « Toute la ville, dans une seule appli. »
+- 18,4 s (carte de fin) : « PitUp, le commerce, simplement. »
+
+Fabrication :
+- Voix de la sœur, recette validée : VoxCPM2, consigne « voix naturelle, directe et dynamique… avec le sourire ». 26 prises au total.
+- Texte envoyé à VoxCPM : « Louboumbachi » et « Pit-ap ». La signature est générée à la suite de « Toute la ville… », puis coupée au silence avant [p].
+- Prises gardées : `r1_3`, `p_5`, `r3_1`, `p_9`, `p_13`, `p_17` (scratchpad `vo11/`). Hauteur de 186 à 214 Hz, texte exact à la transcription. Phonèmes contrôlés : [lubunbaʃi], [pitap].
+- Prises écartées : « Tu tapes… » à 246 et 295 Hz (trop aiguës) ; « coeur » au lieu de « cuir » ; « gouttique » ; « salle à plis ».
+- Mix (`mhd3/mix7.py`) : chaque phrase au même niveau. La musique baisse d'un seul tenant de 0,25 à 20,7 s (−20 dB) et sa bande 700 Hz–2,2 kHz est creusée de 7 dB pendant la voix. Voix à environ 12 dB au-dessus de la musique. Les 5 sons validés restent en place. Résultat : −14,4 LUFS, crête −1,4 dBTP.
+- Piège : sans creuser la bande de la voix, la transcription du mix entendait « et les livres y » au lieu de « elle est livrée ».
