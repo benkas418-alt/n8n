@@ -6,6 +6,8 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-05
 
+- **Deuxième texte refusé : « Plus besoin de faire tout le marché pour t'habiller. Ça veut rien dire. Parle normalement. »** Son texte à lui : « Tu n'as plus besoin de faire toutes les boutiques pour t'habiller. Tous tes articles sont ici. Tu cherches, tu trouves, tu commandes. On te livre chez toi et tu paies à la livraison. C'est tout. » Retenu : **parler comme on parle**, pas comme un slogan. Des phrases simples qu'un client dirait, sans image recherchée (« faire tout le marché », « dans ta poche »). Quand il dicte un texte, le prendre tel quel, sans le réécrire.
+
 - **Voix off du collage : « le speech que tu as choisi, ce n'est pas bon […] Tu tapes, je sais pas quoi, non. »** Ce qu'il a dit : « il faut pas aller dans des explications qui n'intéressent pas le client. Le client a besoin de savoir que quand il arrive sur l'application, il n'a qu'à chercher, il a le truc, il commande, c'est tout » ; « quand on comble le vide, on le comble proprement » ; « il faut un vrai speech. Je t'ai donné beaucoup de trucs de copywriting » ; « certaines prononciations ne sont pas ouf ». Retenu :
   - une voix off de pub ne décrit pas l'interface (« tu tapes », « tu vois la vraie pièce ») : elle dit ce que le client gagne, en phrases courtes ;
   - le parcours se dit en trois temps secs : chercher, trouver, commander ;
