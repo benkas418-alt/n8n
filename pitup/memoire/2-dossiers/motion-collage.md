@@ -106,3 +106,13 @@ Fabrication :
 - Prises écartées : « Tu tapes… » à 246 et 295 Hz (trop aiguës) ; « coeur » au lieu de « cuir » ; « gouttique » ; « salle à plis ».
 - Mix (`mhd3/mix7.py`) : chaque phrase au même niveau. La musique baisse d'un seul tenant de 0,25 à 20,7 s (−20 dB) et sa bande 700 Hz–2,2 kHz est creusée de 7 dB pendant la voix. Voix à environ 12 dB au-dessus de la musique. Les 5 sons validés restent en place. Résultat : −14,4 LUFS, crête −1,4 dBTP.
 - Piège : sans creuser la bande de la voix, la transcription du mix entendait « et les livres y » au lieu de « elle est livrée ».
+
+## Voix off v2 (5 déc.) : le texte du fondateur
+
+Deux textes refusés : le premier décrivait l'interface (« Tu tapes… », « tu vois la vraie pièce »), le second était trop « slogan » (« Plus besoin de faire tout le marché… »). Texte dicté par le fondateur, repris tel quel :
+« Tu n'as plus besoin de faire toutes les boutiques pour t'habiller. Tous tes articles sont ici. Tu cherches, tu trouves, tu commandes. On te livre chez toi, et tu paies à la livraison. C'est tout. PitUp, le commerce, simplement. »
+
+- Prises (scratchpad `vo13/`) : `p_1` (197 Hz, intonation vivante), `p_7` « tous tes » contrôlé [tutez], `c_0` (202 Hz). Pour `c_0`, « Tu cherches… » et « On te livre… » sont générés d'un seul tenant, puis coupés à 1,73 s : seules, les 4 prises de « On te livre » perdaient le « On ». « C'est tout » : `t_1`. Signature : `vo11/p_17` après 1,86 s.
+- Placement : 0,15 / 4,3 / 8,25 (« cherches » à l'appui sur la barre) / 13,35 (« livre » avec « Livrée chez toi. ») / 17,05 / 18,4 s.
+- Piège : « C'est tout » posé sur le pop de 16,83 s était entendu « C'est toi ». Déplacé à 17,05 s, après le pop.
+- Son : `mhd3/mix8.py`, +11 dB, limiteur à −6,5 dB → −14,9 LUFS, crête AAC −2,7 dB.
