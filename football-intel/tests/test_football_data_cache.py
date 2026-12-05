@@ -208,3 +208,12 @@ def test_force_and_off_modes(tmp_path, server):
         connector(tmp_path / "empty", server, MONDAY, mode="off").fetch_fixtures()
     with pytest.raises(ValueError):
         connector(tmp_path, server, MONDAY, mode="sometimes")
+
+
+def test_files_come_from_the_host_that_serves_them():
+    """5/12/2026: www.football-data.co.uk redirects every file, so each file cost two requests."""
+    from urllib.parse import urlsplit
+
+    from footintel.connectors.football_data_uk import BASE_URL
+
+    assert urlsplit(BASE_URL).netloc == "football-data.co.uk"
