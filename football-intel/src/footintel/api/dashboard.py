@@ -663,6 +663,10 @@ def _market_order(p1: float, p2: float, p_over: float | None, eh: float, ea: flo
     return out
 
 
+# D130: inputs of the latest tickets per view, saved each morning by `archive-tickets`.
+LAST_TICKET_INPUTS: dict[str, dict] = {}
+
+
 @router.get("/tickets")
 def tickets(model: str = "hermes") -> dict:
     """Tickets du jour (D69): three combos of 10 or more for each of the next two match days,
@@ -716,9 +720,21 @@ def tickets(model: str = "hermes") -> dict:
                           "home_league": (leagues.get(m["id"]) or {}).get("home_league"),
                           "away_league": (leagues.get(m["id"]) or {}).get("away_league")})
     today = (datetime.now(UTC) + LOCAL_OFFSET).date()
-    return {"view": model, "days": day_tickets(matches, load_journal(), today),
+    journal = load_journal()
+    # Phase 0 (D130): the exact inputs of the day's tickets, so a test can rebuild them.
+    LAST_TICKET_INPUTS[model] = {"view": model, "today": today.isoformat(), "matches": matches,
+                           "journal": [[h, a, k, p] for (h, a, k), p in journal.items()]}
+    return {"view": model, "days": day_tickets(matches, journal, today),
             "note": "Cotes betPawa vérifiées sur les captures du propriétaire quand « vérifiée », sinon estimées "
                     "par la marge mesurée de chaque marché (docs/RESULTS.md). Aucun avantage démontré sur le marché."}
+
+
+@router.get("/settings")
+def settings_() -> dict:
+    """The owner's teams and markets, from analysis/tickets.py (the only copy)."""
+    from footintel.analysis.tickets import owner_settings
+
+    return owner_settings()
 
 
 @router.get("/lecture")

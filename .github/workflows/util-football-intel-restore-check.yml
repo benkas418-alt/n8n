@@ -1,0 +1,119 @@
+name: 'football-intel: restore check'
+
+# D130 (phase 0): proves that a saved state can be restored and migrated by the code of a branch,
+# and that the durable history can be read back. Read-only: it never saves a state, never writes
+# to Supabase and never sends an e-mail. Run it before merging any database migration (the
+# 27/11 incident: a new table broke the restore of an older dump).
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: 'Daily run whose backup to restore (empty = latest successful)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  restore:
+    if: github.repository == 'benkas418-alt/n8n'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      actions: read # download the state artifact of a daily run
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: footintel
+          POSTGRES_PASSWORD: footintel_ci
+          POSTGRES_DB: footintel
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U footintel" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://footintel:footintel_ci@localhost:5432/footintel
+      PGPASSWORD: footintel_ci
+      STATE_KEY: ${{ secrets.FOOTINTEL_STATE_KEY }}
+      SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      ARTIFACTS_DIR: ${{ github.workspace }}/football-intel/check/artifacts
+    defaults:
+      run:
+        working-directory: football-intel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: football-intel
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: football-intel/pyproject.toml
+
+      - name: Install
+        run: pip install -q -e .
+
+      - name: Download a state backup
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          ids="$RUN_ID"
+          [ -n "$ids" ] || ids=$(gh run list -R "$GITHUB_REPOSITORY" -w util-football-intel-daily.yml \
+                                   --status success -L 10 --json databaseId -q '.[].databaseId')
+          for id in $ids; do
+            if gh run download "$id" -R "$GITHUB_REPOSITORY" -n footintel-state -D backup 2>/dev/null; then
+              echo "Backup of run $id"; echo "RESTORED_RUN=$id" >> "$GITHUB_ENV"; exit 0
+            fi
+          done
+          echo "::error::no state backup found"; exit 1
+
+      - name: Restore, migrate, check
+        run: |
+          set -o pipefail
+          mkdir -p check
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:STATE_KEY -in backup/state.tar.enc | tar -xf - -C check
+          ls -la check check/artifacts | head -40
+          # Same restore as the daily cycle, then the migrations of this branch.
+          psql -h localhost -U footintel -d footintel -q -c "DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public;"
+          pg_restore --no-owner -h localhost -U footintel -d footintel check/db.dump
+          footintel db upgrade
+          psql -h localhost -U footintel -d footintel -At -c "
+            SELECT 'matches', count(*) FROM matches UNION ALL
+            SELECT 'predictions', count(*) FROM predictions UNION ALL
+            SELECT 'side_predictions', count(*) FROM side_predictions UNION ALL
+            SELECT 'odds_snapshots', count(*) FROM odds_snapshots UNION ALL
+            SELECT 'prediction_evaluations', count(*) FROM prediction_evaluations UNION ALL
+            SELECT 'model_versions active', count(*) FROM model_versions WHERE status = 'active'" | tee counts.txt
+          # A second round: dump the migrated base and restore it again.
+          pg_dump --format=custom -h localhost -U footintel -f again.dump footintel
+          psql -h localhost -U footintel -d footintel -q -c "DROP SCHEMA public CASCADE; CREATE SCHEMA public;"
+          pg_restore --no-owner -h localhost -U footintel -d footintel again.dump
+          psql -h localhost -U footintel -d footintel -At -c "SELECT count(*) FROM matches"
+          { echo "### Restore check (backup of run $RESTORED_RUN)"; echo '```'; cat counts.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Read back the durable history
+        run: |
+          set -o pipefail
+          python - <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import os
+          from datetime import timedelta
+          from footintel.export.archive import Storage, restore_day
+          from footintel.notify.tickets import local_today
+          st = Storage(os.environ["SUPABASE_URL"], os.environ["SUPABASE_SECRET_KEY"])
+          for back in range(0, 4):
+              day = local_today() - timedelta(days=back)
+              try:
+                  m = restore_day(st, day, "restored")
+              except FileNotFoundError:
+                  continue
+              print(f"durable history of {day}: {len(m['files'])} file(s) restored and checked")
+              break
+          else:
+              print("::warning::no durable history found in the last 4 days")
+          EOF

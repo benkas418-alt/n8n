@@ -21,7 +21,7 @@ LIGHTGBM_PAGES = ("/home", "/value-board", "/tickets")
 
 def snapshot_paths(get) -> list[str]:
     """Every path the dashboard can ask for, discovered from the list endpoints."""
-    paths = ["/overview", "/competitions", "/home", "/performance", "/value-board", "/tickets", "/bilan", "/valeur", "/lecture",
+    paths = ["/overview", "/competitions", "/home", "/performance", "/value-board", "/tickets", "/bilan", "/valeur", "/lecture", "/settings",
              "/matches/upcoming"]
     competitions = get("/competitions") or []
     for c in competitions:

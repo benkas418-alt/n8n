@@ -199,6 +199,13 @@ jobs:
       - name: Export to the private site
         run: footintel export-supabase
 
+      # D130: the decision and ticket history, copied daily outside the runner (the full state
+      # is only kept 90 days). Each file is read back and its hash checked.
+      - name: Durable history
+        if: always()
+        continue-on-error: true
+        run: footintel archive-history || { echo "::warning::durable history copy failed"; exit 1; }
+
       # D71: the Tickets du jour by e-mail (skipped when SMTP is not configured). It reads the
       # database, not the site: a failed export must not stop it (27/11).
       - name: E-mail the Tickets du jour

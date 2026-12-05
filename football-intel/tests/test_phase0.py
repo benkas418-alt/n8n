@@ -1,0 +1,93 @@
+"""D130, phase 0: durable history, ticket inputs kept for rebuilding, one list of the owner's teams."""
+
+import json
+from datetime import date
+from pathlib import Path
+
+import pytest
+
+from footintel.analysis import bilan
+from footintel.export import archive as A
+
+
+class FakeStorage:
+    """In-memory stand-in for Supabase Storage (same calls as archive.Storage)."""
+
+    def __init__(self, corrupt: bool = False):
+        self.objects: dict[str, bytes] = {}
+        self.corrupt = corrupt
+
+    def put(self, path, body, content_type):
+        if path in self.objects:
+            raise RuntimeError("409 already exists")
+        self.objects[path] = body
+
+    def get(self, path):
+        b = self.objects.get(path)
+        if b is not None and self.corrupt and path.endswith(".gz"):
+            import gzip
+
+            return gzip.compress(b"changed")
+        return b
+
+
+def _history(tmp_path: Path) -> Path:
+    (tmp_path / "ticket_inputs").mkdir(parents=True)
+    (tmp_path / "tickets_archive.json").write_text('{"2026-12-05": {"tickets": []}}')
+    (tmp_path / "counter_archive.json").write_text("{}")
+    (tmp_path / "ticket_inputs" / "2026-12-05.json").write_text('{"inputs": {}}')
+    return tmp_path
+
+
+def test_history_is_uploaded_checked_and_restored(tmp_path):
+    src = _history(tmp_path / "a")
+    st = FakeStorage()
+    files = A.collect(src)
+    assert set(files) == {"tickets_archive.json", "counter_archive.json", "ticket_inputs/2026-12-05.json"}
+    m = A.upload_day(st, files, date(2026, 12, 5))
+    assert m["status"] == "archived" and "daily/2026-12-05/manifest.json" in st.objects
+    assert A.upload_day(st, files, date(2026, 12, 5))["status"] == "already archived"  # never overwritten
+    A.restore_day(st, date(2026, 12, 5), tmp_path / "b")
+    for name, raw in files.items():
+        assert (tmp_path / "b" / name).read_bytes() == raw
+
+
+def test_a_bad_copy_is_reported_and_leaves_no_manifest(tmp_path):
+    st = FakeStorage(corrupt=True)
+    with pytest.raises(RuntimeError, match="archive check failed"):
+        A.upload_day(st, A.collect(_history(tmp_path)), date(2026, 12, 5))
+    assert "daily/2026-12-05/manifest.json" not in st.objects
+
+
+def test_ticket_archive_is_no_longer_cut(tmp_path):
+    old = {"days": [{"date": "2026-09-01", "tickets": [{"tag": "A"}]}]}
+    bilan.archive(tmp_path, old, date(2026, 9, 1))
+    bilan.archive(tmp_path, {"days": [{"date": "2026-12-05", "tickets": [{"tag": "B"}]}]}, date(2026, 12, 5))
+    assert set(json.loads((tmp_path / bilan.ARCHIVE).read_text())) == {"2026-09-01", "2026-12-05"}
+
+
+def test_saved_inputs_rebuild_the_same_tickets(tmp_path):
+    match = {"id": 1, "kickoff_date": "2026-12-06", "kickoff_utc": "2026-12-06T15:00:00Z", "competition": "ENG-PL",
+             "home": "Arsenal", "away": "Everton", "p1": 0.62, "p2": 0.15, "p_over": 0.55, "source": "marché",
+             "scenarios": [], "home_league": "ENG-PL", "away_league": "ENG-PL"}
+    matches = [match | {"id": i, "home": h, "away": a}
+               for i, (h, a) in enumerate([("Arsenal", "Everton"), ("Liverpool", "Fulham"), ("Brentford", "Leeds"),
+                                           ("Newcastle", "Burnley"), ("Tottenham", "Wolves"), ("Brighton", "Hull")])]
+    from footintel.analysis.tickets import day_tickets
+
+    inputs = {"view": "hermes", "today": "2026-12-06", "matches": matches, "journal": []}
+    out = {"days": json.loads(json.dumps(day_tickets(matches, {}, date(2026, 12, 6)), default=str))}
+    path = bilan.save_inputs(tmp_path, inputs, out)
+    saved = json.loads(path.read_text())
+    assert bilan.rebuild(saved) == saved["days"] and saved["days"][0]["tickets"]
+
+
+def test_settings_are_the_one_team_list():
+    from footintel.analysis.tickets import FOLLOWED, NATIONAL_ALWAYS, owner_settings
+
+    s = owner_settings()
+    assert s["followed"]["ITA-SA"] == sorted(FOLLOWED["ITA-SA"]) and s["followed"]["ENG-PL"] == "*"
+    assert set(s["national_always"]) == NATIONAL_ALWAYS and s["markets"]["GER-BL"] == "btts"
+    static = Path(__file__).resolve().parents[1] / "src" / "footintel" / "api" / "static"
+    for js in ("app.js", "value.js"):
+        assert '"Lazio", "Inter"' not in (static / js).read_text()  # no second copy left in the site
