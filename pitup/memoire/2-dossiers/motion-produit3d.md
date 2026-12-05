@@ -77,3 +77,8 @@ Plan H (4,5 s, 14,7-19,2 s), remplace la fin du plan B ; film v2 = 22,7 s.
 ## Retour sur la v2 (5 déc.) : « Retire la figurine »
 v3 : plan H sans figurine (`FIG=0`), 3 s (90 images). La caméra avance vers le téléphone, avec la tablette et le PC derrière. Le film fait 21,2 s, et le bloc de fin est à 17,82 / 18,82 s. Le code de la figurine reste dans `b3d_figurine.py`, mais il n'est pas utilisé.
 - v3 livrée le 5 déc. : `PitUp-Film-Produit-3D-v3.mp4`, 21,2 s, −13,9 LUFS, crête −3,4 dB, 0 erreur de charte. Montage `seq5` avec `shH0` (90 images). En attente de retour.
+
+## Retour sur la v3 (5 déc.) : « les écrans sont flous, l'image est comme saturée »
+- Causes : écrans éclairés comme une surface par les lampes (délavés sous AgX), vitre trop forte (voile), mise au point à f/2,6 qui floutait la tablette et le PC, rendu à 50 %.
+- Correction : `SCR=1.0` (écran = lumière pure, `screen_mat()`), reflet de vitre ×0,25 (`SCRREF`), `HFSTOP=5.6`, rendu à 75 %, 24 échantillons (environ 40 s par image, 1 h pour les 90 images du plan H). Plan H refait dans `shH1`, montage `seq6`.
+- v3.1 livrée le 5 déc. : `PitUp-Film-Produit-3D-v3.1.mp4`, 21,2 s, −13,9 LUFS, crête −3,4 dB, 0 erreur de charte. Comparaison v3 et v3.1 à 16,9 s : le texte du téléphone se lit, ainsi que celui de la tablette et du PC. En attente de retour.
