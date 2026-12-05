@@ -6,6 +6,8 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-05
 
+- **Objectif de note** : le fondateur veut des vidéos notées **8/10** par le relecteur indépendant (« Je veux qu'on monte à huit »). Boucler corrections → rendu → nouvelle note jusqu'à 8 sur chaque critère avant de livrer, et lui donner l'évolution des notes. Recette qui a marché : `2-dossiers/motion-collage.md`, section « objectif 8/10 ».
+
 - **Collage essai 2 : « Les sons, les animations ne sont pas ouf. »** Ce qu'il a dit (au plus près) : pas besoin de griser des choses (comme la fonction panier) ; mettre des articles où on voit un seul article (les t-shirts, même plusieurs sur la photo, « ça suffisait bien ») au lieu des vestes en cuir en tas ; une vidéo de 20 à 25 s ; appliquer le système de notation de l'attention, et dans la manière de travailler. Retenu :
   - aucun voile gris ni assombrissement sur un bouton ou un écran de l'appli : un appui = petit écrasement de la carte + anneau, rien d'autre ;
   - une photo d'article = un article net, posé proprement (pas de pile en désordre) ;

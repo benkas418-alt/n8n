@@ -53,3 +53,17 @@ Pas de grisé sur l'appli, un seul article net par photo (les t-shirts convienne
 - Piège : le fond sous le t-shirt soulevé fait avec la photo floutée garde un fantôme du t-shirt. Bon remède : une pièce de béton propre prise dans un coin de la photo, répétée en miroir, puis floutée 24 px et assombrie de 15 %.
 - Piège : relever le clic de 4 dB a fait passer la crête à +0,3 dBTP après AAC. Remède : limiteur à −5,5 dB (−14,4 LUFS, −2,9 dBTP).
 - Reste sous 7 : pas de moment « waouh » avant 3 s (le relecteur propose une tenue qui s'assemble à la verticale puis une plongée raccord dans le t-shirt blanc), finition limitée par les photos de boutique en basse définition, badges des magasins en anglais.
+
+### Essai 3 : objectif 8/10 atteint (5 déc.)
+
+Le fondateur a demandé : « Je veux qu'on monte à huit ». Six passes de plus avec le même relecteur indépendant (grille mg-styles) :
+v4 7, v5 7,5, v6 7,8, v7 7,9, v8 7,9, **v9 8,0** (les 7 notes à 8). Film final : 20,0 s, −13,9 LUFS, −2,3 dBTP.
+
+Ce qui a fait monter la note (à réutiliser) :
+- Accroche : la tenue s'assemble à la verticale sur les temps (pièces qui claquent, petit coup de caméra), avec une ouverture en cercle qui change la couleur du fond et du titre à chaque pièce.
+- Boucle fermée : la même tenue se reconstruit à la fin sous « Livrée chez toi. ». Le titre ne s'écrit qu'une fois.
+- Trois matières, trois mouvements différents (rideau sur le mot, poussée dans la texture, entrée par le côté).
+- Raccord recherche → carte : une petite copie de la vraie carte monte sous la barre, la caméra zoome dedans et coupe sur la carte en grand.
+- Son : un vrai silence (−45 dB) avant la plongée ; un whoosh culmine 0,68 s après son début (Mixkit 1490) : le caler sur la crête, sinon il remplit le silence.
+- Jamais d'attente : chaque plan fixe reçoit une poussée lente (power1.inOut) ; le titre reste sur une couche fixe, seule la tenue pousse, et rien ne sort du cadre (vérifié par mesure des pixels sombres, y 185 à 1796).
+Reste : badges des magasins en anglais.
