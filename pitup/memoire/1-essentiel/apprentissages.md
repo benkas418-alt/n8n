@@ -6,6 +6,8 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-05
 
+- **Collage essai 3, révision 11 (pantalon re-détouré, fin dans le téléphone, 5 sons) : « Là, c'est très bien, c'est très bien. »** Image et sons validés : ne plus y toucher. Suite demandée : « la voix off, prépare un vrai speech, un vrai truc. On compte sur toi. » Retenu : écrire un texte qui suit les plans (accroche, matières, recherche, article, commande et livraison, téléphone, signature), puis la voix de la sœur selon la recette validée, sans changer le montage.
+
 - **Collage essai 3, révision 10 (tenue complète, sons discrets) : « là on se rapproche de l'image que j'ai en tête ».** Ses demandes : « détoure un peu mieux le pantalon » ; enlever la ligne du bas « les livraisons sont assurées par PitUp » (« le texte que tu avais déjà mis, livrée chez toi, c'était déjà bon ») ; à la fin, après l'appui sur Panier et avant les badges des stores, **tous les éléments visuels rentrent dans le téléphone**, et le téléphone montre juste l'écran PitUp ; sons : « c'est des bons effets sonores », mais « on ne met pas les effets sonores pour tout et pour rien […] ça fait trop. Tu ajustes, tu alternes ». Retenu :
   - pop / clic doux / frappe = les bons types de sons (validé) ;
   - pas un son sur chaque geste : en choisir un sur deux ou trois, alterner les types, laisser des gestes muets ;
