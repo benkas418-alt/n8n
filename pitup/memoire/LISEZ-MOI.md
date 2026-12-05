@@ -31,6 +31,7 @@ Ces fichiers sont à redemander au fondateur (liste dans `3-atelier/outils.md`, 
 
 ## Index des dossiers
 
+- `2-dossiers/motion-shopping.md` : essai « Shopping » d'après @snipzy.ae (5 déc.) : barres de verre, « simple. » sur le drop, file de 14 vrais articles, colis PitUp ; musique Mixkit « Stylz » ; essai 1 livré, en attente.
 - `2-dossiers/motion-chaussures.md` : motion « chaussures » sans voix (5 déc.), recette du collage, musique Mixkit « Head Bang », article de Mr chad boutique ; essai 1.
 - `2-dossiers/motion-collage.md` : essais façon MhdLabss (5 déc.) : essai 1 (relief) « tu peux mieux faire » ; essai 2 « pas ouf » (sons, animations, grisé) ; essai 3 (tenue, t-shirt de LA GRÂCE DIVINE, Visa, 21 s, relu par un relecteur indépendant) ; bilan des dépôts GitHub.
 - `2-dossiers/motion-produit3d.md` : film produit en vraie 3D (Blender), d'après la pub « ÉCLAT » (4 déc.) : le téléphone et les vrais articles qui jaillissent ; essai 1 « plutôt beau », essai 2 (ses photos en relief, colis, logo entier) jugé « bien mais trop court » ; version longue v1 validée (« c’est bien fait ») ; v2 avec figurine refusée (« retire la figurine ») ; v3 avec tablette et PC, sans figurine (21,2 s), livrée le 5 déc., en attente de retour.
