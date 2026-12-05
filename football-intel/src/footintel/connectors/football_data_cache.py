@@ -39,7 +39,7 @@ from footintel.connectors.http import HttpClient, SourceUnavailable
 
 log = logging.getLogger(__name__)
 
-HOST = "www.football-data.co.uk"
+HOST = "football-data.co.uk"
 # datetime.weekday() -> day name. Results: the mornings after the Sunday and Wednesday night
 # updates. Fixtures: the mornings after the Tuesday and Friday afternoon updates.
 RESULT_DAYS = {0: "Monday", 3: "Thursday"}

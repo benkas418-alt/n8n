@@ -31,7 +31,8 @@ from footintel.connectors.http import HttpClient
 
 log = logging.getLogger(__name__)
 
-BASE_URL = "https://www.football-data.co.uk"
+# The www. host answers every file with a redirect here: two requests per file (5/12/2026).
+BASE_URL = "https://football-data.co.uk"
 SOURCE_TZ = ZoneInfo("Europe/London")
 
 DIV_TO_COMPETITION = {
