@@ -33,7 +33,7 @@ MIN_ODDS = 10.0
 # so a short ticket keeps more of the stake on average than a long one, even with the Win Bonus.
 SIZES = (("A", "Restreint", 5, 5, MIN_ODDS), ("B", "Large", 6, 9, MIN_ODDS), ("C", "Très large", 12, 15, MIN_ODDS),
          ("D", "Court", 2, 3, 2.5))
-# Same list as MY_TEAMS in static/app.js (the owner's followed teams).
+# The owner's followed teams; the site reads them through /settings (owner_settings).
 FOLLOWED = {"ENG-PL": "*", "GER-BL": "*", "ITA-SA": {"Lazio", "Inter", "Milan", "Como", "Bologna"},
             "ESP-LL": {"Barcelona", "Ath Madrid", "Real Madrid", "Villarreal", "Betis"}, "FRA-L1": {"Paris SG"}}
 # D96: teams the owner finds too unstable. Their matches stay in Matchs and "my teams", but no
@@ -155,6 +155,16 @@ NATIONAL_ALWAYS = {
     "Morocco", "Egypt", "Senegal", "Nigeria", "Ivory Coast", "Algeria", "Japan", "Mexico",
     "Chile", "Greece",
 }
+
+
+# The market the owner plays most in each league (betting habits, 2026-10-30), for the site.
+OWNER_MARKETS = {"ENG-PL": "fg", "GER-BL": "btts", "ITA-SA": "fg", "ESP-LL": "fg", "FRA-L1": "fg"}
+
+
+def owner_settings() -> dict:
+    """The one list of the owner's teams, read by the site too (no copy in the JavaScript)."""
+    return {"followed": {k: v if v == "*" else sorted(v) for k, v in FOLLOWED.items()},
+            "markets": OWNER_MARKETS, "national_always": sorted(NATIONAL_ALWAYS)}
 
 
 def national_followed(m: dict) -> bool:
