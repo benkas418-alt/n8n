@@ -6,6 +6,8 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-05
 
+- **Référence @snipzy.ae (pub Google Shopping) : « C'est très bien réalisé. »** Retenu (interprétation) : il aime un récit complet problème → « et si » → appli → abondance → colis → signature, sur un rythme posé, avec des interfaces filmées comme des objets en 3D et des sons discrets. Analyse : `2-dossiers/references-motion.md`.
+
 - **« Un autre motion »** : à ma question, il a choisi le sujet **les chaussures** et **sans voix**. Retenu : un motion peut se passer de voix ; le texte à l'écran porte alors le message (accroche « TA PAIRE. », matières, « Livrée chez toi. »). Recette du collage rév. 11 reprise telle quelle. Rangé : `2-dossiers/motion-chaussures.md`.
 
 - **Voix off v2 (son texte) : « le gros problème, c'est qu'il n'y a pas mention pour dire que les habitants de Lubumbashi se sentent concernés […] dans le préambule, on est censé délimiter qui sont concernés. »** Retenu : la première phrase d'une pub **nomme la cible** (les habitants de Lubumbashi) pour que la personne se reconnaisse tout de suite. C'est une interpellation simple, en langage normal. Appliqué : « Toi qui vis à Lubumbashi, tu n'as plus besoin de faire toutes les boutiques pour t'habiller. »

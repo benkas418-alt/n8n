@@ -213,3 +213,16 @@ Ce que les 4 ont en commun (ce qui manquait à la v9) :
   - Ce qu'on peut reprendre pour PitUp (interprétation) : un vrai article en 3D (nos reliefs) dans des affiches, puis la vraie appli avec un curseur qui ouvre la boutique et ajoute au panier. C'est l'idée « l'objet, puis l'appli qui le vend ».
 - **shiro_sns01, reel du 23 oct. (61 s, japonais)** : « 7 dépôts GitHub à utiliser pour faire des vidéos avec Claude ». Il cite des recueils de prompts de vidéos faites avec Opus (Three.js en un fichier HTML), une compétence à 51 styles, un outil de vidéo de paroles synchronisée sur la musique, « MG Styles » (15 styles de motion), une base d'animation dessinée, un recueil d'exemples de pubs et 18 prompts en chinois. Les noms lus par l'outil sont approximatifs.
   - Avis : notre atelier couvre déjà ces usages (HyperFrames, GSAP, Blender, compétences motion). Un dépôt ne s'installe qu'après un audit, comme pour les autres.
+
+## Référence du 5 déc. soir : pub « Google Shopping » de @snipzy.ae (vidéo envoyée + lien Instagram)
+Son avis : « C'est très bien réalisé. » Fichier hors dépôt : `scratchpad/inbox/r1205/` (28 s, 1280 × 720, horizontal).
+Déroulé mesuré image par image :
+- 0–3,5 s : un bureau en 3D (lumière de fenêtre, ombres de croisillons, bleu / rouge / jaune), l'ordinateur affiche une grille de produits ; caméra lente.
+- 3,5–7 s : **le problème tapé** dans une barre de verre sur fond de nuages : « Too many options, too many..... tabsss... » ; un mot géant flou passe derrière ; la caméra glisse et zoome sur le texte.
+- 7–10 s : fond blanc, « What if Shopping » souligné d'un trait, curseur ; puis « Could… simpler » en lettres géantes bleues déformées (effet loupe / verre), flou de mouvement.
+- 10–15 s : l'interface en vrai, la barre de recherche en gros plan inclinée en 3D, un objet réel (pain) qui passe devant, saisie « phones| ».
+- 15–19 s : une carte produit sort, puis **des dizaines de cartes en file en perspective** (l'abondance), curseur qui glisse dessus.
+- 19–24 s : retour au bureau 3D, un sac de courses à la marque arrive sur la table.
+- 24–28 s : « Shop Smarter » sur dégradé bleu, puis le logo.
+- Son : musique douce ~89 BPM, petits sons de frappe pendant la saisie, aucun whoosh fort.
+À retenir pour nous (interprétation) : un **fil narratif** problème → « et si… » → l'appli → l'abondance → le colis → la signature ; la **barre de recherche filmée comme un objet** (inclinée, en verre) ; **l'abondance en file de cartes en perspective** (attention : notre règle interdit la grille de petites cartes blanches ; une file en profondeur avec de vrais articles est à lui proposer d'abord) ; le **colis dans un décor réel** pour dire la livraison.
