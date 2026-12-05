@@ -85,6 +85,25 @@ def img_mat(name, path, alpha=False, emit=0.):
         m.node_tree.links.new(t.outputs["Color"], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = emit
     return m
 
+def screen_mat(name, path, strength):
+    """a real screen: pure light, no diffuse from the scene lights (the founder, 5 Dec.: the screens looked blurred and saturated),
+    a thin clear glass on top for the reflections, cubic sampling for sharp text"""
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt_ = m.node_tree; n = nt_.nodes
+    for x in list(n): n.remove(x)
+    t = n.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(path); t.extension = 'CLIP'; t.interpolation = 'Cubic'
+    em = n.new("ShaderNodeEmission"); em.inputs["Strength"].default_value = strength
+    gl = n.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = .04; gl.inputs["Color"].default_value = (1, 1, 1, 1)
+    fr = n.new("ShaderNodeFresnel"); fr.inputs["IOR"].default_value = 1.5
+    k = n.new("ShaderNodeMath"); k.operation = 'MULTIPLY'; k.inputs[1].default_value = float(os.environ.get("SCRREF", ".25"))   # a faint glass, not a veil
+    mx = n.new("ShaderNodeMixShader"); out = n.new("ShaderNodeOutputMaterial")
+    nt_.links.new(t.outputs["Color"], em.inputs["Color"]); nt_.links.new(fr.outputs[0], k.inputs[0]); nt_.links.new(k.outputs[0], mx.inputs[0])
+    nt_.links.new(em.outputs[0], mx.inputs[1]); nt_.links.new(gl.outputs[0], mx.inputs[2]); nt_.links.new(mx.outputs[0], out.inputs["Surface"])
+    return m
+
+SCR = os.environ.get("SCR")   # screen strength; when set, the screens use screen_mat()
+def scr_mat(name, path):
+    return screen_mat(name, path, float(SCR)) if SCR else img_mat(name, path, emit=float(os.environ.get("EMIT", "1.0")))
+
 def key(ob, f, loc=None, rot=None, scl=None):
     for attr, v in (("location", loc), ("rotation_euler", rot), ("scale", scl)):
         if v is not None: setattr(ob, attr, v); ob.keyframe_insert(attr, frame=f)
@@ -108,7 +127,7 @@ SW, SH = PW - .06, PH - .06
 screens = {}
 for i, (k, f) in enumerate((("splash", "splash.jpg"), ("market", "market.jpg"), ("rdc", "rdc.jpg"))):
     s = face("scr_" + k, SW, SH, PR - .03); s.parent = ph; s.location.y = -PD/2 - .0045 - .0003 * i
-    s.data.materials.append(img_mat("m_" + k, f"{TEX}/{f}", emit=float(os.environ.get("EMIT", "1.0")))); screens[k] = s
+    s.data.materials.append(scr_mat("m_" + k, f"{TEX}/{f}")); screens[k] = s
 isl = slab("island", .2, .058, .004, .029); isl.parent = ph; isl.location = (0, -PD/2 - .0062, SH/2 - .075)
 isl.data.materials.append(mat("isl", (0, 0, 0), rough=.15, coat=1))
 for k, side in ((0, 1), (1, 1), (2, -1)):   # side buttons
@@ -335,7 +354,7 @@ elif SHOT == "H":   # founder, 4 Dec.: the phone with a tablet and a PC; a figur
     tb = slab("tab_body", TW, TH, TD, .13, bevel=.01); tb.parent = tab; tb.data.materials.append(alu)
     tg = slab("tab_glass", TW - .01, TH - .01, .004, .125); tg.parent = tab; tg.location.y = -TD/2 - .001; tg.data.materials.append(blk)
     ts = face("tab_scr", TW - .12, TH - .12, .07); ts.parent = tab; ts.location.y = -TD/2 - .0035
-    ts.data.materials.append(img_mat("m_tab", f"{TEX}/tablet_p.jpg", emit=float(os.environ.get("EMIT", "1.0"))))
+    ts.data.materials.append(scr_mat("m_tab", f"{TEX}/tablet_p.jpg"))
     tab.location = (-1.02, .8, TH / 2 * math.cos(math.radians(12)) + .02); tab.rotation_euler = (math.radians(-12), 0, math.radians(14))
     ft = slab("tab_foot", .9, .06, .5, .02); ft.location = (-1.02 + .1, 1.12, .03); ft.rotation_euler = (0, 0, math.radians(14)); ft.data.materials.append(alu)
     # laptop, open at 105 degrees: the Marché, a shop and a product side by side
@@ -352,7 +371,7 @@ elif SHOT == "H":   # founder, 4 Dec.: the phone with a tablet and a PC; a figur
     lid = slab("lid", LW, 1.98, .035, .1, bevel=.006); lid.parent = hinge; lid.location = (0, .02, .99); lid.data.materials.append(alu)
     lg = face("lid_glass", LW - .02, 1.96, .09); lg.parent = hinge; lg.location = (0, .02 - .0185, .99); lg.data.materials.append(blk)
     lsc = face("lap_scr", 2.82, 1.7625, 0); lsc.parent = hinge; lsc.location = (0, .02 - .02, 1.02)
-    lsc.data.materials.append(img_mat("m_lap", f"{TEX}/laptop.jpg", emit=float(os.environ.get("EMIT", "1.0"))))
+    lsc.data.materials.append(scr_mat("m_lap", f"{TEX}/laptop.jpg"))
     lap.location = (.42, 2.0, 0); lap.rotation_euler = (0, 0, math.radians(-6))
     # the figurine
     # FIG=0: no figurine (founder, 5 Dec.: "Retire la figurine"); the shot is then 3 s, a push-in on the three screens
@@ -374,7 +393,7 @@ elif SHOT == "H":   # founder, 4 Dec.: the phone with a tablet and a PC; a figur
     for f, loc, at in cpos:
         cH.location = loc; look(cH, at); cH.keyframe_insert("location", frame=f); cH.keyframe_insert("rotation_euler", frame=f)
     cH.data.dof.aperture_fstop = 4.0; cH.data.dof.keyframe_insert("aperture_fstop", frame=1)
-    cH.data.dof.aperture_fstop = 2.6; cH.data.dof.keyframe_insert("aperture_fstop", frame=HN)
+    cH.data.dof.aperture_fstop = float(os.environ.get("HFSTOP", "2.6")); cH.data.dof.keyframe_insert("aperture_fstop", frame=HN)
     area("keyH", (-2.4, -2.6, 3.4), (45, 0, -42), 3, 300, (1, .94, .86))
     sc.camera = cH
     if os.environ.get("CLOSE"):   # check the figurine up close
