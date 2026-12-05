@@ -350,7 +350,15 @@ def cmd_archive_tickets(args, settings, engine):
     from footintel.api.dashboard import tickets
     from footintel.notify.tickets import local_today
 
-    print(f"{archive(settings.artifacts_dir, tickets(), local_today())} ticket(s) archived")
+    data = tickets()
+    print(f"{archive(settings.artifacts_dir, data, local_today())} ticket(s) archived")
+    # D129: the morning's scenario and counter-scenario of the owner's matches, for the journal.
+    from footintel.analysis import counter
+    from footintel.api.dashboard import ticket_readings
+
+    entries = [counter.entry(x["match_id"], x["date"], x["home"], x["away"], x["reading"])
+               for x in ticket_readings(data)]
+    print(f"{counter.archive(settings.artifacts_dir, entries, local_today())} reading(s) archived")
 
 
 def cmd_email_tickets(args, settings, engine):
@@ -366,6 +374,17 @@ def cmd_email_tickets(args, settings, engine):
         # D97: only the matches of the tickets of the day the e-mail shows (at most the first two days).
         ids = sorted({x["match_id"] for d in data["days"][:2] for t in d["tickets"] for x in t["legs"]})
         briefs = match_briefs(engine, ids)
+        # D129: scenario and counter-scenario of each match of the tickets.
+        from footintel.api.dashboard import ticket_readings
+
+        try:
+            for x in ticket_readings(data):
+                if x["match_id"] in briefs:
+                    briefs[x["match_id"]]["reading"] = x["reading"]
+        except Exception:  # the e-mail must leave even if the readings fail
+            import logging
+
+            logging.getLogger(__name__).exception("counter readings failed")
     subject, body = tickets_text(data, local_today(), briefs)
     from footintel.agents.analysts import latest
 

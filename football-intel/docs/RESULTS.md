@@ -909,3 +909,39 @@ C site       tous                   |   92 |   1.5 |   2.1 |   1060 [160-2420] |
 ```
 
 Aucune des 27 règles ne bat ni ne perd contre les tickets du site selon la règle fixée (comparaison complète dans la sortie du script). Les chances annoncées collent aux chances réalisées.
+
+## Scénario et contre-scénario : bilan des signaux (5/12/2026, D129)
+
+`python scripts/counter_signals_check.py <dossier des fichiers football-data>` (fichiers non versionnés). Règles fixées avant le calcul dans le script. Effet = écart au résultat prévu par les cotes, comparé aux autres matchs du même type, en points de pourcentage (points par match pour `team_points`). Moitiés : 2016-17 à 2020-21, puis 2021-22 à 2026-27.
+
+```
+18533 matches, 18532 with prices; first-half share of goals 0.440
+
+signal | outcome | matches | expected % | seen % | effect (pts) [95 %] | halves | status
+fav_cold                       fav_win         2252 |   54.6 |   56.4 |  +1.89 [-0.44, +4.26] | +1.31 / +2.38 | bruit
+fav_cold                       fav_ht_lead     2251 |   40.2 |   42.0 |  +1.73 [-0.63, +4.03] | +0.23 / +3.09 | bruit
+dog_hot                        fav_win         1408 |   58.7 |   59.0 |  -0.20 [-2.95, +2.51] | -1.41 / +0.97 | bruit
+dog_hot                        dog_ht_lead     1408 |   18.1 |   17.5 |  -0.11 [-2.21, +2.08] | -1.23 / +1.01 | bruit
+dog_hot                        dog_scores      1408 |   62.9 |   65.9 |  +2.01 [-0.47, +4.68] | -0.72 / +4.64 | bruit
+fav_lucky                      fav_win          238 |   57.3 |   54.6 |  -3.39 [-9.49, +2.59] | -0.91 / -5.39 | piste
+dog_unlucky                    fav_win          224 |   59.7 |   58.0 |  -2.18 [-8.72, +4.64] | -3.80 / -0.73 | piste
+dog_unlucky                    dog_scores       224 |   61.1 |   62.1 |  -0.42 [-6.93, +6.07] | +1.70 / -2.36 | bruit
+fav_leaky                      dog_scores      1264 |   64.0 |   63.9 |  -1.47 [-4.35, +1.23] | -4.87 / +1.71 | bruit
+fav_leaky                      fav_win         1264 |   55.6 |   56.0 |  -0.15 [-3.02, +2.94] | +2.12 / -2.33 | bruit
+dog_fast_start                 dog_ht_lead     2181 |   17.9 |   17.9 |  +0.54 [-1.15, +2.37] | +0.44 / +0.60 | bruit
+dog_fast_start                 dog_scores      2181 |   63.1 |   65.4 |  +1.29 [-0.83, +3.41] | +3.01 / -0.14 | bruit
+fav_slow_start                 fav_ht_lead     1601 |   40.7 |   41.3 |  +0.07 [-2.40, +2.82] | -1.07 / +1.30 | bruit
+fav_concedes_early             dog_ht_lead     2288 |   18.4 |   16.9 |  -1.28 [-3.00, +0.44] | -2.05 / -0.62 | bruit
+fav_concedes_early             dog_scores      2288 |   62.6 |   63.3 |  -0.71 [-2.91, +1.49] | -2.77 / +1.10 | bruit
+close_odds                     ht_two_up       7234 |   14.7 |   14.2 |  +0.92 [-0.24, +2.07] | +1.85 / -0.03 | bruit
+close_odds                     ft_two_up       7234 |   33.8 |   31.7 |  +1.29 [-0.52, +3.09] | +3.06 / -0.30 | bruit
+fast_attack_vs_leaky           team_ht_lead    1570 |   46.0 |   44.6 |  -1.54 [-4.15, +0.85] | -1.41 / -1.78 | bruit
+fast_attack_vs_leaky           team_scores     1570 |   86.3 |   86.4 |  -1.23 [-3.01, +0.51] | -0.84 / -1.57 | bruit
+fast_attack_vs_leaky           over25          1570 |   61.9 |   60.2 |  -2.09 [-4.48, +0.39] | -1.08 / -2.91 | piste
+bl_outsider_vs_top             dog_ht_lead      887 |   16.0 |   14.8 |  -1.69 [-5.80, +2.49] | -4.61 / +1.18 | bruit
+bl_outsider_vs_top             btts             887 |   55.1 |   57.2 |  -0.73 [-5.30, +3.92] | -0.09 / -0.90 | bruit
+bl_outsider_vs_top             fav_scores       887 |   89.1 |   90.0 |  +0.32 [-2.70, +3.50] | -0.77 / +1.31 | bruit
+fast_attack_wasteful_vs_leaky  over25           323 |   58.6 |   63.5 |  +6.98 [+0.98, +13.15] | +2.53 / +11.70 | confirmé
+flat_track_bully               team_points      676 |    1.0 |    1.0 |  -0.05 [-0.13, +0.03] | -0.08 / -0.02 | bruit
+flat_track_bully               team_scores      676 |   65.8 |   67.2 |  -0.11 [-3.62, +3.29] | +0.95 / -0.95 | bruit
+```

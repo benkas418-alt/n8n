@@ -66,8 +66,35 @@ def _email_weekly(engine: Engine, settings: Settings, report_paths, retrained: b
     today = local_today()
     subject, body = plain_week(ticket_results(engine, settings.artifacts_dir, days=14, today=today),
                                forecast_results(engine, days=28, today=today), today, retrained,
-                               load_scenarios(settings.artifacts_dir), _owner_coupons())
+                               load_scenarios(settings.artifacts_dir), _owner_coupons(),
+                               _reversal_lines(engine, settings, today))
     return email_weekly(settings, report_paths, body, subject)
+
+
+def _reversal_lines(engine: Engine, settings: Settings, today) -> list[str]:
+    """D129: the week's counter-scenarios of the owner's matches and what happened."""
+    import json
+    from datetime import timedelta
+
+    from sqlalchemy import text as sql
+
+    from footintel.analysis import counter
+
+    try:
+        path = settings.artifacts_dir / counter.ARCHIVE
+        data = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+        start = (today - timedelta(days=6)).isoformat()
+        ids = [int(k) for d, v in data.items() if start <= d <= today.isoformat() for k in v]
+        scores = {}
+        if ids:
+            with engine.connect() as conn:
+                for r in conn.execute(sql("""SELECT match_id, home_goals, away_goals, ht_home_goals, ht_away_goals
+                                             FROM match_outcomes WHERE match_id = ANY(:ids)"""), {"ids": ids}).mappings():
+                    scores[r["match_id"]] = dict(r)
+        return counter.week_lines(settings.artifacts_dir, scores, start, today.isoformat())
+    except Exception:  # the weekly e-mail must leave even if this part fails
+        log.exception("reversal lines failed")
+        return []
 
 
 def morning(engine: Engine, settings: Settings) -> dict:
