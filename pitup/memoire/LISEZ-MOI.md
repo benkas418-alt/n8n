@@ -3,6 +3,8 @@
 Ce fichier est chargé automatiquement (import dans `CLAUDE.md`). Il dit où est chaque chose.
 Ne relis pas tout : ouvre le tiroir qui correspond à la demande.
 
+**Nouvelle session, surtout sur le PC du fondateur : lire d'abord `PASSATION.md`** (tout l'essentiel en une page, état des vidéos au 9 déc.).
+
 ## Les trois tiroirs
 
 | Tiroir | Contenu | Quand l'ouvrir |
