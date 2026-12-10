@@ -72,7 +72,8 @@ def _candidate(row: dict | None) -> dict:
 
 
 def rows(engine: Engine, day: date, decided: list[dict], board: list[dict]) -> list[dict]:
-    """One row per match and base market: the decision and the three candidates."""
+    """One row per match and base market: the decision and the three candidates. BTTS is
+    `derived`: the tickets compute it from the 1X2 and over 2.5 (derived.py), not from a model."""
     ids = [d["id"] for d in decided]
     if not ids:
         return []
@@ -90,7 +91,7 @@ def rows(engine: Engine, day: date, decided: list[dict], board: list[dict]) -> l
             if chosen[k] is None:
                 continue
             out.append({"decided_on": day, "match_id": d["id"], "market": k, "prob": float(chosen[k]),
-                        "source": _source(d, mk) if k in ("1", "X", "2") else
+                        "source": _source(d, mk) if k in ("1", "X", "2") else "derived" if k == "BTTS_Y" else
                         ("market" if mk.get("O2.5") else goals.get(d["id"], "hermes")),
                         "p_hermes": h.get(k), "p_lightgbm": lg.get(k), "p_market": mk.get(k),
                         "market_captured_at": mk.get("captured_at"),

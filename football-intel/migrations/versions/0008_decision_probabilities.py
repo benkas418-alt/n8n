@@ -37,7 +37,7 @@ def upgrade() -> None:
         sa.Column("decided_at", sa.DateTime(timezone=True), nullable=False),
         sa.UniqueConstraint("decided_on", "match_id", "market", "engine_version", name="uq_decision_day"),
         sa.CheckConstraint("prob >= 0 AND prob <= 1", name="ck_decision_prob"),
-        sa.CheckConstraint("source IN ('market','adjusted','hermes','lightgbm')", name="ck_decision_source"),
+        sa.CheckConstraint("source IN ('market','adjusted','hermes','lightgbm','derived')", name="ck_decision_source"),
     )
     op.create_index("ix_decision_match", "decision_probabilities", ["match_id"])
 

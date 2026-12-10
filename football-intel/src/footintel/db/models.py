@@ -517,7 +517,7 @@ class DecisionProbability(Base):
     __table_args__ = (
         UniqueConstraint("decided_on", "match_id", "market", "engine_version", name="uq_decision_day"),
         CheckConstraint("prob >= 0 AND prob <= 1", name="ck_decision_prob"),
-        CheckConstraint("source IN ('market','adjusted','hermes','lightgbm')", name="ck_decision_source"),
+        CheckConstraint("source IN ('market','adjusted','hermes','lightgbm','derived')", name="ck_decision_source"),
         Index("ix_decision_match", "match_id"),
     )
 

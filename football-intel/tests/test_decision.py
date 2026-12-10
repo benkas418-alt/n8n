@@ -70,6 +70,7 @@ def test_shadow_rows_are_written_once_per_day(db, tmp_path):
     by = {r["market"]: r for r in recs}
     assert by["X"]["prob"] == pytest.approx(0.27) and by["1"]["source"] == "market"
     assert by["1"]["p_market"] == 0.5 and by["1"]["p_hermes"] is None
+    assert by["O2.5"]["source"] == "market" and by["BTTS_Y"]["source"] == "derived"
     assert decision.write(db, recs) == 5
     assert decision.write(db, recs) == 5  # a rerun the same morning replaces, never doubles
     with db.connect() as c:
