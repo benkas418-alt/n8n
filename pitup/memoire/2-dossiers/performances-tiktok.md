@@ -1,25 +1,21 @@
 # Performances du compte TikTok PitUp (captures du 10 déc. 2026)
 
-Source : 5 captures de la grille du profil envoyées par le fondateur. Vues seulement : pas de dates, ni de rétention, ni de commandes. Les vidéos récentes ont eu moins de temps pour monter.
+Source : 5 captures de la grille du profil. **Le haut de la grille est le plus récent, le bas le plus ancien.** Vues seulement : pas de rétention ni de commandes.
 
-## Ce qui fait le plus de vues
+## Les chiffres
 
-- 10,9 K : carte de l'Afrique qui zoome vers la RDC (identité, fierté).
-- 3,8 K : une présentatrice dehors, face caméra, mains ouvertes.
-- 2 K, 873 : un présentateur ou une présentatrice qui marche vers la caméra, dehors.
-- 1,6 K : t-shirts empilés (couleurs neutres).
-- 1,5 K : présentateur casquette PitUp devant un mur de briques.
-- 1,3 K : « POV : depuis qu'il commande sur PitUp » (sketch en couple) ; 1,3 K : deux jeunes sur un banc ; 1,1 K : « STYLE ».
+- **10,9 K vues, environ 830 likes : motion design** avec des images de Lubumbashi (vignette : carte de l'Afrique vers la RDC). Meilleur score du compte. Le fondateur : « c'était vraiment bon ».
+- **1,6 K en une journée : motion « Toi qui vis à Lubumbashi, tu n'as plus besoin de faire toutes les boutiques pour t'habiller »** (essai 3 du collage, vignette des t-shirts, récent).
+- 1,1 à 3,8 K : vidéos avec des personnes dehors. **Anciennes**, montées par le fondateur seul.
+- 200 à 700 : la plupart des motions produit récents (Stan Smith 352, vestes 244 à 549, logo 216, « Et si tu reçois rien ? » 421).
+- 48 : présentation en studio du collaborateur, publiée le 10 déc., trop tôt pour juger.
 
-## Ce qui en fait le moins
+## Ce que le fondateur en tire (10 déc.)
 
-- Motion design produit sans humain : 200 à 700 vues (Stan Smith 352, vestes 244 à 549, logo 216, « Et si tu reçois rien ? » 421, « On dit souvent que la technologie… » 565).
-- Vidéos floues ou montées sur le logo : 184 à 524.
-- Présentation en studio du collaborateur : 48 (publiée le 10 déc., trop tôt pour juger).
+Le motion design peut faire les meilleurs scores. Ce qui fait la différence, c'est **la rétention** : une première phrase qui interpelle les gens de Lubumbashi avec une affirmation qui surprend (« de quoi il parle, ce type ? »), puis une suite qui garde la personne jusqu'au bout. Règle appliquée à tous les motions (voir `pitup-motion`, section 4).
 
-## Lecture (hypothèses, à confirmer par les commandes)
+Erreur à ne pas refaire : j'avais lu « motion = peu de vues, visages = beaucoup ». Faux : l'ordre de la grille compte, et le record est un motion.
 
-1. Un vrai visage de Lubumbashi, dehors, qui parle à la caméra fait 2 à 5 fois plus de vues que le motion design seul.
-2. L'identité (la carte, la fierté) a fait le meilleur score : à reprendre.
-3. Le motion design reste utile comme support (fiches produit, écrans de fin), pas comme format principal.
-4. Les vues ne sont pas des commandes : il faut un moyen de savoir quelle vidéo amène des commandes (code par vidéo, ou question « vous nous avez connus comment ? »).
+## Reste à mesurer
+
+Les vues ne sont pas des commandes : demander « par quelle vidéo nous avez-vous connus ? » ou donner un code par vidéo.

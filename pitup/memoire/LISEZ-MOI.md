@@ -33,7 +33,7 @@ Ces fichiers sont à redemander au fondateur (liste dans `3-atelier/outils.md`, 
 
 ## Index des dossiers
 
-- `2-dossiers/performances-tiktok.md` : vues du compte TikTok au 10 déc. : les visages dehors et la carte (10,9 K) dominent, le motion seul plafonne à 200-700.
+- `2-dossiers/performances-tiktok.md` : vues TikTok au 10 déc. : record 10,9 K = un motion (images de Lubumbashi) ; « Toi qui vis à Lubumbashi… » 1,6 K en un jour ; règle : la rétention d'abord dans chaque motion.
 - `2-dossiers/motion-shopping.md` : essai « Shopping » d'après @snipzy.ae (5 déc.) : barres de verre, « simple. » sur le drop, file de 14 vrais articles, colis PitUp ; musique Mixkit « Stylz » ; essai 1 livré, en attente.
 - `2-dossiers/motion-chaussures.md` : motion « chaussures » sans voix (5 déc.), recette du collage, musique Mixkit « Head Bang », article de Mr chad boutique ; essai 1.
 - `2-dossiers/motion-collage.md` : essais façon MhdLabss (5 déc.) : essai 1 (relief) « tu peux mieux faire » ; essai 2 « pas ouf » (sons, animations, grisé) ; essai 3 (tenue, t-shirt de LA GRÂCE DIVINE, Visa, 21 s, relu par un relecteur indépendant) ; bilan des dépôts GitHub.

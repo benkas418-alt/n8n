@@ -67,6 +67,8 @@ After Effects (le fondateur ne l'utilise pas). **Remotion : ne pas rendre avec**
 
 ## 4. Bloquant avant livraison
 
+- **Rétention d'abord (règle du 10 déc.).** Les 2 premières secondes nomment les gens de Lubumbashi et posent une affirmation qui surprend (« tu n'as plus besoin de… ») pour que la personne se demande « de quoi il parle ? ». La suite répond par étapes, avec une nouvelle information toutes les 2 à 3 s, et garde une raison de rester jusqu'à la fin. Preuves : motion « Toi qui vis à Lubumbashi… » 1,6 K vues en un jour ; motion avec images de Lubumbashi 10,9 K vues.
+
 - Une phase non faite, ou un contrôle annoncé sans avoir été lancé.
 - Une ressource dont la licence commerciale n'est pas établie (son, police, texture, modèle 3D, musique).
 - Un fichier audio, vidéo de tiers ou capture de vrais utilisateurs dans le dépôt (le dépôt est public).

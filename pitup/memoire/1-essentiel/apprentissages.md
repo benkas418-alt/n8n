@@ -4,6 +4,11 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-12-10
+
+- **Lecture des vues TikTok corrigée.** Sur la grille, le haut est le plus récent, le bas le plus ancien. La vidéo record (10,9 K vues, environ 830 likes) est un **motion design** fait avec des images de Lubumbashi. Les vidéos avec des personnes (2 à 3,8 K) sont anciennes, montées par lui seul. Le motion « Toi qui vis à Lubumbashi, tu n'as plus besoin de faire toutes les boutiques pour t'habiller » (essai 3 du collage, vignette des t-shirts) a fait **1,6 K vues en une journée**. Ses mots : « nos vidéos de motion doivent surtout travailler sur ce qui est de la rétention du public […] les gens s'arrêtent, ils disent : de quoi ils parlent, ce type ? C'est ce que je veux dans tous nos motions. »
+  Retenu : **la rétention est l'objectif n° 1 de chaque motion.** La première phrase nomme les gens de Lubumbashi et pose une affirmation qui surprend et fait se demander « de quoi il parle ? » ; la suite répond petit à petit, sans tout donner d'un coup. Ma première lecture (« le motion seul plafonne, passer aux visages ») était fausse. Rangé : `2-dossiers/performances-tiktok.md`, `.claude/skills/pitup-motion/SKILL.md` (section 4).
+
 ## 2026-12-05
 
 - **Référence @snipzy.ae (pub Google Shopping) : « C'est très bien réalisé. »** Retenu (interprétation) : il aime un récit complet problème → « et si » → appli → abondance → colis → signature, sur un rythme posé, avec des interfaces filmées comme des objets en 3D et des sons discrets. Analyse : `2-dossiers/references-motion.md`.
