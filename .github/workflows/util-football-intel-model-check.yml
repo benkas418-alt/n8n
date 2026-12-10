@@ -10,7 +10,7 @@ on:
       study:
         description: 'Study to run'
         type: choice
-        options: [no_odds_check]
+        options: [no_odds_check, experts_check]
         default: no_odds_check
 
 permissions:
