@@ -56,7 +56,7 @@ def lines(engine: Engine, today: date) -> list[str]:
             out.append(f" • {d} jours : aucun ticket terminé.")
             continue
         parts = "; ".join(f"{tag} {v['won']} sur {v['played']}"
-                          + (f" (environ {v['announced'] * v['played']:.1f})" if v["announced"] is not None else "")
+                          + (f" (environ {v['announced'] * v['played']:.1f})".replace(".", ",") if v["announced"] is not None else "")
                           for tag, v in tw.items())
         out.append(f" • {d} jours : {parts}.")
     out.append("Peu de matchs = rien de sûr : un écart de quelques matchs peut venir du hasard.")
