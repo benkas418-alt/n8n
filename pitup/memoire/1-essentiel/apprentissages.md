@@ -6,6 +6,13 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-10
 
+- **Motion identitaire : « Un nouveau motion. Identitaire au peuple congolais et son histoire avec la technologie et aboutissement vers PitUp. Voix off, plans et images libres de droit. »** Puis, en m'envoyant la pub « Rejoignez-nous » v8 : « Je disais dans ce sens. » Et : « Fais très attention aux images que tu choisis […] les images doivent refléter l'environnement africain. »
+  Retenu :
+  - « dans ce sens » = un film de **vrais plans plein écran** (visages, lieux), avec les mots blancs en bas à gauche et le trait bleu, comme « Rejoignez-nous ». Pas un motion typographique sur fond clair (ma v1, jamais envoyée) ;
+  - **chaque image doit montrer l'Afrique** : prendre des plans tournés en Afrique par des vidéastes africains, et pas des intérieurs neutres qui pourraient être n'importe où ;
+  - (interprétation) jamais de ville d'un autre pays présentée comme Lubumbashi ou Kinshasa : là où la voix nomme une ville, montrer une vraie image de cette ville ou une archive.
+  Rangé : `2-dossiers/motion-identite.md`.
+
 - **Lecture des vues TikTok corrigée.** Sur la grille, le haut est le plus récent, le bas le plus ancien. La vidéo record (10,9 K vues, environ 830 likes) est un **motion design** fait avec des images de Lubumbashi. Les vidéos avec des personnes (2 à 3,8 K) sont anciennes, montées par lui seul. Le motion « Toi qui vis à Lubumbashi, tu n'as plus besoin de faire toutes les boutiques pour t'habiller » (essai 3 du collage, vignette des t-shirts) a fait **1,6 K vues en une journée**. Ses mots : « nos vidéos de motion doivent surtout travailler sur ce qui est de la rétention du public […] les gens s'arrêtent, ils disent : de quoi ils parlent, ce type ? C'est ce que je veux dans tous nos motions. »
   Retenu : **la rétention est l'objectif n° 1 de chaque motion.** La première phrase nomme les gens de Lubumbashi et pose une affirmation qui surprend et fait se demander « de quoi il parle ? » ; la suite répond petit à petit, sans tout donner d'un coup. Ma première lecture (« le motion seul plafonne, passer aux visages ») était fausse. Rangé : `2-dossiers/performances-tiktok.md`, `.claude/skills/pitup-motion/SKILL.md` (section 4).
 
