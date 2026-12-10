@@ -394,6 +394,16 @@ def _storage(settings):
     return Storage(settings.supabase_url, settings.supabase_secret_key.get_secret_value())
 
 
+def cmd_betpawa_pastes(args, settings, engine):
+    """D135: link the betPawa pages the owner pasted on the site to matches."""
+    from footintel.analysis.betpawa_paste import import_pastes
+
+    if not settings.supabase_url or not settings.supabase_secret_key:
+        sys.exit("SUPABASE_URL and SUPABASE_SECRET_KEY are required")
+    print(import_pastes(engine, settings.supabase_url, settings.supabase_secret_key.get_secret_value(),
+                        settings.artifacts_dir))
+
+
 def cmd_archive_history(args, settings, engine):
     """D130: copy today's history files to durable storage, read them back, check them."""
     from footintel.export.archive import collect, upload_day
@@ -564,6 +574,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     sub.add_parser("archive-tickets", help="keep today's tickets for the Bilan (D76)").set_defaults(
         fn=cmd_archive_tickets)
+    sub.add_parser("betpawa-pastes", help="link the betPawa pages pasted on the site to matches (D135)"
+                   ).set_defaults(fn=cmd_betpawa_pastes)
     sub.add_parser("archive-history", help="copy the decision and ticket history to durable storage (D130)"
                    ).set_defaults(fn=cmd_archive_history)
     rh = sub.add_parser("restore-history", help="write back one archived day (D130)")

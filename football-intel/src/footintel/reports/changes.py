@@ -81,6 +81,9 @@ NEWS: list[tuple[str, str]] = [
     ("2026-12-10", ("Nouveau bilan sur 30, 60 et 90 jours, dans ce rapport et sur la page Performance : qui trouve le "
                     "plus souvent le bon favori entre Hermès, LightGBM et les bookmakers, sur les mêmes matchs, et les "
                     "tickets gagnés sur joués. Les tickets sont maintenant gardés pour toujours.")),
+    ("2026-12-10", ("Nouvelle page « Relevé betPawa » (menu du bas) : copie le texte d'une page betPawa, colle-le, "
+                    "vérifie le tableau et enregistre. Les cotes servent aux tickets et au rapport « Valeur de mes paris » "
+                    "dès le calcul du lendemain matin.")),
 ]
 
 

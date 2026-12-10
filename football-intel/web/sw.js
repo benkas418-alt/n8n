@@ -1,11 +1,11 @@
 /* D127: offline copy of the private site. Online, every request goes to the network first and
    the answer is stored; offline, or when the network is too slow, the last stored copy answers.
    Sign-in calls (/auth/v1/) are never stored. Signing out deletes the stored data. */
-const SHELL = "fi-shell-v2";
+const SHELL = "fi-shell-v3";
 const DATA = "fi-data-v2";
 const SUPABASE = "https://mnwyipiakbleihdfpegg.supabase.co";
 const SHELL_FILES = ["./", "index.html", "value.html", "app.js", "names.js", "nav.js", "style.css", "value.css",
-  "value.js", "site.js", "site.css", "config.js", "manifest.webmanifest", "icons/icon-192.png"];
+  "value.js", "site.js", "site.css", "config.js", "betpawa-paste.js", "manifest.webmanifest", "icons/icon-192.png"];
 // Versioned CDN files never change: cache first.
 const CDN = ["https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js",
   "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"];
