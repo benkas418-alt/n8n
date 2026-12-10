@@ -117,3 +117,13 @@ jobs:
           else:
               print("::warning::no durable history found in the last 4 days")
           EOF
+
+      # The saved ticket inputs feed the exact-rebuild test (tests/test_ticket_reference.py).
+      # They hold probabilities and prices only, no secret.
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ticket-inputs
+          path: football-intel/restored/ticket_inputs/
+          retention-days: 7
+          if-no-files-found: warn
