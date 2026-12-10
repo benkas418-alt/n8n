@@ -363,6 +363,19 @@ def cmd_archive_tickets(args, settings, engine):
     entries = [counter.entry(x["match_id"], x["date"], x["home"], x["away"], x["reading"])
                for x in ticket_readings(data)]
     print(f"{counter.archive(settings.artifacts_dir, entries, local_today())} reading(s) archived")
+    # D131 (phase 1): in shadow mode, keep the decision and its candidates; the site is unchanged.
+    # Last, and never fatal: the tickets and readings above are already kept.
+    if settings.decision_engine == "shadow":
+        from footintel.analysis import decision
+        from footintel.api.dashboard import LAST_BOARD
+
+        try:
+            recs = decision.rows(engine, local_today(), LAST_TICKET_INPUTS["hermes"]["matches"],
+                                 LAST_BOARD["hermes"])
+            print(f"{decision.write(engine, recs)} decision row(s) kept (shadow)")
+            print(f"decisions copied to {decision.save(settings.artifacts_dir, local_today(), recs)}")
+        except Exception as exc:  # noqa: BLE001
+            print(f"::warning::decision rows not kept: {exc}")
 
 
 def _storage(settings):
