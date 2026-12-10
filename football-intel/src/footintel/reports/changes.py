@@ -87,6 +87,8 @@ NEWS: list[tuple[str, str]] = [
     ("2026-12-10", ("Site vérifié de bout en bout : la page d'un match ne glisse plus sur le côté sur téléphone, deux "
                     "liens sont plus faciles à toucher, et la page Valeur parle clairement (« tu as récupéré ta mise et "
                     "gagné 160 % de plus ») au lieu de « ROI ».")),
+    ("2026-12-10", ("Mode sombre : même police (Figtree) que le mode clair ; avant, le téléphone affichait sa police "
+                    "à lui. Le code du style a aussi été allégé, sans rien changer à l'affichage.")),
 ]
 
 

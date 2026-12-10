@@ -5,7 +5,7 @@
 /* Football Intel — night desk (taste-skill app style "true-black-flat", seed 1005963657).
    Ground #000, cards one lightness step up, no borders or shadows on cards at rest.
    One data hue, the sport lime, on the home side, wins and the favourite; the away side
-   is light grey, the draw dark grey. Figures in Barlow Semi Condensed, text in Inter.
+   is light grey, the draw dark grey. Figures and text in Figtree (D125).
    Grid: sidebar 220px + 1px rule; canvas gutter 28px; one gap of 14px both ways. */
 :root, :root[data-theme="dark"] {
   --space-1: 4px;
@@ -17,8 +17,9 @@
   --radius: 20px;
   --radius-s: 12px;
   --radius-xs: 8px; /* D92: inputs, chips, small badges */
-  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --display: "Barlow Semi Condensed", "Inter", system-ui, sans-serif;
+  /* D125, 10/12: Figtree in both themes (Inter was never loaded: dark mode fell back to the phone font). */
+  --font: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-family: var(--font); }
 
 * { box-sizing: border-box; }
@@ -563,8 +564,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   --side-on: #f4f2ea; --side-on-text: #173a23;
   --shadow: 0 1px 2px rgba(23, 35, 27, 0.04), 0 8px 24px rgba(23, 35, 27, 0.05);
   --glass-edge: var(--line); --glass-shine: transparent; --glass-bar: var(--bg); --glass-shadow: var(--shadow);
-  --font: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --display: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color-scheme: light; }
 :root[data-theme="dark"] {
   --bg: #0e1410; --surface: #151d17; --sunk: #1b241d; --raised: #243026;
