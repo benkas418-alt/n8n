@@ -75,3 +75,15 @@ Liste du 9 déc. 2026. Source : `installer.sh` et notes d'audit. Réinstaller : 
 | https://github.com/elevenlabs/skills | refusé le 27 nov., désinstallé |
 | https://github.com/danielwh2/cuelume | refusé le 27 nov., désinstallé |
 | https://github.com/ranxianglei/billion-context | jugé à ne pas installer |
+
+## 7. Design d'interface (ajoutés le 10 déc., d'après un carrousel TikTok de 5 skills)
+
+| Dépôt | Skills |
+|---|---|
+| https://github.com/pbakaus/impeccable | impeccable (critique et finition : espacements, hiérarchie, typo, animation ; télécharge un moteur au 1er lancement, vérifié par somme de contrôle) |
+| https://github.com/Leonxlnx/taste-skill | design-taste-frontend (direction artistique de site ; contient un contrôle automatique en fin de tâche) |
+| https://github.com/vercel-labs/agent-skills | web-design-guidelines (relecture accessibilité et ergonomie, texte seul) |
+| https://github.com/anthropics/skills | frontend-design : déjà disponible (anthropic-skills:frontend-design) |
+| https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | ui-ux-pro-max : déjà installé |
+
+Usage PitUp : site pi-tup.com, écrans de l'appli, carrousels et écrans de fin. Peu utiles pour le montage vidéo lui-même.

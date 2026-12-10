@@ -134,6 +134,13 @@ video2() {
     [ -e "$SK/$s" ] || cp -r "$V/VisualxIntelligence_motion-tools-and-skills/skills/$s" "$SK/$s"; done
   [ -e "$SK/gsap-motion" ] || cp -r "$V/Hmzbo_animation-skills/skills/proprietary-free/gsap-motion" "$SK/gsap-motion"
   [ -e "$SK/motion-director" ] || cp -r "$V/frankxai_awesome-motion-design-agent-skills/skills/motion-director" "$SK/motion-director"
+
+  # Design d'interface (10 déc.) : pbakaus/impeccable, Leonxlnx/taste-skill, vercel-labs/agent-skills
+  for r in pbakaus/impeccable Leonxlnx/taste-skill vercel-labs/agent-skills; do
+    [ -d "$V/${r/\//_}" ] || git clone -q --depth 1 "https://github.com/$r" "$V/${r/\//_}"; done
+  [ -e "$SK/impeccable" ] || cp -r "$V/pbakaus_impeccable/.claude/skills/impeccable" "$SK/impeccable"
+  [ -e "$SK/design-taste-frontend" ] || cp -r "$V/Leonxlnx_taste-skill/skills/taste-skill" "$SK/design-taste-frontend"
+  [ -e "$SK/web-design-guidelines" ] || cp -r "$V/vercel-labs_agent-skills/skills/web-design-guidelines" "$SK/web-design-guidelines"
   # Packs iart (pubs, e-commerce, TikTok) et compétences officielles Remotion (décision du 4 déc. : licence « individu »).
   for r in iart-ai/ad-video-skills iart-ai/ecommerce-video-skills iart-ai/tiktok-video-skills remotion-dev/skills; do
     d="$V/$(echo "$r" | tr / _)"; [ -d "$d" ] || git clone -q --depth 1 "https://github.com/$r.git" "$d" || echo "  échec du clonage : $r"
