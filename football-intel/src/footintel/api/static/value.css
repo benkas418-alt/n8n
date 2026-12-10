@@ -7,16 +7,8 @@
 /* Layout: one column of match cards, a coupon panel that docks at the bottom on phones
    and sits on the right on wide screens. Same palette as the dashboard. */
 :root, :root[data-theme="dark"] {
-  --bg: #000000; --surface: #111111; --text: #ffffff; --muted: #b4b4b4; --line: #1f1f1f;
-  --accent: #c6f24e; --accent-soft: #182006; --good: #c6f24e; --good-soft: #182006;
-  --bad: #e5484d; --bad-soft: #2c1a1c; --warn: #e5a93b; --warn-soft: #2b2414;
   --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --display: "Barlow Semi Condensed", "Inter", system-ui, sans-serif; color-scheme: dark;
-}
-:root[data-theme="light"] {
-  --bg: #f4f4f2; --surface: #ffffff; --text: #111111; --muted: #555555; --line: #e4e4e0;
-  --accent: #45700d; --accent-soft: #eef5df; --good: #3f6a0b; --good-soft: #eef5df;
-  --bad: #c4242a; --bad-soft: #ffedea; --warn: #8a5408; --warn-soft: #fff6e0; color-scheme: light;
+  --display: "Barlow Semi Condensed", "Inter", system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font); font-size: var(--fs-base); line-height: 1.45; font-variant-numeric: tabular-nums; }
@@ -124,36 +116,21 @@ tr.group td { background: var(--bg); padding-top: 8px; }
   .coupon { bottom: calc(57px + env(safe-area-inset-bottom, 0px)); }
 }
 
-/* Glass layer (D81): same ground and panels as the dashboard. */
-:root, :root[data-theme="dark"] { --bg: #07090d; --surface: rgba(255,255,255,.07); --line: rgba(255,255,255,.10);
-  --glass-shine: rgba(255,255,255,.09); --glass-bar: rgba(7,9,13,.66); --glow-a: rgba(198,242,78,.20); --glow-b: rgba(96,150,255,.26);
-  --glass-shadow: 0 10px 34px rgba(0,0,0,.32); }
-:root[data-theme="light"] { --bg: #eaeef3; --surface: rgba(255,255,255,.6); --line: rgba(20,30,45,.10);
-  --glass-shine: rgba(255,255,255,.9); --glass-bar: rgba(234,238,243,.72); --glow-a: rgba(132,190,40,.20); --glow-b: rgba(96,150,255,.22);
-  --glass-shadow: 0 10px 30px rgba(30,45,70,.10); }
-body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(60vmax 60vmax at 88% -8%, var(--glow-a), transparent 62%),
-    radial-gradient(70vmax 70vmax at -12% 104%, var(--glow-b), transparent 60%), var(--bg); }
-.match, .formula, .coupon, .fi-card { box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow);
-  -webkit-backdrop-filter: blur(22px) saturate(150%); backdrop-filter: blur(22px) saturate(150%); }
+/* What the D125 style still takes from the glass layer (D81); blur, glows and the
+   translucent panels were removed on 10/12 (D125 had already turned them off). */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--bg); }
+.match, .formula, .coupon, .fi-card { box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow); }
 .coupon { background: var(--glass-bar); }
 .match, .formula { border-radius: var(--radius); }
 @media (min-width: 861px) { .coupon { border-radius: var(--radius); } }
 h1, h2, .day { font-family: var(--font); letter-spacing: -0.02em; }
 @media (max-width: 900px) {
-  .tabbar { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); padding: 4px; border: 1px solid var(--line);
-    border-radius: 999px; background: var(--glass-bar); box-shadow: inset 0 1px 0 var(--glass-shine), var(--glass-shadow);
-    -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
-  .tabbar a { min-height: 48px; border-top: 0; border-radius: 999px; }
-  .tabbar a.active { background: rgba(128,128,128,.22); box-shadow: inset 0 1px 0 var(--glass-shine); }
+  .tabbar { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .tabbar a { border-top: 0; }
 }
 @media (max-width: 860px) {
   .coupon { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); left: 12px; right: 12px; border-radius: var(--radius); }
 }
-@media (prefers-reduced-transparency: reduce) {
-  .match, .formula, .coupon, .fi-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  :root, :root[data-theme="dark"] { --surface: #12151b; --glass-bar: #0b0e13; }
-  :root[data-theme="light"] { --surface: #ffffff; --glass-bar: #eaeef3; } }
 
 /* Phone: one row of competition filters that scrolls sideways, instead of five rows. */
 @media (max-width: 640px) {
@@ -209,7 +186,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   --bg: #f4f2ea; --surface: #fffdf7; --text: #17231b; --muted: #545d55; --line: #e5e0d2;
   --accent: #2c6a3c; --accent-soft: #e2ebd8; --good: #2c6a3c; --good-soft: #e2ebd8;
   --bad: #b4322b; --bad-soft: #fbe5e1; --warn: #8f540a; --warn-soft: #fbefd6;
-  --glass-shine: transparent; --glass-bar: var(--surface); --glow-a: transparent; --glow-b: transparent;
+  --glass-shine: transparent; --glass-bar: var(--surface);
   --glass-shadow: 0 1px 2px rgba(23, 35, 27, 0.04), 0 8px 24px rgba(23, 35, 27, 0.05);
   --primary: #1e4a2c; --primary-ink: #ffffff;
   --font: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -224,14 +201,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   --primary: #b9e08f; --primary-ink: #10200f;
   color-scheme: dark;
 }
-body::before { background: var(--bg); }
-.match, .formula, .coupon, .fi-card { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .chip[aria-pressed="true"], .filters button[aria-pressed="true"] { background: #1e4a2c; border-color: #1e4a2c; color: #ffffff; }
 :root[data-theme="dark"] .chip[aria-pressed="true"], :root[data-theme="dark"] .filters button[aria-pressed="true"] {
   background: #b9e08f; border-color: #b9e08f; color: #10200f; }
 @media (max-width: 900px) {
   .tabbar { background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 6px;
-    box-shadow: 0 10px 30px rgba(23, 35, 27, 0.12); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    box-shadow: 0 10px 30px rgba(23, 35, 27, 0.12); }
   .tabbar a { flex-direction: column; gap: 2px; min-height: 52px; border-radius: 16px; font-size: 12px; }
   .tabbar a svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .tabbar a.active { background: var(--accent-soft); color: var(--accent); box-shadow: none; font-weight: 600; }
