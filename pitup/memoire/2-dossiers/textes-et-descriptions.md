@@ -52,3 +52,21 @@ Source : article d'un vendeur d'outils (ReachLabs), chiffres d'anecdotes non vé
 - Repères à suivre : visionnage complet 35-50 % = bon ; partages 2-5 % = bon ; temps moyen 15-25 s = bon.
 - Horaires : cet article dit 6h-9h et 19h-22h, l'article précédent 18h-20h et 21h-23h : ils se contredisent, donc test sur notre compte.
 - Publicité : seulement après une vidéo qui marche déjà en organique ; toute dépense demande l'accord du fondateur.
+
+## Description livrée : présentation de l'appli en studio par le collaborateur (10 déc.)
+
+Son discours ne cite pas d'articles : une solution technologique proposée par des jeunes de Lubumbashi, fierté nationale, un plus pour les acheteurs comme pour les commerçants. Une première version centrée sur les articles a été corrigée par le fondateur.
+
+> Des jeunes de Lubumbashi ont créé une solution pour leur ville 🇨🇩
+>
+> Une appli pensée ici, par des Congolais, pour les Congolais.
+> 🛒 Pour toi qui achètes : tu trouves les boutiques de la ville sur ton téléphone, on te livre, tu paies à la livraison.
+> 🏪 Pour toi qui vends : ta boutique est vue par plus de clients, et nous livrons tes commandes.
+>
+> La technologie made in Lubumbashi, c'est maintenant. Et c'est une fierté 💪
+>
+> 📲 Télécharge PitUp sur Play Store ou App Store, ou va sur pi-tup.com
+> 💬 Tu es commerçant ? Écris le nom de ta boutique en commentaire, on te contacte.
+>
+> PitUp, le commerce, simplement.
+> #Lubumbashi #RDC #Congo #Lushi #PitUp
