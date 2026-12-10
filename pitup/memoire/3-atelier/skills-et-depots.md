@@ -87,3 +87,10 @@ Liste du 9 déc. 2026. Source : `installer.sh` et notes d'audit. Réinstaller : 
 | https://github.com/nextlevelbuilder/ui-ux-pro-max-skill | ui-ux-pro-max : déjà installé |
 
 Usage PitUp : site pi-tup.com, écrans de l'appli, carrousels et écrans de fin. Peu utiles pour le montage vidéo lui-même.
+
+## 8. Copiés dans le dépôt (10 déc.)
+
+Le fondateur veut ces skills dans son dépôt GitHub pour toutes les sessions. 136 skills de 12 dépôts sont copiés dans `.claude/skills/` (60 Mo), avec leur licence (MIT ou Apache 2.0). La liste complète est dans `.claude/skills/SOURCES.md`.
+- Renommés à cause d'un nom déjà pris : `pocock-code-review`, `addy-test-driven-development`, `anthropic-claude-api`.
+- Ils ne sont visibles que sur la branche `claude/pitup-video-direction-jpjm8l` tant qu'elle n'est pas fusionnée dans la branche principale.
+- À surveiller : `using-superpowers` et `brainstorming` (Superpowers) se déclarent obligatoires au début de chaque tâche ; `caveman` rend les réponses télégraphiques s'il est appelé. Si cela gêne le travail PitUp, les retirer.

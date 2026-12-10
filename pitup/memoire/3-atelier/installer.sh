@@ -4,6 +4,8 @@
 # Chaque module ne fait rien si l'outil est déjà là. Aucun secret, aucune dépense.
 set -u
 H=/home/user; SK=${SKILLS_DIR:-$HOME/.claude/skills}
+# Skills déjà copiés dans le dépôt (.claude/skills) : ne pas les recopier dans $SK, sinon ils apparaissent deux fois.
+R="$(cd "$(dirname "$0")/../../.." && pwd)/.claude/skills"
 ok() { printf '  ok      %s\n' "$1"; }; ko() { printf '  MANQUE  %s\n' "$1"; }
 
 etat() {
@@ -34,7 +36,7 @@ skills() {
     d="$H/.skills-src/$(basename "$r")"
     [ -d "$d" ] || git clone -q --depth 1 "https://github.com/$r.git" "$d" || { echo "  échec du clonage : $r"; continue; }
     find "$d" -name SKILL.md -not -path '*/node_modules/*' | while read -r f; do
-      n=$(basename "$(dirname "$f")"); [ -e "$SK/$n" ] || cp -r "$(dirname "$f")" "$SK/$n"
+      n=$(basename "$(dirname "$f")"); [ -e "$SK/$n" ] || [ -e "$R/$n" ] || cp -r "$(dirname "$f")" "$SK/$n"
     done
   done
   # p5.js 2.4.0 (dessin génératif) dans $H/ext/npm/node_modules (27 nov. : le fondateur garde p5.js et video-shotcraft seulement)
@@ -135,12 +137,7 @@ video2() {
   [ -e "$SK/gsap-motion" ] || cp -r "$V/Hmzbo_animation-skills/skills/proprietary-free/gsap-motion" "$SK/gsap-motion"
   [ -e "$SK/motion-director" ] || cp -r "$V/frankxai_awesome-motion-design-agent-skills/skills/motion-director" "$SK/motion-director"
 
-  # Design d'interface (10 déc.) : pbakaus/impeccable, Leonxlnx/taste-skill, vercel-labs/agent-skills
-  for r in pbakaus/impeccable Leonxlnx/taste-skill vercel-labs/agent-skills; do
-    [ -d "$V/${r/\//_}" ] || git clone -q --depth 1 "https://github.com/$r" "$V/${r/\//_}"; done
-  [ -e "$SK/impeccable" ] || cp -r "$V/pbakaus_impeccable/.claude/skills/impeccable" "$SK/impeccable"
-  [ -e "$SK/design-taste-frontend" ] || cp -r "$V/Leonxlnx_taste-skill/skills/taste-skill" "$SK/design-taste-frontend"
-  [ -e "$SK/web-design-guidelines" ] || cp -r "$V/vercel-labs_agent-skills/skills/web-design-guidelines" "$SK/web-design-guidelines"
+  # Design d'interface et ingénierie (10 déc.) : impeccable, taste, ui-ux-pro-max, superpowers, etc. sont copiés dans le dépôt (.claude/skills).
   # Packs iart (pubs, e-commerce, TikTok) et compétences officielles Remotion (décision du 4 déc. : licence « individu »).
   for r in iart-ai/ad-video-skills iart-ai/ecommerce-video-skills iart-ai/tiktok-video-skills remotion-dev/skills; do
     d="$V/$(echo "$r" | tr / _)"; [ -d "$d" ] || git clone -q --depth 1 "https://github.com/$r.git" "$d" || echo "  échec du clonage : $r"
