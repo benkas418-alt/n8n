@@ -149,9 +149,19 @@ Règles :
       const text = await generate(SYSTEM, `EXTRAITS :\n${ctx || '(aucun extrait trouvé)'}\n\n${task}`);
       return { ai: true, text, hits };
     } catch (e) {
-      if (e.message === 'NO_KEY') return { ai: false, hits };
-      return { ai: false, hits, error: e.message };
+      if (e.message !== 'NO_KEY') return { ai: false, hits, error: e.message };
     }
+    // Sans clé sur l'appareil : l'assistant du site (fonction serveur /api/ask), s'il existe.
+    try {
+      const r = await fetch('api/ask', {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ mode, question: question.slice(0, 500), extracts: hits.map((h) => ({ src: h.src, page: h.page || 0, text: h.text.slice(0, 1500) })) })
+      });
+      if (r.status === 404 || r.status === 405 || r.status === 501) return { ai: false, hits };
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok || !j.text) return { ai: false, hits, error: j.error || 'L’assistant du site ne répond pas pour le moment.' };
+      return { ai: true, text: j.text, hits };
+    } catch { return { ai: false, hits }; }
   }
 
   window.ForgeNotebook = { Sources, readFile, chunk, tokens, Index, buildIndex, ask, Settings, pickModel, generate };

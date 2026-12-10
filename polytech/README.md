@@ -1,18 +1,31 @@
-# Forge — Polytech Métallurgie
+# Forge — Bac 2 Métallurgie
 
-Application web installable (PWA) pour comprendre les cours de la Faculté Polytechnique, option métallurgie.
-Statique, sans étape de construction, fonctionne hors ligne.
+Application web installable (PWA) pour comprendre les 17 cours du Bac 2 Métallurgie
+(Faculté Polytechnique, programme 2025-2026). Statique, sans étape de construction, fonctionne hors ligne.
+Une fonction serveur facultative (`api/ask.js`) donne l'assistant sans clé personnelle.
+
+## Principes
+
+Conçue pour un étudiant qui a du mal à rester concentré :
+
+- **Calme** : fond clair, une seule couleur d'accent, aucune animation en boucle (chaque schéma s'arrête seul),
+  respect du réglage « moins d'animations ». Typographie Instrument Sans et Instrument Serif (OFL, dans `fonts/`).
+- **Une notion par écran** dans la séance guidée, sans menu (mode concentration).
+- **Méthodes qui marchent** (recherche en sciences de l'apprentissage) : une question avant la leçon
+  (deviner prépare la mémoire), une question toutes les deux notions (pratique de récupération),
+  exemple résolu révélé étape par étape, rappel libre à la fin, cartes revues à intervalles croissants
+  (1, 3, 7, 14, 30 jours) et mélangées entre cours.
 
 ## Ce qu'elle fait
 
-- **Cours** : 5 leçons (cristallographie, diagramme Fe-C, essai de traction, thermodynamique appliquée,
-  électrométallurgie du cuivre). Chaque leçon : animation que l'on manipule, explication pas à pas,
-  formules, points à retenir, quiz corrigé, lecture à voix haute (voix du téléphone, gratuite).
-- **Demander** (façon NotebookLM) : recherche dans les leçons et dans les cours ajoutés (BM25, sur l'appareil).
-  Sans clé IA : les passages qui répondent, avec la page. Avec une clé Gemini gratuite : explication simple
-  qui cite ses sources [1], [2].
-- **Réviser** : cartes mémoire avec répétition espacée (1, 3, 7, 14, 30 jours).
-- **Mes cours** : import de PDF (texte, pas les scans) ou de texte collé, gardés dans IndexedDB.
+- **Accueil** : la séance du jour (cours sous 10/20 en premier si l'étudiant a saisi ses cotes), progression,
+  programme par unité d'enseignement.
+- **Cours** (17) : résumé, notions, schéma interactif (10 cours), exemple résolu, formules, à retenir, quiz.
+- **Demander** (façon NotebookLM) : recherche BM25 sur l'appareil dans les cours et les notes ajoutées,
+  puis explication par Gemini qui cite ses sources [1], [2].
+- **Réviser** : cartes mémoire espacées.
+- **Mes cours** : import de PDF (texte, pas les scans) ou de texte collé (IndexedDB), clé Gemini personnelle,
+  cotes (restent sur l'appareil).
 
 ## Lancer en local
 
@@ -25,8 +38,14 @@ python3 -m http.server 8080   # puis ouvrir http://localhost:8080
 
 ```bash
 cd polytech
-NODE_PATH=$(npm root -g) node test/e2e.mjs   # 23 vérifications, l'IA est simulée
+NODE_PATH=$(npm root -g) node test/e2e.mjs   # 47 vérifications, Google et /api/ask sont simulés
 ```
+
+## Mettre en ligne (Vercel)
+
+Dossier racine du projet : `polytech`. Variable d'environnement `GEMINI_API_KEY` (clé gratuite de
+aistudio.google.com) pour l'assistant du site ; sans elle, chacun peut coller sa propre clé dans Mes cours.
+`GEMINI_MODEL` est facultatif (par défaut `gemini-2.5-flash`).
 
 ## Mise à jour
 
@@ -34,8 +53,9 @@ Changer `VERSION` dans `sw.js` à chaque changement de fichier, sinon les télé
 
 ## Limites connues
 
-- Le programme officiel du Bac 2 (UNILU) n'a pas été trouvé en ligne : les leçons couvrent les sujets
-  standard ; les cours exacts viennent de ce que l'étudiant importe.
+- Contenu des 17 cours écrit à partir des intitulés officiels et des notions standard : à confronter
+  aux syllabus des professeurs (les importer dans Mes cours).
 - Diagramme Fe-C simplifié (lignes droites, zone δ omise).
-- La clé Gemini est stockée sur l'appareil, en clair, dans `localStorage`.
+- La clé Gemini personnelle est stockée sur l'appareil, en clair, dans `localStorage`.
+- `api/ask.js` n'a pas de limite de débit : la surveiller si le lien circule largement.
 - pdf.js 4.10.38 (Apache-2.0) est copié dans `vendor/pdfjs/`.

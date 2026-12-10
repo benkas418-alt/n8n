@@ -29,14 +29,18 @@ function pdf(text) {
 const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
-  const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
-  await page.goto(base); await page.waitForSelector('.course');
-  ok((await page.locator('.course').count()) === 5, 'accueil : 5 cours');
+  const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && !/status of 50[01]|status of 404/.test(m.text()) && errors.push(m.text()));
+  await page.goto(base); await page.waitForSelector('.courses a');
+  ok((await page.locator('.courses a').count()) === 17, 'accueil : les 17 cours du programme');
+  ok((await page.locator('.unit').count()) === 7, 'accueil : 7 unités d’enseignement');
+  ok((await page.locator('.greet h1').textContent()).includes('Aujourd’hui'), 'accueil : phrase du jour');
   if (shots) await page.screenshot({ path: shots + '/1-accueil.png', fullPage: true });
 
-  for (const id of ['cristallo', 'fec', 'traction', 'thermo', 'electro']) {
-    await page.goto(base + '#/c/' + id); await page.waitForSelector('.viz canvas');
-    ok((await page.locator('.viz canvas').count()) === 1, `leçon ${id} : animation affichée`);
+  const C = await page.evaluate(() => window.FORGE_COURSES.map((c) => [c.id, c.viz]));
+  for (const [id, viz] of C) {
+    await page.goto(base + '#/c/' + id); await page.waitForSelector('h1');
+    if (viz) { await page.waitForSelector('.viz canvas'); ok((await page.locator('.viz canvas').count()) >= 1, `cours ${id} : schéma ${viz}`); }
+    else ok((await page.locator('.notions li').count()) >= 5, `cours ${id} : notions affichées`);
   }
   // Diagramme Fe-C : valeurs de manuel
   const r = await page.evaluate(() => { const F = window.ForgeViz.FeC; return [F.region(0.77, 700).d, F.region(0.4, 700).d, F.region(0.4, 900).n, F.region(1.2, 800).n, F.region(3, 1200).n, F.region(1, 1600).n]; });
@@ -47,49 +51,91 @@ try {
   ok(r[4] === 'Liquide + austénite', 'Fe-C : 3 % C à 1200 °C = liquide + austénite');
   ok(r[5] === 'Liquide', 'Fe-C : 1600 °C = liquide');
 
-  // Leçon + quiz
-  await page.goto(base + '#/c/fec'); await page.waitForSelector('#step');
-  if (shots) { await page.waitForTimeout(400); await page.screenshot({ path: shots + '/2-lecon-fec.png' }); }
-  await page.click('#next'); ok((await page.textContent('#step')).includes('Étape 2'), 'étapes : bouton Suivant');
+  // Page de cours : exemple résolu et quiz
+  await page.goto(base + '#/c/electro'); await page.waitForSelector('#ws');
+  for (let k = 0; k < 12 && await page.isVisible('#ws'); k++) await page.click('#ws');
+  ok(await page.isVisible('#ex .answer'), 'exemple résolu : révélé étape par étape');
   const qs = page.locator('#quiz .q');
   for (let k = 0; k < await qs.count(); k++) await qs.nth(k).locator('.choices button').first().click();
-  ok(await page.isVisible('#score'), 'quiz : score affiché à la fin');
-  ok(await page.evaluate(() => JSON.parse(localStorage.forge_p).c.fec.best >= 0), 'quiz : progression enregistrée');
+  ok(await page.isVisible('#quiz .score'), 'quiz : score affiché à la fin');
 
-  // Réviser
+  // Séance guidée complète (mode concentration)
+  await page.goto(base + '#/s/fec'); await page.waitForSelector('.stage .choices');
+  ok(!(await page.isVisible('.nav')), 'séance : navigation masquée (concentration)');
+  ok((await page.textContent('.kicker')).includes('devine'), 'séance : commence par une question');
+  if (shots) await page.screenshot({ path: shots + '/2-seance-question.png' });
+  let guard = 0;
+  while (guard++ < 40) {
+    const kick = await page.textContent('.kicker');
+    if (kick.includes('terminée')) break;
+    if (await page.locator('.stage .choices button').count()) await page.locator('.stage .choices button').first().click();
+    if (kick.includes('Rappel')) { await page.fill('#rec', 'perlite, ferrite, 727 °C'); await page.click('#cmp'); }
+    if (kick.includes('Notion 2') && shots) await page.waitForTimeout(500), await page.screenshot({ path: shots + '/3-seance-notion.png' });
+    if (kick.includes('Manipule') && shots) { await page.waitForTimeout(600); await page.screenshot({ path: shots + '/4-seance-schema.png' }); }
+    await page.click('#nx');
+  }
+  ok((await page.textContent('.kicker')).includes('terminée'), 'séance : arrive au bilan');
+  const p = await page.evaluate(() => JSON.parse(localStorage.forge_p));
+  ok(p.c.fec.step === 4 && Object.keys(p.cards).length === 3, 'séance : progression et 3 cartes programmées');
+  if (shots) await page.screenshot({ path: shots + '/5-seance-fin.png' });
+
+  // Réviser : on avance les cartes à aujourd'hui
+  await page.evaluate(() => { const p = JSON.parse(localStorage.forge_p); for (const k in p.cards) p.cards[k].due = 0; localStorage.forge_p = JSON.stringify(p); });
   await page.goto(base + '#/review'); await page.waitForSelector('.flash');
-  await page.click('.flash'); await page.click('#grade .btn');
-  ok((await page.textContent('#deck')).includes('2 /'), 'cartes : passage à la carte suivante');
+  await page.click('.flash'); await page.click('.grade .btn');
+  ok((await page.textContent('#deck')).includes('2 sur 3'), 'révision : carte suivante');
+  ok(await page.evaluate(() => Object.values(JSON.parse(localStorage.forge_p).cards).some((c) => c.box === 2)), 'révision : intervalle allongé après « Je savais »');
 
-  // Demander sans clé : passages
+  // Accueil après étude
+  await page.goto(base); await page.waitForSelector('.tiles');
+  ok((await page.textContent('#streak')).includes('1 jour'), 'série de jours affichée');
+
+  // Demander sans clé (pas d'assistant du site sur ce serveur de test) : passages
   await page.goto(base + '#/ask'); await page.fill('#q', 'Pourquoi la perlite se forme à 727 °C ?'); await page.press('#q', 'Enter');
   await page.waitForSelector('.msg.bot .passage');
-  ok((await page.textContent('.msg.bot')).includes('Diagramme Fer-Carbone'), 'Demander : passage de la bonne leçon');
-  if (shots) await page.screenshot({ path: shots + '/3-demander.png' });
+  ok((await page.textContent('.msg.bot')).includes('Diagrammes des phases'), 'Demander : passage du bon cours');
 
-  // Mes cours : texte collé + PDF
-  await page.goto(base + '#/sources'); await page.click('summary');
+  // Mes cours : texte collé + PDF + cotes
+  await page.goto(base + '#/sources'); await page.click('details.panel summary');
   await page.fill('#pname', 'Cours hydro'); await page.fill('#ptext', 'La lixiviation en tas du minerai oxyde de cobalt utilise du dioxyde de soufre comme reducteur pour dissoudre l heterogenite.');
   await page.click('#padd'); await page.waitForSelector('.src');
   const f = path.join(root, 'test', '_t.pdf'); writeFileSync(f, pdf('Le four a arc electrique fond la ferraille avec des electrodes en graphite.'));
   await page.setInputFiles('#file', f); await page.waitForFunction(() => document.querySelectorAll('.src').length === 2, null, { timeout: 15000 });
   ok(true, 'Mes cours : texte collé et PDF importés');
+  await page.fill('#g-rheo', '4'); await page.click('#gsave');
+  await page.goto(base); await page.waitForSelector('.greet');
+  ok((await page.textContent('.greet h1')).toLowerCase().includes('rhéologie'), 'cotes : un cours faible passe en premier');
+  ok((await page.locator('.pill.warn').count()) === 1, 'cotes : badge « Prioritaire »');
   await page.goto(base + '#/ask'); await page.fill('#q', 'heterogenite cobalt'); await page.press('#q', 'Enter');
   await page.waitForSelector('.msg.bot .passage'); ok((await page.textContent('.msg.bot')).includes('Cours hydro'), 'Demander : cite le cours ajouté');
   await page.fill('#q', 'four a arc electrodes'); await page.press('#q', 'Enter');
-  await page.waitForFunction(() => document.querySelectorAll('.msg.bot .passage').length > 1);
+  await page.waitForFunction(() => document.querySelectorAll('.msg.bot').length > 1 && document.querySelectorAll('.msg.bot')[1].querySelector('.passage'));
   ok((await page.locator('.msg.bot').last().textContent()).includes('page 1'), 'Demander : cite la page du PDF');
 
-  // IA simulée (aucun appel réel à Google pendant le test)
+  // Assistant du site (fonction serveur simulée)
+  await page.route('**/api/ask', async (route) => {
+    const b = JSON.parse(route.request().postData());
+    route.fulfill({ json: { text: `Réponse du site pour « ${b.question} » [1]. Extraits reçus : ${b.extracts.length}.` } });
+  });
+  await page.goto(base + '#/'); await page.goto(base + '#/ask'); await page.fill('#q', 'électrolyse du cuivre'); await page.press('#q', 'Enter');
+  await page.waitForSelector('.msg.bot .cite'); ok((await page.textContent('.msg.bot')).includes('Réponse du site'), 'assistant du site : réponse sans clé');
+  await page.unroute('**/api/ask');
+
+  // Clé personnelle (Google simulé, aucun appel réel)
   await page.route('https://generativelanguage.googleapis.com/**', (route) => route.request().url().includes(':generateContent')
     ? route.fulfill({ json: { candidates: [{ content: { parts: [{ text: '**Idée clé** : la perlite apparaît à 727 °C [1].\n- ferrite\n- cémentite\nAs-tu compris ?' }] } }] } })
     : route.fulfill({ json: { models: [{ name: 'models/gemini-9-flash', supportedGenerationMethods: ['generateContent'] }] } }));
   await page.goto(base + '#/sources'); await page.fill('#key', 'test-key'); await page.click('#ksave');
   await page.waitForFunction(() => document.querySelector('#kmsg').textContent.includes('gemini-9-flash'));
-  ok(true, 'Clé IA : test et choix du modèle');
+  ok(true, 'clé personnelle : test et choix du modèle');
   await page.goto(base + '#/ask'); await page.fill('#q', 'perlite'); await page.press('#q', 'Enter');
-  await page.waitForSelector('.msg.bot .cite'); ok((await page.textContent('.msg.bot')).includes('Idée clé'), 'IA : réponse affichée avec citations');
-  if (shots) await page.screenshot({ path: shots + '/4-ia.png' });
+  await page.waitForSelector('.msg.bot .cite'); ok((await page.textContent('.msg.bot')).includes('Idée clé'), 'clé personnelle : réponse avec citations');
+  if (shots) await page.screenshot({ path: shots + '/6-demander.png' });
+
+  // Grand écran
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(base); await page.waitForSelector('.courses a');
+  ok(await page.isVisible('.nav .brand'), 'grand écran : navigation à gauche');
+  if (shots) await page.screenshot({ path: shots + '/7-bureau.png' });
 
   ok(errors.length === 0, 'aucune erreur JavaScript' + (errors.length ? ' : ' + errors.join(' | ') : ''));
 } finally { await browser.close(); srv.kill(); }

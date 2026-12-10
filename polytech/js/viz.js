@@ -1,79 +1,79 @@
-// Visualisations interactives (canvas, sans bibliothèque).
+// Schémas interactifs (canvas, sans bibliothèque).
+// Règles : une seule couleur pour la donnée principale (--accent), le reste en encre et gris.
+// Aucun mouvement ne tourne en boucle : chaque animation s'arrête seule (attention).
 (function () {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const css = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tok = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+  const T = () => ({ ink: tok('--text') || '#1f201d', muted: tok('--muted') || '#636361', line: tok('--border') || '#eaeaea', rule: tok('--rule') || '#f3f3f3', acc: tok('--accent') || '#1b6e66', accSoft: tok('--accent-soft') || '#dbeae8', surf: tok('--surface') || '#f6f6f4', ground: tok('--ground') || '#fff' });
+  const FONT = '13px "Instrument Sans", system-ui, sans-serif';
+  const fr = (x, d = 2) => Number(x).toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: 0 });
 
-  function setupCanvas(cv, h) {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const w = cv.clientWidth || 320;
+  function canvas(cv, h) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth || 320;
     cv.width = w * dpr; cv.height = h * dpr; cv.style.height = h + 'px';
-    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.font = FONT;
     return { g, w, h };
   }
-  function loop(fn) {
-    let id, alive = true;
-    const step = (t) => { if (!alive) return; fn(t); if (!reduce) id = requestAnimationFrame(step); };
+  // Anime pendant `ms` puis s'arrête. Renvoie une fonction d'arrêt.
+  function play(ms, frame, done) {
+    if (reduce()) { frame(1); done && done(); return () => {}; }
+    let id, t0 = performance.now(), alive = true;
+    const step = (t) => { if (!alive) return; const p = Math.min(1, (t - t0) / ms); frame(p); if (p < 1) id = requestAnimationFrame(step); else done && done(); };
     id = requestAnimationFrame(step);
     return () => { alive = false; cancelAnimationFrame(id); };
   }
-  const el = (html) => { const d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstChild; };
+  const ease = (p) => 1 - Math.pow(1 - p, 3);
+  const html = (s) => { const d = document.createElement('div'); d.innerHTML = s.trim(); return d.firstChild; };
+  const seg = (items) => `<div class="seg" role="group">${items.map(([k, l], i) => `<button type="button" data-k="${k}" aria-pressed="${i === 0}">${l}</button>`).join('')}</div>`;
+  function bindSeg(ui, on) {
+    ui.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => { ui.querySelectorAll('.seg button').forEach((x) => x.setAttribute('aria-pressed', x === b)); on(b.dataset.k); }));
+  }
+  const slider = (cls, label, min, max, step, val, unit) => `<label class="sl"><span>${label} <output class="${cls}-o"></output>${unit ? ' ' + unit : ''}</span><input type="range" class="${cls}" min="${min}" max="${max}" step="${step}" value="${val}"></label>`;
+  const readout = '<div class="readout" aria-live="polite"><p class="big"></p><p class="small"></p></div>';
+  function axes(g, x0, y0, x1, y1, c) { g.strokeStyle = c.line; g.lineWidth = 1; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x0, y1); g.lineTo(x1, y1); g.stroke(); }
+  function onResize(cv, h, draw) { const ro = new ResizeObserver(() => { Object.assign(cv._s, canvas(cv, h)); draw(); }); ro.observe(cv); return () => ro.disconnect(); }
 
   // ---------- Mailles cristallines ----------
   function crystal(root) {
-    const ui = el(`<div class="viz">
-      <div class="seg" role="tablist">
-        <button data-k="cc" class="on">CC</button><button data-k="cfc">CFC</button><button data-k="hc">HC</button>
-      </div>
-      <canvas aria-label="Modèle 3D de la maille, glisse pour tourner"></canvas>
-      <div class="facts"></div>
-      <p class="hint">Glisse le doigt sur le modèle pour le faire tourner.</p></div>`);
+    const ui = html(`<div class="viz">${seg([['cc', 'Cubique centré'], ['cfc', 'Faces centrées'], ['hc', 'Hexagonal']])}
+      <canvas aria-label="Maille en 3D. Glisse pour la tourner, ou utilise les flèches."></canvas>
+      <dl class="facts"></dl><p class="hint">Glisse sur la maille, ou utilise les flèches du clavier, pour la tourner.</p></div>`);
     root.appendChild(ui);
-    const cv = ui.querySelector('canvas'), facts = ui.querySelector('.facts');
-    const DATA = {
-      cc: { n: 2, z: 8, c: '0,68', ex: 'Fe α, Cr, W, Mo', pts: [] },
-      cfc: { n: 4, z: 12, c: '0,74', ex: 'Cu, Al, Ni, Au, Fe γ', pts: [] },
-      hc: { n: 6, z: 12, c: '0,74', ex: 'Zn, Mg, Co, Ti α', pts: [] }
-    };
-    const corners = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) corners.push([x, y, z, 'c']);
-    DATA.cc.pts = [...corners, [0, 0, 0, 'i']];
-    DATA.cfc.pts = [...corners, [1, 0, 0, 'f'], [-1, 0, 0, 'f'], [0, 1, 0, 'f'], [0, -1, 0, 'f'], [0, 0, 1, 'f'], [0, 0, -1, 'f']];
+    const cv = ui.querySelector('canvas'); cv.tabIndex = 0; cv._s = canvas(cv, 260);
+    const D = { cc: { n: 2, z: 8, c: '0,68', ex: 'Fe α, Cr, W' }, cfc: { n: 4, z: 12, c: '0,74', ex: 'Cu, Al, Ni, Fe γ' }, hc: { n: 6, z: 12, c: '0,74', ex: 'Zn, Mg, Co, Ti' } };
+    const corners = []; for (const x of [-1, 1]) for (const y of [-1, 1]) for (const z of [-1, 1]) corners.push([x, y, z, 0]);
+    D.cc.p = [...corners, [0, 0, 0, 1]];
+    D.cfc.p = [...corners, [1, 0, 0, 1], [-1, 0, 0, 1], [0, 1, 0, 1], [0, -1, 0, 1], [0, 0, 1, 1], [0, 0, -1, 1]];
     const hex = []; for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; hex.push([Math.cos(a), Math.sin(a)]); }
-    DATA.hc.pts = [];
-    for (const z of [-1.1, 1.1]) { for (const [x, y] of hex) DATA.hc.pts.push([x, z, y, 'c']); DATA.hc.pts.push([0, z, 0, 'f']); }
-    for (let i = 0; i < 3; i++) { const a = i * 2 * Math.PI / 3 + Math.PI / 6; DATA.hc.pts.push([0.577 * Math.cos(a), 0, 0.577 * Math.sin(a), 'i']); }
-    const edgesCube = []; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) { const a = corners[i], b = corners[j]; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) === 2) edgesCube.push([a, b]); }
-    const edgesHex = []; for (const z of [-1.1, 1.1]) for (let i = 0; i < 6; i++) edgesHex.push([[hex[i][0], z, hex[i][1]], [hex[(i + 1) % 6][0], z, hex[(i + 1) % 6][1]]]);
-    for (let i = 0; i < 6; i++) edgesHex.push([[hex[i][0], -1.1, hex[i][1]], [hex[i][0], 1.1, hex[i][1]]]);
-    let k = 'cc', ry = 0.6, rx = -0.35, drag = null;
-    const show = () => { const d = DATA[k]; facts.innerHTML = `<span><b>${d.n}</b> atomes / maille</span><span><b>${d.z}</b> voisins</span><span>compacité <b>${d.c}</b></span><span class="ex">${d.ex}</span>`; };
-    ui.querySelectorAll('.seg button').forEach((b) => b.onclick = () => { ui.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b)); k = b.dataset.k; show(); if (reduce) draw(); });
-    cv.addEventListener('pointerdown', (e) => { drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
-    cv.addEventListener('pointermove', (e) => { if (!drag) return; ry += (e.clientX - drag[0]) * 0.01; rx += (e.clientY - drag[1]) * 0.01; drag = [e.clientX, e.clientY]; if (reduce) draw(); });
-    cv.addEventListener('pointerup', () => drag = null);
-    let S = setupCanvas(cv, 260);
-    const proj = (p) => {
-      let [x, y, z] = p; const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
-      [x, z] = [x * cy - z * sy, x * sy + z * cy]; [y, z] = [y * cx - z * sx, y * sx + z * cx];
-      const s = Math.min(S.w, S.h) * 0.28, f = 4 / (4 + z);
-      return [S.w / 2 + x * s * f, S.h / 2 + y * s * f, z, f];
-    };
-    const col = { c: '#9fb3c8', f: '#ff8a3d', i: '#5fb3ff' };
+    D.hc.p = []; for (const z of [-1.1, 1.1]) { for (const [x, y] of hex) D.hc.p.push([x, z, y, 0]); D.hc.p.push([0, z, 0, 0]); }
+    for (let i = 0; i < 3; i++) { const a = i * 2 * Math.PI / 3 + Math.PI / 6; D.hc.p.push([0.577 * Math.cos(a), 0, 0.577 * Math.sin(a), 1]); }
+    const ec = []; for (let i = 0; i < 8; i++) for (let j = i + 1; j < 8; j++) { const a = corners[i], b = corners[j]; if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) === 2) ec.push([a, b]); }
+    const eh = []; for (const z of [-1.1, 1.1]) for (let i = 0; i < 6; i++) eh.push([[hex[i][0], z, hex[i][1]], [hex[(i + 1) % 6][0], z, hex[(i + 1) % 6][1]]]);
+    for (let i = 0; i < 6; i++) eh.push([[hex[i][0], -1.1, hex[i][1]], [hex[i][0], 1.1, hex[i][1]]]);
+    let k = 'cc', ry = 0.6, rx = -0.35, drag = null, stop = () => {};
+    const proj = (p) => { const S = cv._s; let [x, y, z] = p; const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);[x, z] = [x * cy - z * sy, x * sy + z * cy];[y, z] = [y * cx - z * sx, y * sx + z * cx]; const s = Math.min(S.w, S.h) * 0.28, f = 4 / (4 + z); return [S.w / 2 + x * s * f, S.h / 2 + y * s * f, z, f]; };
     function draw() {
-      const { g, w, h } = S; g.clearRect(0, 0, w, h);
-      g.strokeStyle = css('--line') || '#33404d'; g.lineWidth = 1.2;
-      for (const [a, b] of (k === 'hc' ? edgesHex : edgesCube)) { const p = proj(a), q = proj(b); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
-      const pts = DATA[k].pts.map((p) => [proj(p), p[3]]).sort((a, b) => b[0][2] - a[0][2]);
+      const { g, w, h } = cv._s, c = T(); g.clearRect(0, 0, w, h);
+      g.strokeStyle = c.line; g.lineWidth = 1.5;
+      for (const [a, b] of (k === 'hc' ? eh : ec)) { const p = proj(a), q = proj(b); g.beginPath(); g.moveTo(p[0], p[1]); g.lineTo(q[0], q[1]); g.stroke(); }
+      const pts = D[k].p.map((p) => [proj(p), p[3]]).sort((a, b) => b[0][2] - a[0][2]);
       const base = Math.min(w, h) * (k === 'cc' ? 0.075 : 0.065);
       for (const [[x, y, , f], t] of pts) {
-        const r = base * f; const gr = g.createRadialGradient(x - r / 3, y - r / 3, r / 5, x, y, r);
-        gr.addColorStop(0, '#fff'); gr.addColorStop(0.35, col[t]); gr.addColorStop(1, '#0b0f14');
+        const r = base * f, gr = g.createRadialGradient(x - r / 3, y - r / 3, r / 6, x, y, r);
+        gr.addColorStop(0, t ? '#e7f2f0' : '#ffffff'); gr.addColorStop(1, t ? c.acc : '#9a9a96');
         g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
       }
     }
-    show();
-    const stop = loop(() => { if (!drag) ry += 0.006; draw(); });
-    if (reduce) draw();
-    return stop;
+    const facts = () => { const d = D[k]; ui.querySelector('.facts').innerHTML = `<div><dt>Atomes par maille</dt><dd>${d.n}</dd></div><div><dt>Voisins</dt><dd>${d.z}</dd></div><div><dt>Compacité</dt><dd>${d.c}</dd></div><div><dt>Exemples</dt><dd>${d.ex}</dd></div>`; };
+    const spin = () => { stop(); const r0 = ry; stop = play(2600, (p) => { ry = r0 + ease(p) * Math.PI * 0.9; draw(); }); };
+    bindSeg(ui, (v) => { k = v; facts(); spin(); });
+    cv.addEventListener('pointerdown', (e) => { stop(); drag = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); });
+    cv.addEventListener('pointermove', (e) => { if (!drag) return; ry += (e.clientX - drag[0]) * 0.01; rx += (e.clientY - drag[1]) * 0.01; drag = [e.clientX, e.clientY]; draw(); });
+    cv.addEventListener('pointerup', () => drag = null);
+    cv.addEventListener('keydown', (e) => { const m = { ArrowLeft: [0, -0.2], ArrowRight: [0, 0.2], ArrowUp: [-0.2, 0], ArrowDown: [0.2, 0] }[e.key]; if (m) { e.preventDefault(); stop(); rx += m[0]; ry += m[1]; draw(); } });
+    facts(); spin();
+    const un = onResize(cv, 260, draw);
+    return () => { stop(); un(); };
   }
 
   // ---------- Diagramme Fe-C simplifié ----------
@@ -82,15 +82,13 @@
     sol: (c) => c <= 2.11 ? 1538 - (1538 - 1147) * c / 2.11 : 1147,
     a3: (c) => 912 - (912 - 727) * c / 0.77,
     acm: (c) => 727 + (1147 - 727) * (c - 0.77) / (2.11 - 0.77),
-    a2: (T) => 0.022 * (912 - T) / (912 - 727), // limite ferrite / ferrite+austénite
+    a2: (T) => 0.022 * (912 - T) / (912 - 727),
     region(c, T) {
       if (T >= this.liq(c)) return { n: 'Liquide', d: 'Tout est fondu.' };
-      if (T >= 1147 || (c <= 2.11 && T >= this.sol(c))) {
-        if (T >= this.sol(c) || c > 2.11) return c > 4.3 ? { n: 'Liquide + cémentite', d: 'Des cristaux de Fe₃C flottent dans le liquide.' } : { n: 'Liquide + austénite', d: 'L’austénite cristallise dans le liquide.' };
-      }
+      if (T >= 1147 && (T >= this.sol(c) || c > 2.11)) return c > 4.3 ? { n: 'Liquide + cémentite', d: 'Des cristaux de Fe₃C se forment dans le liquide.' } : { n: 'Liquide + austénite', d: 'L’austénite cristallise dans le liquide.' };
       if (T >= 727) {
-        if (c > 2.11) return { n: 'Austénite + cémentite (fonte, lédéburite)', d: 'Fonte : présence de lédéburite.' };
-        if (c > 0.77) return T >= this.acm(c) ? { n: 'Austénite γ', d: 'Fer CFC : tout le carbone est dissous.' } : { n: 'Austénite + cémentite', d: 'De la cémentite se forme aux joints de grains.' };
+        if (c > 2.11) return { n: 'Austénite + cémentite', d: 'Fonte : présence de lédéburite.' };
+        if (c > 0.77) return T >= this.acm(c) ? { n: 'Austénite γ', d: 'Fer CFC : tout le carbone est dissous.' } : { n: 'Austénite + cémentite', d: 'La cémentite se forme aux joints de grains.' };
         if (T >= this.a3(c)) return { n: 'Austénite γ', d: 'Fer CFC : tout le carbone est dissous.' };
         if (c <= this.a2(T)) return { n: 'Ferrite α', d: 'Fer CC presque pur.' };
         return { n: 'Ferrite + austénite', d: 'La ferrite proeutectoïde apparaît.' };
@@ -98,209 +96,241 @@
       if (c <= 0.022 * T / 727) return { n: 'Ferrite α', d: 'Fer CC presque pur.' };
       let d;
       if (Math.abs(c - 0.77) < 0.015) d = 'Acier eutectoïde : 100 % perlite.';
-      else if (c < 0.77) { const p = (c - 0.022) / (0.77 - 0.022); d = `Acier hypoeutectoïde : ≈ ${Math.round(p * 100)} % perlite, ${100 - Math.round(p * 100)} % ferrite proeutectoïde.`; }
-      else if (c <= 2.11) { const p = (6.67 - c) / (6.67 - 0.77); d = `Acier hypereutectoïde : ≈ ${Math.round(p * 100)} % perlite, ${100 - Math.round(p * 100)} % cémentite proeutectoïde.`; }
-      else d = 'Fonte blanche : perlite + cémentite + lédéburite transformée.';
-      const fa = (6.67 - c) / (6.67 - 0.022);
-      return { n: 'Ferrite + cémentite', d: d + ` Phases : ≈ ${Math.round(fa * 100)} % ferrite, ${100 - Math.round(fa * 100)} % cémentite (règle des leviers).` };
+      else if (c < 0.77) { const p = Math.round((c - 0.022) / (0.77 - 0.022) * 100); d = `Acier hypoeutectoïde : ≈ ${p} % perlite, ${100 - p} % ferrite proeutectoïde.`; }
+      else if (c <= 2.11) { const p = Math.round((6.67 - c) / (6.67 - 0.77) * 100); d = `Acier hypereutectoïde : ≈ ${p} % perlite, ${100 - p} % cémentite proeutectoïde.`; }
+      else d = 'Fonte blanche : perlite, cémentite et lédéburite transformée.';
+      const fa = Math.round((6.67 - c) / (6.67 - 0.022) * 100);
+      return { n: 'Ferrite + cémentite', d: `${d} Phases : ≈ ${fa} % ferrite, ${100 - fa} % cémentite (règle des leviers).` };
     }
   };
-
   function fec(root) {
-    const ui = el(`<div class="viz">
-      <canvas aria-label="Diagramme fer-carbone. Touche pour placer le point."></canvas>
-      <div class="readout"><div class="big"></div><div class="small"></div></div>
-      <label>Carbone : <b class="vc"></b> %<input type="range" min="0" max="6.67" step="0.01" value="0.4" class="rc"></label>
-      <label>Température : <b class="vt"></b> °C<input type="range" min="400" max="1600" step="1" value="700" class="rt"></label>
-      <button class="ghost cool">▶ Refroidir lentement</button>
-      <p class="hint">Diagramme simplifié (zone δ omise). Touche le diagramme pour déplacer le point.</p></div>`);
+    const ui = html(`<div class="viz"><canvas aria-label="Diagramme fer-carbone simplifié. Touche pour placer le point."></canvas>${readout}
+      ${slider('rc', 'Carbone', 0, 6.67, 0.01, 0.4, '%')}${slider('rt', 'Température', 400, 1600, 1, 700, '°C')}
+      <button type="button" class="btn-quiet cool">Refroidir lentement</button><p class="hint">Diagramme simplifié : lignes droites, zone δ omise.</p></div>`);
     root.appendChild(ui);
-    const cv = ui.querySelector('canvas'), rc = ui.querySelector('.rc'), rt = ui.querySelector('.rt');
-    let S = setupCanvas(cv, 300); const pad = { l: 40, r: 10, t: 12, b: 26 };
-    const X = (c) => pad.l + (S.w - pad.l - pad.r) * c / 6.67, Y = (T) => pad.t + (S.h - pad.t - pad.b) * (1600 - T) / 1200;
-    const invX = (x) => (x - pad.l) / (S.w - pad.l - pad.r) * 6.67, invY = (y) => 1600 - (y - pad.t) / (S.h - pad.t - pad.b) * 1200;
-    function line(g, pts) { g.beginPath(); pts.forEach(([c, T], i) => i ? g.lineTo(X(c), Y(T)) : g.moveTo(X(c), Y(T))); g.stroke(); }
+    const cv = ui.querySelector('canvas'), rc = ui.querySelector('.rc'), rt = ui.querySelector('.rt'); cv._s = canvas(cv, 300);
+    const pad = { l: 40, r: 14, t: 10, b: 24 };
+    const X = (c) => pad.l + (cv._s.w - pad.l - pad.r) * c / 6.67, Y = (t) => pad.t + (cv._s.h - pad.t - pad.b) * (1600 - t) / 1200;
+    const line = (g, pts) => { g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b))); g.stroke(); };
+    const fill = (g, f, pts) => { g.fillStyle = f; g.beginPath(); pts.forEach(([a, b], i) => i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b))); g.closePath(); g.fill(); };
     function draw() {
-      const { g, w, h } = S; g.clearRect(0, 0, w, h);
-      const c = +rc.value, T = +rt.value;
-      // zones colorées
-      const fills = [
-        ['rgba(255,90,60,.18)', [[0, 1600], [6.67, 1600], [6.67, 1252], [4.3, 1147], [0, 1538]]],
-        ['rgba(95,179,255,.16)', [[0, 1538], [2.11, 1147], [0.77, 727], [0, 912]]],
-        ['rgba(126,224,161,.12)', [[0, 727], [6.67, 727], [6.67, 400], [0, 400]]]
-      ];
-      for (const [f, poly] of fills) { g.fillStyle = f; g.beginPath(); poly.forEach(([a, b], i) => i ? g.lineTo(X(a), Y(b)) : g.moveTo(X(a), Y(b))); g.closePath(); g.fill(); }
-      g.strokeStyle = css('--ink-2') || '#c9d4de'; g.lineWidth = 1.6;
-      line(g, [[0, 1538], [4.3, 1147], [6.67, 1252]]);
-      line(g, [[0, 1538], [2.11, 1147], [6.67, 1147]]);
-      line(g, [[0, 912], [0.77, 727], [2.11, 1147]]);
-      line(g, [[0, 727], [6.67, 727]]);
-      g.setLineDash([3, 3]); line(g, [[2.11, 400], [2.11, 1147]]); line(g, [[0.77, 400], [0.77, 727]]); g.setLineDash([]);
-      g.fillStyle = css('--ink-3') || '#8796a5'; g.font = '11px system-ui';
-      for (const t of [400, 727, 912, 1147, 1538]) g.fillText(t, 2, Y(t) + 4);
-      for (const cc of [0, 0.77, 2.11, 4.3, 6.67]) { const t = String(cc).replace('.', ','); g.fillText(t, Math.min(X(cc) - 8, w - g.measureText(t).width - 2), h - 8); }
-      g.fillStyle = css('--ink') || '#eef3f7'; g.font = '600 12px system-ui';
-      g.fillText('L', X(3), Y(1450)); g.fillText('γ', X(0.6), Y(1000)); g.fillText('α + Fe₃C', X(3), Y(560)); g.fillText('γ + Fe₃C', X(3.3), Y(950));
-      // point
-      g.fillStyle = '#ff8a3d'; g.strokeStyle = '#fff'; g.lineWidth = 2;
-      g.beginPath(); g.arc(X(c), Y(T), 7, 0, 7); g.fill(); g.stroke();
-      const r = FeC.region(c, T);
-      ui.querySelector('.big').textContent = r.n; ui.querySelector('.small').textContent = r.d;
-      ui.querySelector('.vc').textContent = c.toFixed(2).replace('.', ','); ui.querySelector('.vt').textContent = T;
+      const { g, w, h } = cv._s, c = T(), C = +rc.value, t = +rt.value; g.clearRect(0, 0, w, h);
+      fill(g, c.surf, [[0, 1600], [6.67, 1600], [6.67, 1252], [4.3, 1147], [0, 1538]]);
+      fill(g, c.accSoft, [[0, 1538], [2.11, 1147], [0.77, 727], [0, 912]]);
+      g.strokeStyle = c.muted; g.lineWidth = 1.4;
+      line(g, [[0, 1538], [4.3, 1147], [6.67, 1252]]); line(g, [[0, 1538], [2.11, 1147], [6.67, 1147]]);
+      line(g, [[0, 912], [0.77, 727], [2.11, 1147]]); line(g, [[0, 727], [6.67, 727]]);
+      g.setLineDash([3, 4]); line(g, [[2.11, 400], [2.11, 1147]]); line(g, [[0.77, 400], [0.77, 727]]); g.setLineDash([]);
+      g.fillStyle = c.muted; g.font = FONT;
+      for (const v of [727, 912, 1147, 1538]) g.fillText(v, 2, Y(v) + 4);
+      for (const v of [0, 0.77, 2.11, 4.3, 6.67]) { const s = fr(v); g.fillText(s, Math.min(X(v) - 8, w - g.measureText(s).width - 2), h - 6); }
+      g.fillStyle = c.ink; g.font = '500 14px "Instrument Sans", system-ui';
+      g.fillText('Liquide', X(3.2), Y(1460)); g.fillText('γ', X(0.55), Y(1020)); g.fillText('α + Fe₃C', X(3), Y(560)); g.fillText('γ + Fe₃C', X(3.2), Y(960));
+      g.fillStyle = c.acc; g.strokeStyle = c.ground; g.lineWidth = 3; g.beginPath(); g.arc(X(C), Y(t), 8, 0, 7); g.fill(); g.stroke();
+      const r = FeC.region(C, t); ui.querySelector('.big').textContent = r.n; ui.querySelector('.small').textContent = r.d;
+      ui.querySelector('.rc-o').textContent = fr(C); ui.querySelector('.rt-o').textContent = t;
     }
     rc.oninput = rt.oninput = draw;
-    const place = (e) => { const b = cv.getBoundingClientRect(); rc.value = Math.max(0, Math.min(6.67, invX(e.clientX - b.left))); rt.value = Math.round(Math.max(400, Math.min(1600, invY(e.clientY - b.top)))); draw(); };
-    let down = false;
-    cv.addEventListener('pointerdown', (e) => { down = true; place(e); });
-    cv.addEventListener('pointermove', (e) => down && place(e));
-    addEventListener('pointerup', () => down = false);
-    let timer = null;
-    ui.querySelector('.cool').onclick = (e) => {
-      if (timer) { clearInterval(timer); timer = null; e.target.textContent = '▶ Refroidir lentement'; return; }
-      rt.value = 1600; e.target.textContent = '■ Arrêter';
-      timer = setInterval(() => { rt.value = +rt.value - 6; draw(); if (+rt.value <= 400) { clearInterval(timer); timer = null; e.target.textContent = '▶ Refroidir lentement'; } }, 40);
-    };
-    draw();
-    return () => timer && clearInterval(timer);
+    const place = (e) => { const b = cv.getBoundingClientRect(); rc.value = Math.max(0, Math.min(6.67, (e.clientX - b.left - pad.l) / (b.width - pad.l - pad.r) * 6.67)); rt.value = Math.round(Math.max(400, Math.min(1600, 1600 - (e.clientY - b.top - pad.t) / (cv._s.h - pad.t - pad.b) * 1200))); draw(); };
+    let down = false, stop = () => {};
+    cv.addEventListener('pointerdown', (e) => { down = true; cv.setPointerCapture(e.pointerId); place(e); });
+    cv.addEventListener('pointermove', (e) => down && place(e)); cv.addEventListener('pointerup', () => down = false);
+    const btn = ui.querySelector('.cool');
+    btn.onclick = () => { stop(); btn.disabled = true; stop = play(7000, (p) => { rt.value = Math.round(1600 - 1200 * p); draw(); }, () => { btn.disabled = false; }); };
+    draw(); const un = onResize(cv, 300, draw);
+    return () => { stop(); un(); };
   }
 
   // ---------- Essai de traction ----------
   function traction(root) {
-    const MAT = {
-      acier: { n: 'Acier doux (S235)', E: 210000, Re: 250, Rm: 400, A: 25 },
-      cuivre: { n: 'Cuivre recuit', E: 120000, Re: 70, Rm: 220, A: 45 },
-      alu: { n: 'Alliage d’aluminium 6061-T6', E: 69000, Re: 275, Rm: 310, A: 12 }
-    };
-    const ui = el(`<div class="viz">
-      <div class="seg"><button data-k="acier" class="on">Acier</button><button data-k="cuivre">Cuivre</button><button data-k="alu">Alu</button></div>
-      <canvas aria-label="Courbe contrainte-déformation animée"></canvas>
-      <div class="readout"><div class="big"></div><div class="small"></div></div>
-      <button class="ghost go">▶ Lancer l’essai</button>
-      <p class="hint">Valeurs typiques de manuel, pour comparer.</p></div>`);
-    root.appendChild(ui);
-    const cv = ui.querySelector('canvas'); let S = setupCanvas(cv, 280);
-    let k = 'acier', p = 1, run = false;
-    // courbe : élastique, plateau léger, écrouissage jusqu'à Rm à 0.75 A, striction jusqu'à A
-    function curve(m, e) {
-      const ee = m.Re / m.E * 100, eu = m.A * 0.72;
-      if (e <= ee) return e / 100 * m.E;
-      if (e <= eu) { const u = (e - ee) / (eu - ee); return m.Re + (m.Rm - m.Re) * Math.sin(u * Math.PI / 2); }
-      const u = (e - eu) / (m.A - eu); return m.Rm - (m.Rm * 0.22) * u * u;
-    }
+    const M = { acier: { n: 'Acier doux S235', E: 210000, Re: 250, Rm: 400, A: 25 }, cuivre: { n: 'Cuivre recuit', E: 120000, Re: 70, Rm: 220, A: 45 }, alu: { n: 'Aluminium 6061-T6', E: 69000, Re: 275, Rm: 310, A: 12 } };
+    const ui = html(`<div class="viz">${seg([['acier', 'Acier'], ['cuivre', 'Cuivre'], ['alu', 'Aluminium']])}<canvas aria-label="Courbe contrainte-déformation"></canvas>${readout}<button type="button" class="btn-quiet go">Lancer l’essai</button><p class="hint">Valeurs typiques de manuel, pour comparer.</p></div>`);
+    root.appendChild(ui); const cv = ui.querySelector('canvas'); cv._s = canvas(cv, 260);
+    let k = 'acier', p = 1, stop = () => {};
+    const sig = (m, e) => { const ee = m.Re / m.E * 100, eu = m.A * 0.72; if (e <= ee) return e / 100 * m.E; if (e <= eu) return m.Re + (m.Rm - m.Re) * Math.sin((e - ee) / (eu - ee) * Math.PI / 2); const u = (e - eu) / (m.A - eu); return m.Rm - m.Rm * 0.22 * u * u; };
     function draw() {
-      const { g, w, h } = S; g.clearRect(0, 0, w, h); const m = MAT[k];
-      const pl = 38, pb = 24, W = w * 0.62 - pl, H = h - pb - 14, maxE = 50, maxS = 450;
-      const X = (e) => pl + W * e / maxE, Y = (s) => 10 + H * (1 - s / maxS);
-      g.strokeStyle = css('--line') || '#33404d'; g.beginPath(); g.moveTo(pl, 10); g.lineTo(pl, 10 + H); g.lineTo(pl + W, 10 + H); g.stroke();
-      g.fillStyle = css('--ink-3') || '#8796a5'; g.font = '11px system-ui'; g.fillText('σ (MPa)', 2, 10); g.fillText('ε (%)', pl + W - 26, h - 6);
-      for (const s of [100, 200, 300, 400]) g.fillText(s, 6, Y(s) + 4);
-      const eNow = p * m.A; g.strokeStyle = '#7ee0a1'; g.lineWidth = 2.4; g.beginPath();
-      for (let e = 0; e <= eNow; e += m.A / 300) { const s = curve(m, e); e ? g.lineTo(X(e), Y(s)) : g.moveTo(X(e), Y(s)); }
-      g.stroke();
-      const sNow = curve(m, eNow); g.fillStyle = '#7ee0a1'; g.beginPath(); g.arc(X(eNow), Y(sNow), 4, 0, 7); g.fill();
-      if (p > 0.05) { g.setLineDash([3, 3]); g.strokeStyle = '#ffd166'; g.beginPath(); g.moveTo(pl, Y(m.Re)); g.lineTo(pl + W, Y(m.Re)); g.stroke(); g.setLineDash([]); g.fillStyle = '#ffd166'; g.fillText('Re', pl + W - 18, Y(m.Re) - 3); }
-      if (p > 0.72) { g.fillStyle = '#ff8a3d'; g.fillText('Rm', X(m.A * 0.72) - 6, Y(m.Rm) - 6); }
-      // éprouvette
-      const cx = w * 0.82, L0 = H * 0.55, L = L0 * (1 + eNow / 100), top = 10 + (H - L) / 2;
-      const neck = p > 0.72 ? (p - 0.72) / 0.28 : 0, wid = 16 * (1 - eNow / 300);
-      g.fillStyle = '#6b7a89'; g.fillRect(cx - 18, top - 16, 36, 16); g.fillRect(cx - 18, top + L, 36, 16);
-      g.fillStyle = '#b8c4cf';
-      if (p >= 1) { g.fillRect(cx - wid / 2, top, wid, L / 2 - 4); g.fillRect(cx - wid / 2, top + L / 2 + 4, wid, L / 2 - 4); }
-      else { g.beginPath(); g.moveTo(cx - wid / 2, top); g.lineTo(cx - wid / 2 + neck * wid * 0.32, top + L / 2); g.lineTo(cx - wid / 2, top + L); g.lineTo(cx + wid / 2, top + L); g.lineTo(cx + wid / 2 - neck * wid * 0.32, top + L / 2); g.lineTo(cx + wid / 2, top); g.closePath(); g.fill(); }
-      const phase = p >= 1 ? 'Rupture' : eNow <= m.Re / m.E * 100 * 1.05 ? 'Domaine élastique' : p < 0.72 ? 'Déformation plastique (écrouissage)' : 'Striction';
-      ui.querySelector('.big').textContent = `${m.n} — ${phase}`;
+      const { g, w, h } = cv._s, c = T(), m = M[k]; g.clearRect(0, 0, w, h);
+      const pl = 40, W = w * 0.66 - pl, H = h - 34, X = (e) => pl + W * e / 50, Y = (s) => 10 + H * (1 - s / 450);
+      axes(g, pl, 10, pl + W, 10 + H, c); g.fillStyle = c.muted; g.font = FONT;
+      g.fillText('σ (MPa)', 2, 12); g.fillText('ε (%)', pl + W - 30, h - 6); for (const s of [100, 200, 300, 400]) g.fillText(s, 8, Y(s) + 4);
+      for (const o of Object.keys(M)) { if (o === k) continue; g.strokeStyle = c.line; g.lineWidth = 1.5; g.beginPath(); for (let e = 0; e <= M[o].A; e += M[o].A / 200) { const s = sig(M[o], e); e ? g.lineTo(X(e), Y(s)) : g.moveTo(X(e), Y(s)); } g.stroke(); }
+      const en = p * m.A; g.strokeStyle = c.acc; g.lineWidth = 2.5; g.beginPath();
+      for (let e = 0; e <= en; e += m.A / 300) { const s = sig(m, e); e ? g.lineTo(X(e), Y(s)) : g.moveTo(X(e), Y(s)); } g.stroke();
+      g.fillStyle = c.acc; g.beginPath(); g.arc(X(en), Y(sig(m, en)), 4, 0, 7); g.fill();
+      if (p > 0.1) { g.setLineDash([3, 4]); g.strokeStyle = c.muted; g.lineWidth = 1; g.beginPath(); g.moveTo(pl, Y(m.Re)); g.lineTo(X(m.A), Y(m.Re)); g.stroke(); g.setLineDash([]); g.fillStyle = c.muted; g.fillText('Re', X(m.A) + 4, Y(m.Re) + 4); }
+      const cx = w * 0.84, L0 = H * 0.55, L = L0 * (1 + en / 100), top = 10 + (H - L) / 2, nk = p > 0.72 ? (p - 0.72) / 0.28 : 0, wd = 16 * (1 - en / 300);
+      g.fillStyle = c.muted; g.fillRect(cx - 18, top - 14, 36, 14); g.fillRect(cx - 18, top + L, 36, 14); g.fillStyle = '#b9bcbd';
+      if (p >= 1) { g.fillRect(cx - wd / 2, top, wd, L / 2 - 4); g.fillRect(cx - wd / 2, top + L / 2 + 4, wd, L / 2 - 4); }
+      else { g.beginPath(); g.moveTo(cx - wd / 2, top); g.lineTo(cx - wd / 2 + nk * wd * 0.32, top + L / 2); g.lineTo(cx - wd / 2, top + L); g.lineTo(cx + wd / 2, top + L); g.lineTo(cx + wd / 2 - nk * wd * 0.32, top + L / 2); g.lineTo(cx + wd / 2, top); g.closePath(); g.fill(); }
+      const ph = p >= 1 ? 'rupture' : en <= m.Re / m.E * 105 ? 'domaine élastique' : p < 0.72 ? 'déformation plastique' : 'striction';
+      ui.querySelector('.big').textContent = `${m.n} : ${ph}`;
       ui.querySelector('.small').textContent = `E = ${m.E / 1000} GPa · Re = ${m.Re} MPa · Rm = ${m.Rm} MPa · A = ${m.A} %`;
     }
-    ui.querySelectorAll('.seg button').forEach((b) => b.onclick = () => { ui.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b)); k = b.dataset.k; p = 1; draw(); });
-    ui.querySelector('.go').onclick = () => { p = 0; run = true; if (reduce) { p = 1; draw(); } };
-    const stop = loop(() => { if (run) { p = Math.min(1, p + 0.004); if (p >= 1) run = false; } draw(); });
-    draw();
-    return stop;
+    const run = () => { stop(); stop = play(5000, (q) => { p = q; draw(); }); };
+    bindSeg(ui, (v) => { k = v; run(); }); ui.querySelector('.go').onclick = run;
+    draw(); const un = onResize(cv, 260, draw);
+    return () => { stop(); un(); };
   }
 
   // ---------- Diagramme P-V ----------
   function pv(root) {
-    const ui = el(`<div class="viz">
-      <div class="seg"><button data-k="iso" class="on">Isotherme</button><button data-k="adia">Adiabatique</button><button data-k="isobare">Isobare</button></div>
-      <canvas aria-label="Détente d'un gaz parfait sur diagramme P-V"></canvas>
-      <div class="readout"><div class="big"></div><div class="small"></div></div>
-      <p class="hint">1 mol d’air (γ = 1,4), de 1 L à 3 L, départ à 300 K. Travail fourni par le gaz = aire colorée.</p></div>`);
-    root.appendChild(ui);
-    const cv = ui.querySelector('canvas'); let S = setupCanvas(cv, 260);
-    const R = 8.314, n = 1, T1 = 300, V1 = 1e-3, V2 = 3e-3, P1 = n * R * T1 / V1, gam = 1.4;
-    let k = 'iso', t = 0;
-    const P = (V) => k === 'iso' ? P1 * V1 / V : k === 'adia' ? P1 * Math.pow(V1 / V, gam) : P1;
-    const work = (V) => k === 'iso' ? n * R * T1 * Math.log(V / V1) : k === 'adia' ? (P1 * V1 - P(V) * V) / (gam - 1) : P1 * (V - V1);
+    const ui = html(`<div class="viz">${seg([['iso', 'Isotherme'], ['adia', 'Adiabatique'], ['isob', 'Isobare']])}<canvas aria-label="Détente d’un gaz parfait sur un diagramme P-V"></canvas>${readout}<button type="button" class="btn-quiet go">Rejouer la détente</button><p class="hint">1 mol d’air (γ = 1,4), de 1 L à 3 L, départ à 300 K. Travail fourni = aire colorée.</p></div>`);
+    root.appendChild(ui); const cv = ui.querySelector('canvas'); cv._s = canvas(cv, 250);
+    const R = 8.314, T1 = 300, V1 = 1e-3, V2 = 3e-3, P1 = R * T1 / V1, gm = 1.4; let k = 'iso', t = 1, stop = () => {};
+    const P = (V) => k === 'iso' ? P1 * V1 / V : k === 'adia' ? P1 * Math.pow(V1 / V, gm) : P1;
+    const Wk = (V) => k === 'iso' ? R * T1 * Math.log(V / V1) : k === 'adia' ? (P1 * V1 - P(V) * V) / (gm - 1) : P1 * (V - V1);
     function draw() {
-      const { g, w, h } = S; g.clearRect(0, 0, w, h);
-      const pl = 44, W = w * 0.66 - pl, H = h - 40, Pmax = P1 * 1.1;
-      const X = (V) => pl + W * (V - 0.5e-3) / 3e-3, Y = (p) => 10 + H * (1 - p / Pmax);
-      const Vn = V1 + (V2 - V1) * t;
-      g.fillStyle = 'rgba(255,209,102,.25)'; g.beginPath(); g.moveTo(X(V1), Y(0));
-      for (let V = V1; V <= Vn; V += 2e-5) g.lineTo(X(V), Y(P(V)));
-      g.lineTo(X(Vn), Y(0)); g.closePath(); g.fill();
-      g.strokeStyle = css('--line') || '#33404d'; g.beginPath(); g.moveTo(pl, 10); g.lineTo(pl, 10 + H); g.lineTo(pl + W, 10 + H); g.stroke();
-      g.strokeStyle = '#ffd166'; g.lineWidth = 2.4; g.beginPath();
-      for (let V = V1; V <= V2; V += 2e-5) V === V1 ? g.moveTo(X(V), Y(P(V))) : g.lineTo(X(V), Y(P(V)));
-      g.stroke();
-      g.fillStyle = '#fff'; g.beginPath(); g.arc(X(Vn), Y(P(Vn)), 5, 0, 7); g.fill();
-      g.fillStyle = css('--ink-3') || '#8796a5'; g.font = '11px system-ui'; g.fillText('P (bar)', 2, 12); g.fillText('V (L)', pl + W - 24, h - 8);
-      for (const b of [5, 10, 20]) g.fillText(b, 14, Y(b * 1e5) + 4);
-      for (const v of [1, 2, 3]) g.fillText(v, X(v * 1e-3) - 3, h - 18);
-      // piston
-      const cx = w * 0.84, cw = 46, base = 10 + H, top = 10, ch = H, hp = ch * (Vn / 3.4e-3);
-      g.strokeStyle = css('--ink-2') || '#c9d4de'; g.lineWidth = 2; g.strokeRect(cx - cw / 2, top, cw, ch);
-      g.fillStyle = k === 'adia' ? 'rgba(95,179,255,.35)' : 'rgba(255,138,61,.35)'; g.fillRect(cx - cw / 2 + 2, base - hp, cw - 4, hp);
-      g.fillStyle = '#9fb3c8'; g.fillRect(cx - cw / 2 + 2, base - hp - 8, cw - 4, 8);
-      const Tn = P(Vn) * Vn / (n * R);
-      ui.querySelector('.big').textContent = `Travail fourni : ${Math.round(work(Vn))} J`;
-      ui.querySelector('.small').textContent = `V = ${(Vn * 1000).toFixed(2).replace('.', ',')} L · P = ${(P(Vn) / 1e5).toFixed(1).replace('.', ',')} bar · T = ${Math.round(Tn)} K`;
+      const { g, w, h } = cv._s, c = T(); g.clearRect(0, 0, w, h);
+      const pl = 44, W = w * 0.68 - pl, H = h - 34, X = (V) => pl + W * (V - 0.5e-3) / 3e-3, Y = (p) => 10 + H * (1 - p / (P1 * 1.1)), Vn = V1 + (V2 - V1) * t;
+      g.fillStyle = c.accSoft; g.beginPath(); g.moveTo(X(V1), Y(0)); for (let V = V1; V <= Vn; V += 2e-5) g.lineTo(X(V), Y(P(V))); g.lineTo(X(Vn), Y(0)); g.closePath(); g.fill();
+      axes(g, pl, 10, pl + W, 10 + H, c);
+      g.strokeStyle = c.acc; g.lineWidth = 2.5; g.beginPath(); for (let V = V1; V <= V2; V += 2e-5) V === V1 ? g.moveTo(X(V), Y(P(V))) : g.lineTo(X(V), Y(P(V))); g.stroke();
+      g.fillStyle = c.ink; g.beginPath(); g.arc(X(Vn), Y(P(Vn)), 4.5, 0, 7); g.fill();
+      g.fillStyle = c.muted; g.font = FONT; g.fillText('P (bar)', 2, 12); g.fillText('V (L)', pl + W - 26, h - 6);
+      for (const b of [5, 10, 20]) g.fillText(b, 16, Y(b * 1e5) + 4); for (const v of [1, 2, 3]) g.fillText(v, X(v * 1e-3) - 3, h - 18);
+      const cx = w * 0.85, cw = 44, base = 10 + H, hp = H * (Vn / 3.4e-3);
+      g.strokeStyle = c.muted; g.lineWidth = 1.5; g.strokeRect(cx - cw / 2, 10, cw, H);
+      g.fillStyle = c.accSoft; g.fillRect(cx - cw / 2 + 2, base - hp, cw - 4, hp); g.fillStyle = c.muted; g.fillRect(cx - cw / 2 + 2, base - hp - 7, cw - 4, 7);
+      ui.querySelector('.big').textContent = `Travail fourni : ${fr(Math.round(Wk(Vn)), 0)} J`;
+      ui.querySelector('.small').textContent = `V = ${fr(Vn * 1000)} L · P = ${fr(P(Vn) / 1e5, 1)} bar · T = ${Math.round(P(Vn) * Vn / R)} K`;
     }
-    ui.querySelectorAll('.seg button').forEach((b) => b.onclick = () => { ui.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b)); k = b.dataset.k; t = 0; if (reduce) { t = 1; draw(); } });
-    const stop = loop(() => { t += 0.005; if (t > 1.25) t = 0; const tt = t; t = Math.min(1, t); draw(); t = tt; });
-    if (reduce) { t = 1; draw(); }
-    return stop;
+    const run = () => { stop(); stop = play(3500, (q) => { t = ease(q); draw(); }); };
+    bindSeg(ui, (v) => { k = v; run(); }); ui.querySelector('.go').onclick = run;
+    run(); const un = onResize(cv, 250, draw);
+    return () => { stop(); un(); };
   }
 
   // ---------- Loi de Faraday ----------
   function faraday(root) {
-    const ui = el(`<div class="viz">
-      <canvas aria-label="Cellule d'électrolyse animée"></canvas>
-      <label>Courant : <b class="vi"></b> A<input type="range" min="1" max="500" value="100" class="ri"></label>
-      <label>Durée : <b class="vh"></b> h<input type="range" min="1" max="48" value="24" class="rh"></label>
-      <label>Rendement de courant : <b class="ve"></b> %<input type="range" min="60" max="100" value="90" class="re"></label>
-      <div class="readout"><div class="big"></div><div class="small"></div></div></div>`);
-    root.appendChild(ui);
-    const cv = ui.querySelector('canvas'); let S = setupCanvas(cv, 200);
+    const ui = html(`<div class="viz"><canvas aria-label="Cellule d’électrolyse"></canvas>${readout}${slider('ri', 'Courant', 1, 500, 1, 100, 'A')}${slider('rh', 'Durée', 1, 48, 1, 24, 'h')}${slider('re', 'Rendement de courant', 60, 100, 1, 90, '%')}</div>`);
+    root.appendChild(ui); const cv = ui.querySelector('canvas'); cv._s = canvas(cv, 170);
     const ri = ui.querySelector('.ri'), rh = ui.querySelector('.rh'), re = ui.querySelector('.re');
-    const ions = Array.from({ length: 26 }, () => ({ x: Math.random(), y: Math.random(), s: 0.3 + Math.random() }));
+    const ions = Array.from({ length: 18 }, (_, i) => ({ x: (i * 0.37) % 1, y: (i * 0.61) % 1, s: 0.5 + ((i * 7) % 10) / 10 }));
+    let stop = () => {}, layer = 0;
+    function draw(a = 0) {
+      const { g, w, h } = cv._s, c = T(); g.clearRect(0, 0, w, h);
+      g.fillStyle = c.surf; g.fillRect(16, 24, w - 32, h - 32); g.strokeStyle = c.line; g.strokeRect(16, 24, w - 32, h - 32);
+      g.fillStyle = c.muted; g.fillRect(44, 12, 12, h - 28); g.fillStyle = c.ink; g.fillRect(w - 56, 12, 12, h - 28);
+      g.fillStyle = c.acc; g.fillRect(w - 56 - layer, 30, layer, h - 46);
+      g.fillStyle = c.muted; g.font = FONT; g.fillText('Anode +', 30, 10); g.fillText('Cathode −', w - 96, 10);
+      for (const o of ions) { const x = 66 + (w - 136) * ((o.x + a * o.s) % 1), y = 34 + (h - 56) * o.y; g.fillStyle = c.acc; g.globalAlpha = 0.8; g.beginPath(); g.arc(x, y, 4.5, 0, 7); g.fill(); g.globalAlpha = 1; }
+    }
     function calc() {
-      const I = +ri.value, h = +rh.value, e = +re.value / 100;
-      const m = 63.55 * I * h * 3600 / (2 * 96485);
-      ui.querySelector('.vi').textContent = I; ui.querySelector('.vh').textContent = h; ui.querySelector('.ve').textContent = re.value;
-      ui.querySelector('.big').textContent = `Cuivre déposé : ${(m * e / 1000).toFixed(2).replace('.', ',')} kg`;
-      ui.querySelector('.small').textContent = `Théorique : ${(m / 1000).toFixed(2).replace('.', ',')} kg · m = 63,55 × ${I} × ${h * 3600} / (2 × 96 485)`;
+      const I = +ri.value, H = +rh.value, e = +re.value / 100, m = 63.55 * I * H * 3600 / (2 * 96485);
+      ui.querySelector('.ri-o').textContent = I; ui.querySelector('.rh-o').textContent = H; ui.querySelector('.re-o').textContent = re.value;
+      ui.querySelector('.big').textContent = `Cuivre déposé : ${fr(m * e / 1000)} kg`;
+      ui.querySelector('.small').textContent = `Théorique ${fr(m / 1000)} kg = 63,55 × ${I} A × ${fr(H * 3600, 0)} s / (2 × 96 485)`;
+      layer = Math.min(10, 2 + (m * e) / 3000);
+      stop(); stop = play(1800, (p) => draw(p * 0.8));
     }
-    ri.oninput = rh.oninput = re.oninput = calc;
-    function draw() {
-      const { g, w, h } = S; g.clearRect(0, 0, w, h);
-      g.fillStyle = 'rgba(95,179,255,.18)'; g.fillRect(20, 30, w - 40, h - 40);
-      g.strokeStyle = css('--ink-2') || '#c9d4de'; g.strokeRect(20, 30, w - 40, h - 40);
-      g.fillStyle = '#7a8894'; g.fillRect(48, 14, 14, h - 34);
-      g.fillStyle = '#c8743f'; g.fillRect(w - 62, 14, 14, h - 34);
-      g.fillStyle = css('--ink-3') || '#8796a5'; g.font = '11px system-ui'; g.fillText('Anode (+)', 30, 10); g.fillText('Cathode (−)', w - 96, 10);
-      const speed = +ri.value / 6000;
-      g.font = '600 10px system-ui';
-      for (const o of ions) {
-        o.x += speed * o.s; if (o.x > 1) { o.x = 0; o.y = Math.random(); }
-        const x = 70 + (w - 140) * o.x, y = 40 + (h - 60) * o.y;
-        g.fillStyle = '#5fb3ff'; g.beginPath(); g.arc(x, y, 6, 0, 7); g.fill();
-        g.fillStyle = '#0b0f14'; g.fillText('2+', x - 5, y + 3);
-      }
-    }
-    calc();
-    return loop(draw);
+    ri.oninput = rh.oninput = re.oninput = calc; calc();
+    const un = onResize(cv, 170, () => draw());
+    return () => { stop(); un(); };
   }
 
-  window.ForgeViz = { crystal, fec, traction, pv, faraday, FeC };
+  // ---------- Titrage acide fort / base forte ----------
+  function titrage(root) {
+    const ui = html(`<div class="viz"><canvas aria-label="Courbe de titrage de HCl par NaOH"></canvas>${readout}${slider('rv', 'NaOH versé', 0, 25, 0.1, 6, 'mL')}<p class="hint">10,0 mL de HCl à 0,125 mol/L dosés par NaOH à 0,100 mol/L.</p></div>`);
+    root.appendChild(ui); const cv = ui.querySelector('canvas'); cv._s = canvas(cv, 250); const rv = ui.querySelector('.rv');
+    const Ca = 0.125, Va = 10, Cb = 0.1, Ve = Ca * Va / Cb;
+    const pH = (v) => { const na = Ca * Va, nb = Cb * v, V = Va + v; if (Math.abs(na - nb) < 1e-9) return 7; if (na > nb) return -Math.log10((na - nb) / V); return 14 + Math.log10((nb - na) / V); };
+    function draw() {
+      const { g, w, h } = cv._s, c = T(), v = +rv.value; g.clearRect(0, 0, w, h);
+      const pl = 34, W = w - pl - 12, H = h - 32, X = (x) => pl + W * x / 25, Y = (p) => 8 + H * (1 - p / 14);
+      axes(g, pl, 8, pl + W, 8 + H, c); g.fillStyle = c.muted; g.font = FONT;
+      for (const p of [1, 7, 13]) g.fillText(p, 10, Y(p) + 4); g.fillText('pH', 4, 14); g.fillText('V (mL)', pl + W - 44, h - 4);
+      g.setLineDash([3, 4]); g.strokeStyle = c.line; g.beginPath(); g.moveTo(X(Ve), 8); g.lineTo(X(Ve), 8 + H); g.stroke(); g.setLineDash([]);
+      g.fillText('équivalence', X(Ve) + 4, 20);
+      g.strokeStyle = c.line; g.lineWidth = 1.5; g.beginPath(); for (let x = 0; x <= 25; x += 0.02) { x ? g.lineTo(X(x), Y(pH(x))) : g.moveTo(X(x), Y(pH(x))); } g.stroke();
+      g.strokeStyle = c.acc; g.lineWidth = 2.5; g.beginPath(); for (let x = 0; x <= v; x += 0.02) { x ? g.lineTo(X(x), Y(pH(x))) : g.moveTo(X(x), Y(pH(x))); } g.stroke();
+      g.fillStyle = c.acc; g.beginPath(); g.arc(X(v), Y(pH(v)), 5, 0, 7); g.fill();
+      ui.querySelector('.rv-o').textContent = fr(v, 1);
+      const p = pH(v), near = Math.abs(v - Ve) < 0.3;
+      ui.querySelector('.big').textContent = `pH = ${fr(p, 2)}`;
+      ui.querySelector('.small').textContent = near ? 'Tu es au saut de pH : c’est l’équivalence (12,5 mL).' : v < Ve ? `Il reste de l’acide : ${fr((Ca * Va - Cb * v), 2)} mmol de H₃O⁺.` : `La base est en excès : ${fr(Cb * v - Ca * Va, 2)} mmol de OH⁻.`;
+    }
+    rv.oninput = draw; draw(); return onResize(cv, 250, draw);
+  }
+
+  // ---------- Cinétique d'ordre 1 + Arrhenius ----------
+  function cinetique(root) {
+    const ui = html(`<div class="viz"><canvas aria-label="Concentration en fonction du temps"></canvas>${readout}${slider('rT', 'Température', 15, 75, 1, 25, '°C')}<p class="hint">Ea = 50 kJ/mol, k = 0,02 min⁻¹ à 25 °C. Courbe grise : 25 °C.</p></div>`);
+    root.appendChild(ui); const cv = ui.querySelector('canvas'); cv._s = canvas(cv, 240); const rT = ui.querySelector('.rT');
+    const Ea = 50000, R = 8.314, k25 = 0.02, kT = (t) => k25 * Math.exp(-Ea / R * (1 / (t + 273.15) - 1 / 298.15));
+    function draw() {
+      const { g, w, h } = cv._s, c = T(), t = +rT.value, k = kT(t); g.clearRect(0, 0, w, h);
+      const pl = 40, W = w - pl - 12, H = h - 32, X = (m) => pl + W * m / 120, Y = (C) => 8 + H * (1 - C);
+      axes(g, pl, 8, pl + W, 8 + H, c); g.fillStyle = c.muted; g.font = FONT; g.fillText('C / C₀', 2, 14); g.fillText('t (min)', pl + W - 40, h - 4);
+      for (const m of [0, 60, 120]) g.fillText(m, X(m) - 6, h - 16); g.fillText('0,5', 14, Y(0.5) + 4);
+      const curve = (kk, col, lw) => { g.strokeStyle = col; g.lineWidth = lw; g.beginPath(); for (let m = 0; m <= 120; m += 0.5) { const C = Math.exp(-kk * m); m ? g.lineTo(X(m), Y(C)) : g.moveTo(X(m), Y(C)); } g.stroke(); };
+      curve(k25, c.line, 1.5); curve(k, c.acc, 2.5);
+      const th = Math.log(2) / k; if (th <= 120) { g.setLineDash([3, 4]); g.strokeStyle = c.muted; g.lineWidth = 1; g.beginPath(); g.moveTo(pl, Y(0.5)); g.lineTo(X(th), Y(0.5)); g.lineTo(X(th), 8 + H); g.stroke(); g.setLineDash([]); }
+      ui.querySelector('.rT-o').textContent = t;
+      ui.querySelector('.big').textContent = `Demi-vie : ${fr(th, 1)} min`;
+      ui.querySelector('.small').textContent = `k = ${fr(k, 4)} min⁻¹, soit ${fr(k / k25, 1)} fois plus vite qu’à 25 °C.`;
+    }
+    rT.oninput = draw; draw(); return onResize(cv, 240, draw);
+  }
+
+  // ---------- Rhéologie : courbes d'écoulement ----------
+  function rheo(root) {
+    const F = { newton: { n: 'Newtonien (eau, huile)', f: (g) => 0.08 * g }, fluid: { n: 'Rhéofluidifiant (n = 0,5)', f: (g) => 1.2 * Math.sqrt(g) }, bingham: { n: 'Bingham (pulpe épaisse)', f: (g) => 12 + 0.05 * g } };
+    const ui = html(`<div class="viz">${seg([['bingham', 'Bingham'], ['newton', 'Newtonien'], ['fluid', 'Rhéofluidifiant']])}<canvas aria-label="Contrainte en fonction de la vitesse de cisaillement"></canvas>${readout}${slider('rg', 'Vitesse de cisaillement', 0, 300, 1, 200, 's⁻¹')}</div>`);
+    root.appendChild(ui); const cv = ui.querySelector('canvas'); cv._s = canvas(cv, 240); const rg = ui.querySelector('.rg'); let k = 'bingham';
+    function draw() {
+      const { g, w, h } = cv._s, c = T(), gd = +rg.value; g.clearRect(0, 0, w, h);
+      const pl = 40, W = w - pl - 12, H = h - 32, X = (x) => pl + W * x / 300, Y = (s) => 8 + H * (1 - s / 32);
+      axes(g, pl, 8, pl + W, 8 + H, c); g.fillStyle = c.muted; g.font = FONT; g.fillText('τ (Pa)', 2, 14); g.fillText('γ̇ (s⁻¹)', pl + W - 46, h - 4);
+      for (const s of [10, 20, 30]) g.fillText(s, 16, Y(s) + 4);
+      for (const [id, m] of Object.entries(F)) { g.strokeStyle = id === k ? c.acc : c.line; g.lineWidth = id === k ? 2.5 : 1.5; g.beginPath(); for (let x = 0; x <= 300; x += 2) { const s = m.f(x); x ? g.lineTo(X(x), Y(s)) : g.moveTo(X(x), Y(s)); } g.stroke(); }
+      const s = F[k].f(gd); g.fillStyle = c.acc; g.beginPath(); g.arc(X(gd), Y(s), 5, 0, 7); g.fill();
+      ui.querySelector('.rg-o').textContent = gd;
+      ui.querySelector('.big').textContent = `${F[k].n} : τ = ${fr(s, 1)} Pa`;
+      ui.querySelector('.small').textContent = gd ? `Viscosité apparente : ${fr(s / gd, 3)} Pa·s.` + (k === 'bingham' ? ' Sous 12 Pa, la pulpe ne coule pas.' : '') : k === 'bingham' ? 'Au repos, il faut dépasser 12 Pa pour que la pulpe coule.' : 'Au repos, aucune contrainte.';
+    }
+    bindSeg(ui, (v) => { k = v; draw(); }); rg.oninput = draw; draw(); return onResize(cv, 240, draw);
+  }
+
+  // ---------- Reynolds ----------
+  function reynolds(root) {
+    const ui = html(`<div class="viz"><canvas aria-label="Écoulement dans un tuyau"></canvas>${readout}${slider('rvv', 'Vitesse', 0.005, 2, 0.005, 0.03, 'm/s')}${slider('rd', 'Diamètre', 1, 20, 1, 5, 'cm')}<p class="hint">Eau à 20 °C : ρ = 1000 kg/m³, μ = 0,001 Pa·s.</p></div>`);
+    root.appendChild(ui); const cv = ui.querySelector('canvas'); cv._s = canvas(cv, 150); const rv = ui.querySelector('.rvv'), rd = ui.querySelector('.rd'); let stop = () => {};
+    function draw(a = 0) {
+      const { g, w, h } = cv._s, c = T(), V = +rv.value, D = +rd.value / 100, Re = 1000 * V * D / 0.001; g.clearRect(0, 0, w, h);
+      const top = 20, bot = h - 20; g.fillStyle = c.surf; g.fillRect(0, top, w, bot - top); g.strokeStyle = c.muted; g.lineWidth = 2; g.beginPath(); g.moveTo(0, top); g.lineTo(w, top); g.moveTo(0, bot); g.lineTo(w, bot); g.stroke();
+      const turb = Math.max(0, Math.min(1, (Re - 2000) / 2000));
+      for (let i = 1; i < 8; i++) {
+        const y0 = top + (bot - top) * i / 8; g.strokeStyle = c.acc; g.globalAlpha = 0.7; g.lineWidth = 1.5; g.beginPath();
+        for (let x = 0; x <= w; x += 4) { const y = y0 + turb * 7 * Math.sin(x / 13 + i * 1.7 + a * 9) * Math.sin(x / 37 + i + a * 4); x ? g.lineTo(x, y) : g.moveTo(x, y); }
+        g.stroke(); g.globalAlpha = 1;
+      }
+      ui.querySelector('.rvv-o').textContent = fr(V, 3); ui.querySelector('.rd-o').textContent = rd.value;
+      ui.querySelector('.big').textContent = `Re = ${fr(Math.round(Re), 0)} : ${Re < 2000 ? 'laminaire' : Re > 4000 ? 'turbulent' : 'transition'}`;
+      ui.querySelector('.small').textContent = Re < 2000 ? 'Les couches glissent les unes sur les autres sans se mélanger.' : Re > 4000 ? 'Des tourbillons mélangent le fluide. Les pertes de charge augmentent.' : 'Zone instable entre 2000 et 4000.';
+    }
+    const upd = () => { stop(); stop = play(1600, (p) => draw(p)); };
+    rv.oninput = rd.oninput = upd; draw(); const un = onResize(cv, 150, () => draw());
+    return () => { stop(); un(); };
+  }
+
+  // ---------- Loi normale ----------
+  function gauss(root) {
+    const ui = html(`<div class="viz"><canvas aria-label="Courbe de la loi normale"></canvas>${readout}${slider('rk', 'Largeur de la zone', 0.5, 3, 0.5, 1, 'écart(s)-type')}${slider('rs', 'Écart-type σ', 0.05, 0.3, 0.01, 0.1, '% Cu')}<p class="hint">Teneur moyenne μ = 2,0 % Cu.</p></div>`);
+    root.appendChild(ui); const cv = ui.querySelector('canvas'); cv._s = canvas(cv, 230); const rk = ui.querySelector('.rk'), rs = ui.querySelector('.rs');
+    const erf = (x) => { const s = Math.sign(x); x = Math.abs(x); const t = 1 / (1 + 0.3275911 * x); const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-x * x); return s * y; };
+    function draw() {
+      const { g, w, h } = cv._s, c = T(), k = +rk.value, s = +rs.value, mu = 2; g.clearRect(0, 0, w, h);
+      const pl = 12, W = w - 24, H = h - 32, X = (x) => pl + W * (x - 1) / 2, f = (x) => Math.exp(-((x - mu) ** 2) / (2 * s * s)), Y = (v) => 8 + H * (1 - v * 0.95);
+      g.fillStyle = c.accSoft; g.beginPath(); g.moveTo(X(mu - k * s), Y(0)); for (let x = mu - k * s; x <= mu + k * s; x += 0.002) g.lineTo(X(x), Y(f(x))); g.lineTo(X(mu + k * s), Y(0)); g.closePath(); g.fill();
+      g.strokeStyle = c.acc; g.lineWidth = 2.5; g.beginPath(); for (let x = 1; x <= 3; x += 0.002) { x === 1 ? g.moveTo(X(x), Y(f(x))) : g.lineTo(X(x), Y(f(x))); } g.stroke();
+      axes(g, pl, 8 + H, pl + W, 8 + H, c); g.fillStyle = c.muted; g.font = FONT;
+      for (const x of [1.5, 2, 2.5]) g.fillText(fr(x, 1), X(x) - 8, h - 6);
+      const pr = erf(k / Math.SQRT2) * 100; ui.querySelector('.rk-o').textContent = fr(k, 1); ui.querySelector('.rs-o').textContent = fr(s, 2);
+      ui.querySelector('.big').textContent = `${fr(pr, 1)} % des analyses entre ${fr(mu - k * s, 2)} et ${fr(mu + k * s, 2)} % Cu`;
+      ui.querySelector('.small').textContent = 'À 1, 2 et 3 écarts-types : 68, 95 et 99,7 %.';
+    }
+    rk.oninput = rs.oninput = draw; draw(); return onResize(cv, 230, draw);
+  }
+
+  window.ForgeViz = { crystal, fec, traction, pv, faraday, titrage, cinetique, rheo, reynolds, gauss, FeC };
 })();

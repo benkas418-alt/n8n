@@ -3,28 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Forge — Polytech Métallurgie</title>
-<meta name="claude:search" content="Application d’étude pour la métallurgie : leçons animées sur les mailles cristallines, le diagramme fer-carbone, l’essai de traction, la thermodynamique et l’électrolyse du cuivre. On manipule les animations, on fait des quiz et des cartes mémoire, et on pose des questions sur ses propres cours. Thème sombre, couleurs de métal en fusion.">
-<meta name="description" content="Comprendre les cours de Polytechnique (métallurgie) avec des animations, des quiz et un assistant qui répond à partir de tes propres cours.">
-<meta name="theme-color" content="#0b0f14">
+<title>Forge — Bac 2 Métallurgie</title>
+<meta name="claude:search" content="Application d’étude calme pour les 17 cours du Bac 2 Métallurgie à la Polytechnique : séances guidées d’une notion à la fois, schémas interactifs, exemples résolus, quiz, cartes de révision espacée et assistant qui répond à partir de ses propres cours. Fond clair, une seule couleur vert sarcelle.">
+<meta name="description" content="Comprendre les 17 cours du Bac 2 Métallurgie : séances guidées courtes, schémas à manipuler, révision espacée et un assistant qui répond à partir de tes cours.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121413" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" href="fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header class="top">
-  <button class="back" id="back" aria-label="Retour" hidden>‹</button>
-  <div class="brand"><span class="logo" aria-hidden="true"></span>Forge</div>
-  <div class="streak" id="streak" title="Jours d'étude d'affilée"></div>
+  <a class="brand" href="#/"><span class="mark" aria-hidden="true"></span>Forge</a>
+  <span class="streak" id="streak"></span>
 </header>
 <main id="main" tabindex="-1"></main>
-<nav class="tabs" aria-label="Navigation">
-  <a href="#/" data-tab="home"><span aria-hidden="true">◆</span>Cours</a>
-  <a href="#/ask" data-tab="ask"><span aria-hidden="true">✦</span>Demander</a>
-  <a href="#/review" data-tab="review"><span aria-hidden="true">↻</span>Réviser</a>
-  <a href="#/sources" data-tab="sources"><span aria-hidden="true">▤</span>Mes cours</a>
+<nav class="nav" aria-label="Navigation principale">
+  <a class="brand" href="#/" tabindex="-1" aria-hidden="true"><span class="mark"></span>Forge</a>
+  <a href="#/" data-tab="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>Accueil</a>
+  <a href="#/ask" data-tab="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>Demander</a>
+  <a href="#/review" data-tab="review"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="13" height="14" rx="2"/><path d="M8 3h10a2 2 0 0 1 2 2v12"/></svg>Réviser</a>
+  <a href="#/sources" data-tab="sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h9l5 5v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="M14 4v5h5M8 13h8M8 17h5"/></svg>Mes cours</a>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script type="module" src="js/content.js"></script>
