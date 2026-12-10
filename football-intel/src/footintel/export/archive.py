@@ -24,7 +24,7 @@ log = logging.getLogger(__name__)
 BUCKET = "fi-archive"
 # Files of the artifacts folder that make up the history (directories: every file in them).
 FILES = ("tickets_archive.json", "counter_archive.json", "scenario_weights.json")
-DIRS = ("ticket_inputs",)
+DIRS = ("ticket_inputs", "decisions")  # decisions: D131, phase 1
 
 
 def collect(artifacts_dir) -> dict[str, bytes]:

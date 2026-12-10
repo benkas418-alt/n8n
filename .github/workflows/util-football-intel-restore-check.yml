@@ -118,6 +118,28 @@ jobs:
               print("::warning::no durable history found in the last 4 days")
           EOF
 
+      # D131 (phase 1): the decision engine on the restored base, in shadow mode. Only this
+      # throwaway base and the local check folder are written.
+      - name: Decision engine dry run
+        env:
+          DECISION_ENGINE: shadow
+        run: |
+          set -o pipefail
+          footintel archive-tickets | tee decision.txt
+          { echo "### Decision engine (shadow)"; echo '```'; cat decision.txt
+            psql -h localhost -U footintel -d footintel -At -F ' | ' -c "
+              SELECT market, source, count(*), count(p_hermes) AS hermes, count(p_lightgbm) AS lightgbm,
+                     count(p_market) AS market FROM decision_probabilities GROUP BY 1, 2 ORDER BY 1, 2"
+            echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: decisions
+          path: football-intel/check/artifacts/decisions/
+          retention-days: 7
+          if-no-files-found: warn
+
       # The saved ticket inputs feed the exact-rebuild test (tests/test_ticket_reference.py).
       # They hold probabilities and prices only, no secret.
       - uses: actions/upload-artifact@v4

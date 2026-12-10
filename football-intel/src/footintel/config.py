@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -53,6 +54,9 @@ class Settings(BaseSettings):
 
     data_dir: Path = Path("./data")
     artifacts_dir: Path = Path("./artifacts")
+    # D131: decision engine. "off" writes nothing; "shadow" records each morning's decision and
+    # its candidates without changing the site. "on" (phase 1.5) needs the owner's go.
+    decision_engine: Literal["off", "shadow"] = "off"
     reports_dir: Path = Path("./reports")
     timezone: str = "Africa/Lubumbashi"
 

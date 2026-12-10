@@ -49,6 +49,8 @@ jobs:
       DATA_DIR: ${{ github.workspace }}/football-intel/state/data
       ARTIFACTS_DIR: ${{ github.workspace }}/football-intel/state/artifacts
       REPORTS_DIR: ${{ github.workspace }}/football-intel/state/reports
+      # D131 (phase 1): record each morning's decision and its candidates; the site is unchanged.
+      DECISION_ENGINE: shadow
       FOOTBALL_DATA_ORG_KEY: ${{ secrets.FOOTBALL_DATA_ORG_KEY }}
       ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
