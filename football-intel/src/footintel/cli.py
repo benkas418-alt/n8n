@@ -363,6 +363,14 @@ def cmd_archive_tickets(args, settings, engine):
     entries = [counter.entry(x["match_id"], x["date"], x["home"], x["away"], x["reading"])
                for x in ticket_readings(data)]
     print(f"{counter.archive(settings.artifacts_dir, entries, local_today())} reading(s) archived")
+    # D134 (phase 2): every ticket kept for good in the database, and settled when played.
+    from footintel.analysis import ticket_store
+
+    try:
+        print(f"tickets in the database: {ticket_store.import_archive(engine, settings.artifacts_dir)}")
+        print(f"tickets settled: {ticket_store.settle(engine)}")
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning::tickets not kept in the database: {exc}")
     # D131 (phase 1): in shadow mode, keep the decision and its candidates; the site is unchanged.
     # Last, and never fatal: the tickets and readings above are already kept.
     if settings.decision_engine == "shadow":
