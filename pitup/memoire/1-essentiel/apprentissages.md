@@ -6,6 +6,14 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-10
 
+- **Motion identitaire v2 : retour (dictée vocale, coupée à la fin).** Ce qu'il dit, au plus près : « tu es en train de faire textuellement selon la procédure qu'on a faite ces derniers temps […] tu refais encore la même chose » ; « certaines images, je comprends pas pourquoi tu les as mises à telle position […] une image de la circulation » ; « quand tu parles de l'histoire du pays, je ne comprends pas trop, de quoi tu parles ? […] l'article en question. Je sais que ça parle correctement, mais… ».
+  Retenu :
+  - **ne pas recopier la dernière recette** : la v2 reprenait la mise en page et même quatre plans de « Rejoignez-nous » (femme en kente, femme au bandeau, vendeuse, drapeau). Chaque vidéo doit avoir sa propre idée et ses propres plans ;
+  - **chaque image doit se comprendre sans la voix** : le feu tricolore (mis pour « les robots règlent la circulation ») et la coupure de presse granuleuse (le réacteur) ne disaient rien au spectateur ;
+  - **un fait historique bien montré vaut mieux que trois faits enchaînés** : Ishango, réacteur et robots en 12 s, c'est trop pour qu'on suive ;
+  - (interprétation) il me demande d'écrire moi-même un vrai récit, pas de dérouler la procédure.
+  Rangé : `2-dossiers/motion-identite.md`.
+
 - **Motion identitaire : « Un nouveau motion. Identitaire au peuple congolais et son histoire avec la technologie et aboutissement vers PitUp. Voix off, plans et images libres de droit. »** Puis, en m'envoyant la pub « Rejoignez-nous » v8 : « Je disais dans ce sens. » Et : « Fais très attention aux images que tu choisis […] les images doivent refléter l'environnement africain. »
   Retenu :
   - « dans ce sens » = un film de **vrais plans plein écran** (visages, lieux), avec les mots blancs en bas à gauche et le trait bleu, comme « Rejoignez-nous ». Pas un motion typographique sur fond clair (ma v1, jamais envoyée) ;

@@ -2,7 +2,7 @@
 
 **Demande** : un motion sur l'identité congolaise et son histoire avec la technologie, qui aboutit à PitUp. Voix off, plans et images libres de droit. Style voulu : celui de la pub « Rejoignez-nous » (vrais plans plein écran). Les images doivent refléter l'environnement africain.
 
-**État** : v2 livrée le 10 déc. (33,2 s), en attente de retour. La v1 (motion typographique sur fond clair) n'a pas été envoyée : elle ne correspondait pas à « dans ce sens ».
+**État** : v2 livrée le 10 déc. (33,2 s), **non retenue** le même jour : recette de « Rejoignez-nous » recopiée (mêmes plans), images qui ne s'expliquent pas (feu tricolore, coupure de presse), trop de faits historiques. Un nouveau récit v3 est proposé, en attente de son accord. La v1 (motion typographique sur fond clair) n'a pas été envoyée : elle ne correspondait pas à « dans ce sens ».
 
 ## Texte de la voix (voix de la sœur, VoxCPM2)
 
