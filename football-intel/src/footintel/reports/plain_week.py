@@ -261,7 +261,7 @@ def _coupons_section(coupons: list[dict], start: date, today: date) -> list[str]
 
 def plain_week(tickets: list[dict], matches: list[dict], today: date, retrained: bool = False,
                scenario: dict | None = None, coupons: list[dict] | None = None,
-               reversals: list[str] | None = None) -> tuple[str, str]:
+               reversals: list[str] | None = None, windows: list[str] | None = None) -> tuple[str, str]:
     """(subject, body). `tickets`: bilan.ticket_results over 14 days; `matches`:
     bilan.forecast_results over 28 days; `scenario`: the scenario weights file, if any."""
     start = today - timedelta(days=6)
@@ -275,10 +275,15 @@ def plain_week(tickets: list[dict], matches: list[dict], today: date, retrained:
     tk, stats = _tickets_section(week_t, prev_t)
     lines += tk + _teams_section(week_m, prev_m) + _books_section(matches, today) + _honest_section(matches) \
         + _model_section(today, retrained, scenario)
+    n = 6
     if reversals:  # D129
-        lines += ["6. " + reversals[0]] + reversals[1:]
+        lines += [f"{n}. " + reversals[0]] + reversals[1:]
+        n += 1
+    if windows:  # D134
+        lines += [f"{n}. " + windows[0]] + windows[1:]
+        n += 1
 
-    lines.append(f"{7 if reversals else 6}. À RETENIR")
+    lines.append(f"{n}. À RETENIR")
     weak = [(n, w, k, e) for n, (w, k, e) in stats.items() if e is not None and k >= 4 and w < e - 1.5]
     for n, w, k, e in weak:
         lines.append(f" • {n} : {w} sur {k} cette semaine, en dessous des {_n(e)} attendus. Une semaine ne suffit "

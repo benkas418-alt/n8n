@@ -132,6 +132,32 @@ jobs:
                      count(p_market) AS market FROM decision_probabilities GROUP BY 1, 2 ORDER BY 1, 2"
             echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
+      # D134 (phase 2): scoring after matches and the 30/60/90-day lines on the restored base;
+      # the tickets kept in the database must give the same results as the Bilan.
+      - name: Evaluation dry run
+        run: |
+          set -o pipefail
+          footintel evaluate | tee evaluation.txt
+          python - <<'PY' | tee -a evaluation.txt
+          import os
+          from collections import Counter
+          from sqlalchemy import create_engine, text
+          from footintel.analysis.bilan import ticket_results
+          from footintel.analysis.windows import lines
+          from footintel.notify.tickets import local_today
+          e = create_engine(os.environ["DATABASE_URL"])
+          print("\n".join(lines(e, local_today())))
+          bilan = Counter((d["date"], t["tag"], t["state"]) for d in ticket_results(e, os.environ["ARTIFACTS_DIR"], days=400)
+                          for t in d["tickets"])
+          with e.connect() as c:
+              rows = c.execute(text("SELECT match_day::text, tag, coalesce(state, 'en cours') FROM tickets")).all()
+          db = Counter((a, b, s) for a, b, s in rows if a <= local_today().isoformat())
+          print("tickets: bilan", sum(bilan.values()), "database", sum(db.values()), "same:", bilan == db)
+          if bilan != db:
+              print("differences:", (bilan - db) + (db - bilan))
+          PY
+          { echo "### Evaluation (phase 2)"; echo '```'; cat evaluation.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:

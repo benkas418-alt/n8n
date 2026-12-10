@@ -67,8 +67,19 @@ def _email_weekly(engine: Engine, settings: Settings, report_paths, retrained: b
     subject, body = plain_week(ticket_results(engine, settings.artifacts_dir, days=14, today=today),
                                forecast_results(engine, days=28, today=today), today, retrained,
                                load_scenarios(settings.artifacts_dir), _owner_coupons(),
-                               _reversal_lines(engine, settings, today))
+                               _reversal_lines(engine, settings, today), _window_lines(engine, today))
     return email_weekly(settings, report_paths, body, subject)
+
+
+def _window_lines(engine: Engine, today) -> list[str] | None:
+    """D134: 30, 60 and 90 days of results; never fatal for the e-mail."""
+    from footintel.analysis.windows import lines
+
+    try:
+        return lines(engine, today)
+    except Exception:  # noqa: BLE001
+        log.exception("30/60/90-day lines failed")
+        return None
 
 
 def _reversal_lines(engine: Engine, settings: Settings, today) -> list[str]:

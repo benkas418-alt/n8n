@@ -78,6 +78,9 @@ NEWS: list[tuple[str, str]] = [
     ("2026-12-05", ("Chaque match a maintenant une carte « Scénario et contre-scénario » : ce que les cotes attendent, "
                    "ce qui pourrait les faire mentir, et ce que chaque signal a vraiment donné sur 11 saisons. "
                    "Tes scénarios y sont testés, et le rapport du lundi dit quels retournements se sont réalisés.")),
+    ("2026-12-10", ("Nouveau bilan sur 30, 60 et 90 jours, dans ce rapport et sur la page Performance : qui trouve le "
+                    "plus souvent le bon favori entre Hermès, LightGBM et les bookmakers, sur les mêmes matchs, et les "
+                    "tickets gagnés sur joués. Les tickets sont maintenant gardés pour toujours.")),
 ]
 
 
