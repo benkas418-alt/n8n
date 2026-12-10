@@ -176,7 +176,8 @@
       // D125: the same line icons as the rest of the menu.
       const users = `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.7"/></svg>`;
       const out = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`;
-      if (profile.role === "superadmin") foot.insertAdjacentHTML("beforeend", `<a href="#/comptes" data-page="comptes">${users}Comptes</a>`);
+      const paste = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M8 12h8M8 16h5"/></svg>`;
+      if (profile.role === "superadmin") foot.insertAdjacentHTML("beforeend", `<a href="#/releve" data-page="releve">${paste}Relevé betPawa</a><a href="#/comptes" data-page="comptes">${users}Comptes</a>`);
       foot.insertAdjacentHTML("beforeend", `<a href="#" id="fi-account" title="${h(profile.email)}">${out}Se déconnecter (${h(profile.display_name || profile.email)})</a>`);
       document.getElementById("fi-account").onclick = (e) => { e.preventDefault(); sb.auth.signOut(); };
     }
@@ -256,8 +257,78 @@
     };
   }
 
-  window.fiPages = { comptes: accounts };
-  window.fiCrumbs = { comptes: "Comptes" };
+  /* ---------- betPawa page pasted by hand (D135, super admin) ---------- */
+  const MARKET_FR = { "1X2": "1X2 (victoire, nul, victoire)", DC: "Double chance", "1UP": "1UP", "2UP": "2UP",
+    BTTS: "Les deux marquent", "OU1.5": "Plus/moins 1,5 but", "OU2.5": "Plus/moins 2,5 buts", "OU3.5": "Plus/moins 3,5 buts",
+    FG: "Premier but" };
+  const SEL_FR = { H: "1", D: "X", A: "2", Y: "Oui", N: "Non", O: "Plus", U: "Moins" };
+  let pasted = null;
+
+  async function releve() {
+    if (profile?.role !== "superadmin") return `<div class="empty"><h2>Accès réservé</h2></div>`;
+    const { data, error } = await sb.from("betpawa_pastes").select("id, created_at, market, n_rows, imported_at, import_note")
+      .order("created_at", { ascending: false }).limit(20);
+    if (error) throw new Error(error.message);
+    setTimeout(bindReleve, 0);
+    const state = (p) => !p.imported_at ? "en attente du calcul de demain matin"
+      : `${p.import_note?.matched ?? 0} cote(s) reliée(s) à un match, ${p.import_note?.unmatched ?? 0} non reconnue(s)`;
+    return `<h1>Relevé betPawa</h1>
+      <div class="card"><h2>Coller une page betPawa</h2>
+        <p class="question">Sur betPawa, ouvre la liste des matchs avec le marché voulu. Sélectionne tout le texte de la page (Ctrl+A ou « Tout sélectionner »), copie-le, puis colle-le ici. Le site ne va jamais lire betPawa lui-même.</p>
+        <form id="fi-bp" class="controls" style="flex-direction:column;align-items:stretch">
+          <label>Marché affiché sur la page<select name="market">${Object.entries(MARKET_FR).map(([k, v]) => `<option value="${k}">${h(v)}</option>`).join("")}</select></label>
+          <label>Texte de la page<textarea name="text" rows="10" maxlength="200000" required style="width:100%;font:inherit"></textarea></label>
+          <div><button class="btn" type="submit">Lire les cotes</button></div></form>
+        <p id="fi-bpm" class="fi-msg" aria-live="polite"></p>
+        <div id="fi-bpv"></div></div>
+      <div class="card" style="margin-top:var(--space-4, 16px)"><h2>Derniers relevés</h2>
+        <div class="table-wrap"><table><thead><tr><th>Date</th><th>Marché</th><th class="num">Cotes</th><th>État</th><th></th></tr></thead><tbody>
+        ${data.map((p) => `<tr><td>${date(p.created_at)}</td><td>${h(MARKET_FR[p.market] || p.market)}</td><td class="num">${p.n_rows}</td><td>${h(state(p))}</td>
+          <td><button class="btn fi-small" type="button" data-bpdel="${p.id}">Supprimer</button></td></tr>`).join("") || `<tr><td colspan="5" class="muted">Aucun relevé.</td></tr>`}
+        </tbody></table></div>
+        <p class="legend-note">Chaque matin, le calcul relie les cotes aux matchs du site. Un nom d'équipe non reconnu est signalé ici ; ses cotes ne sont pas utilisées.</p></div>`;
+  }
+
+  function bindReleve() {
+    const reload = () => window.dispatchEvent(new HashChangeEvent("hashchange"));
+    const form = document.getElementById("fi-bp");
+    if (!form) return;
+    form.onsubmit = (e) => {
+      e.preventDefault();
+      const f = new FormData(form);
+      const text = String(f.get("text") || ""), market = String(f.get("market"));
+      let res;
+      try { res = window.fiBetpawa.parse(text, market); } catch (err) { return msg("fi-bpm", err.message); }
+      pasted = { text, market, rows: res.rows };
+      const view = document.getElementById("fi-bpv");
+      if (!res.rows.length) {
+        view.innerHTML = "";
+        return msg("fi-bpm", "Aucune cote reconnue. Vérifie le marché choisi, ou envoie-moi le texte collé pour que j'adapte la lecture.");
+      }
+      const matches = new Set(res.rows.map((r) => `${r.home}|${r.away}`)).size;
+      msg("fi-bpm", `${res.rows.length} cote(s) lue(s) sur ${matches} match(s). Vérifie le tableau, puis enregistre.`
+        + (res.skipped.length ? ` Lignes ignorées : ${res.skipped.slice(0, 5).join(" ; ")}.` : ""), true);
+      view.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Jour</th><th>Heure</th><th>Match</th><th>Choix</th><th class="num">Cote</th></tr></thead><tbody>
+        ${res.rows.map((r) => `<tr><td>${h(r.date.slice(8, 10) + "/" + r.date.slice(5, 7))}</td><td>${h(r.time || "")}</td><td>${h(r.home)} – ${h(r.away)}</td><td>${h(SEL_FR[r.selection] || r.selection)}</td><td class="num">${r.price.toFixed(2)}</td></tr>`).join("")}
+        </tbody></table></div><button class="btn" type="button" id="fi-bpsave">Enregistrer ces cotes</button>`;
+      document.getElementById("fi-bpsave").onclick = async (ev) => {
+        ev.target.disabled = true;
+        const { error } = await sb.rpc("save_betpawa_paste", { p_market: pasted.market, p_text: pasted.text, p_rows: pasted.rows });
+        if (error) { ev.target.disabled = false; return msg("fi-bpm", fr(error)); }
+        msg("fi-bpm", "Enregistré. Les cotes seront reliées aux matchs au calcul de demain matin.", true);
+        setTimeout(reload, 1500);
+      };
+    };
+    document.querySelectorAll("[data-bpdel]").forEach((b) => b.onclick = async () => {
+      if (!confirm("Supprimer ce relevé ?")) return;
+      const { error } = await sb.from("betpawa_pastes").delete().eq("id", b.dataset.bpdel);
+      if (error) return msg("fi-bpm", fr(error));
+      reload();
+    });
+  }
+
+  window.fiPages = { comptes: accounts, releve };
+  window.fiCrumbs = { comptes: "Comptes", releve: "Relevé betPawa" };
 
   /* ---------- Installable app and offline copy (D127) ---------- */
   const pill = document.createElement("div");

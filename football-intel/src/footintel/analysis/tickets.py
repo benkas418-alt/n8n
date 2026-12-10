@@ -75,19 +75,25 @@ def label(key: str, home: str, away: str) -> str:
     return LABELS[key].format(h=home, a=away)
 
 
-def load_journal(path: Path = JOURNAL) -> dict[tuple[str, str, str], float]:
-    """Latest betPawa price per (home, away, key) from the owner's screenshots."""
-    if not path.exists():
-        return {}
+def load_journal(path: Path = JOURNAL, pasted: list[dict] | None = None) -> dict[tuple[str, str, str], float]:
+    """Latest betPawa price per (home, away, key) from the owner's screenshots and, since D135,
+    the pages he pasted on the site (linked to matches each morning)."""
+    if pasted is None:
+        from footintel.analysis.betpawa_paste import pasted_rows
+
+        pasted = pasted_rows()
+    rows: list[dict] = []
+    if path.exists():
+        with path.open(encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
     latest: dict[tuple[str, str, str], tuple[str, float]] = {}
-    with path.open(encoding="utf-8") as fh:
-        for r in csv.DictReader(fh):
-            key = JOURNAL_KEYS.get((r["market"].upper(), r["selection"].upper()))
-            if key is None:
-                continue
-            k = (r["home"], r["away"], key)
-            if k not in latest or r["captured_at"] >= latest[k][0]:
-                latest[k] = (r["captured_at"], float(r["price"]))
+    for r in rows + pasted:
+        key = JOURNAL_KEYS.get((r["market"].upper(), r["selection"].upper()))
+        if key is None:
+            continue
+        k = (r["home"], r["away"], key)
+        if k not in latest or r["captured_at"] >= latest[k][0]:
+            latest[k] = (r["captured_at"], float(r["price"]))
     return {k: v for k, (_, v) in latest.items()}
 
 

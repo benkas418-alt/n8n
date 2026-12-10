@@ -163,6 +163,7 @@ jobs:
           # D126: football-data.co.uk downloads today (results Monday/Thursday, fixtures Wednesday/Saturday).
           # The same counts in the job log, so a check can read them through the API.
           { echo '### football-data.co.uk'; echo '```'; footintel fd-sync | tee /dev/stderr; echo '```'; } >> "$GITHUB_STEP_SUMMARY" || true
+          footintel betpawa-pastes || echo "::warning::betpawa-pastes failed"  # D135: before the tickets
           footintel archive-tickets || echo "::warning::archive-tickets failed"  # D76: before Save state
           footintel write-lectures || echo "::warning::write-lectures failed"  # D77/D78
           if grep -q '"predict": "failed' morning.json; then

@@ -7,7 +7,7 @@ static="$here/../src/footintel/api/static"
 dist="$here/dist"
 rm -rf "$dist"
 mkdir -p "$dist"
-cp "$static"/{index.html,app.js,names.js,nav.js,style.css,value.html,value.js,value.css} "$here"/{site.js,site.css,config.js} "$dist"/
+cp "$static"/{index.html,app.js,names.js,nav.js,style.css,value.html,value.js,value.css} "$here"/{site.js,site.css,config.js,betpawa-paste.js} "$dist"/
 cp "$here/vercel.json" "$here/manifest.webmanifest" "$here/sw.js" "$dist"/
 cp -r "$here/icons" "$dist"/
 
@@ -20,7 +20,7 @@ for page in index.html:app.js value.html:value.js; do
   grep -q "<script src=\"$script\"></script>" "$file"
   sed -i \
     -e "s|</head>|<meta name=\"robots\" content=\"noindex, nofollow\">\n<link rel=\"stylesheet\" href=\"site.css\">\n$PWA_HEAD\n</head>|" \
-    -e "s|<script src=\"$script\"></script>|$SUPABASE_JS\n<script src=\"config.js\"></script>\n<script src=\"site.js\"></script>\n<script src=\"$script\"></script>|" \
+    -e "s|<script src=\"$script\"></script>|$SUPABASE_JS\n<script src=\"config.js\"></script>\n<script src=\"betpawa-paste.js\"></script>\n<script src=\"site.js\"></script>\n<script src=\"$script\"></script>|" \
     "$file"
 done
 # CDN_COMMIT=<sha>: serve the scripts and styles from jsDelivr at that pushed commit, with
@@ -28,7 +28,8 @@ done
 if [ -n "${CDN_COMMIT:-}" ]; then
   cdn="https://cdn.jsdelivr.net/gh/benkas418-alt/n8n@$CDN_COMMIT/football-intel"
   for asset in app.js:src/footintel/api/static names.js:src/footintel/api/static nav.js:src/footintel/api/static style.css:src/footintel/api/static \
-               value.js:src/footintel/api/static value.css:src/footintel/api/static site.js:web site.css:web; do
+               value.js:src/footintel/api/static value.css:src/footintel/api/static site.js:web site.css:web \
+               betpawa-paste.js:web; do
     name="${asset%%:*}"
     url="$cdn/${asset##*:}/$name"
     sri="sha384-$(openssl dgst -sha384 -binary "$dist/$name" | openssl base64 -A)"

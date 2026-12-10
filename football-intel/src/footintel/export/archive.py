@@ -23,7 +23,7 @@ log = logging.getLogger(__name__)
 
 BUCKET = "fi-archive"
 # Files of the artifacts folder that make up the history (directories: every file in them).
-FILES = ("tickets_archive.json", "counter_archive.json", "scenario_weights.json")
+FILES = ("tickets_archive.json", "counter_archive.json", "scenario_weights.json", "betpawa_pasted.csv")  # last: D135
 DIRS = ("ticket_inputs", "decisions")  # decisions: D131, phase 1
 
 
