@@ -1,0 +1,99 @@
+name: 'football-intel: model check'
+
+# D132: runs one offline model study on a copy of the latest saved state. Read-only: it never
+# saves a state, never writes to Supabase and never sends an e-mail. The study's JSON output is
+# kept as an artifact for 14 days.
+
+on:
+  workflow_dispatch:
+    inputs:
+      study:
+        description: 'Study to run'
+        type: choice
+        options: [no_odds_check]
+        default: no_odds_check
+
+permissions:
+  contents: read
+
+jobs:
+  study:
+    if: github.repository == 'benkas418-alt/n8n'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    permissions:
+      contents: read
+      actions: read # download the state artifact of a daily run
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: footintel
+          POSTGRES_PASSWORD: footintel_ci
+          POSTGRES_DB: footintel
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U footintel" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+psycopg://footintel:footintel_ci@localhost:5432/footintel
+      PGPASSWORD: footintel_ci
+      STATE_KEY: ${{ secrets.FOOTINTEL_STATE_KEY }}
+      ARTIFACTS_DIR: ${{ github.workspace }}/football-intel/check/artifacts
+    defaults:
+      run:
+        working-directory: football-intel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: football-intel
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: football-intel/pyproject.toml
+
+      - name: Install
+        run: pip install -q -e .
+
+      - name: Download a state backup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ids=$(gh run list -R "$GITHUB_REPOSITORY" -w util-football-intel-daily.yml \
+                                   --status success -L 10 --json databaseId -q '.[].databaseId')
+          for id in $ids; do
+            if gh run download "$id" -R "$GITHUB_REPOSITORY" -n footintel-state -D backup 2>/dev/null; then
+              echo "Backup of run $id"; echo "RESTORED_RUN=$id" >> "$GITHUB_ENV"; exit 0
+            fi
+          done
+          echo "::error::no state backup found"; exit 1
+
+      - name: Restore and migrate
+        run: |
+          set -o pipefail
+          mkdir -p check
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 200000 -pass env:STATE_KEY -in backup/state.tar.enc | tar -xf - -C check
+          ls -la check check/artifacts | head -40
+          # Same restore as the daily cycle.
+          psql -h localhost -U footintel -d footintel -q -c "DROP SCHEMA IF EXISTS public CASCADE; CREATE SCHEMA public;"
+          pg_restore --no-owner -h localhost -U footintel -d footintel check/db.dump
+          footintel db upgrade
+
+      - name: Run the study
+        env:
+          STUDY: ${{ inputs.study }}
+        run: |
+          set -o pipefail
+          python "scripts/${STUDY}.py" | tee study.log
+          { echo "### ${STUDY}"; echo '```'; tail -c 60000 study.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ${{ inputs.study }}
+          path: |
+            football-intel/${{ inputs.study }}.json
+            football-intel/study.log
+          retention-days: 14
+          if-no-files-found: warn

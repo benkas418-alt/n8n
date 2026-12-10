@@ -247,6 +247,9 @@ MODEL_FACTORIES: dict[str, Callable[[], ProbModel]] = {
     "lgbm_goals": lambda: LightGBMGoals("lgbm_goals", WITH_MARKET_FEATURES),
     "lightgbm": lambda: Composite("lightgbm", lightgbm(WITH_MARKET_FEATURES, "lgbm_market"),
                                   LightGBMGoals("lgbm_goals", WITH_MARKET_FEATURES)),
+    # D132 candidate: LightGBM for every market without any bookmaker input, for matches with no odds.
+    "lightgbm_core": lambda: Composite("lightgbm_core", lightgbm(CORE_FEATURES, "lgbm_core"),
+                                       LightGBMGoals("lgbm_goals_core", CORE_FEATURES)),
 }
 
 # Reference models are compared against, never deployed for predictions.
