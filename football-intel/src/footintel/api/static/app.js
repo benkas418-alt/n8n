@@ -1229,7 +1229,7 @@ async function home() {
   }
   const finding = top
     ? `<div class="finding"><p>Plus gros écart avec le marché : <b>${esc(top.m.home)} – ${esc(top.m.away)}</b>, le modèle donne ${signedPts(top.g.gap)} sur ${esc(top.g.side)} (${pct([top.m.p_home, top.m.p_draw, top.m.p_away][top.g.i], 0)} contre ${pct(top.m.market[top.g.i], 0)}).</p>
-        <a href="#/match?id=${top.m.id}">Ouvrir le match</a></div>`
+        <a class="open-link" href="#/match?id=${top.m.id}">Ouvrir le match</a></div>`
     : "";
   // One tab per view, in a fixed order; a swipe on the list moves to the next or previous tab.
   const views = [["all", "Tous", d.matches.length], ["mine", "Mes équipes", d.matches.filter(isMine).length],
