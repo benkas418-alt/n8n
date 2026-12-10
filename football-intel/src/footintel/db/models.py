@@ -23,6 +23,7 @@ from sqlalchemy import (
     UniqueConstraint,
     func,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
 
@@ -506,6 +507,33 @@ class SidePrediction(Base):
     exp_away_goals: Mapped[float | None] = mapped_column(Float)
     # Same frozen inputs as the active prediction, to skip a run when nothing changed.
     feature_snapshot: Mapped[dict] = mapped_column(JSON)
+
+
+class DecisionProbability(Base):
+    """D131 (phase 1): the probability the tickets used for one match and base market, with the
+    candidates it was chosen from. Written in shadow mode; nothing reads it yet. No foreign key,
+    so restoring an older dump never depends on it."""
+    __tablename__ = "decision_probabilities"
+    __table_args__ = (
+        UniqueConstraint("decided_on", "match_id", "market", "engine_version", name="uq_decision_day"),
+        CheckConstraint("prob >= 0 AND prob <= 1", name="ck_decision_prob"),
+        CheckConstraint("source IN ('market','adjusted','hermes','lightgbm','derived')", name="ck_decision_source"),
+        Index("ix_decision_match", "match_id"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    decided_on: Mapped[date] = mapped_column(Date)
+    match_id: Mapped[int] = mapped_column(Integer)
+    market: Mapped[str] = mapped_column(String(16))
+    prob: Mapped[float] = mapped_column(Float)
+    source: Mapped[str] = mapped_column(String(16))
+    p_hermes: Mapped[float | None] = mapped_column(Float)
+    p_lightgbm: Mapped[float | None] = mapped_column(Float)
+    p_market: Mapped[float | None] = mapped_column(Float)
+    market_captured_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    scenarios: Mapped[list | None] = mapped_column(JSONB)
+    engine_version: Mapped[str] = mapped_column(String(16))
+    decided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
 
 
 class UserPrediction(Base):

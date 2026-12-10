@@ -665,6 +665,8 @@ def _market_order(p1: float, p2: float, p_over: float | None, eh: float, ea: flo
 
 # D130: inputs of the latest tickets per view, saved each morning by `archive-tickets`.
 LAST_TICKET_INPUTS: dict[str, dict] = {}
+# D131: the value board the tickets were decided from (bookmakers' numbers, goal source).
+LAST_BOARD: dict[str, list] = {}
 
 
 @router.get("/tickets")
@@ -674,6 +676,7 @@ def tickets(model: str = "hermes") -> dict:
     from datetime import UTC, datetime
 
     from footintel.analysis import scenario_adjust
+    from footintel.analysis.decision import decide
     from footintel.analysis.tickets import LOCAL_OFFSET, day_tickets, load_journal
     from footintel.config import get_settings
 
@@ -700,28 +703,18 @@ def tickets(model: str = "hermes") -> dict:
     for m in board:
         if m["kickoff_utc"] and m["kickoff_utc"] <= now:
             continue  # already started: no longer playable
-        # D107: in the LightGBM view, LightGBM's own probabilities decide every match (it already
-        # reads the bookmakers' odds); Hermès's view keeps the market price when there is one.
-        mk = {} if lightgbm and m.get("source_model") == "lightgbm" else (m.get("market") or {})
-        probs = {r["key"]: r["prob"] for r in m["markets"]}
-        p1, p2 = (mk["1"], mk["2"]) if mk.get("1") else (probs.get("1"), probs.get("2"))
-        if p1 is None or p2 is None:
-            continue
-        # D72: league matches only, where the scenario weights were learnt (on the market price).
+        # D131: the rule lives in analysis/decision.py (market, else the model; then scenarios).
         s = snaps.get(m["id"]) or {}
-        notes = []
-        if s.get("ctype") == "league" and mk.get("1"):
-            p1, p2, notes = scenario_adjust.adjust(p1, p2, s.get("snap"), learnt, m["home"], m["away"],
-                                                     m["competition"])
+        d = decide(m, s.get("snap"), s.get("ctype"), learnt, lightgbm)
+        if d is None:
+            continue
         matches.append({k: m[k] for k in ("id", "kickoff_date", "kickoff_utc", "competition", "home", "away")}
-                       | {"p1": p1, "p2": p2, "p_over": mk.get("O2.5") or probs.get("O2.5"),
-                          "source": "marché" if mk.get("1") else ("LightGBM" if lightgbm else "modèle"),
-                          "scenarios": notes,
-                          "home_league": (leagues.get(m["id"]) or {}).get("home_league"),
-                          "away_league": (leagues.get(m["id"]) or {}).get("away_league")})
+                       | d | {"home_league": (leagues.get(m["id"]) or {}).get("home_league"),
+                              "away_league": (leagues.get(m["id"]) or {}).get("away_league")})
     today = (datetime.now(UTC) + LOCAL_OFFSET).date()
     journal = load_journal()
     # Phase 0 (D130): the exact inputs of the day's tickets, so a test can rebuild them.
+    LAST_BOARD[model] = board
     LAST_TICKET_INPUTS[model] = {"view": model, "today": today.isoformat(), "matches": matches,
                            "journal": [[h, a, k, p] for (h, a, k), p in journal.items()]}
     return {"view": model, "days": day_tickets(matches, journal, today),
