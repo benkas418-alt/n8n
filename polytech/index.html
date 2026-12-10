@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forge — Polytech Métallurgie</title>
+<meta name="description" content="Comprendre les cours de Polytechnique (métallurgie) avec des animations, des quiz et un assistant qui répond à partir de tes propres cours.">
+<meta name="theme-color" content="#0b0f14">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="top">
+  <button class="back" id="back" aria-label="Retour" hidden>‹</button>
+  <div class="brand"><span class="logo" aria-hidden="true"></span>Forge</div>
+  <div class="streak" id="streak" title="Jours d'étude d'affilée"></div>
+</header>
+<main id="main" tabindex="-1"></main>
+<nav class="tabs" aria-label="Navigation">
+  <a href="#/" data-tab="home"><span aria-hidden="true">◆</span>Cours</a>
+  <a href="#/ask" data-tab="ask"><span aria-hidden="true">✦</span>Demander</a>
+  <a href="#/review" data-tab="review"><span aria-hidden="true">↻</span>Réviser</a>
+  <a href="#/sources" data-tab="sources"><span aria-hidden="true">▤</span>Mes cours</a>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="js/content.js"></script>
+<script type="module" src="js/viz.js"></script>
+<script type="module" src="js/notebook.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
