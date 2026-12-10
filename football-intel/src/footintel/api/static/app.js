@@ -727,7 +727,10 @@ function modelsCard(m, M, pr) {
   const R = (M.record || []).find((r) => r.name === side.name);
   const rec = !R || !R.matches
     ? `<p class="meta">${esc(side.label)} vient d'être ajouté : son bilan apparaîtra après les premiers matchs joués.</p>`
-    : `<p class="meta">Sur les ${R.matches} matchs joués où les deux modèles avaient donné leur avis : ${esc(M.active?.label || "Hermès 1.1")} ${R.active} bons résultats, ${esc(R.label)} ${R.side}${R.market_matches ? `, bookmakers ${R.market} sur ${R.market_matches}` : ""}. Ils étaient d'accord ${R.agree} fois.${R.note ? ` ${esc(R.note)}.` : ""}</p>`;
+    : `<p class="meta">${R.market_matches
+        ? `Sur les ${R.market_matches} mêmes matchs joués, bon résultat trouvé par ${esc(M.active?.label || "Hermès 1.1")} ${R.active_common ?? R.active} fois, ${esc(R.label)} ${R.side_common ?? R.side} fois, les bookmakers ${R.market} fois.`
+        : `Sur les ${R.matches} matchs joués, bon résultat trouvé par ${esc(M.active?.label || "Hermès 1.1")} ${R.active} fois, ${esc(R.label)} ${R.side} fois.`}
+      Les deux modèles étaient d'accord ${R.agree} fois sur ${R.matches}.${R.note ? ` ${esc(R.note)}.` : ""}</p>`;
   return `<div class="card" style="margin-top:var(--space-4)"><h2>Ce que disent les modèles</h2>
     <p class="question">${say}</p>${table}${rec}
     <p class="meta">En gras : le résultat le plus probable pour chacun. Seul ${esc(M.active?.label || "Hermès 1.1")} sert aux tickets ; ${esc(side.label)} reste en observation tant qu'il n'a pas fait mieux sur des centaines de matchs.</p></div>`;
@@ -1718,7 +1721,7 @@ async function valeur() {
     ? `<div class="grid kpis">
         <div class="card"><div class="kpi-label">Misé</div><div class="kpi-value">${fc(m.stakes)}</div><div class="kpi-note">${m.coupons} coupon${m.coupons > 1 ? "s" : ""} : ${m.won} gagné${m.won > 1 ? "s" : ""}, ${m.lost} perdu${m.lost > 1 ? "s" : ""}${m.refunded ? `, ${m.refunded} remboursé${m.refunded > 1 ? "s" : ""}` : ""}${m.open ? `, ${m.open} en cours` : ""}</div></div>
         <div class="card"><div class="kpi-label">Encaissé</div><div class="kpi-value">${fc(m.returned)}</div><div class="kpi-note">Bonus gagnant compris</div></div>
-        <div class="card"><div class="kpi-label">Gain net</div><div class="kpi-value">${fc(m.net, true)}</div><div class="kpi-note">ROI ${sgn(m.roi)}${m.roi_ci ? `, entre ${sgn(m.roi_ci[0])} et ${sgn(m.roi_ci[1])}` : ""}</div></div>
+        <div class="card"><div class="kpi-label">Gain net</div><div class="kpi-value">${fc(m.net, true)}</div><div class="kpi-note">${m.roi == null ? "" : m.roi >= 0 ? `Tu as récupéré ta mise et gagné ${Math.round(m.roi * 100)} % de plus` : `Tu as perdu ${Math.round(-m.roi * 100)} % de ta mise`}.</div></div>
       </div>
       ${m.coupons < 30 ? `<div class="finding warn"><p><b>${m.coupons} coupon${m.coupons > 1 ? "s" : ""} seulement :</b> ce résultat dépend surtout de la chance. Il ne dira si ta méthode gagne qu'à partir d'environ 30 coupons.</p></div>` : ""}`
     : `<div class="empty"><p class="muted">Aucun coupon réglé enregistré.</p></div>`;
@@ -1745,7 +1748,7 @@ async function valeur() {
     <section class="today-block"><h2>Comment lire</h2><div class="card">
       <p><b>Écart à la cote de clôture :</b> betPawa payait-il plus que le marché juste avant le match ? Au-dessus de 0, oui.</p>
       <p><b>Valeur au moment du pari :</b> le même calcul avec seulement les prix connus quand tu as joué.</p>
-      <p><b>ROI :</b> gain net divisé par les mises. Une bonne cote ne garantit pas un gain, et un gain ne prouve pas une bonne cote.</p>
+      <p><b>Gain net :</b> ce que tu as encaissé moins ce que tu as misé. Une bonne cote ne garantit pas un gain, et un gain ne prouve pas une bonne cote.</p>
       <p class="muted small">${esc(d.reference)}</p></div></section>
     <section class="today-block"><h2>Alertes</h2>${alerts}</section>`;
   if ((d.history || []).length > 1) {

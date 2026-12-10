@@ -84,6 +84,9 @@ NEWS: list[tuple[str, str]] = [
     ("2026-12-10", ("Nouvelle page « Relevé betPawa » (menu du bas) : copie le texte d'une page betPawa, colle-le, "
                     "vérifie le tableau et enregistre. Les cotes servent aux tickets et au rapport « Valeur de mes paris » "
                     "dès le calcul du lendemain matin.")),
+    ("2026-12-10", ("Site vérifié de bout en bout : la page d'un match ne glisse plus sur le côté sur téléphone, deux "
+                    "liens sont plus faciles à toucher, et la page Valeur parle clairement (« tu as récupéré ta mise et "
+                    "gagné 160 % de plus ») au lieu de « ROI ».")),
 ]
 
 
