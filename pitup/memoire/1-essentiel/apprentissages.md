@@ -6,6 +6,13 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-10
 
+- **Motion identitaire : le script « robots de circulation » (v3 proposée) refusé.** Ses mots : « Non, le script n'est pas bon. […] Utilise l'outil que j'avais ajouté pour scanner les vidéos, les scripts, et mesurer la rétention. Toi, tu m'envoies des trucs pour que moi-même je valide. […] C'est vraiment pas bon. »
+  Retenu :
+  - **passer chaque script au crible de ses outils avant de lui montrer quoi que ce soit** : `pitup-studio`, puis `viral-psychology-strategist`, `virality` (8 points), `viral-hooks`, `storytelling-hooks`, et le minutage syllabe par syllabe ;
+  - **ne pas lui envoyer un brouillon à valider** : c'est moi qui valide, avec la grille, puis je livre la vidéo finie avec le bilan des outils ;
+  - un script qui se contente d'énumérer des faits ne retient pas : il faut une boucle ouverte dès la première phrase et une révélation à la fin.
+  Rangé : `2-dossiers/motion-identite.md`, `.claude/skills/pitup-studio/SKILL.md` (déjà la chaîne d'outils).
+
 - **Motion identitaire v2 : retour (dictée vocale, coupée à la fin).** Ce qu'il dit, au plus près : « tu es en train de faire textuellement selon la procédure qu'on a faite ces derniers temps […] tu refais encore la même chose » ; « certaines images, je comprends pas pourquoi tu les as mises à telle position […] une image de la circulation » ; « quand tu parles de l'histoire du pays, je ne comprends pas trop, de quoi tu parles ? […] l'article en question. Je sais que ça parle correctement, mais… ».
   Retenu :
   - **ne pas recopier la dernière recette** : la v2 reprenait la mise en page et même quatre plans de « Rejoignez-nous » (femme en kente, femme au bandeau, vendeuse, drapeau). Chaque vidéo doit avoir sa propre idée et ses propres plans ;
