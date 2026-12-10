@@ -361,3 +361,11 @@ a.lab-card:hover { background: var(--surface-2); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Chapitres d'un long cours et renvois aux sources */
+.chap { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 28px 0 4px; }
+.chap h3 { font-size: 17px; font-weight: 600; margin: 0; }
+.src-ref { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.src-note { font-size: 14px; max-width: 60ch; }
+.panel.ex + .panel.ex { margin-top: 12px; }
+.vizx { margin-top: 16px; }

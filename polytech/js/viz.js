@@ -332,5 +332,68 @@
     rk.oninput = rs.oninput = draw; draw(); return onResize(cv, 230, draw);
   }
 
-  window.ForgeViz = { crystal, fec, traction, pv, faraday, titrage, cinetique, rheo, reynolds, gauss, FeC };
+
+  // ---------- Cycles moteurs : Otto, Diesel, Brayton ----------
+  // Cycles idéaux à l'air (γ = 1,4). Départ 1 bar, 15 °C. Otto et Diesel reçoivent 1 800 kJ/kg ;
+  // Brayton chauffe jusqu'à 1 300 K. Mêmes hypothèses que les exercices 31 à 36 du recueil.
+  function cycles(root) {
+    const ui = html(`<div class="viz">${seg([['otto', 'Otto'], ['diesel', 'Diesel'], ['brayton', 'Brayton']])}<canvas aria-label="Cycle moteur sur un diagramme P-v"></canvas>${readout}${slider('rr', 'Taux de compression', 4, 14, 0.5, 8, '')}<p class="hint"></p></div>`);
+    root.appendChild(ui); const cv = ui.querySelector('canvas'); cv._s = canvas(cv, 250);
+    const g0 = 1.4, cvA = 0.718, cpA = 1.005, rA = 0.287, T1 = 288.15, p1 = 100, q = 1800, Tmax = 1300;
+    const rr = ui.querySelector('.rr'), out = ui.querySelector('.rr-o'), hint = ui.querySelector('.hint');
+    const RANGE = { otto: [4, 14, 8], diesel: [12, 24, 18], brayton: [2, 20, 7] };
+    const HINT = { otto: 'Essence : chaleur reçue à volume constant (1 800 kJ/kg). Rendement = 1 − 1/r^(γ−1).', diesel: 'Diesel : chaleur reçue à pression constante (1 800 kJ/kg). À même r, moins bon qu’Otto, mais il supporte des r bien plus grands.', brayton: 'Turbine à gaz : compression, chauffe à pression constante jusqu’à 1 300 K, détente. Ici le réglage est le rapport des pressions.' };
+    let k = 'otto', t = 1, stop = () => {};
+    // Renvoie les 4 états {p (kPa), v (m³/kg), T (K)} et le rendement.
+    function states() {
+      const r = +rr.value, v1 = rA * T1 / p1, s1 = { p: p1, v: v1, T: T1 };
+      if (k === 'brayton') {
+        const p2 = p1 * r, T2 = T1 * Math.pow(r, (g0 - 1) / g0), T3 = Math.max(Tmax, T2 + 50), T4 = T3 / Math.pow(r, (g0 - 1) / g0);
+        return { S: [s1, { p: p2, v: rA * T2 / p2, T: T2 }, { p: p2, v: rA * T3 / p2, T: T3 }, { p: p1, v: rA * T4 / p1, T: T4 }], eta: 1 - (T4 - T1) / (T3 - T2) };
+      }
+      const v2 = v1 / r, T2 = T1 * Math.pow(r, g0 - 1), s2 = { p: rA * T2 / v2, v: v2, T: T2 };
+      if (k === 'otto') {
+        const T3 = T2 + q / cvA, T4 = T3 / Math.pow(r, g0 - 1);
+        return { S: [s1, s2, { p: rA * T3 / v2, v: v2, T: T3 }, { p: rA * T4 / v1, v: v1, T: T4 }], eta: 1 - (T4 - T1) / (T3 - T2) };
+      }
+      const T3 = T2 + q / cpA, v3 = v2 * T3 / T2, T4 = T3 * Math.pow(v3 / v1, g0 - 1);
+      return { S: [s1, s2, { p: s2.p, v: v3, T: T3 }, { p: rA * T4 / v1, v: v1, T: T4 }], eta: 1 - (T4 - T1) / (g0 * (T3 - T2)) };
+    }
+    // Points d'un côté du cycle : isentropique (p·v^γ = cte), isochore ou isobare.
+    function side(a, b, kind) {
+      const pts = [];
+      for (let i = 0; i <= 40; i++) {
+        const f = i / 40, v = a.v + (b.v - a.v) * f;
+        pts.push(kind === 's' ? { v, p: a.p * Math.pow(a.v / v, g0) } : kind === 'v' ? { v: a.v, p: a.p + (b.p - a.p) * f } : { v, p: a.p });
+      }
+      return pts;
+    }
+    function draw() {
+      const { g, w, h } = cv._s, c = T(), { S, eta } = states(); g.clearRect(0, 0, w, h);
+      const kinds = k === 'otto' ? ['s', 'v', 's', 'v'] : k === 'diesel' ? ['s', 'p', 's', 'v'] : ['s', 'p', 's', 'p'];
+      const path = kinds.flatMap((kd, i) => side(S[i], S[(i + 1) % 4], kd));
+      const vmax = Math.max(...S.map((s) => s.v)) * 1.08, pmax = Math.max(...S.map((s) => s.p)) * 1.1;
+      const pl = 44, W = w - pl - 16, H = h - 34, X = (v) => pl + W * v / vmax, Y = (p) => 10 + H * (1 - p / pmax);
+      g.fillStyle = c.accSoft; g.beginPath(); path.forEach((pt, i) => i ? g.lineTo(X(pt.v), Y(pt.p)) : g.moveTo(X(pt.v), Y(pt.p))); g.closePath(); g.fill();
+      axes(g, pl, 10, pl + W, 10 + H, c);
+      const n = Math.max(2, Math.round(path.length * t));
+      g.strokeStyle = c.acc; g.lineWidth = 2.5; g.beginPath(); path.slice(0, n).forEach((pt, i) => i ? g.lineTo(X(pt.v), Y(pt.p)) : g.moveTo(X(pt.v), Y(pt.p))); g.stroke();
+      g.fillStyle = c.ink; g.font = FONT; S.forEach((s, i) => { g.beginPath(); g.arc(X(s.v), Y(s.p), 3.5, 0, 7); g.fill(); g.fillText(String(i + 1), X(s.v) + 6, Y(s.p) - 6); });
+      g.fillStyle = c.muted; g.fillText('P', 18, 14); g.fillText('v', pl + W - 8, h - 8);
+      ui.querySelector('.big').textContent = `Rendement : ${fr(100 * eta, 1)} %`;
+      ui.querySelector('.small').textContent = `T max ${fr(Math.max(...S.map((s) => s.T)) - 273.15, 0)} °C · P max ${fr(Math.max(...S.map((s) => s.p)) / 100, 1)} bar · sortie ${fr(S[3].T - 273.15, 0)} °C`;
+      out.textContent = fr(+rr.value, 1);
+    }
+    function setKind(v) {
+      k = v; const [a, b, d] = RANGE[k]; rr.min = a; rr.max = b; rr.value = d;
+      ui.querySelector('.sl span').firstChild.textContent = k === 'brayton' ? 'Rapport des pressions ' : 'Taux de compression ';
+      hint.textContent = HINT[k]; run();
+    }
+    const run = () => { stop(); stop = play(2500, (p) => { t = ease(p); draw(); }); };
+    bindSeg(ui, setKind); rr.addEventListener('input', () => { t = 1; draw(); });
+    setKind('otto'); const un = onResize(cv, 250, draw);
+    return () => { stop(); un(); };
+  }
+
+  window.ForgeViz = { crystal, fec, traction, pv, cycles, faraday, titrage, cinetique, rheo, reynolds, gauss, FeC };
 })();

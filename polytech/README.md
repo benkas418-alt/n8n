@@ -41,7 +41,7 @@ python3 -m http.server 8080   # puis ouvrir http://localhost:8080
 
 ```bash
 cd polytech
-NODE_PATH=$(npm root -g) node test/e2e.mjs   # 55 vérifications, Google et /api/ask sont simulés
+NODE_PATH=$(npm root -g) node test/e2e.mjs   # 60 vérifications, Google et /api/ask sont simulés
 ```
 
 ## Mettre en ligne (Vercel)
@@ -62,3 +62,12 @@ Changer `VERSION` dans `sw.js` à chaque changement de fichier, sinon les télé
 - La clé Gemini personnelle est stockée sur l'appareil, en clair, dans `localStorage`.
 - `api/ask.js` n'a pas de limite de débit : la surveiller si le lien circule largement.
 - pdf.js 4.10.38 (Apache-2.0) est copié dans `vendor/pdfjs/`.
+
+## Cours en chapitres
+
+Un long cours peut avoir `chapitres` (liste de titres). Chaque notion, question,
+exemple (`exemples`) et carte (3e valeur) porte alors `ch`, le numéro du chapitre.
+Une séance couvre un chapitre (`#/s/<cours>/<chapitre>`). `src` sur une notion ou
+un exemple indique la source (chapitre, numéro d'exercice). `vizCh` ajoute un schéma
+à un chapitre. Premier cours ainsi construit : Thermodynamique appliquée, d'après
+le recueil d'exercices de Bac 2 (UNILU 2025-2026).

@@ -23,7 +23,11 @@ const P = {
 function today(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 const cotes = () => store.get('forge_cotes', {});
 const pct = (c) => { const s = P.course(c.id); return Math.round(100 * (0.6 * Math.min(1, (s.step + 1) / c.etapes.length) + 0.4 * s.best)); };
-const minutes = (c) => Math.max(5, Math.round(c.etapes.length * 1.2 + c.quiz.length * 0.6 + (c.exemple ? 2 : 0)));
+// Un long cours est découpé en chapitres : une séance = un chapitre (environ 10 minutes).
+const exemples = (c) => c.exemples || (c.exemple ? [c.exemple] : []);
+const chapters = (c) => (c.chapitres || [null]).map((t, k) => ({ k, t, idx: c.etapes.map((e, i) => (c.chapitres ? e.ch === k : true) ? i : -1).filter((i) => i >= 0) }));
+const currentChapter = (c) => { const st = P.course(c.id).step; const ch = chapters(c).find((x) => x.idx.some((i) => i > st)); return ch ? ch.k : 0; };
+const minutes = (c) => Math.max(5, Math.round(c.etapes.length * 1.2 + c.quiz.length * 0.6 + (exemples(c).length ? 2 : 0)));
 const allCards = () => C.flatMap((c) => c.cartes.map(([a, b], k) => ({ id: `${c.id}:${k}`, a, b, c })));
 const dueCards = () => { const p = P.get(), now = Date.now(); return allCards().filter((x) => p.cards[x.id] && p.cards[x.id].due <= now); };
 function nextCourse() {
@@ -82,16 +86,17 @@ function course(id) {
     <p class="crumb"><a href="#/">Programme</a> · ${esc(u.titre)} · ${c.credits} crédits</p>
     <h1>${esc(c.titre)}</h1>
     <p class="lead">${esc(c.resume)}</p>
-    <div class="row"><a class="btn" href="#/s/${c.id}">Séance guidée · ${minutes(c)} min</a><button type="button" class="btn-quiet" id="listen">Écouter</button><a class="btn-quiet" href="#/ask?q=${encodeURIComponent(c.titre)}">Poser une question</a></div>
-    ${c.viz ? '<div id="viz"></div>' : ''}${c.id === 'metgen' ? '<a class="panel lab-card" href="#/lab/haut-fourneau"><span class="t">Laboratoire : le haut-fourneau en 3D</span><span class="muted">Ouvre-le, touche chaque zone et fais varier le bilan matière.</span><span class="go">Ouvrir le laboratoire</span></a>' : ''}
-    <h2 class="sec">Les notions</h2>
-    <ol class="notions">${c.etapes.map((e, i) => `<li class="${i <= P.course(id).step ? 'seen' : ''}"><details><summary>${esc(e.t)}</summary><p>${esc(e.x)}</p></details></li>`).join('')}</ol>
-    ${c.exemple ? `<h2 class="sec">Exemple résolu</h2><div class="panel" id="ex"></div>` : ''}
+    <div class="row"><a class="btn" href="#/s/${c.id}">${c.chapitres ? `Séance guidée · chapitre ${currentChapter(c) + 1}` : `Séance guidée · ${minutes(c)} min`}</a><button type="button" class="btn-quiet" id="listen">Écouter</button><a class="btn-quiet" href="#/ask?q=${encodeURIComponent(c.titre)}">Poser une question</a></div>
+    ${c.viz ? '<div id="viz"></div>' : ''}${Object.values(c.vizCh || {}).map((v) => `<div class="vizx" data-v="${v}"></div>`).join('')}${c.id === 'metgen' ? '<a class="panel lab-card" href="#/lab/haut-fourneau"><span class="t">Laboratoire : le haut-fourneau en 3D</span><span class="muted">Ouvre-le, touche chaque zone et fais varier le bilan matière.</span><span class="go">Ouvrir le laboratoire</span></a>' : ''}
+    <h2 class="sec">Les notions</h2>${c.source ? `<p class="muted src-note">${esc(c.source)}</p>` : ''}
+    ${chapters(c).map((ch) => `${ch.t ? `<div class="chap"><h3>${ch.k + 1}. ${esc(ch.t)}</h3><a class="btn-quiet" href="#/s/${c.id}/${ch.k}">Séance</a></div>` : ''}<ol class="notions">${ch.idx.map((i) => { const e = c.etapes[i]; return `<li class="${i <= P.course(id).step ? 'seen' : ''}"><details><summary>${esc(e.t)}</summary><p>${esc(e.x)}</p>${e.src ? `<p class="src-ref">${esc(e.src)}</p>` : ''}</details></li>`; }).join('')}</ol>`).join('')}
+    ${exemples(c).length ? `<h2 class="sec">${exemples(c).length > 1 ? 'Exemples résolus' : 'Exemple résolu'}</h2>${exemples(c).map((_, k) => `<div class="panel ex" data-k="${k}"></div>`).join('')}` : ''}
     <h2 class="sec">Formules</h2><div class="panel"><table class="formulas"><tbody>${c.formules.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td><code>${esc(b)}</code></td></tr>`).join('')}</tbody></table></div>
     <h2 class="sec">À retenir</h2><div class="panel"><ul class="keys">${c.retenir.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>
     <h2 class="sec">Teste-toi</h2><div id="quiz"></div>`;
   if (c.viz) cleanup.push(V[c.viz]($('#viz')));
-  if (c.exemple) worked($('#ex'), c.exemple);
+  main.querySelectorAll('.vizx').forEach((el) => cleanup.push(V[el.dataset.v](el)));
+  main.querySelectorAll('.ex').forEach((b) => worked(b, exemples(c)[+b.dataset.k]));
   $('#listen').onclick = (e) => Voice.speak(`${c.titre}. ${c.resume} ${c.etapes.map((x) => x.t + '. ' + x.x).join(' ')}`, e.currentTarget);
   quiz($('#quiz'), c, c.quiz, (s) => P.setCourse(c.id, { best: Math.max(P.course(c.id).best, s) }));
 }
@@ -100,11 +105,11 @@ function course(id) {
 function worked(box, ex) {
   let i = 0;
   const draw = () => {
-    box.innerHTML = `<p class="q">${esc(ex.q)}</p><p class="muted">Essaie d’abord sur papier. Ensuite, découvre la solution étape par étape.</p>
+    box.innerHTML = `${ex.src ? `<p class="src-ref">${esc(ex.src)}</p>` : ''}<p class="q">${esc(ex.q)}</p><p class="muted">Essaie d’abord sur papier. Ensuite, découvre la solution étape par étape.</p>
       <ol class="pas">${ex.pas.slice(0, i).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
       ${i > ex.pas.length ? `<p class="answer">${esc(ex.r)}</p>` : ''}
-      ${i <= ex.pas.length ? `<button type="button" class="btn-quiet" id="ws">${i === 0 ? 'Voir la première étape' : i < ex.pas.length ? 'Étape suivante' : 'Voir la réponse'}</button>` : ''}`;
-    const b = box.querySelector('#ws'); if (b) b.onclick = () => { i++; draw(); box.querySelector('#ws')?.focus(); };
+      ${i <= ex.pas.length ? `<button type="button" class="btn-quiet ws">${i === 0 ? 'Voir la première étape' : i < ex.pas.length ? 'Étape suivante' : 'Voir la réponse'}</button>` : ''}`;
+    const b = box.querySelector('.ws'); if (b) b.onclick = () => { i++; draw(); box.querySelector('.ws')?.focus(); };
   };
   draw();
 }
@@ -133,18 +138,21 @@ function quiz(box, c, qs, onEnd) {
 // ---------- Séance guidée (mode concentration) ----------
 // Ordre : une question d'abord (deviner aide à retenir), une notion par écran,
 // une question toutes les deux notions, l'exemple résolu, puis le rappel libre.
-function session(id) {
+function session(id, chArg) {
   const c = byId(id); if (!c) return (location.hash = '#/');
   document.body.classList.add('focus'); P.touch();
-  const qs = c.quiz.slice(); const first = qs.shift();
-  const screens = [{ k: 'pre', q: first }];
-  c.etapes.forEach((e, i) => {
-    screens.push({ k: 'step', e, i });
-    if (i === 0 && c.viz) screens.push({ k: 'viz' });
-    if (i % 2 === 1 && qs.length) screens.push({ k: 'check', q: qs.shift() });
+  const chs = chapters(c), ch = chs[chArg != null && chs[+chArg] ? +chArg : currentChapter(c)];
+  const inCh = (x) => !c.chapitres || x.ch === ch.k;
+  const qs = c.quiz.filter(inCh); const first = qs.shift();
+  const screens = first ? [{ k: 'pre', q: first }] : [];
+  const vizK = (ch.k === 0 || !c.chapitres) ? c.viz : (c.vizCh || {})[ch.k];
+  ch.idx.forEach((i, j) => {
+    screens.push({ k: 'step', e: c.etapes[i], i, j });
+    if (j === 0 && vizK) screens.push({ k: 'viz' });
+    if (j % 2 === 1 && qs.length) screens.push({ k: 'check', q: qs.shift() });
   });
   qs.forEach((q) => screens.push({ k: 'check', q }));
-  if (c.exemple) screens.push({ k: 'ex' });
+  const ex = exemples(c).find(inCh); if (ex) screens.push({ k: 'ex' });
   screens.push({ k: 'recall' }, { k: 'end' });
   let i = 0, good = 0, asked = 0; const t0 = Date.now();
   main.innerHTML = `<div class="focusbar"><a class="btn-quiet" href="#/c/${c.id}">Quitter</a><div class="track" role="progressbar" aria-label="Avancement de la séance" aria-valuemin="0" aria-valuemax="${screens.length}"><i></i></div><span class="muted" id="cnt"></span></div><section class="stage" id="stage" aria-live="polite"></section>`;
@@ -172,28 +180,29 @@ function session(id) {
     stage.classList.remove('in'); void stage.offsetWidth; stage.classList.add('in');
     if (s.k === 'pre' || s.k === 'check') ask(s.q, s.k === 'pre');
     else if (s.k === 'step') {
-      stage.innerHTML = `<p class="kicker">Notion ${s.i + 1} sur ${c.etapes.length}</p><h2 class="big-q">${esc(s.e.t)}</h2><p class="read">${esc(s.e.x)}</p>
+      stage.innerHTML = `<p class="kicker">${c.chapitres ? `Chapitre ${ch.k + 1} · ` : ''}Notion ${s.j + 1} sur ${ch.idx.length}</p><h2 class="big-q">${esc(s.e.t)}</h2><p class="read">${esc(s.e.x)}</p>
         <div class="row"><button type="button" class="btn-quiet" id="say">Écouter</button></div>${nav()}`;
       $('#say').onclick = (e) => Voice.speak(s.e.t + '. ' + s.e.x, e.currentTarget);
       if (s.i > P.course(c.id).step) P.setCourse(c.id, { step: s.i });
     } else if (s.k === 'viz') {
       stage.innerHTML = `<p class="kicker">Manipule</p><h2 class="big-q">Touche le schéma et change les réglages.</h2><div id="sv"></div>${nav()}`;
-      cleanup.push(V[c.viz]($('#sv')));
+      cleanup.push(V[vizK]($('#sv')));
     } else if (s.k === 'ex') {
-      stage.innerHTML = `<p class="kicker">Exemple résolu</p><div id="sx"></div>${nav()}`; worked($('#sx'), c.exemple);
+      stage.innerHTML = `<p class="kicker">Exemple résolu</p><div id="sx"></div>${nav()}`; worked($('#sx'), ex);
     } else if (s.k === 'recall') {
       stage.innerHTML = `<p class="kicker">Rappel libre</p><h2 class="big-q">Sans regarder, écris ce que tu as retenu.</h2>
         <label class="sr" for="rec">Ce que tu as retenu</label><textarea id="rec" rows="6" placeholder="Trois idées, une formule, un exemple…" autocomplete="off"></textarea>
-        <div class="row"><button type="button" class="btn-quiet" id="cmp">Comparer avec l’essentiel</button></div><ul class="keys" id="kk" hidden>${c.retenir.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>${nav('Terminer')}`;
+        <div class="row"><button type="button" class="btn-quiet" id="cmp">Comparer avec l’essentiel</button></div><ul class="keys" id="kk" hidden>${c.retenir.filter((r, k) => !c.retenirCh || c.retenirCh[k] === ch.k).map((r) => `<li>${esc(r)}</li>`).join('')}</ul>${nav('Terminer')}`;
       $('#cmp').onclick = () => { $('#kk').hidden = false; };
     } else {
       const s2 = asked ? good / asked : 1, mins = Math.max(1, Math.round((Date.now() - t0) / 60000));
-      P.setCourse(c.id, { step: c.etapes.length - 1, best: Math.max(P.course(c.id).best, s2) });
-      const p = P.get(); c.cartes.forEach((_, k) => { const id2 = `${c.id}:${k}`; if (!p.cards[id2]) p.cards[id2] = { box: 0, due: Date.now() + 864e5 - 36e5 }; }); P.save(p);
+      P.setCourse(c.id, { step: Math.max(P.course(c.id).step, ch.idx[ch.idx.length - 1]), best: Math.max(P.course(c.id).best, s2) });
+      const cards = c.cartes.map((x, k) => [x, k]).filter(([x]) => !c.chapitres || x[2] === ch.k);
+      const p = P.get(); cards.forEach(([, k]) => { const id2 = `${c.id}:${k}`; if (!p.cards[id2]) p.cards[id2] = { box: 0, due: Date.now() + 864e5 - 36e5 }; }); P.save(p);
       const nx = nextCourse();
       stage.innerHTML = `<p class="kicker">Séance terminée</p><h2 class="big-q serif">${good} bonne${good > 1 ? 's' : ''} réponse${good > 1 ? 's' : ''} sur ${asked}, en ${mins} minute${mins > 1 ? 's' : ''}.</h2>
-        <p class="read">${c.cartes.length} cartes de ce cours reviendront demain. Les revoir au bon moment fixe la mémoire bien mieux que relire.</p>
-        <div class="row"><a class="btn" href="#/">Retour à l’accueil</a>${nx.id !== c.id ? `<a class="btn-quiet" href="#/s/${nx.id}">Séance suivante : ${esc(short(nx))}</a>` : ''}</div>`;
+        <p class="read">${cards.length} cartes de ${c.chapitres ? 'ce chapitre' : 'ce cours'} reviendront demain. Les revoir au bon moment fixe la mémoire bien mieux que relire.</p>
+        <div class="row"><a class="btn" href="#/">Retour à l’accueil</a>${c.chapitres && chs[ch.k + 1] ? `<a class="btn-quiet" href="#/s/${c.id}/${ch.k + 1}">Chapitre suivant : ${esc(chs[ch.k + 1].t)}</a>` : nx.id !== c.id ? `<a class="btn-quiet" href="#/s/${nx.id}">Séance suivante : ${esc(short(nx))}</a>` : ''}</div>`;
       $('.track i').style.width = '100%'; return;
     }
     const nb = $('#nx'); if (nb) nb.onclick = next;
@@ -345,7 +354,7 @@ function route() {
   document.querySelectorAll('.nav a').forEach((a) => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const st = P.streak(); $('#streak').textContent = st ? `${st} jour${st > 1 ? 's' : ''} d’affilée` : '';
   if (parts[0] === 'c') course(parts[1]);
-  else if (parts[0] === 's') session(parts[1]);
+  else if (parts[0] === 's') session(parts[1], parts[2]);
   else if (parts[0] === 'ask') askView(new URLSearchParams(qs).get('q'));
   else if (parts[0] === 'review') review();
   else if (parts[0] === 'sources') sources();

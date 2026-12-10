@@ -52,9 +52,9 @@ try {
   ok(r[5] === 'Liquide', 'Fe-C : 1600 °C = liquide');
 
   // Page de cours : exemple résolu et quiz
-  await page.goto(base + '#/c/electro'); await page.waitForSelector('#ws');
-  for (let k = 0; k < 12 && await page.isVisible('#ws'); k++) await page.click('#ws');
-  ok(await page.isVisible('#ex .answer'), 'exemple résolu : révélé étape par étape');
+  await page.goto(base + '#/c/electro'); await page.waitForSelector('.ws');
+  for (let k = 0; k < 12 && await page.isVisible('.ws'); k++) await page.click('.ws');
+  ok(await page.isVisible('.ex .answer'), 'exemple résolu : révélé étape par étape');
   const qs = page.locator('#quiz .q');
   for (let k = 0; k < await qs.count(); k++) await qs.nth(k).locator('.choices button').first().click();
   ok(await page.isVisible('#quiz .score'), 'quiz : score affiché à la fin');
@@ -89,6 +89,24 @@ try {
   // Accueil après étude
   await page.goto(base); await page.waitForSelector('.tiles');
   ok((await page.textContent('#streak')).includes('1 jour'), 'série de jours affichée');
+
+  // Thermodynamique : cours en chapitres, exemples du recueil, cycles moteurs
+  await page.goto(base + '#/c/thermo'); await page.waitForSelector('.chap');
+  ok((await page.locator('.chap').count()) === 7 && (await page.locator('.panel.ex').count()) === 9, 'thermo : 7 chapitres et 9 exemples résolus');
+  ok((await page.textContent('.panel.ex[data-k="4"]')).includes('Exercice 33'), 'thermo : exemple relié au numéro du recueil');
+  await page.goto(base + '#/s/thermo/4'); await page.waitForSelector('.stage .choices');
+  guard = 0; let cyc = '';
+  while (guard++ < 30) {
+    const kick = await page.textContent('.kicker');
+    if (kick.includes('terminée')) break;
+    if (kick.includes('Manipule')) { await page.waitForSelector('#sv .big'); cyc = await page.textContent('#sv .big'); if (shots) { await page.waitForTimeout(2700); await page.screenshot({ path: shots + '/7-cycles.png' }); } }
+    if (await page.locator('.stage .choices button').count()) await page.locator('.stage .choices button').first().click();
+    await page.click('#nx');
+  }
+  ok(cyc.includes('56,5'), 'thermo : schéma des cycles, Otto r = 8 donne 56,5 %');
+  ok(await page.isVisible('a[href="#/s/thermo/5"]'), 'thermo : propose le chapitre suivant');
+  const pt = await page.evaluate(() => JSON.parse(localStorage.forge_p));
+  ok(pt.c.thermo.step === 17 && Object.keys(pt.cards).filter((k) => k.startsWith('thermo:')).length === 2, 'thermo : progression du chapitre et 2 cartes');
 
   // Demander sans clé (pas d'assistant du site sur ce serveur de test) : passages
   await page.goto(base + '#/ask'); await page.fill('#q', 'Pourquoi la perlite se forme à 727 °C ?'); await page.press('#q', 'Enter');
