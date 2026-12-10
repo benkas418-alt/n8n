@@ -601,8 +601,12 @@ def performance() -> dict:
     live = _rows("""SELECT predictor_kind, model_name, market, count(*) AS n, avg(log_loss) AS log_loss,
                            avg(brier) AS brier, avg(correct::int) AS accuracy
                     FROM prediction_evaluations GROUP BY 1, 2, 3 ORDER BY 1, 2, 3""")
+    from footintel.analysis.windows import model_windows
+    from footintel.notify.tickets import local_today
+
     return {"versions": versions, "backtest_run": run, "backtest": backtest,
-            "calibration_run": cal, "calibration": calibration, "levels": levels, "live": live}
+            "calibration_run": cal, "calibration": calibration, "levels": levels, "live": live,
+            "windows": model_windows(get_engine(), local_today())}  # D134
 
 
 # --- Odds checker --------------------------------------------------------------------

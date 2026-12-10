@@ -18,6 +18,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    SmallInteger,
     String,
     Text,
     UniqueConstraint,
@@ -534,6 +535,47 @@ class DecisionProbability(Base):
     scenarios: Mapped[list | None] = mapped_column(JSONB)
     engine_version: Mapped[str] = mapped_column(String(16))
     decided_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class Ticket(Base):
+    """D134 (phase 2): every ticket shown, kept for good (was a 60-day JSON file). `generator` is
+    "probability" for tickets A to D; `status` "published" for tickets the site showed."""
+    __tablename__ = "tickets"
+    __table_args__ = (UniqueConstraint("match_day", "generator", "tag", name="uq_ticket_day"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    match_day: Mapped[date] = mapped_column(Date)
+    generator: Mapped[str] = mapped_column(String(16))
+    tag: Mapped[str] = mapped_column(String(8))
+    name: Mapped[str | None] = mapped_column(String(40))
+    made_on: Mapped[date] = mapped_column(Date)
+    prob: Mapped[float | None] = mapped_column(Float)
+    odds: Mapped[float | None] = mapped_column(Float)
+    ev: Mapped[float | None] = mapped_column(Float)
+    status: Mapped[str] = mapped_column(String(16))
+    state: Mapped[str | None] = mapped_column(String(16))
+    settled_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class TicketLeg(Base):
+    """One selection of a ticket. `result`: 1 won, 0 lost, empty while unknown. No foreign key."""
+    __tablename__ = "ticket_legs"
+    __table_args__ = (UniqueConstraint("ticket_id", "position", name="uq_ticket_leg"),
+                      Index("ix_ticket_legs_match", "match_id"))
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    ticket_id: Mapped[int] = mapped_column(Integer)
+    position: Mapped[int] = mapped_column(Integer)
+    match_id: Mapped[int] = mapped_column(Integer)
+    key: Mapped[str] = mapped_column(String(16))
+    label: Mapped[str | None] = mapped_column(String(120))
+    prob: Mapped[float | None] = mapped_column(Float)
+    fair: Mapped[float | None] = mapped_column(Float)
+    price: Mapped[float | None] = mapped_column(Float)
+    price_known: Mapped[bool | None] = mapped_column(Boolean)
+    source: Mapped[str | None] = mapped_column(String(16))
+    result: Mapped[int | None] = mapped_column(SmallInteger)
 
 
 class UserPrediction(Base):

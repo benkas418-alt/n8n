@@ -85,3 +85,34 @@ def test_shadow_is_off_by_default(monkeypatch):
     assert Settings(_env_file=None).decision_engine == "off"
     with pytest.raises(ValueError):
         Settings(_env_file=None, decision_engine="on")
+
+
+def test_tickets_are_kept_for_good_and_settled(db, tmp_path, monkeypatch):
+    """D134 (phase 2): the archive file goes into the tickets tables once; a replaced day is
+    replaced; legs are settled with the Bilan's rules."""
+    import json
+
+    from footintel.analysis import ticket_store
+
+    leg = {"match_id": 11, "key": "1", "label": "Victoire A", "prob": 0.6, "fair": 1.67, "price": 1.6,
+           "known": False, "source": "marché"}
+    t = {"tag": "D", "name": "Court", "prob": 0.36, "odds": 2.6, "ev": -0.05,
+         "legs": [leg, leg | {"match_id": 12, "key": "+2.5"}]}
+    path = tmp_path / "tickets_archive.json"
+    path.write_text(json.dumps({"2026-12-11": {"tickets": [t], "from": "2026-12-10"}}))
+    assert ticket_store.import_archive(db, tmp_path) == {"tickets": 1, "legs": 2, "unchanged": 0}
+    assert ticket_store.import_archive(db, tmp_path) == {"tickets": 0, "legs": 0, "unchanged": 1}
+    path.write_text(json.dumps({"2026-12-11": {"tickets": [t | {"odds": 2.7}], "from": "2026-12-11"}}))
+    assert ticket_store.import_archive(db, tmp_path)["tickets"] == 1  # the day's own version replaces
+    with db.connect() as c:
+        assert c.execute(text("SELECT count(*) FROM tickets")).scalar() == 1
+        assert c.execute(text("SELECT count(*) FROM ticket_legs")).scalar() == 2
+
+    monkeypatch.setattr(ticket_store, "_results", lambda conn, ids: {11: {"hg": 2, "ag": 0, "goals": None}})
+    assert ticket_store.settle(db) == {"legs_settled": 1, "tickets_closed": 0}  # match 12 not played
+    monkeypatch.setattr(ticket_store, "_results", lambda conn, ids: {12: {"hg": 1, "ag": 0, "goals": None}})
+    assert ticket_store.settle(db) == {"legs_settled": 1, "tickets_closed": 1}
+    with db.connect() as c:
+        assert c.execute(text("SELECT state FROM tickets")).scalar() == "perdu"
+    w = ticket_store.window(db, 30, date(2026, 12, 20))
+    assert w == {"D": {"played": 1, "won": 0, "announced": 0.36}}

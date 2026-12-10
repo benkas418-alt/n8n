@@ -7,11 +7,13 @@ from dataclasses import dataclass
 from sqlalchemy import Engine, select
 
 from footintel.db.models import (
+    DecisionProbability,
     Match,
     MatchOutcome,
     ModelVersion,
     Prediction,
     PredictionEvaluation,
+    SidePrediction,
     UserPrediction,
 )
 from footintel.db.session import session_scope
@@ -26,6 +28,8 @@ EPS = 1e-15
 class EvalSummary:
     model_rows: int = 0
     market_rows: int = 0
+    side_rows: int = 0  # D134: LightGBM and any other side model
+    decision_rows: int = 0  # D134: the decision the tickets used, and the bookmakers' consensus
     user_rows: int = 0
     ignored_late: int = 0
 
@@ -43,6 +47,72 @@ def _eval_row(match_id, kind, ref, model_name, market, probs: dict[str, float], 
                                 model_name=model_name, market=market,
                                 probability_of_outcome=p_actual, log_loss=_ll(p_actual),
                                 brier=brier, correct=predicted == actual)
+
+
+def _goal_markets(p_over: float | None, p_btts: float | None) -> list[tuple[str, dict]]:
+    out = []
+    if p_over is not None:
+        out.append(("OU2.5", {"over": p_over, "under": 1 - p_over}))
+    if p_btts is not None:
+        out.append(("BTTS", {"yes": p_btts, "no": 1 - p_btts}))
+    return out
+
+
+def _score_side(s, match_id: int, deadline, done: set, actuals: dict, summary: EvalSummary) -> int:
+    """D134: the latest pre-kick-off prediction of each side model version (LightGBM)."""
+    n = 0
+    seen = set()
+    for sp in s.scalars(select(SidePrediction).where(SidePrediction.match_id == match_id)
+                        .order_by(SidePrediction.predicted_at.desc())).all():
+        if as_utc(sp.predicted_at) >= deadline:
+            summary.ignored_late += 1
+            continue
+        if sp.model_version_id in seen:
+            continue
+        seen.add(sp.model_version_id)
+        mv = s.get(ModelVersion, sp.model_version_id)
+        todo = [("1X2", {"H": sp.p_home, "D": sp.p_draw, "A": sp.p_away})]
+        todo += _goal_markets(sp.p_over_2_5, sp.p_btts)
+        for market, probs in todo:
+            if ("side", sp.id, market) not in done:
+                s.add(_eval_row(match_id, "side", sp.id, f"{mv.name}:v{mv.version}", market, probs,
+                                actuals[market]))
+                done.add(("side", sp.id, market))
+                n += 1
+    return n
+
+
+def _score_decision(s, match_id: int, deadline, done: set, actuals: dict) -> int:
+    """D134: the decision of the last morning before kick-off (phase 1 table), and the bookmakers'
+    consensus it was taken from. The reference of a row is the id of its first decision row."""
+    rows = s.scalars(select(DecisionProbability).where(DecisionProbability.match_id == match_id)
+                     .order_by(DecisionProbability.decided_on.desc())).all()
+    rows = [r for r in rows if as_utc(r.decided_at) < deadline]
+    if not rows:
+        return 0
+    day, version = rows[0].decided_on, rows[0].engine_version
+    by = {r.market: r for r in rows if r.decided_on == day and r.engine_version == version}
+    name = f"decision:v{version}"
+    todo = []
+    if all(k in by for k in ("1", "X", "2")):
+        todo.append(("decision", by["1"].id, name, "1X2", {"H": by["1"].prob, "D": by["X"].prob, "A": by["2"].prob}))
+        if all(by[k].p_market is not None for k in ("1", "X", "2")):
+            todo.append(("consensus", by["1"].id, "bookmakers", "1X2",
+                         {"H": by["1"].p_market, "D": by["X"].p_market, "A": by["2"].p_market}))
+    if "O2.5" in by:
+        todo.append(("decision", by["O2.5"].id, name, "OU2.5", {"over": by["O2.5"].prob, "under": 1 - by["O2.5"].prob}))
+        if by["O2.5"].p_market is not None:
+            pm = by["O2.5"].p_market
+            todo.append(("consensus", by["O2.5"].id, "bookmakers", "OU2.5", {"over": pm, "under": 1 - pm}))
+    if "BTTS_Y" in by:
+        todo.append(("decision", by["BTTS_Y"].id, name, "BTTS", {"yes": by["BTTS_Y"].prob, "no": 1 - by["BTTS_Y"].prob}))
+    n = 0
+    for kind, ref, label, market, probs in todo:
+        if (kind, ref, market) not in done:
+            s.add(_eval_row(match_id, kind, ref, label, market, probs, actuals[market]))
+            done.add((kind, ref, market))
+            n += 1
+    return n
 
 
 def evaluate_finished(engine: Engine) -> EvalSummary:
@@ -100,6 +170,10 @@ def evaluate_finished(engine: Engine) -> EvalSummary:
                     done.add(("market", pred.id, "1X2"))
                     summary.market_rows += 1
 
+            actuals = {"1X2": actual_1x2, "OU2.5": actual_ou, "BTTS": actual_btts}
+            summary.side_rows += _score_side(s, match.id, deadline, done, actuals, summary)
+            summary.decision_rows += _score_decision(s, match.id, deadline, done, actuals)
+
             # Latest user prediction submitted before kick-off, per user.
             users = s.scalars(select(UserPrediction).where(UserPrediction.match_id == match.id)
                               .order_by(UserPrediction.submitted_at.desc())).all()
@@ -124,6 +198,7 @@ def evaluate_finished(engine: Engine) -> EvalSummary:
                                                    market=market, correct=correct))
                         done.add(("user", up.id, market))
                         summary.user_rows += 1
-    log.info("Evaluation: %d model, %d market, %d user rows; %d late predictions ignored",
-             summary.model_rows, summary.market_rows, summary.user_rows, summary.ignored_late)
+    log.info("Evaluation: %d model, %d market, %d side, %d decision, %d user rows; %d late ignored",
+             summary.model_rows, summary.market_rows, summary.side_rows, summary.decision_rows,
+             summary.user_rows, summary.ignored_late)
     return summary

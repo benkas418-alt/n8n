@@ -898,7 +898,11 @@ async function performance() {
     <div class="card"><h2>Résultats en conditions réelles</h2><p class="question">Les prédictions enregistrées avant les matchs tiennent-elles ?</p>
       ${d.live.length ? `<table><thead><tr><th>Prédicteur</th><th>Marché</th><th class="num">n</th><th class="num">Log loss</th><th class="num">Réussite</th></tr></thead><tbody>${d.live.map((r) => `<tr><td>${esc(r.predictor_kind)} ${esc(r.model_name)}</td><td>${esc(r.market)}</td><td class="num">${r.n}</td><td class="num">${num(r.log_loss, 3)}</td><td class="num">${pct(r.accuracy, 0)}</td></tr>`).join("")}</tbody></table>`
         : na("Évaluation en direct", "Aucune prédiction réelle n'a encore été évaluée : aucun match des compétitions suivies n'a été publié à l'avance depuis la mise en service.")}</div>
-  </div>`;
+  </div>
+  ${(d.windows || []).length ? `<div class="card" style="margin-top:16px"><h2>Sur 30, 60 et 90 jours</h2><p class="question">Qui trouve le plus souvent le bon favori, sur les mêmes matchs ?</p>
+    <div class="table-wrap"><table><thead><tr><th>Période</th><th class="num">Matchs</th>${Object.keys(d.windows[0].right).map((w) => `<th class="num">${esc(w)}</th>`).join("")}</tr></thead><tbody>
+    ${d.windows.map((w) => `<tr><td>${w.days} jours</td><td class="num">${w.matches}</td>${Object.values(w.right).map((r) => `<td class="num">${w.matches ? `${r} (${pct(r / w.matches, 0)})` : "—"}</td>`).join("")}</tr>`).join("")}
+    </tbody></table></div><p class="legend-note">Seuls les matchs prédits avant le coup d'envoi par les trois sont comptés. Avec peu de matchs, un écart de quelques bons favoris peut venir du hasard.</p></div>` : ""}`;
   setTimeout(() => {
     const drawLevels = () => {
       const m = document.getElementById("f-lm").value, sc = document.getElementById("f-ls").value, v = document.getElementById("f-lv").value;

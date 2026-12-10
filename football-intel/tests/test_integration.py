@@ -904,6 +904,31 @@ def test_side_model_predicts_apart_and_never_becomes_the_ticket_model(db, settin
     rec = client.get(f"/api/dash/match/{match_id}").json()["models"]["record"][0]
     assert rec["matches"] == 1 and rec["market_matches"] == 1
     assert "aucune conclusion" in rec["note"]
+    # D134: LightGBM, the morning's decision and the bookmakers' consensus are scored too.
+    from footintel.analysis import decision
+
+    decision.write(db, [{"decided_on": now.date(), "match_id": match_id, "market": k, "prob": p, "source": "market",
+                         "p_hermes": None, "p_lightgbm": None, "p_market": pm, "market_captured_at": None,
+                         "scenarios": None, "engine_version": "1"}
+                        for k, p, pm in (("1", .5, .5), ("X", .27, .27), ("2", .23, .23), ("O2.5", .55, None),
+                                         ("BTTS_Y", .52, None))])
+    ev = evaluate_finished(db)
+    assert ev.side_rows == 3 and ev.decision_rows == 4  # decision 1X2, O2.5, BTTS + consensus 1X2
+    again = evaluate_finished(db)
+    assert again.side_rows == 0 and again.decision_rows == 0  # idempotent
+    with session_scope(db) as s:
+        kinds = {(e.predictor_kind, e.market) for e in s.scalars(select(PredictionEvaluation)).all()}
+    assert {("side", "1X2"), ("side", "BTTS"), ("decision", "1X2"), ("decision", "OU2.5"),
+            ("consensus", "1X2")} <= kinds
+    # D134 (2.3): the three predictors on the same matches, with their count.
+    from footintel.analysis.windows import lines, model_windows
+
+    w = model_windows(db, kickoff.date())[0]
+    assert w["days"] == 30 and w["matches"] == 1 and set(w["right"]) == {"Hermès", "LightGBM", "les bookmakers"}
+    text_ = "\n".join(lines(db, kickoff.date()))
+    assert "30 jours, 1 match :" in text_ and "aucun ticket terminé" in text_
+    perf = client.get("/api/dash/performance").json()["windows"]
+    assert [x["days"] for x in perf] == [30, 60, 90]
     # Rollback finds no retired version: a side model can never become the active one.
     with pytest.raises(ValueError, match="No retired version"):
         registry.rollback(db)
