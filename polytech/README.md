@@ -41,7 +41,7 @@ python3 -m http.server 8080   # puis ouvrir http://localhost:8080
 
 ```bash
 cd polytech
-NODE_PATH=$(npm root -g) node test/e2e.mjs   # 60 vérifications, Google et /api/ask sont simulés
+NODE_PATH=$(npm root -g) node test/e2e.mjs   # 63 vérifications, Google et /api/ask sont simulés
 ```
 
 ## Mettre en ligne (Vercel)
@@ -71,3 +71,10 @@ Une séance couvre un chapitre (`#/s/<cours>/<chapitre>`). `src` sur une notion 
 un exemple indique la source (chapitre, numéro d'exercice). `vizCh` ajoute un schéma
 à un chapitre. Premier cours ainsi construit : Thermodynamique appliquée, d'après
 le recueil d'exercices de Bac 2 (UNILU 2025-2026).
+
+## Sauvegarde
+
+Forge n'a pas de serveur de données. Dans « Mes cours », « Télécharger ma sauvegarde »
+écrit un fichier JSON (progression, cartes, cotes, notes importées ; jamais la clé
+Gemini). « Restaurer une sauvegarde » le fusionne : pour chaque cours et chaque carte,
+on garde le plus avancé des deux appareils.

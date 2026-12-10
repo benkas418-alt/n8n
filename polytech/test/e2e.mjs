@@ -150,6 +150,20 @@ try {
   await page.waitForSelector('.msg.bot .cite'); ok((await page.textContent('.msg.bot')).includes('Idée clé'), 'clé personnelle : réponse avec citations');
   if (shots) await page.screenshot({ path: shots + '/6-demander.png' });
 
+  // Sauvegarde : télécharger, tout effacer, restaurer
+  await page.goto(base + '#/sources'); await page.waitForSelector('#bsave');
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('#bsave')]);
+  const bk = JSON.parse(await (await import('node:fs/promises')).readFile(await dl.path(), 'utf8'));
+  ok(bk.app === 'forge' && bk.p.c.thermo && bk.sources.length >= 2 && !JSON.stringify(bk).includes('test-key'), 'sauvegarde : progression et notes, sans la clé Gemini');
+  await page.evaluate(async () => { localStorage.removeItem('forge_p'); for (const s of await window.ForgeNotebook.Sources.all()) await window.ForgeNotebook.Sources.del(s.id); });
+  await page.goto(base + '#/'); await page.goto(base + '#/sources'); await page.waitForSelector('#bfile');
+  await page.setInputFiles('#bfile', { name: 'forge.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(bk)) });
+  await page.waitForFunction(() => document.querySelectorAll('#list .src').length >= 2);
+  ok(await page.evaluate(() => JSON.parse(localStorage.forge_p).c.thermo.step === 17), 'restauration : progression et notes retrouvées');
+  await page.setInputFiles('#bfile', { name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') });
+  await page.waitForTimeout(300);
+  ok((await page.textContent('body')).includes('pas une sauvegarde Forge'), 'restauration : fichier étranger refusé');
+
   // Laboratoire : haut-fourneau
   await page.goto(base + '#/lab'); await page.waitForSelector('.lab-card');
   ok((await page.locator('a.lab-card').count()) === 1, 'labo : liste avec le haut-fourneau');

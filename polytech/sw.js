@@ -1,5 +1,5 @@
 // Service worker : l'application entière reste sur l'appareil. Changer VERSION à chaque mise à jour des fichiers.
-const VERSION = 'forge-v5';
+const VERSION = 'forge-v6';
 const FILES = ['./', 'index.html', 'css/app.css', 'js/content.js', 'js/viz.js', 'js/notebook.js', 'js/app.js', 'js/lab.js', 'vendor/three/three.module.min.js', 'vendor/three/OrbitControls.js',
   'manifest.webmanifest', 'img/icon-192.png', 'img/icon-512.png', 'fonts/instrument-sans-latin-400-normal.woff2', 'fonts/instrument-sans-latin-500-normal.woff2', 'fonts/instrument-sans-latin-600-normal.woff2', 'fonts/instrument-serif-latin-400-normal.woff2', 'vendor/pdfjs/pdf.min.mjs', 'vendor/pdfjs/pdf.worker.min.mjs'];
 self.addEventListener('install', (e) => e.waitUntil(caches.open(VERSION).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())));

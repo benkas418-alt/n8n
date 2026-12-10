@@ -271,6 +271,28 @@ function askView(q0) {
 }
 
 // ---------- Mes cours ----------
+// ---------- Sauvegarde dans un fichier ----------
+// Forge n'a pas de serveur : la sauvegarde est un fichier JSON que l'étudiant garde et recharge ailleurs.
+// La clé Gemini n'y est jamais mise.
+async function backupData() {
+  return { app: 'forge', v: 1, date: new Date().toISOString(), p: P.get(), cotes: cotes(), sources: await NB.Sources.all().catch(() => []) };
+}
+// Fusion sans perte : on garde le plus avancé des deux côtés.
+function mergeProgress(a, b) {
+  const out = { c: { ...a.c }, cards: { ...a.cards }, days: [...new Set([...(a.days || []), ...(b.days || [])])].sort() };
+  for (const [k, v] of Object.entries(b.c || {})) { const o = out.c[k] || { step: -1, best: 0 }; out.c[k] = { ...o, ...v, step: Math.max(o.step, v.step ?? -1), best: Math.max(o.best || 0, v.best || 0) }; }
+  for (const [k, v] of Object.entries(b.cards || {})) { const o = out.cards[k]; if (!o || v.box > o.box || (v.box === o.box && v.due > o.due)) out.cards[k] = v; }
+  return out;
+}
+async function restoreData(d) {
+  if (!d || d.app !== 'forge' || !d.p) throw new Error('Ce fichier n’est pas une sauvegarde Forge.');
+  P.save(mergeProgress(P.get(), d.p));
+  if (d.cotes && typeof d.cotes === 'object') store.set('forge_cotes', { ...d.cotes, ...cotes() });
+  let n = 0; for (const src of d.sources || []) if (src && src.id && typeof src.text === 'string') { await NB.Sources.put(src); n++; }
+  return n;
+}
+const ago = (iso) => { if (!iso) return 'jamais'; const d = Math.floor((Date.now() - Date.parse(iso)) / 864e5); return d <= 0 ? 'aujourd’hui' : d === 1 ? 'hier' : `il y a ${d} jours`; };
+
 async function sources() {
   const list = await NB.Sources.all().catch(() => []), st = NB.Settings.get(), g = cotes();
   main.innerHTML = `<h1>Mes cours</h1><p class="lead">Tes notes, tes syllabus et tes réglages. Tout reste sur ce téléphone.</p>
@@ -287,6 +309,10 @@ async function sources() {
       <label class="fl" for="key">Clé Gemini</label><input type="password" id="key" name="gemini-key" value="${esc(st.key || '')}" autocomplete="off" spellcheck="false" placeholder="AIza…">
       <div class="row"><button type="button" class="btn" id="ksave">Enregistrer et tester la clé</button>${st.key ? '<button type="button" class="btn-quiet" id="kdel">Retirer la clé</button>' : ''}</div>
       <p class="muted" id="kmsg" aria-live="polite">${st.model ? 'Modèle utilisé : ' + esc(st.model) : ''}</p></div>
+    <h2 class="sec">Sauvegarde</h2>
+    <div class="panel"><p>Ta progression, tes cartes, tes cotes et tes notes sont seulement sur cet appareil. Télécharge une sauvegarde de temps en temps, et ouvre-la sur ton ordinateur ou ton nouveau téléphone pour tout retrouver. Ta clé Gemini n’y est pas mise.</p>
+      <div class="row"><button type="button" class="btn" id="bsave">Télécharger ma sauvegarde</button><button type="button" class="btn-quiet" id="bload">Restaurer une sauvegarde</button><input type="file" id="bfile" accept=".json,application/json" class="sr" tabindex="-1" aria-hidden="true"></div>
+      <p class="muted" id="bmsg" aria-live="polite">Dernière sauvegarde : ${ago(store.get('forge_backup', null))}.</p></div>
     <h2 class="sec">Mes cotes (facultatif)</h2>
     <div class="panel"><p>Entre tes cotes sur 20. Les cours sous 10 passent en priorité dans tes séances. Elles ne quittent jamais ce téléphone.</p>
       <table class="cotes"><tbody>${C.map((c) => `<tr><th scope="row"><label for="g-${c.id}">${esc(c.titre)}</label></th><td><input type="number" inputmode="decimal" min="0" max="20" step="0.5" id="g-${c.id}" data-id="${c.id}" value="${g[c.id] ?? ''}" autocomplete="off"></td></tr>`).join('')}</tbody></table>
@@ -325,6 +351,18 @@ async function sources() {
     catch (e) { $('#kmsg').textContent = e.message + ' Vérifie la clé sur aistudio.google.com.'; }
   };
   const kd = $('#kdel'); if (kd) kd.onclick = () => { localStorage.removeItem('forge_ai'); sources(); };
+  $('#bsave').onclick = async () => {
+    const d = await backupData(), blob = new Blob([JSON.stringify(d)], { type: 'application/json' });
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `forge-sauvegarde-${today()}.json`;
+    document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    store.set('forge_backup', d.date); $('#bmsg').textContent = 'Dernière sauvegarde : aujourd’hui. Garde le fichier dans tes Téléchargements ou sur Google Drive.';
+  };
+  $('#bload').onclick = () => $('#bfile').click();
+  $('#bfile').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    try { const n = await restoreData(JSON.parse(await f.text())); toast(`Sauvegarde restaurée${n ? ` avec ${n} note${n > 1 ? 's' : ''}` : ''}.`); sources(); }
+    catch (err) { toast(err instanceof SyntaxError ? 'Ce fichier est abîmé ou n’est pas une sauvegarde Forge.' : err.message); }
+  };
   $('#gsave').onclick = () => {
     const out = {}; main.querySelectorAll('.cotes input').forEach((i) => { const v = parseFloat(i.value.replace(',', '.')); if (!isNaN(v) && v >= 0 && v <= 20) out[i.dataset.id] = v; });
     store.set('forge_cotes', out); toast(`${Object.values(out).filter((v) => v < 10).length} cours en priorité.`);
