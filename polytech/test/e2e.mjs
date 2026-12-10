@@ -185,6 +185,27 @@ try {
   if (shots) { await page.locator('.lab3d').screenshot({ path: shots + '/8-labo.png' }); }
   await page.goto(base + '#/c/metgen'); ok(await page.isVisible('a.lab-card'), 'cours de métallurgie générale : lien vers le labo');
 
+  // Cours complet (chimie physique) : texte long, formules, démonstrations, exercices corrigés
+  await page.goto(base + '#/c/chimphys'); await page.waitForSelector('.cc-list');
+  ok((await page.locator('.cc-list li').count()) === 8, 'cours complet : 8 chapitres listés');
+  await page.click('.cc-list li:nth-child(3) a'); await page.waitForSelector('.cours .katex');
+  ok((await page.textContent('.cours h1')).includes('Thermochimie'), 'cours complet : chapitre III ouvert');
+  ok((await page.locator('.cours .katex').count()) > 40, 'cours complet : formules affichées par KaTeX');
+  ok((await page.locator('.cours .katex-error').count()) === 0, 'cours complet : aucune formule en erreur');
+  await page.click('.demo summary'); ok(await page.isVisible('.demo[open] ol li'), 'cours complet : une démonstration s’ouvre');
+  const cex = page.locator('.cex').first(); let g3 = 0;
+  while (await cex.locator('.step').count() && g3++ < 20) await cex.locator('.step').click();
+  ok(await cex.locator('.answer').isVisible(), 'cours complet : un exercice se résout jusqu’à la réponse');
+  const cq = page.locator('.cq').first(); await cq.locator('.choices button').first().click();
+  ok(await cq.locator('.expl').isVisible(), 'cours complet : une question de vérification donne son explication');
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'cours complet : rien ne déborde sur téléphone');
+  await page.click('#lu'); ok((await page.evaluate(() => JSON.parse(localStorage.forge_p).r.chimphys)).includes(2), 'cours complet : chapitre marqué comme lu');
+  await page.click('.cnav a:last-child'); await page.waitForFunction(() => location.hash === '#/cours/chimphys/3');
+  await page.waitForSelector('.cours h1'); ok((await page.textContent('.cours h1')).includes('Deuxième principe'), 'cours complet : chapitre suivant');
+  if (shots) await page.screenshot({ path: shots + '/10-cours.png' });
+  await page.goto(base + '#/ask?q=loi%20de%20Kirchhoff'); await page.waitForSelector('.passage');
+  ok(await page.locator('.passage a[href^="#/cours/chimphys/"]').count() > 0, 'Demander : trouve un passage du cours complet');
+
   // Grand écran
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(base); await page.waitForSelector('.courses a');
   ok(await page.isVisible('.nav .brand'), 'grand écran : navigation à gauche');

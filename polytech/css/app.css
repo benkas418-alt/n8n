@@ -369,3 +369,54 @@ a.lab-card:hover { background: var(--surface-2); }
 .src-note { font-size: 14px; max-width: 60ch; }
 .panel.ex + .panel.ex { margin-top: 12px; }
 .vizx { margin-top: 16px; }
+
+/* ---------- Cours complet (lecture longue) ---------- */
+.lead-s { font-size: 17px; max-width: var(--measure); margin-bottom: 14px; }
+.cc-list { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 8px; }
+.cc-list a { display: grid; gap: 4px; padding: 14px 18px; background: var(--surface); border-radius: var(--r-sm); color: inherit; text-decoration: none; transition: background .15s; }
+.cc-list a:hover { background: var(--surface-2); }
+.cc-list .t { font-weight: 600; font-size: 17px; }
+.cc-list .m { font-size: 14px; color: var(--muted); }
+.cc-list li.lu .t::after { content: " ✓"; color: var(--accent); }
+.readbar { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 30; pointer-events: none; }
+.readbar i { display: block; height: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+.cours { font-size: 17.5px; line-height: 1.68; }
+.cours > h1 { font-size: clamp(28px, 5.5vw, 38px); margin-bottom: 20px; }
+.cours p, .cours li { max-width: 68ch; text-wrap: pretty; }
+.cours p { margin: 0 0 14px; }
+.cours .csec { margin-top: 52px; scroll-margin-top: 20px; }
+.cours .csec h2 { font-size: 23px; line-height: 1.25; margin-bottom: 14px; }
+.cours .cl { padding-left: 22px; margin: 0 0 14px; }
+.cours .cl li { margin: 6px 0; }
+.eq { overflow-x: auto; overflow-y: hidden; padding: 6px 2px; margin: 4px 0 16px; -webkit-overflow-scrolling: touch; }
+.eq .katex-display { margin: 0.4em 0; }
+.eqb { display: block; overflow-x: auto; }
+.katex { font-size: 1.08em; }
+.def { background: var(--surface); border-radius: var(--r-sm); padding: 14px 16px; }
+.callout { background: var(--accent-soft); border-radius: var(--r-sm); padding: 14px 16px; }
+.callout.warn-c { background: var(--warn-soft); }
+.callout.warn-c strong { color: var(--warn); }
+.demo { background: var(--surface); border-radius: var(--r-sm); margin: 0 0 16px; }
+.demo summary { cursor: pointer; padding: 14px 16px; font-weight: 600; list-style-position: inside; }
+.demo summary::before { content: "Démonstration : "; color: var(--accent); }
+.demo[open] summary { padding-bottom: 6px; }
+.demo ol { margin: 0; padding: 4px 18px 14px 40px; }
+.demo li { margin: 8px 0; }
+.tw { overflow-x: auto; margin: 0 0 16px; }
+.ct { border-collapse: collapse; font-size: 15.5px; font-variant-numeric: tabular-nums; min-width: 100%; }
+.ct th, .ct td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+.ct thead th { background: var(--surface); font-weight: 600; }
+.cex, .cq { background: var(--surface); border-radius: var(--r-card); padding: var(--pad); margin: 8px 0 18px; }
+.cex .q { font-weight: 500; }
+.cq { border: 0; min-width: 0; }
+.cq legend { float: left; width: 100%; font-weight: 500; margin-bottom: 12px; padding: 0; }
+.cq .choices { clear: both; }
+.cq .expl { margin: 12px 0 0; }
+.toc { background: var(--surface); border-radius: var(--r-card); padding: 16px 20px; margin: 10px 0 8px; }
+.toc ol { margin: 0; padding-left: 22px; }
+.toc li { margin: 6px 0; }
+.toc a { color: var(--accent); text-underline-offset: 3px; }
+.cfoot { margin-top: 56px; display: grid; gap: 14px; justify-items: start; }
+.cnav { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (prefers-reduced-motion: reduce) { .cc-list a { transition: none; } }
+.cours .katex.wide { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 2px 0; }

@@ -33,7 +33,7 @@ window.FORGE_COURSES = [
     cartes: [['Équivalence', 'Point où le réactif ajouté a réagi exactement avec toute l’espèce dosée.'], ['Étalonnage', 'Mesurer des échantillons connus pour tracer la relation signal-concentration.'], ['ppm', 'Partie par million : 1 mg par kg, ou environ 1 mg par litre d’eau.']]
   },
   {
-    id: 'chimphys', ue: 'chi', n: 2, titre: 'Chimie physique et cinétique', credits: 5, viz: 'cinetique',
+    id: 'chimphys', ue: 'chi', n: 2, titre: 'Chimie physique et cinétique', credits: 5, viz: 'cinetique', cours: true,
     resume: 'Pourquoi une réaction va vite ou lentement, et comment la chaleur l’accélère. C’est la base du réglage des fours et des cuves de lixiviation.',
     etapes: [
       { t: 'La vitesse de réaction', x: 'La vitesse est la quantité de réactif qui disparaît par unité de temps. Elle dépend de la concentration, de la température, de la surface de contact et des catalyseurs. Un minerai broyé fin réagit plus vite : plus de surface.' },

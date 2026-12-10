@@ -41,7 +41,7 @@ python3 -m http.server 8080   # puis ouvrir http://localhost:8080
 
 ```bash
 cd polytech
-NODE_PATH=$(npm root -g) node test/e2e.mjs   # 63 vérifications, Google et /api/ask sont simulés
+NODE_PATH=$(npm root -g) node test/e2e.mjs   # 74 vérifications, Google et /api/ask sont simulés
 ```
 
 ## Mettre en ligne (Vercel)
@@ -78,3 +78,13 @@ Forge n'a pas de serveur de données. Dans « Mes cours », « Télécharger ma 
 écrit un fichier JSON (progression, cartes, cotes, notes importées ; jamais la clé
 Gemini). « Restaurer une sauvegarde » le fusionne : pour chaque cours et chaque carte,
 on garde le plus avancé des deux appareils.
+
+## Cours complets
+
+Un cours complet est un long texte balisé dans `js/cours/<id>.js` (`window.FORGE_COURS.<id>`), lu par `js/cours.js` et affiché chapitre par chapitre (`#/cours/<id>/<chapitre>`). Il faut aussi `cours: true` sur le cours dans `js/content.js`, et le fichier dans la liste de `sw.js`.
+
+- Balises : `# ` chapitre, `## ` section, `$…$` et `$$…$$` formules, `**gras**`, `::def Terme | texte`, `::note`, `::retiens`, `::demo Titre` … `::end`, `::ex Énoncé | source` (lignes `- étape`, `= réponse`) … `::end`, `::q Question | a | *b | explication`, `::table` … `::end`.
+- Pas de backtick ni de `${` dans le texte.
+- Les formules sont affichées par KaTeX 0.16 (licence MIT, `vendor/katex/`). Vérifier qu'elles passent toutes avant de publier.
+- Les chapitres lus sont gardés dans `forge_p.r` et passent dans la sauvegarde.
+- Les cours complets sont indexés pour l'onglet Demander.

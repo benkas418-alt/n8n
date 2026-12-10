@@ -18,7 +18,9 @@ const P = {
   touch() { const p = this.get(), d = today(); if (!p.days.includes(d)) p.days.push(d); this.save(p); },
   streak() { const s = new Set(this.get().days); let n = 0; const d = new Date(); while (s.has(today(d))) { n++; d.setDate(d.getDate() - 1); } return n; },
   course(id) { return this.get().c[id] || { step: -1, best: 0 }; },
-  setCourse(id, v) { const p = this.get(); p.c[id] = { ...this.course(id), ...v }; this.save(p); }
+  setCourse(id, v) { const p = this.get(); p.c[id] = { ...this.course(id), ...v }; this.save(p); },
+  read(id) { return (this.get().r || {})[id] || []; },
+  markRead(id, k) { const p = this.get(); p.r = p.r || {}; p.r[id] = [...new Set([...(p.r[id] || []), k])].sort((a, b) => a - b); this.save(p); }
 };
 function today(d = new Date()) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 const cotes = () => store.get('forge_cotes', {});
@@ -88,17 +90,62 @@ function course(id) {
     <p class="lead">${esc(c.resume)}</p>
     <div class="row"><a class="btn" href="#/s/${c.id}">${c.chapitres ? `Séance guidée · chapitre ${currentChapter(c) + 1}` : `Séance guidée · ${minutes(c)} min`}</a><button type="button" class="btn-quiet" id="listen">Écouter</button><a class="btn-quiet" href="#/ask?q=${encodeURIComponent(c.titre)}">Poser une question</a></div>
     ${c.viz ? '<div id="viz"></div>' : ''}${Object.values(c.vizCh || {}).map((v) => `<div class="vizx" data-v="${v}"></div>`).join('')}${c.id === 'metgen' ? '<a class="panel lab-card" href="#/lab/haut-fourneau"><span class="t">Laboratoire : le haut-fourneau en 3D</span><span class="muted">Ouvre-le, touche chaque zone et fais varier le bilan matière.</span><span class="go">Ouvrir le laboratoire</span></a>' : ''}
-    <h2 class="sec">Les notions</h2>${c.source ? `<p class="muted src-note">${esc(c.source)}</p>` : ''}
+    ${c.cours ? '<section id="cc" aria-labelledby="cc-t"><h2 class="sec" id="cc-t">Le cours complet</h2><p class="muted">Chargement du cours…</p></section>' : ''}
+    <h2 class="sec">${c.cours ? 'Les notions en bref (révision)' : 'Les notions'}</h2>${c.source ? `<p class="muted src-note">${esc(c.source)}</p>` : ''}
     ${chapters(c).map((ch) => `${ch.t ? `<div class="chap"><h3>${ch.k + 1}. ${esc(ch.t)}</h3><a class="btn-quiet" href="#/s/${c.id}/${ch.k}">Séance</a></div>` : ''}<ol class="notions">${ch.idx.map((i) => { const e = c.etapes[i]; return `<li class="${i <= P.course(id).step ? 'seen' : ''}"><details><summary>${esc(e.t)}</summary><p>${esc(e.x)}</p>${e.src ? `<p class="src-ref">${esc(e.src)}</p>` : ''}</details></li>`; }).join('')}</ol>`).join('')}
     ${exemples(c).length ? `<h2 class="sec">${exemples(c).length > 1 ? 'Exemples résolus' : 'Exemple résolu'}</h2>${exemples(c).map((_, k) => `<div class="panel ex" data-k="${k}"></div>`).join('')}` : ''}
     <h2 class="sec">Formules</h2><div class="panel"><table class="formulas"><tbody>${c.formules.map(([a, b]) => `<tr><th scope="row">${esc(a)}</th><td><code>${esc(b)}</code></td></tr>`).join('')}</tbody></table></div>
     <h2 class="sec">À retenir</h2><div class="panel"><ul class="keys">${c.retenir.map((r) => `<li>${esc(r)}</li>`).join('')}</ul></div>
     <h2 class="sec">Teste-toi</h2><div id="quiz"></div>`;
   if (c.viz) cleanup.push(V[c.viz]($('#viz')));
+  if (c.cours) coursToc(c);
   main.querySelectorAll('.vizx').forEach((el) => cleanup.push(V[el.dataset.v](el)));
   main.querySelectorAll('.ex').forEach((b) => worked(b, exemples(c)[+b.dataset.k]));
   $('#listen').onclick = (e) => Voice.speak(`${c.titre}. ${c.resume} ${c.etapes.map((x) => x.t + '. ' + x.x).join(' ')}`, e.currentTarget);
   quiz($('#quiz'), c, c.quiz, (s) => P.setCourse(c.id, { best: Math.max(P.course(c.id).best, s) }));
+}
+
+// ---------- Cours complet : le texte du cours, chapitre par chapitre ----------
+const loadCours = () => import('./cours.js');
+async function coursToc(c) {
+  const box = $('#cc'); if (!box) return;
+  try {
+    const CO = await loadCours(), chs = await CO.load(c.id), lu = P.read(c.id);
+    if (!box.isConnected) return;
+    const next = chs.findIndex((_, k) => !lu.includes(k)), k0 = next < 0 ? 0 : next;
+    const words = (ch) => CO.chapterWords(ch);
+    box.innerHTML = `<h2 class="sec" id="cc-t">Le cours complet</h2>
+      <p class="lead-s">Le cours en entier, au niveau de l’université : démonstrations, équations et exercices corrigés. ${lu.length ? `Tu as lu ${lu.length} chapitre${lu.length > 1 ? 's' : ''} sur ${chs.length}.` : `${chs.length} chapitres.`}</p>
+      <div class="row"><a class="btn" href="#/cours/${c.id}/${k0}">${lu.length ? 'Reprendre au chapitre ' + (k0 + 1) : 'Lire le chapitre 1'}</a></div>
+      <ol class="cc-list">${chs.map((ch, k) => `<li class="${lu.includes(k) ? 'lu' : ''}"><a href="#/cours/${c.id}/${k}"><span class="t">${CO.inline(ch.t)}</span><span class="m">${Math.max(5, Math.round(words(ch) / 100))} min de lecture · ${CO.chapterCounts(ch)}${lu.includes(k) ? ' · lu' : ''}</span></a></li>`).join('')}</ol>`;
+  } catch (e) { console.error(e); box.innerHTML = '<h2 class="sec">Le cours complet</h2><p>Le cours n’a pas pu se charger. Vérifie ta connexion, puis réessaie.</p>'; }
+}
+async function coursView(id, kArg) {
+  const c = byId(id); if (!c || !c.cours) return (location.hash = '#/');
+  P.touch();
+  main.innerHTML = '<p class="muted">Chargement du chapitre…</p>';
+  try {
+    const CO = await loadCours(); await CO.loadKatex(); const chs = await CO.load(id);
+    const k = Math.min(Math.max(0, +kArg || 0), chs.length - 1), ch = chs[k], { html, exs } = CO.chapterHTML(ch);
+    if (!location.hash.startsWith(`#/cours/${id}`)) return; // l'étudiant est parti pendant le chargement
+    const lu = P.read(id).includes(k);
+    main.innerHTML = `<div class="readbar" aria-hidden="true"><i></i></div>
+      <article class="cours">
+        <p class="crumb"><a href="#/c/${c.id}">${esc(c.titre)}</a> · Chapitre ${k + 1} sur ${chs.length}</p>
+        <h1>${CO.inline(ch.t)}</h1>
+        ${html}
+        <div class="cfoot">
+          <button type="button" class="btn${lu ? '-quiet' : ''}" id="lu" ${lu ? 'aria-pressed="true"' : ''}>${lu ? 'Chapitre lu' : 'J’ai lu ce chapitre'}</button>
+          <nav class="cnav" aria-label="Chapitres">${k > 0 ? `<a class="btn-quiet" href="#/cours/${id}/${k - 1}">Chapitre précédent</a>` : ''}${k < chs.length - 1 ? `<a class="btn-quiet" href="#/cours/${id}/${k + 1}">Chapitre suivant : ${CO.inline(chs[k + 1].t)}</a>` : `<a class="btn-quiet" href="#/c/${id}">Retour au cours</a>`}</nav>
+        </div>
+      </article>`;
+    CO.bind(main, exs);
+    $('#lu').onclick = (e) => { P.markRead(id, k); e.currentTarget.className = 'btn-quiet'; e.currentTarget.textContent = 'Chapitre lu'; e.currentTarget.setAttribute('aria-pressed', 'true'); toast(k < chs.length - 1 ? 'Noté. Le prochain chapitre t’attend.' : 'Noté. Tu as fini le cours.'); };
+    const bar = $('.readbar i');
+    const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight))})`; };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    cleanup.push(() => removeEventListener('scroll', onScroll));
+  } catch (e) { console.error(e); main.innerHTML = '<p>Le chapitre n’a pas pu se charger. Vérifie ta connexion, puis réessaie.</p>'; }
 }
 
 // Exemple résolu : on révèle une étape à la fois.
@@ -242,7 +289,7 @@ function md(t) {
   return h.replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (m, ns) => ns.split(',').map((n) => `<button type="button" class="cite" data-n="${n.trim()}" aria-label="Source ${n.trim()}">${n.trim()}</button>`).join('')).replace(/\n/g, '<br>');
 }
 function highlight(text, q) { let h = esc(text); for (const w of NB.tokens(q).filter((x) => x.length > 2)) h = h.replace(new RegExp(`\\b(${w}[a-zà-ÿ]*)`, 'gi'), '<mark>$1</mark>'); return h; }
-const passage = (p, n, q) => `<div class="passage" data-p="${n}"><p class="src">[${n}] ${esc(p.src)}${p.page ? ' · page ' + p.page : ''}</p><p>${highlight(p.text.slice(0, 600), q)}${p.text.length > 600 ? '…' : ''}</p>${p.lesson ? `<a href="#/c/${p.lesson}">Ouvrir le cours</a>` : ''}</div>`;
+const passage = (p, n, q) => `<div class="passage" data-p="${n}"><p class="src">[${n}] ${esc(p.src)}${p.page ? ' · page ' + p.page : ''}</p><p>${highlight(p.text.slice(0, 600), q)}${p.text.length > 600 ? '…' : ''}</p>${p.lesson ? (p.chap != null ? `<a href="#/cours/${p.lesson}/${p.chap}">Ouvrir le chapitre</a>` : `<a href="#/c/${p.lesson}">Ouvrir le cours</a>`) : ''}</div>`;
 function askView(q0) {
   main.innerHTML = `<h1>Demander</h1><p class="lead">Pose ta question. Forge cherche d’abord dans les cours et dans tes notes, puis explique simplement et cite ses sources.</p>
     <div class="chat" id="chat"></div>
@@ -282,6 +329,8 @@ function mergeProgress(a, b) {
   const out = { c: { ...a.c }, cards: { ...a.cards }, days: [...new Set([...(a.days || []), ...(b.days || [])])].sort() };
   for (const [k, v] of Object.entries(b.c || {})) { const o = out.c[k] || { step: -1, best: 0 }; out.c[k] = { ...o, ...v, step: Math.max(o.step, v.step ?? -1), best: Math.max(o.best || 0, v.best || 0) }; }
   for (const [k, v] of Object.entries(b.cards || {})) { const o = out.cards[k]; if (!o || v.box > o.box || (v.box === o.box && v.due > o.due)) out.cards[k] = v; }
+  out.r = { ...(a.r || {}) };
+  for (const [k, v] of Object.entries(b.r || {})) out.r[k] = [...new Set([...(out.r[k] || []), ...v])].sort((x, y) => x - y);
   return out;
 }
 async function restoreData(d) {
@@ -393,6 +442,7 @@ function route() {
   const st = P.streak(); $('#streak').textContent = st ? `${st} jour${st > 1 ? 's' : ''} d’affilée` : '';
   if (parts[0] === 'c') course(parts[1]);
   else if (parts[0] === 's') session(parts[1], parts[2]);
+  else if (parts[0] === 'cours') coursView(parts[1], parts[2]);
   else if (parts[0] === 'ask') askView(new URLSearchParams(qs).get('q'));
   else if (parts[0] === 'review') review();
   else if (parts[0] === 'sources') sources();

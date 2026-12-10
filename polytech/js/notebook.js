@@ -90,6 +90,8 @@
   async function buildIndex(onlyMine) {
     const mine = (await Sources.all()).filter((s) => s.on !== false);
     const chunks = onlyMine ? [] : builtinChunks();
+    // Les cours complets (js/cours/<id>.js) passent aussi dans la recherche.
+    if (!onlyMine) { try { const CO = await import('./cours.js'); chunks.push(...await CO.allChunks()); } catch (e) { console.warn('cours complets non indexés', e); } }
     for (const s of mine) for (const c of chunk(s.text)) chunks.push({ src: s.name, page: c.page, text: c.text });
     return { index: new Index(chunks), count: mine.length };
   }
