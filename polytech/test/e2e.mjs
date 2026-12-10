@@ -132,9 +132,32 @@ try {
   await page.waitForSelector('.msg.bot .cite'); ok((await page.textContent('.msg.bot')).includes('Idée clé'), 'clé personnelle : réponse avec citations');
   if (shots) await page.screenshot({ path: shots + '/6-demander.png' });
 
+  // Laboratoire : haut-fourneau
+  await page.goto(base + '#/lab'); await page.waitForSelector('.lab-card');
+  ok((await page.locator('a.lab-card').count()) === 1, 'labo : liste avec le haut-fourneau');
+  await page.goto(base + '#/lab/haut-fourneau'); await page.waitForSelector('.lab3d canvas');
+  ok(!(await page.isVisible('.nogl')), 'labo : la 3D s’affiche');
+  await page.click('.zones button[data-z="cuve"]');
+  ok((await page.textContent('.zone-info')).includes('Fe₃O₄ + CO'), 'labo : zone cuve et ses réactions');
+  await page.click('#next'); ok((await page.textContent('#st-t')) === 'Soufflage' && (await page.textContent('.zone-info')).includes('Tuyères'), 'labo : étape suivante met la bonne zone en avant');
+  await page.click('#cut'); ok((await page.getAttribute('#cut', 'aria-pressed')) === 'false', 'labo : vue en coupe désactivable');
+  const b = await page.evaluate(() => window.__forgeLab.bilan(62, 380));
+  ok(Math.abs(b.minerai - 1532) < 2 && Math.abs(b.gangue - 174) < 1 && Math.abs(b.laitier - 346) < 2 && Math.abs(b.oxygene - 406) < 1, 'labo : bilan matière (62 % Fe, 380 kg coke) = 1 532 kg minerai, 346 kg laitier');
+  const lait = async () => page.evaluate(() => [...document.querySelectorAll('.bil div')].find((d) => d.textContent.includes('Laitier')).querySelector('dd').textContent);
+  const l1 = await lait(); await page.fill('.fe', '66'); const l2 = await lait();
+  ok(parseInt(l2.replace(/\D/g, '')) < parseInt(l1.replace(/\D/g, '')), 'labo : minerai plus riche → moins de laitier');
+  // toucher le fourneau au centre sélectionne une zone
+  await page.click('#reset'); await page.waitForTimeout(1000);
+  const box = await page.locator('.lab3d canvas').boundingBox(); await page.mouse.click(box.x + box.width / 2, box.y + box.height * 0.45);
+  ok((await page.locator('.zones button[aria-pressed="true"]').count()) === 1, 'labo : toucher le modèle choisit une zone');
+  if (shots) { await page.locator('.lab3d').screenshot({ path: shots + '/8-labo.png' }); }
+  await page.goto(base + '#/c/metgen'); ok(await page.isVisible('a.lab-card'), 'cours de métallurgie générale : lien vers le labo');
+
   // Grand écran
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(base); await page.waitForSelector('.courses a');
   ok(await page.isVisible('.nav .brand'), 'grand écran : navigation à gauche');
+  await page.goto(base + '#/lab/haut-fourneau'); await page.waitForSelector('.lab3d canvas'); await page.waitForTimeout(500);
+  if (shots) await page.screenshot({ path: shots + '/9-labo-bureau.png' });
   if (shots) await page.screenshot({ path: shots + '/7-bureau.png' });
 
   ok(errors.length === 0, 'aucune erreur JavaScript' + (errors.length ? ' : ' + errors.join(' | ') : ''));

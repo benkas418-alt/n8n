@@ -83,7 +83,7 @@ function course(id) {
     <h1>${esc(c.titre)}</h1>
     <p class="lead">${esc(c.resume)}</p>
     <div class="row"><a class="btn" href="#/s/${c.id}">Séance guidée · ${minutes(c)} min</a><button type="button" class="btn-quiet" id="listen">Écouter</button><a class="btn-quiet" href="#/ask?q=${encodeURIComponent(c.titre)}">Poser une question</a></div>
-    ${c.viz ? '<div id="viz"></div>' : ''}
+    ${c.viz ? '<div id="viz"></div>' : ''}${c.id === 'metgen' ? '<a class="panel lab-card" href="#/lab/haut-fourneau"><span class="t">Laboratoire : le haut-fourneau en 3D</span><span class="muted">Ouvre-le, touche chaque zone et fais varier le bilan matière.</span><span class="go">Ouvrir le laboratoire</span></a>' : ''}
     <h2 class="sec">Les notions</h2>
     <ol class="notions">${c.etapes.map((e, i) => `<li class="${i <= P.course(id).step ? 'seen' : ''}"><details><summary>${esc(e.t)}</summary><p>${esc(e.x)}</p></details></li>`).join('')}</ol>
     ${c.exemple ? `<h2 class="sec">Exemple résolu</h2><div class="panel" id="ex"></div>` : ''}
@@ -322,6 +322,17 @@ async function sources() {
   };
 }
 
+// ---------- Laboratoire (Three.js chargé seulement ici) ----------
+function labView(id) {
+  main.innerHTML = '<p class="muted">Chargement du laboratoire…</p>';
+  const token = location.hash;
+  import('./lab.js').then((L) => {
+    if (location.hash !== token) return;
+    cleanup.push(id ? L.blastFurnace(main, { Voice, toast }) : L.labIndex(main));
+    P.touch();
+  }).catch((e) => { console.error(e); main.innerHTML = '<p>Le laboratoire n’a pas pu se charger. Vérifie ta connexion, puis réessaie.</p>'; });
+}
+
 // ---------- Routeur ----------
 let cleanupRoute = [];
 function route() {
@@ -330,7 +341,7 @@ function route() {
   document.body.classList.remove('focus');
   const [path, qs] = location.hash.slice(1).split('?');
   const parts = (path || '/').split('/').filter(Boolean);
-  const tab = { review: 'review', ask: 'ask', sources: 'sources' }[parts[0]] || 'home';
+  const tab = { review: 'review', ask: 'ask', sources: 'sources', lab: 'lab' }[parts[0]] || 'home';
   document.querySelectorAll('.nav a').forEach((a) => a.dataset.tab === tab ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   const st = P.streak(); $('#streak').textContent = st ? `${st} jour${st > 1 ? 's' : ''} d’affilée` : '';
   if (parts[0] === 'c') course(parts[1]);
@@ -338,6 +349,7 @@ function route() {
   else if (parts[0] === 'ask') askView(new URLSearchParams(qs).get('q'));
   else if (parts[0] === 'review') review();
   else if (parts[0] === 'sources') sources();
+  else if (parts[0] === 'lab') labView(parts[1]);
   else home();
   window.scrollTo(0, 0);
   main.focus({ preventScroll: true });

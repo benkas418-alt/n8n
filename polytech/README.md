@@ -23,6 +23,9 @@ Conçue pour un étudiant qui a du mal à rester concentré :
 - **Cours** (17) : résumé, notions, schéma interactif (10 cours), exemple résolu, formules, à retenir, quiz.
 - **Demander** (façon NotebookLM) : recherche BM25 sur l'appareil dans les cours et les notes ajoutées,
   puis explication par Gemini qui cite ses sources [1], [2].
+- **Labo** : installations en 3D (Three.js, MIT, dans `vendor/three/`). Premier : le haut-fourneau (zones à toucher,
+  étapes du procédé, vue en coupe, bilan matière simplifié aux formules affichées, quiz). Modèles dessinés en code :
+  légers et hors ligne ; Blender viendra pour les machines trop complexes.
 - **Réviser** : cartes mémoire espacées.
 - **Mes cours** : import de PDF (texte, pas les scans) ou de texte collé (IndexedDB), clé Gemini personnelle,
   cotes (restent sur l'appareil).
@@ -38,7 +41,7 @@ python3 -m http.server 8080   # puis ouvrir http://localhost:8080
 
 ```bash
 cd polytech
-NODE_PATH=$(npm root -g) node test/e2e.mjs   # 47 vérifications, Google et /api/ask sont simulés
+NODE_PATH=$(npm root -g) node test/e2e.mjs   # 58 vérifications, Google et /api/ask sont simulés
 ```
 
 ## Mettre en ligne (Vercel)

@@ -280,7 +280,7 @@ details.panel .btn { margin-top: 14px; }
 /* ---------- Navigation ---------- */
 .nav {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
-  display: grid; grid-template-columns: repeat(4, 1fr);
+  display: grid; grid-template-columns: repeat(5, 1fr);
   height: calc(var(--nav-h) + env(safe-area-inset-bottom)); padding: 0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   background: color-mix(in srgb, var(--ground) 94%, transparent); border-top: 1px solid var(--rule);
   backdrop-filter: saturate(1.2) blur(8px); -webkit-backdrop-filter: saturate(1.2) blur(8px);
@@ -298,6 +298,34 @@ details.panel .btn { margin-top: 14px; }
   max-width: calc(100vw - 32px); width: max-content; transition: opacity .2s ease, transform .2s ease;
 }
 .toast.on { opacity: 1; transform: translate(-50%, 0); }
+
+/* ---------- Laboratoire ---------- */
+.labs { display: grid; gap: 14px; }
+.lab-card { display: grid; gap: 4px; text-decoration: none; margin: 24px 0; transition: background-color .15s ease; }
+.labs .lab-card { margin: 0; }
+a.lab-card:hover { background: var(--surface-2); }
+.lab-card .t { font-weight: 600; font-size: 18px; }
+.lab-card .go { font-weight: 500; color: var(--accent); margin-top: 6px; }
+.lab-card.soon .t { color: var(--muted); }
+.stage3d canvas { cursor: grab; touch-action: none; }
+.stage3d canvas:active { cursor: grabbing; }
+.lab3d .tools { margin: 12px 0 14px; }
+.lab3d .tools .btn-quiet { min-height: 40px; font-size: 15px; padding: 0 16px; margin: 0; }
+#cut[aria-pressed="true"] { border-color: var(--accent); }
+.zone-info { margin-top: 4px; min-height: 120px; }
+.zone-info .big { font-size: 22px; font-weight: 600; margin: 0; }
+.zone-info .small { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.rx { margin: 8px 0 0; padding-left: 20px; }
+.rx li { margin: 4px 0; font-variant-numeric: tabular-nums; }
+.timeline { list-style: none; display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin: 0 0 18px; padding: 0; }
+.timeline button { width: 100%; min-height: 44px; border: 0; border-radius: 12px; background: var(--surface-2); cursor: pointer; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; transition: background-color .15s ease, color .15s ease; }
+.timeline button.done { background: var(--accent-soft); color: var(--accent); }
+.timeline button[aria-current="step"] { background: var(--accent); color: var(--ground); }
+.steps h3 { font-size: 22px; margin-bottom: 8px; }
+.how { margin-top: 16px; }
+.how summary { cursor: pointer; font-weight: 500; }
+.how p { margin-top: 10px; font-size: 15px; }
+.nogl { padding: 20px; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
@@ -327,6 +355,7 @@ details.panel .btn { margin-top: 14px; }
   .tile .num { font-size: 28px; }
   .row .btn, .row .btn-quiet { flex: 1 1 auto; }
   .grade button { padding: 0 10px; }
+  .nav a { font-size: 11px; }
   .formulas th { width: 46%; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
