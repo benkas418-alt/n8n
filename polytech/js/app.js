@@ -156,7 +156,7 @@ function ask(q0) {
   };
   $('#f').onsubmit = (e) => { e.preventDefault(); const t = q.value; q.value = ''; send(t); };
   q.onkeydown = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); $('#f').requestSubmit(); } };
-  main.querySelectorAll('.chips button').forEach((b) => b.onclick = () => { const t = q.value || prompt('Sur quel sujet ?'); if (t) { q.value = ''; send(t, b.dataset.m); } });
+  main.querySelectorAll('.chips button').forEach((b) => b.onclick = () => { const t = q.value.trim(); if (!t) { q.focus(); return toast('Écris le sujet dans la case, puis touche ce bouton.'); } q.value = ''; send(t, b.dataset.m); });
   if (q0) send(q0, 'debutant');
 }
 
@@ -204,7 +204,7 @@ async function sources() {
   const render = (items) => {
     if (!items.length) return;
     $('#list').innerHTML = items.map((s) => `<div class="card src"><input class="switch" type="checkbox" data-id="${s.id}" ${s.on !== false ? 'checked' : ''} aria-label="Utiliser ce cours"><div class="name"><b>${esc(s.name)}</b><div class="muted">${s.pages ? s.pages + ' pages · ' : ''}${Math.round(s.text.length / 1000)} k caractères</div></div><button class="ghost" data-del="${s.id}" aria-label="Supprimer">✕</button></div>`).join('');
-    $('#list').querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => { if (confirm('Supprimer ce cours de Forge ?')) { await NB.Sources.del(b.dataset.del); sources(); } });
+    $('#list').querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = 'Supprimer ?'; return; } await NB.Sources.del(b.dataset.del); sources(); });
     $('#list').querySelectorAll('.switch').forEach((b) => b.onchange = async () => { const s = items.find((x) => x.id === b.dataset.id); s.on = b.checked; await NB.Sources.put(s); });
   };
   render(list);
