@@ -48,7 +48,7 @@ def record(rows: list[dict]) -> list[dict]:
     for name, label in SIDE_MODELS.items():
         mine = [r for r in rows if r["name"] == name]
         res = {"name": name, "label": label, "matches": len(mine), "side": 0, "active": 0,
-               "market": 0, "market_matches": 0, "agree": 0}
+               "market": 0, "market_matches": 0, "agree": 0, "side_common": 0, "active_common": 0}
         for r in mine:
             o = _outcome(r["home_goals"], r["away_goals"])
             side, active = (r["sh"], r["sd"], r["sa"]), (r["ah"], r["ad"], r["aa"])
@@ -57,8 +57,11 @@ def record(rows: list[dict]) -> list[dict]:
             res["agree"] += int(np.argmax(side) == np.argmax(active))
             mk = _hit((r["mh"], r["md"], r["ma"]), o)
             if mk is not None:
+                # Audit 10/12: the three compared on the same matches, so the counts read side by side.
                 res["market_matches"] += 1
                 res["market"] += mk
+                res["side_common"] += bool(_hit(side, o))
+                res["active_common"] += bool(_hit(active, o))
         res["note"] = ("" if res["matches"] >= MIN_MATCHES_NOTE else
                        f"indicatif seulement ({res['matches']} matchs)" if res["matches"] >= 20 else
                        f"trop peu de matchs joués ({res['matches']}) : aucune conclusion possible")
