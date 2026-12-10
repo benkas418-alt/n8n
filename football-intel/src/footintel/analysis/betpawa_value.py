@@ -277,6 +277,10 @@ def collect(engine: Engine, ref: Path = REFERENCE) -> dict:
 
     prices, coupons, legs = (read_csv(ref / f) for f in
                              ("betpawa_prices.csv", "betpawa_coupons.csv", "betpawa_coupon_legs.csv"))
+    if ref == REFERENCE:  # D135: the pages the owner pasted on the site, linked to matches
+        from footintel.analysis.betpawa_paste import pasted_rows
+
+        prices = prices + pasted_rows()
     placed = {c["coupon_id"]: c["placed_at"] for c in coupons}
     alerts: list[str] = []
     with engine.connect() as conn:
