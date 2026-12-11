@@ -126,9 +126,9 @@ def _client():
             return anthropic.Anthropic(), MODEL
         except ImportError:
             log.warning("anthropic package missing")
-    if os.environ.get("GITHUB_TOKEN"):
-        return GitHubModels(os.environ["GITHUB_TOKEN"]), None
-    return None, "no key"
+    # D136: GitHub Models was retired on 2026-07-30 (models.github.ai now answers "OK" to every
+    # request), so the free writer of D78 is gone; the class stays for a replacement with the same API.
+    return None, "no key (GitHub Models retired on 2026-07-30)"
 
 
 def write(day: dict, artifacts_dir, client=None, model: str = MODEL) -> dict:
