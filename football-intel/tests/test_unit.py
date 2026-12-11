@@ -1191,6 +1191,19 @@ def test_lecture_github_models_falls_back_to_the_next_model(tmp_path):
     assert seen == ["a/withdrawn", "b/ok"] and r["model"] == "b/ok"
     assert r["groups"] == [{"competition": "Premier League", "text": "Arsenal à 85 %."}]
 
+    # 11/12: an answer that is not JSON moves on to the next model instead of losing the lecture.
+    seen.clear()
+
+    def html_first(request):
+        body = json.loads(request.content)
+        seen.append(body["model"])
+        if body["model"] == "a/odd":
+            return httpx.Response(200, text="")
+        return httpx.Response(200, json={"choices": [{"finish_reason": "stop", "message": {"content": "Arsenal à 85 %."}}]})
+
+    gm2 = analysts.GitHubModels("tok", models=("a/odd", "b/ok"), http=httpx.Client(transport=httpx.MockTransport(html_first)))
+    assert analysts.write(day, tmp_path, client=gm2)["groups"] and seen == ["a/odd", "b/ok"]
+
 
 def test_archive_keeps_days_without_a_run_and_prefers_the_same_day_version(tmp_path):
     import json
