@@ -91,3 +91,19 @@ def test_settings_are_the_one_team_list():
     static = Path(__file__).resolve().parents[1] / "src" / "footintel" / "api" / "static"
     for js in ("app.js", "value.js"):
         assert '"Lazio", "Inter"' not in (static / js).read_text()  # no second copy left in the site
+
+
+def test_lecture_inputs_accept_a_datetime_kickoff():
+    """The morning cycle calls the tickets directly: kickoff_utc is a datetime there (failing
+    since 20/11, so the Lecture du jour stayed empty)."""
+    from datetime import UTC, datetime
+
+    from footintel.agents.analysts import GROUPS, group_inputs
+
+    code = next(iter(GROUPS[0][1]))
+    m = {"followed": True, "competition": code, "match": "Synthetic FC 1 – Synthetic FC 2",
+         "kickoff_utc": datetime(2026, 12, 12, 17, 45, tzinfo=UTC), "alternatives": [], "scenarios": []}
+    out = group_inputs({"date": "2026-12-12", "matches": [m]})
+    assert out[0][1]["matchs"][0]["heure_utc"] == "17:45"
+    assert group_inputs({"date": "2026-12-12", "matches": [m | {"kickoff_utc": "2026-12-12 17:45:00+00:00"}]}
+                        )[0][1]["matchs"][0]["heure_utc"] == "17:45"
