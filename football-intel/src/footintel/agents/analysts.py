@@ -73,7 +73,8 @@ def group_inputs(day: dict) -> list[tuple[str, dict]]:
             alts = m.get("alternatives", [])[:4]
             matches.append({
                 "match": m["match"],
-                "heure_utc": (m.get("kickoff_utc") or "")[11:16],
+                # The tickets give a datetime when called directly, a string through the API.
+                "heure_utc": str(m.get("kickoff_utc") or "")[11:16],
                 "paris_les_plus_surs": [{"pari": a["label"], "chances": _fmt_pct(a["prob"]),
                                           "cote_juste": f"{a['fair']:.2f}".replace(".", ",")} for a in alts],
                 "remarques": [n["text"] for n in m.get("scenarios", [])],

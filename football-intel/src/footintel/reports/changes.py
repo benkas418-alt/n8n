@@ -89,6 +89,8 @@ NEWS: list[tuple[str, str]] = [
                     "gagné 160 % de plus ») au lieu de « ROI ».")),
     ("2026-12-10", ("Mode sombre : même police (Figtree) que le mode clair ; avant, le téléphone affichait sa police "
                     "à lui. Le code du style a aussi été allégé, sans rien changer à l'affichage.")),
+    ("2026-12-11", ("La « Lecture du jour » revient : depuis le 20 novembre, une heure de match mal lue l'empêchait "
+                    "d'être écrite chaque matin.")),
 ]
 
 
