@@ -123,19 +123,29 @@ cut = slab("cut", PW - .05, PH - .05, PD * .7, PR - .025); cut.parent = ph; cut.
 bo = body.modifiers.new("cav", 'BOOLEAN'); bo.object = cut; bo.operation = 'DIFFERENCE'; bo.solver = 'EXACT'
 body.modifiers.move(1, 0)   # cut before the bevel
 inner = slab("inner", PW - .05, PH - .05, .004, PR - .025); inner.parent = ph; inner.location.y = PD/2 - PD * .35 + .002
-inner.data.materials.append(mat("pcb", (.05, .07, .06), rough=.5))
-bat = slab("battery", .56, 1.02, .022, .03, bevel=.004); bat.parent = ph; bat.location = (0, PD/2 - PD * .35 + .015, -.12)
-bat.data.materials.append(mat("foil", (.1, .12, .15), metal=.6, rough=.35))
-bl = face("bat_label", .54, .81, .02); bl.parent = bat; bl.rotation_euler = (0, 0, R(180)); bl.location.y = .0115
+inner.data.materials.append(mat("pcb", srgb("#0f4a2c"), rough=.45))   # green board: reads as "inside", not as a screen
+gold = mat("gold", (.8, .6, .25), metal=1, rough=.3); chipm = mat("chip", (.03, .03, .035), rough=.3)
+for k, (cx, cz, cw, chh) in enumerate(((-.17, .56, .16, .12), (.05, .58, .1, .08), (.2, .55, .08, .14), (-.05, .5, .3, .03))):
+    ch = slab(f"chip{k}", cw, chh, .012, .008); ch.parent = ph; ch.location = (cx, PD/2 - PD * .35 + .01, cz)
+    ch.data.materials.append(gold if k == 3 else chipm)
+bat = slab("battery", .56, 1.02, .02, .035, bevel=.006); bat.parent = ph; bat.location = (0, PD/2 - PD * .35 + .012, -.12)
+bat.data.materials.append(mat("foil", (.62, .65, .7), metal=.85, rough=.3))
+bl = face("bat_label", .5, .75, .02); bl.parent = bat; bl.rotation_euler = (0, 0, R(180)); bl.location.y = .0105
 bl.data.materials.append(tex_mat("batlab", f"{TEX}/battery.png", rough=.3)[0])
 # back cover: PitUp blue frosted glass with the camera block
-cov = bpy.data.objects.new("cover", None); sc.collection.objects.link(cov); cov.parent = ph; cov.location.y = PD/2 - .003
+cov = bpy.data.objects.new("cover", None); sc.collection.objects.link(cov); cov.parent = ph; cov.location.y = PD/2 + .002
 cg = slab("cover_glass", PW - .018, PH - .018, .01, PR - .009, bevel=.003); cg.parent = cov
 cg.data.materials.append(mat("coverm", BLUE, rough=.32, coat=.8))
-cam_blk = slab("cam_blk", .3, .3, .016, .07, bevel=.004); cam_blk.parent = cov; cam_blk.location = (.16, .012, PH/2 - .22)
+cam_blk = slab("cam_blk", .16, .16, .014, .05, bevel=.004); cam_blk.parent = cov; cam_blk.location = (.2, .012, PH/2 - .14)
 cam_blk.data.materials.append(mat("blk", srgb("#17699c"), rough=.2, coat=1))
 lens_m = mat("lens", (.01, .01, .012), rough=.05, coat=1); ring_m = mat("ring", (.7, .72, .75), metal=1, rough=.2)
-for i, (lx, lz) in enumerate(((.07, .07), (.07, -.07), (-.07, 0))):
+# the flat white PitUp icon on the blue back: the brand is on screen from the first frame
+ic = face("icon", .3, .3, .0); ic.parent = cov; ic.rotation_euler = (0, 0, R(180)); ic.location = (0, .0056, .05)
+im_ = bpy.data.materials.new("iconm"); im_.use_nodes = True; nn = im_.node_tree.nodes; bb = nn["Principled BSDF"]
+ti = nn.new("ShaderNodeTexImage"); ti.image = bpy.data.images.load(f"{TEX}/icon_white.png"); ti.extension = 'CLIP'
+bb.inputs["Base Color"].default_value = (1, 1, 1, 1); bb.inputs["Roughness"].default_value = .3
+im_.node_tree.links.new(ti.outputs["Alpha"], bb.inputs["Alpha"]); ic.data.materials.append(im_)
+for i, (lx, lz) in enumerate(((0, 0),)):
     bpy.ops.mesh.primitive_cylinder_add(radius=.052, depth=.022, vertices=48); c = bpy.context.object
     c.rotation_euler = (R(90), 0, 0); c.parent = cam_blk; c.location = (lx, .012, lz); c.data.materials.append(ring_m)
     bpy.ops.mesh.primitive_cylinder_add(radius=.038, depth=.024, vertices=48); c2 = bpy.context.object
@@ -148,7 +158,7 @@ glass = slab("glass", PW - .012, PH - .012, .006, PR - .006); glass.parent = ph;
 glass.data.materials.append(mat("black", (.003, .003, .004), rough=.05, coat=1))
 SW, SH = PW - .06, PH - .06
 scr_app = face("scr_app", SW, SH, PR - .03); scr_app.parent = ph; scr_app.location.y = -PD/2 - .0046
-scr_app.data.materials.append(tex_mat("app", f"{TEX}/app/001.jpg", emit=1.25, seq=130)[0])
+scr_app.data.materials.append(tex_mat("app", f"{TEX}/app2/001.jpg", emit=1.25, seq=104)[0])
 scr_card = face("scr_card", SW, SH, PR - .03); scr_card.parent = ph; scr_card.location.y = -PD/2 - .0049
 scr_card.data.materials.append(tex_mat("card", f"{TEX}/card_fit.png", emit=1.25)[0])
 isl = slab("island", .2, .058, .004, .029); isl.parent = ph; isl.location = (0, -PD/2 - .0062, SH/2 - .075)
@@ -198,6 +208,8 @@ def make_box(W, D, H):
     plate("boxbody", W, D, H, (0, 0, H/2), white)
     plate("tape", W + .01, .08, .004, (0, 0, H + .002), tape)
     plate("tape2", .004, .08, .14, (-W/2 - .002, 0, H - .07), tape); plate("tape3", .004, .08, .14, (W/2 + .002, 0, H - .07), tape)
+    plate("seam", W - .02, .004, .002, (0, 0, H + .0045), mat("seamm", srgb("#3b4a63"), rough=.6))
+    plate("band", .1, .004, H, (-W * .3, -D/2 - .002, H/2), tape)      # a blue band down the front: reads as a shipped parcel
     lab = face("label", .26, .1625, .012); lab.data.materials.append(tex_mat("lab", f"{TEX}/label.jpg")[0])
     lab.parent = root; lab.location = (W * .12, -D/2 - .0045, H * .5)
     return root
@@ -226,6 +238,12 @@ def vis(ob, f, on):
 cam = cam_obj("cam", 50, 4.0); sc.camera = cam
 focus = bpy.data.objects.new("focus", None); sc.collection.objects.link(focus); cam.data.dof.focus_object = focus
 box = make_box(.62, .46, .34); vis(box, 1, False)
+bpy.ops.mesh.primitive_plane_add(size=1); floor = bpy.context.object; floor.name = "floor"   # soft contact shadow under the parcel
+floor.scale = (1.3, 1.0, 1); floor.location = (0, -.3, -.532); floor.rotation_euler = (0, 0, R(-12)); floor.hide_render = True
+fm = bpy.data.materials.new("shadowm"); fm.use_nodes = True; fn = fm.node_tree.nodes; fb = fn["Principled BSDF"]
+fb.inputs["Base Color"].default_value = (.02, .04, .07, 1); fb.inputs["Roughness"].default_value = 1
+ft = fn.new("ShaderNodeTexImage"); ft.image = bpy.data.images.load(f"{TEX}/shadow.png"); fm.node_tree.links.new(ft.outputs["Alpha"], fb.inputs["Alpha"])
+floor.data.materials.append(fm)
 
 if SHOT == "A":
     # 0-2.6 s: the back of the phone turns (-30 -> +8 deg, the edge shows); 2.75 s the blue cover flies off toward us
@@ -234,16 +252,17 @@ if SHOT == "A":
     # 7.35-9.3 the phone leaves, the ore alone in the middle turns ("vendu" 8.68, "pierre" 9.34); 9.4 it slides out.
     for o in (scr_app, scr_card): o.hide_render = True
     key(ph, S(0), loc=(0, 0, -.42), rot=(R(4), 0, R(180 - 30)))
-    key(ph, S(2.6), loc=(0, 0, -.36), rot=(R(2), 0, R(180 + 8)))
+    key(ph, S(1.45), loc=(0, 0, -.38), rot=(R(2), 0, R(180 + 2)))
+    key(ph, S(3.4), loc=(0, 0, -.38), rot=(R(1), 0, R(180 + 8)))
     key(ph, S(5.2), loc=(0, 0, -.38), rot=(R(0), 0, R(180 + 14)))
     key(ph, S(7.0), loc=(-.5, .1, -.34), rot=(R(2), 0, R(180 + 26)))
     key(ph, S(7.35), loc=(-.52, .1, -.34), rot=(R(2), 0, R(180 + 27)))
     key(ph, S(8.1), loc=(-1.9, .3, -.3), rot=(R(4), 0, R(180 + 50)))
     ease(ph, {S(7.35)}, 'EXPO', 'EASE_IN')
-    key(cov, S(0), loc=(0, PD/2 - .003, 0), rot=(0, 0, 0))
-    key(cov, S(2.75), loc=(0, PD/2 - .003, 0), rot=(0, 0, 0))
-    key(cov, S(3.35), loc=(1.5, PD/2 + 1.1, .55), rot=(R(-30), R(50), R(-40)))
-    ease(cov, {S(2.75)}, 'EXPO', 'EASE_IN'); vis(cov, 1, True); vis(cov, S(3.4), False)
+    key(cov, S(0), loc=(0, PD/2 + .002, 0), rot=(0, 0, 0))
+    key(cov, S(1.6), loc=(0, PD/2 + .002, 0), rot=(0, 0, 0))
+    key(cov, S(2.15), loc=(1.5, PD/2 + 1.1, .55), rot=(R(-30), R(50), R(-40)))
+    ease(cov, {S(1.6)}, 'EXPO', 'EASE_IN'); vis(cov, 1, True); vis(cov, S(2.2), False)
     key(stone_root, S(0), loc=(.55, 0, -2.6), rot=(R(-4), 0, R(-30)), scl=(.85, .85, .85))
     key(stone_root, S(5.3), loc=(.55, 0, -2.6), rot=(R(-4), 0, R(-30)), scl=(.85, .85, .85))
     key(stone_root, S(6.1), loc=(.5, -.1, -.3), rot=(R(-4), 0, R(-12)), scl=(.85, .85, .85))
@@ -252,11 +271,11 @@ if SHOT == "A":
     key(stone_root, S(9.35), loc=(0, -.2, -.22), rot=(R(-2), 0, R(24)), scl=(1.15, 1.15, 1.15))
     key(stone_root, S(9.9), loc=(2.6, .4, -.1), rot=(R(-6), 0, R(60)), scl=(1.15, 1.15, 1.15))
     ease(stone_root, {S(5.3)}, 'EXPO', 'EASE_OUT'); ease(stone_root, {S(9.35)}, 'EXPO', 'EASE_IN')
-    cam_keys(cam, ((0, (0, -4.7, .15), (0, 0, -.05)), (2.75, (0, -4.4, .1), (0, 0, -.1)),
-                   (3.3, (0, -4.3, .05), (0, 0, -.15)), (5.2, (0, -3.05, -.3), (0, 0, -.42)),
+    cam_keys(cam, ((0, (0, -4.7, .15), (0, 0, -.05)), (1.6, (0, -4.45, .1), (0, 0, -.1)),
+                   (2.0, (0, -4.4, .05), (0, 0, -.12)), (3.5, (0, -3.25, -.2), (0, 0, -.27)), (5.2, (0, -3.1, -.22), (0, 0, -.29)),
                    (6.2, (0, -4.9, .1), (0, 0, -.12)), (7.35, (0, -4.95, .1), (0, 0, -.12)),
                    (9.9, (0, -4.4, .05), (0, 0, -.15))))
-    ease(cam, {S(3.3)}, 'SINE', 'EASE_IN_OUT'); ease(cam, {S(5.2)}, 'EXPO', 'EASE_IN_OUT')
+    ease(cam, {S(2.0)}, 'EXPO', 'EASE_IN_OUT'); ease(cam, {S(5.2)}, 'EXPO', 'EASE_IN_OUT')
     key(focus, S(0), loc=(0, -.05, -.36)); key(focus, S(5.2), loc=(0, -.05, -.4)); key(focus, S(6.2), loc=(0, -.1, -.3))
     key(focus, S(7.6), loc=(0, -.2, -.25))
 elif SHOT == "B":
@@ -272,18 +291,22 @@ elif SHOT == "B":
     key(ph, S(3.4), loc=(0, 0, -.16), rot=(R(1), 0, R(-14)))
     key(ph, S(3.85), loc=(-1.7, .9, .5), rot=(R(6), 0, R(-40)))
     ease(ph, {S(2.6)}, 'EXPO', 'EASE_OUT'); ease(ph, {S(3.4)}, 'EXPO', 'EASE_IN')
-    vis(box, 1, False); vis(box, S(3.75), True)
-    key(box, S(3.75), loc=(.3, -.4, 1.9), rot=(R(-30), R(25), R(-60)))
-    key(box, S(4.35), loc=(0, -.3, -.55), rot=(R(-8), 0, R(-26)))
-    key(box, S(5.7), loc=(0, -.3, -.53), rot=(R(-6), 0, R(-10)))
-    ease(box, {S(3.75)}, 'EXPO', 'EASE_OUT')
-    cam_keys(cam, ((0, (0, -3.35, .05), (0, 0, -.18)), (3.5, (0, -3.05, 0), (0, 0, -.2)), (5.7, (0, -2.8, -.05), (0, -.3, -.4))))
-    key(focus, S(0), loc=(0, -.05, -.2)); key(focus, S(3.75), loc=(0, -.05, -.2)); key(focus, S(4.35), loc=(0, -.3, -.4))
+    vis(box, 1, False); vis(box, S(3.6), True)
+    floor.keyframe_insert("hide_render", frame=1); floor.hide_render = False; floor.keyframe_insert("hide_render", frame=S(3.6))
+    key(box, S(3.6), loc=(.35, -.4, 1.9), rot=(R(-40), R(30), R(-80)))
+    key(box, S(4.1), loc=(0, -.3, -.53), rot=(R(-2), 0, R(-30)))
+    key(box, S(4.3), loc=(0, -.3, -.53), rot=(R(0), 0, R(-26)))
+    key(box, S(5.7), loc=(0, -.3, -.53), rot=(R(0), 0, R(-12)))
+    ease(box, {S(3.6)}, 'QUAD', 'EASE_IN'); ease(box, {S(4.1)}, 'BACK', 'EASE_OUT')
+    cam_keys(cam, ((0, (0, -3.35, .05), (0, 0, -.18)), (3.5, (0, -3.05, 0), (0, 0, -.2)), (4.4, (0, -2.95, -.05), (0, -.3, -.38)),
+                   (5.7, (.05, -2.05, -.15), (.03, -.3, -.38))))
+    ease(cam, {S(4.4)}, 'SINE', 'EASE_IN_OUT')
+    key(focus, S(0), loc=(0, -.05, -.2)); key(focus, S(3.6), loc=(0, -.05, -.2)); key(focus, S(4.1), loc=(0, -.5, -.36))
 elif SHOT == "C":
     # local 0 = 21.5 s: the ore on the left, the phone with the app on the right, both turning; a slow push in
     for o in (cov,): vis(o, 1, False)
     vis(scr_card, 1, False); vis(scr_app, 1, True)
-    sa = scr_app.data.materials[0].node_tree.nodes["Image Texture"].image_user; sa.frame_start = S(0) - 40
+    sa = scr_app.data.materials[0].node_tree.nodes["Image Texture"].image_user; sa.frame_start = S(0)
     key(stone_root, S(0), loc=(-.4, -.15, -.3), rot=(R(-3), 0, R(-18)), scl=(.88, .88, .88))
     key(stone_root, S(3.15), loc=(-.38, -.15, -.28), rot=(R(-3), 0, R(8)), scl=(.88, .88, .88))
     key(ph, S(0), loc=(.34, .05, -.3), rot=(R(2), 0, R(22)))

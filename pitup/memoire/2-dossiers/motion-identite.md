@@ -14,6 +14,11 @@
 - Rendu : environ 12 s par image à 66 % (plan A), 15 s à 75 % (plans B et C), soit environ 2 h pour 563 images.
 - Limite connue : la voix ne nomme PitUp qu'à la fin (règle « marque dans les 3 premières secondes » tenue seulement par le logo affiché).
 
+## v4 : relecture indépendante 7/10 (11 déc.) et corrections (v4b)
+- Relecture : accroche sans image (capot qui part trop tard, batterie qu'on prend pour un écran, « KATANGA » illisible), « il y a » absent du texte, usine floue, jeune homme seul qui ne fait rien, trois étalonnages différents, colis « bon marché », saut d'écran dans l'appli, noms « Polo Ralph Lauren » et « chemise Lacoste » lisibles, logo trop petit au début, téléphone qui touche le texte.
+- Corrections : icône PitUp blanche sur le dos bleu (un seul objectif), capot qui part sur « Katanga » (1,6 s), carte électronique verte et batterie argentée avec étiquette « Co / COBALT / KATANGA / RDC » en grand ; texte « il y a du *Katanga* » ; logo 1,8 fois plus grand jusqu'à 2,9 s ; usine nette (Pexels 32386621) ; les deux jeunes devant l'écran (6986946, cadre plus large) ; les trois plans réels passés dans `match_grade.py` ; défilement de l'appli sans les fiches de marques et sans le saut (images 79 à 130, ralenties) ; colis avec bande bleue, ligne de fermeture, chute qui rebondit et ombre douce ; souffle déplacé sur le capot (1,55 s). Mix −13,9 LUFS, crête −1,5 dB.
+- Diction : Whisper « medium » entend bien « Congolais, il y a du Katanga dans ton téléphone » ; la voix est gardée.
+
 ## v3 « cobalt » (11 déc.)
 
 **Idée** : un seul fait que chacun peut vérifier dans sa poche. Nos téléphones marchent au cobalt du Katanga ; longtemps on a vendu la pierre et d'autres faisaient la technologie ; aujourd'hui, des jeunes de Lubumbashi la font. Fin en écho : « Le cobalt vient de chez nous. Maintenant, la technologie aussi. »
