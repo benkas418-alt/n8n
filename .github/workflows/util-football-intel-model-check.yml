@@ -10,7 +10,7 @@ on:
       study:
         description: 'Study to run'
         type: choice
-        options: [no_odds_check, experts_check, variability_check]
+        options: [no_odds_check, experts_check, variability_check, lecture_check]
         default: no_odds_check
 
 permissions:
@@ -38,6 +38,7 @@ jobs:
       DATABASE_URL: postgresql+psycopg://footintel:footintel_ci@localhost:5432/footintel
       PGPASSWORD: footintel_ci
       STATE_KEY: ${{ secrets.FOOTINTEL_STATE_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # D136: lecture_check only
       ARTIFACTS_DIR: ${{ github.workspace }}/football-intel/check/artifacts
     defaults:
       run:

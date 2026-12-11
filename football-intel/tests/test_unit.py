@@ -1660,3 +1660,15 @@ def test_power_margin_gives_more_to_favourites_than_proportional():
     assert fair_probs([1.0, 3.0]) is None and fair_probs([]) is None
     # 3/12/2026: prices near 1 (match in play or feed error) stopped the Bilan page.
     assert fair_probs([1.005, 1.005, 15.0]) is None
+
+
+def test_lecture_writer_uses_the_gemini_key(monkeypatch):
+    """D136: GitHub Models is gone; a GEMINI_API_KEY selects Google's compatible endpoint."""
+    from footintel.agents import analysts
+
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    monkeypatch.delenv("GEMINI_API_KEY", raising=False)
+    assert analysts._client()[0] is None
+    monkeypatch.setenv("GEMINI_API_KEY", "k")
+    c, _ = analysts._client()
+    assert c.url == analysts.GEMINI_URL and c.model == "gemini-3.5-flash-lite"
