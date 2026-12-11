@@ -2,7 +2,7 @@
 // Balises : "# " chapitre, "## " section, $…$ et $$…$$ formules (KaTeX), **gras**,
 // ::def Terme | texte · ::note texte · ::retiens texte · ::demo Titre … ::end
 // ::ex Énoncé | source … "- étape" … "= réponse" … ::end · ::q Question | a | *b | c | explication
-// ::table … "| a | b |" … ::end · lignes "- " = liste.
+// ::table … "| a | b |" … ::end · ::viz nom Légende (schéma interactif) · lignes "- " = liste.
 
 const loaded = {};
 let katexReady = null;
@@ -46,6 +46,7 @@ export function parse(src) {
       flush();
       const [tag, ...rest] = l.slice(2).split(' '), arg = rest.join(' ');
       if (tag === 'def') { const [a, ...b] = arg.split(' | '); target().push({ k: 'def', a, t: b.join(' | ') }); continue; }
+      if (tag === 'viz') { target().push({ k: 'viz', t: arg.split(' ')[0], cap: arg.split(' ').slice(1).join(' ') }); continue; }
       if (tag === 'note' || tag === 'retiens') { target().push({ k: tag, t: arg }); continue; }
       if (tag === 'q') { const parts = arg.split(' | '); const q = parts.shift(), e = parts.pop(); target().push({ k: 'q', q, c: parts.map((x) => x.replace(/^\*/, '')), r: parts.findIndex((x) => x.startsWith('*')), e }); continue; }
       if (tag === 'demo' || tag === 'ex' || tag === 'table') {
@@ -91,6 +92,7 @@ function block(b, n) {
     case 'demo': return `<details class="demo"><summary>${inline(b.t)}</summary><ol>${b.steps.map((s) => `<li>${inline(s)}</li>`).join('')}</ol></details>`;
     case 'table': return `<div class="tw"><table class="ct"><thead><tr>${b.head.map((h) => `<th scope="col">${inline(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
     case 'ex': return `<div class="cex" data-n="${n}"><p class="kicker">Exercice résolu${b.src ? ' · ' + esc(b.src) : ''}</p><p class="q">${inline(b.q)}</p><p class="muted">Cherche d’abord sur papier, puis découvre la solution ligne par ligne.</p><ol class="pas"></ol><p class="answer" hidden>${inline(b.r)}</p><button type="button" class="btn-quiet step">Voir la première étape</button></div>`;
+    case 'viz': return `<figure class="cviz" data-v="${esc(b.t)}">${b.cap ? `<figcaption>${inline(b.cap)}</figcaption>` : ''}</figure>`;
     case 'q': return `<fieldset class="cq" data-r="${b.r}"><legend>Vérifie : ${inline(b.q)}</legend><div class="choices">${b.c.map((x, j) => `<button type="button" data-j="${j}">${inline(x)}</button>`).join('')}</div><p class="expl" hidden>${inline(b.e)}</p></fieldset>`;
   }
   return '';

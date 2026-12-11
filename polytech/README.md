@@ -41,7 +41,7 @@ python3 -m http.server 8080   # puis ouvrir http://localhost:8080
 
 ```bash
 cd polytech
-NODE_PATH=$(npm root -g) node test/e2e.mjs   # 74 vérifications, Google et /api/ask sont simulés
+NODE_PATH=$(npm root -g) node test/e2e.mjs   # 82 vérifications, Google et /api/ask sont simulés
 ```
 
 ## Mettre en ligne (Vercel)
@@ -88,3 +88,5 @@ Un cours complet est un long texte balisé dans `js/cours/<id>.js` (`window.FORG
 - Les formules sont affichées par KaTeX 0.16 (licence MIT, `vendor/katex/`). Vérifier qu'elles passent toutes avant de publier.
 - Les chapitres lus sont gardés dans `forge_p.r` et passent dans la sauvegarde.
 - Les cours complets sont indexés pour l'onglet Demander.
+- `::viz nom Légende` insère un schéma interactif dans le texte : un nom de `js/viz.js` (par exemple `transfo`, `cycles`), ou `surface3d` (surface p-v-T en 3D, `js/thermo3d.js`). `surface3d:Tsp` ouvre directement la surface T-s-p.
+- Cours complets en ligne : Chimie physique et cinétique (`chimphys`, 8 chapitres) et Thermodynamique appliquée (`thermo`, 11 chapitres, sur le plan du recueil d'exercices UNILU 2025-2026).

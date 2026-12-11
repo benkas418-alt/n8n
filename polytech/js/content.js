@@ -241,7 +241,7 @@ window.FORGE_COURSES = [
     cartes: [['Couple', 'Effet de rotation d’une force : force × bras de levier. En N·m.'], ['Réducteur', 'Mécanisme qui baisse la vitesse et augmente le couple.'], ['Roulement', 'Organe qui guide un arbre en rotation avec peu de frottement.']]
   },
   {
-    id: 'thermo', ue: 'fdt', n: 12, titre: 'Thermodynamique appliquée', credits: 4, viz: 'pv', vizCh: { 4: 'cycles' },
+    id: 'thermo', ue: 'fdt', n: 12, titre: 'Thermodynamique appliquée', credits: 4, cours: true, viz: 'pv', vizCh: { 4: 'cycles' },
     resume: 'Suivre l’énergie qui entre et sort d’une machine, en chaleur et en travail. C’est la base des moteurs, des turbines, des chaudières, des fours et des tuyères.',
     source: 'Plan du recueil d’exercices de Thermodynamique appliquée, Bac 2 Polytechnique UNILU 2025-2026 (Prof. W. Kitobo, CT A. Mwamba). Les numéros d’exercices renvoient à ce recueil. Explications rédigées pour Forge.',
     chapitres: ['La méthode et les bases', 'Le premier principe', 'Le second principe', 'La vapeur d’eau', 'Les cycles', 'La combustion', 'Les tuyères'],

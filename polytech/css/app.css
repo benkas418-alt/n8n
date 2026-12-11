@@ -420,3 +420,17 @@ a.lab-card:hover { background: var(--surface-2); }
 .cnav { display: flex; flex-wrap: wrap; gap: 10px; }
 @media (prefers-reduced-motion: reduce) { .cc-list a { transition: none; } }
 .cours .katex.wide { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 4px 0; margin: 2px 0; }
+.twin { display: grid; gap: 12px; }
+.twin figure { margin: 0; }
+.twin figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; }
+@media (min-width: 720px) { .twin { grid-template-columns: 1fr 1fr; } }
+.tbil { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 15px; font-variant-numeric: tabular-nums; }
+.tbil th { text-align: left; font-weight: 400; color: var(--muted); padding: 6px 8px 6px 0; }
+.tbil td { text-align: right; font-weight: 600; padding: 6px 0; white-space: nowrap; }
+.seg.dir { margin-top: -4px; }
+.v3d canvas { touch-action: none; cursor: grab; }
+.v3d .seg.pt { margin: 14px 0 0; }
+.cviz { margin: 8px 0 22px; }
+.cviz .viz { margin: 0; }
+.cviz figcaption { font-size: 15px; color: var(--muted); margin-top: 8px; max-width: 68ch; }
+.sl[hidden] { display: none; }

@@ -140,6 +140,12 @@ async function coursView(id, kArg) {
         </div>
       </article>`;
     CO.bind(main, exs);
+    // Schémas interactifs dans le texte : 2D (viz.js) ou 3D (thermo3d.js, chargé seulement ici).
+    main.querySelectorAll('.cviz').forEach((fig) => {
+      const v = fig.dataset.v, box = document.createElement('div'); fig.prepend(box);
+      if (v.startsWith('surface3d')) import('./thermo3d.js').then((m) => { if (fig.isConnected) cleanup.push(m.mount(box, { surf: v.split(':')[1] })); }).catch((e) => { console.error(e); box.textContent = 'Le schéma 3D n’a pas pu se charger.'; });
+      else if (V[v]) cleanup.push(V[v](box));
+    });
     $('#lu').onclick = (e) => { P.markRead(id, k); e.currentTarget.className = 'btn-quiet'; e.currentTarget.textContent = 'Chapitre lu'; e.currentTarget.setAttribute('aria-pressed', 'true'); toast(k < chs.length - 1 ? 'Noté. Le prochain chapitre t’attend.' : 'Noté. Tu as fini le cours.'); };
     const bar = $('.readbar i');
     const onScroll = () => { const h = document.documentElement; bar.style.transform = `scaleX(${Math.min(1, h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight))})`; };

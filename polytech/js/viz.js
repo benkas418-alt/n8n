@@ -395,5 +395,74 @@
     return () => { stop(); un(); };
   }
 
-  window.ForgeViz = { crystal, fec, traction, pv, cycles, faraday, titrage, cinetique, rheo, reynolds, gauss, FeC };
+  // ---------- Transformations d'un gaz parfait : diagrammes P-v et T-s côte à côte ----------
+  // 1 kg d'air, état 1 : 1 bar, 300 K. Convention : W > 0 quand le gaz reçoit du travail (W = −∫p dv).
+  function transfo(root) {
+    const KINDS = [['v', 'Isochore'], ['p', 'Isobare'], ['T', 'Isotherme'], ['s', 'Adiabatique'], ['n', 'Polytropique']];
+    const ui = html(`<div class="viz">${seg(KINDS)}<div class="seg dir" role="group"><button type="button" data-d="1" aria-pressed="true">Compression ou chauffage</button><button type="button" data-d="-1" aria-pressed="false">Détente ou refroidissement</button></div>
+      <div class="twin"><figure><canvas aria-label="Diagramme pression-volume : l’aire sous la courbe vaut le travail"></canvas><figcaption>Diagramme (p, v) : l’aire sous la courbe est le travail.</figcaption></figure><figure><canvas aria-label="Diagramme température-entropie : l’aire sous la courbe vaut la chaleur"></canvas><figcaption>Diagramme (T, s) : l’aire sous la courbe est la chaleur.</figcaption></figure></div>
+      ${readout}<table class="tbil"><tbody></tbody></table>${slider('kr', 'Rapport', 1.2, 5, 0.1, 3, '')}<label class="sl nn" hidden><span>Exposant n <output class="nn-o"></output></span><input type="range" class="nni" min="1.05" max="1.6" step="0.01" value="1.3"></label><p class="hint"></p></div>`);
+    root.appendChild(ui);
+    const [cvP, cvS] = ui.querySelectorAll('canvas'); cvP._s = canvas(cvP, 220); cvS._s = canvas(cvS, 220);
+    const r = 0.287, cv0 = 0.718, cp = 1.005, g0 = cp / cv0, p1 = 100, T1 = 300, v1 = r * T1 / p1;
+    const kr = ui.querySelector('.kr'), nn = ui.querySelector('.nni');
+    let k = 'v', dir = 1, t = 1, stop = () => {};
+    const HINT = {
+      v: 'Volume constant : le gaz ne travaille pas (W = 0). Toute la chaleur reçue augmente son énergie interne : Q = cv·ΔT. Le rapport est T₂/T₁.',
+      p: 'Pression constante : Q = cp·ΔT = ΔH et W = −p·(v₂ − v₁). Sur le diagramme (T, s), l’isobare monte moins vite que l’isochore (pente T/cp contre T/cv). Le rapport est v₂/v₁.',
+      T: 'Température constante : ΔU = 0, donc Q = −W. W = r·T·ln(p₂/p₁). Sur le diagramme (T, s), c’est une droite horizontale. Le rapport est p₂/p₁.',
+      s: 'Adiabatique réversible (isentropique) : Q = 0, p·v^γ = constante. Tout le travail reçu chauffe le gaz : W = cv·ΔT. Sur le diagramme (T, s), c’est une droite verticale. Le rapport est p₂/p₁.',
+      n: 'Polytropique : p·vⁿ = constante. W = r·(T₂ − T₁)/(n − 1), Q = ΔU − W. Entre l’isotherme (n = 1) et l’isentropique (n = γ = 1,4), le gaz cède de la chaleur pendant une compression. Le rapport est p₂/p₁.'
+    };
+    // État au paramètre f (0 → 1) le long de la transformation.
+    function at(f) {
+      const K = Math.pow(+kr.value, dir), n = k === 'T' ? 1 : k === 's' ? g0 : +nn.value;
+      let p, v, T;
+      if (k === 'v') { v = v1; T = T1 * (1 + (K - 1) * f); p = r * T / v; }
+      else if (k === 'p') { p = p1; v = v1 * (1 + (K - 1) * f); T = p * v / r; }
+      else { p = p1 * (1 + (K - 1) * f); v = v1 * Math.pow(p1 / p, 1 / n); T = p * v / r; }
+      return { p, v, T, s: cv0 * Math.log(T / T1) + r * Math.log(v / v1) };
+    }
+    function bilan() {
+      const a = at(0), b = at(1), n = k === 'T' ? 1 : k === 's' ? g0 : +nn.value, dT = b.T - a.T;
+      const dU = cv0 * dT, dH = cp * dT, dS = b.s;
+      let W;
+      if (k === 'v') W = 0; else if (k === 'p') W = -p1 * (b.v - a.v); else if (k === 'T') W = r * T1 * Math.log(b.p / a.p); else W = r * dT / (n - 1);
+      return { a, b, W, Q: dU - W, dU, dH, dS };
+    }
+    function plot(cvx, pts, X, Y, xl, yl, x0, x1, y0, y1, fillBase) {
+      const { g, w, h } = cvx._s, c = T(); g.clearRect(0, 0, w, h);
+      const pl = 40, W = w - pl - 14, H = h - 30, px = (x) => pl + W * (x - x0) / (x1 - x0), py = (y) => 8 + H * (1 - (y - y0) / (y1 - y0));
+      const n = Math.max(2, Math.round(pts.length * t)), vis = pts.slice(0, n);
+      g.fillStyle = c.accSoft; g.beginPath(); g.moveTo(px(X(vis[0])), py(fillBase));
+      vis.forEach((q) => g.lineTo(px(X(q)), py(Y(q)))); g.lineTo(px(X(vis[vis.length - 1])), py(fillBase)); g.closePath(); g.fill();
+      axes(g, pl, 8, pl + W, 8 + H, c);
+      g.strokeStyle = c.acc; g.lineWidth = 2.5; g.beginPath(); vis.forEach((q, i) => i ? g.lineTo(px(X(q)), py(Y(q))) : g.moveTo(px(X(q)), py(Y(q)))); g.stroke();
+      g.fillStyle = c.ink; [[pts[0], '1'], [vis[vis.length - 1], vis.length === pts.length ? '2' : '']].forEach(([q, l]) => { g.beginPath(); g.arc(px(X(q)), py(Y(q)), 3.5, 0, 7); g.fill(); if (l) g.fillText(l, px(X(q)) + 6, py(Y(q)) - 6); });
+      g.fillStyle = c.muted; g.fillText(yl, 6, 16); g.fillText(xl, pl + W - 14, h - 6);
+    }
+    function draw() {
+      const pts = Array.from({ length: 61 }, (_, i) => at(i / 60)), B = bilan();
+      const vmax = Math.max(...pts.map((q) => q.v)) * 1.1, pmax = Math.max(...pts.map((q) => q.p)) * 1.15;
+      plot(cvP, pts, (q) => q.v, (q) => q.p, 'v', 'p', 0, vmax, 0, pmax, 0);
+      const smin = Math.min(0, ...pts.map((q) => q.s)), smax = Math.max(0, ...pts.map((q) => q.s)), pad = Math.max(0.08, (smax - smin) * 0.25);
+      const Tmax = Math.max(...pts.map((q) => q.T)) * 1.12;
+      plot(cvS, pts, (q) => q.s, (q) => q.T, 's', 'T', smin - pad, smax + pad, 0, Tmax, 0);
+      const kj = (x) => `${x > 0.05 ? '+' : ''}${fr(Math.abs(x) < 0.05 ? 0 : x, 1)}`;
+      ui.querySelector('.big').textContent = `W = ${kj(B.W)} kJ/kg · Q = ${kj(B.Q)} kJ/kg`;
+      ui.querySelector('.small').textContent = `État 2 : p = ${fr(B.b.p / 100, 2)} bar · v = ${fr(B.b.v, 3)} m³/kg · T = ${fr(B.b.T, 0)} K`;
+      ui.querySelector('.tbil tbody').innerHTML = [['ΔU = cv·ΔT', kj(B.dU) + ' kJ/kg'], ['ΔH = cp·ΔT', kj(B.dH) + ' kJ/kg'], ['ΔS = cv·ln(T₂/T₁) + r·ln(v₂/v₁)', `${B.dS > 0.0005 ? '+' : ''}${fr(Math.abs(B.dS) < 0.0005 ? 0 : B.dS, 3)} kJ/(kg·K)`], ['Vérification : Q + W = ΔU', `${fr(B.Q + B.W, 1)} = ${fr(B.dU, 1)}`]].map(([a, b]) => `<tr><th scope="row">${a}</th><td>${b}</td></tr>`).join('');
+      ui.querySelector('.kr-o').textContent = fr(+kr.value, 1); ui.querySelector('.nn-o').textContent = fr(+nn.value, 2);
+    }
+    function setKind(v) { k = v; ui.querySelector('.nn').hidden = k !== 'n'; ui.querySelector('.hint').textContent = HINT[k]; run(); }
+    const run = () => { stop(); stop = play(1600, (p) => { t = ease(p); draw(); }); };
+    ui.querySelectorAll(':scope > .seg:first-child button').forEach((b) => b.addEventListener('click', () => { ui.querySelectorAll(':scope > .seg:first-child button').forEach((x) => x.setAttribute('aria-pressed', x === b)); setKind(b.dataset.k); }));
+    ui.querySelectorAll('.dir button').forEach((b) => b.addEventListener('click', () => { ui.querySelectorAll('.dir button').forEach((x) => x.setAttribute('aria-pressed', x === b)); dir = +b.dataset.d; run(); }));
+    [kr, nn].forEach((x) => x.addEventListener('input', () => { t = 1; draw(); }));
+    setKind('v');
+    const u1 = onResize(cvP, 220, draw), u2 = onResize(cvS, 220, draw);
+    return () => { stop(); u1(); u2(); };
+  }
+
+  window.ForgeViz = { crystal, fec, traction, pv, cycles, transfo, faraday, titrage, cinetique, rheo, reynolds, gauss, FeC };
 })();

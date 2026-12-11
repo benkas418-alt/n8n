@@ -206,6 +206,26 @@ try {
   await page.goto(base + '#/ask?q=loi%20de%20Kirchhoff'); await page.waitForSelector('.passage');
   ok(await page.locator('.passage a[href^="#/cours/chimphys/"]').count() > 0, 'Demander : trouve un passage du cours complet');
 
+  // Cours complet de thermodynamique appliquée : transformations, entropie, surfaces 3D
+  await page.goto(base + '#/c/thermo'); await page.waitForSelector('.cc-list');
+  ok((await page.locator('.cc-list li').count()) === 11, 'thermo complet : 11 chapitres listés');
+  await page.goto(base + '#/cours/thermo/3'); await page.waitForSelector('.cviz .viz .tbil tr');
+  ok((await page.textContent('.cours h1')).includes('transformations'), 'thermo complet : chapitre IV ouvert');
+  ok((await page.locator('.cours .katex-error').count()) === 0, 'thermo complet : aucune formule en erreur');
+  const tz = page.locator('.cviz .viz').first();
+  await tz.locator('.seg:not(.dir) button', { hasText: 'Isotherme' }).click(); await page.waitForTimeout(900);
+  const tzr = await tz.locator('.readout').textContent(), tzb = await tz.locator('.tbil').textContent();
+  ok(/W = .*Q = /.test(tzr) && tzb.includes('ΔS'), 'thermo complet : schéma des transformations avec W, Q et ΔS');
+  await tz.locator('.seg:not(.dir) button', { hasText: 'Polytropique' }).click();
+  ok(await tz.locator('.nn').isVisible(), 'thermo complet : l’exposant n apparaît en polytropique');
+  ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'thermo complet : rien ne déborde sur téléphone');
+  await page.goto(base + '#/cours/thermo/4'); await page.waitForSelector('.cviz .v3d');
+  await page.waitForFunction(() => { const v = document.querySelector('.cviz .v3d'); return v.querySelector('canvas:not([hidden])') || !v.querySelector('.nogl').hidden; });
+  ok(await page.getAttribute('.cviz .v3d .sf button[data-k="Tsp"]', 'aria-pressed') === 'true', 'thermo complet : la surface T-s-p s’ouvre au chapitre de l’entropie');
+  if (shots) await page.locator('.cviz').first().screenshot({ path: shots + '/11-surface3d.png' });
+  await page.goto(base + '#/ask?q=polytropique'); await page.waitForSelector('.passage');
+  ok(await page.locator('.passage a[href^="#/cours/thermo/"]').count() > 0, 'Demander : trouve la polytropique dans le cours de thermodynamique');
+
   // Grand écran
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(base); await page.waitForSelector('.courses a');
   ok(await page.isVisible('.nav .brand'), 'grand écran : navigation à gauche');
