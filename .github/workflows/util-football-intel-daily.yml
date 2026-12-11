@@ -56,6 +56,7 @@ jobs:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}  # D77: lecture du jour, optional
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}  # D136: lecture du jour, free Google AI Studio key
       SUPABASE_URL: ${{ vars.SUPABASE_URL }}
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
       STATE_KEY: ${{ secrets.FOOTINTEL_STATE_KEY }}

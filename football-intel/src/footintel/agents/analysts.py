@@ -25,6 +25,10 @@ MODEL = "claude-haiku-5-5"
 # day per small model; the lecture needs at most 6.
 GITHUB_MODELS = ("openai/gpt-4.1-mini", "openai/gpt-4o-mini")
 GITHUB_URL = "https://models.github.ai/inference/chat/completions"
+# D136: Google AI Studio, free tier without a card (owner's key in the GEMINI_API_KEY secret).
+# Flash-Lite first: about 500 requests a day free, against about 20 for Flash.
+GEMINI_MODELS = ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash")
+GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 FOLDER = "lectures"
 # Groups follow the owner's leagues; cups are grouped by kind.
 GROUPS = [("Premier League", ("ENG-PL",)), ("Bundesliga", ("GER-BL",)), ("Serie A", ("ITA-SA",)),
@@ -87,14 +91,15 @@ class GitHubModels:
     """GitHub Models behind the small part of the Anthropic client interface that `write` uses.
     The first model of `models` that the catalog accepts is kept for the following calls."""
 
-    def __init__(self, token: str, models=GITHUB_MODELS, http=None):
+    def __init__(self, token: str, models=GITHUB_MODELS, http=None, url: str = GITHUB_URL):
         self.token, self.models, self.http = token, list(models), http or httpx.Client(timeout=60)
+        self.url = url
         self.messages = self
         self.model = self.models[0]
 
     def create(self, *, max_tokens, system, messages, **_):
         while True:
-            r = self.http.post(GITHUB_URL, headers={"Authorization": f"Bearer {self.token}"},
+            r = self.http.post(self.url, headers={"Authorization": f"Bearer {self.token}"},
                                json={"model": self.model, "max_tokens": max_tokens,
                                      "messages": [{"role": "system", "content": system}, *messages]})
             # An unknown or withdrawn model answers 400/404: try the next one.
@@ -126,9 +131,11 @@ def _client():
             return anthropic.Anthropic(), MODEL
         except ImportError:
             log.warning("anthropic package missing")
-    # D136: GitHub Models was retired on 2026-07-30 (models.github.ai now answers "OK" to every
-    # request), so the free writer of D78 is gone; the class stays for a replacement with the same API.
-    return None, "no key (GitHub Models retired on 2026-07-30)"
+    # D136: GitHub Models was retired on 2026-07-30 (models.github.ai answers "OK" to everything).
+    # Its OpenAI-style client now talks to Gemini's compatible endpoint with the owner's free key.
+    if os.environ.get("GEMINI_API_KEY"):
+        return GitHubModels(os.environ["GEMINI_API_KEY"], models=GEMINI_MODELS, url=GEMINI_URL), None
+    return None, "no key (set GEMINI_API_KEY; GitHub Models was retired on 2026-07-30)"
 
 
 def write(day: dict, artifacts_dir, client=None, model: str = MODEL) -> dict:
