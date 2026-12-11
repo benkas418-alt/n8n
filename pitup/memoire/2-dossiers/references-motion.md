@@ -226,3 +226,8 @@ Déroulé mesuré image par image :
 - 24–28 s : « Shop Smarter » sur dégradé bleu, puis le logo.
 - Son : musique douce ~89 BPM, petits sons de frappe pendant la saisie, aucun whoosh fort.
 À retenir pour nous (interprétation) : un **fil narratif** problème → « et si… » → l'appli → l'abondance → le colis → la signature ; la **barre de recherche filmée comme un objet** (inclinée, en verre) ; **l'abondance en file de cartes en perspective** (attention : notre règle interdit la grille de petites cartes blanches ; une file en profondeur avec de vrais articles est à lui proposer d'abord) ; le **colis dans un décor réel** pour dire la livraison.
+
+## Référence du 11 déc. : reel « Claude + Blender » (lien Instagram, lu par vidIQ)
+Ce qu'il montre : une rue japonaise construite dans Blender en 8 étapes, chacune écrite à l'écran (maquette en blocs, modèle, couleurs, textures, matières, ciel, soleil, brume). Tout est fait par des scripts Python lancés par Claude, sans texture téléchargée ni vidéo générée par IA. Caméra fixe, musique électronique d'ambiance.
+Sa question en l'envoyant : « Je t'ai fait installer Blender, pourquoi tu ne l'utilises pas ? »
+À retenir : la 3D de nos motions (téléphone, objets, colis, minerai) se fait dans Blender par script (`pitup/tools/b3d_*.py`), puis le montage, le texte et le son dans HyperFrames.

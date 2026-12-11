@@ -2,7 +2,17 @@
 
 **Demande** : un motion sur l'identité congolaise et son histoire avec la technologie, qui aboutit à PitUp. Voix off, plans et images libres de droit. Style voulu : celui de la pub « Rejoignez-nous » (vrais plans plein écran). Les images doivent refléter l'environnement africain.
 
-**État** : v2 livrée le 10 déc. (33,2 s), **non retenue** le même jour : recette de « Rejoignez-nous » recopiée (mêmes plans), images qui ne s'expliquent pas (feu tricolore, coupure de presse), trop de faits historiques. Le script « robots de circulation » (v3 proposée par écrit) a été refusé : il fallait le passer au crible de ses outils de rétention et ne pas lui demander de valider un brouillon. **v3 « cobalt » livrée le 11 déc. (28,6 s)**, en attente de son retour. La v1 (motion typographique sur fond clair) n'a jamais été envoyée.
+**État** : v2 livrée le 10 déc. (33,2 s), **non retenue** le même jour : recette de « Rejoignez-nous » recopiée (mêmes plans), images qui ne s'expliquent pas (feu tricolore, coupure de presse), trop de faits historiques. Le script « robots de circulation » (v3 proposée par écrit) a été refusé : il fallait le passer au crible de ses outils de rétention et ne pas lui demander de valider un brouillon. **v3 « cobalt » (28,6 s, 11 déc.) non livrée** : 6/10 à la relecture indépendante (carte dessinée, fond sombre à halo, logo trop tardif, mots à l'écran trop nombreux, téléphone HTML trop petit). Le fondateur a demandé pourquoi Blender n'était pas utilisé : **v4 en cours dans Blender** (même voix, même musique). La v1 (motion typographique sur fond clair) n'a jamais été envoyée.
+
+## v4 Blender (11 déc., en cours)
+- Même voix et même mix que la v3. Trois plans en vraie 3D faits par `pitup/tools/b3d_identite.py` (Cycles CPU, AgX Punchy, fond clair dégradé blanc → bleu PitUp) :
+  - **A (0–9,9 s)** : le dos bleu d'un téléphone tourne (−30° → +8°), le capot s'envole sur « téléphone », la batterie « Co · Cobalt · Katanga RDC » apparaît, la caméra plonge dessus ; puis le minerai (photo Commons en relief) monte à côté ; seul, il tourne et sort du cadre sur « on a vendu la pierre » ;
+  - **B (15,83–21,5 s)** : le téléphone de face avec le vrai défilement du Marché, puis la vraie fiche de la chemise (Et E.M Kitendi) sur « commandes », puis le colis blanc à ruban bleu et étiquette PitUp qui tombe sur « livre » ;
+  - **C (21,5–24,75 s)** : le minerai et le téléphone côte à côte (« Le cobalt vient de chez nous. Maintenant, la technologie aussi. »).
+- Entre A et B : l'usine (Pexels 32386614) sans logo par-dessus, la place de Lubumbashi (Thielemans), un **gros plan** sur un jeune homme (Pexels 6986946, recadré dans l'original 4K, aucun décor reconnaissable).
+- Texte : 1 à 3 mots à la fois, une ou deux lignes, sans masque à moitié visible ; logo 2D en bas dès la première image ; carton de fin bleu de 3,85 s. Plus de carte.
+- Rendu : environ 12 s par image à 66 % (plan A), 15 s à 75 % (plans B et C), soit environ 2 h pour 563 images.
+- Limite connue : la voix ne nomme PitUp qu'à la fin (règle « marque dans les 3 premières secondes » tenue seulement par le logo affiché).
 
 ## v3 « cobalt » (11 déc.)
 

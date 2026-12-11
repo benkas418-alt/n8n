@@ -4,6 +4,15 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-12-11
+
+- **« Je t'ai fait installer Blender, pourquoi tu ne l'utilises pas ? »** Avec un reel de référence « Claude + Blender » (une rue japonaise construite en 8 étapes par des scripts Python : maquette, modèle, couleurs, textures, matières, ciel, soleil, brume ; caméra fixe, aucune vidéo générée par IA).
+  Retenu :
+  - **la 3D d'un motion se fait dans Blender**, pas en fausse 3D HTML : la v3 « cobalt » faisait le téléphone et la batterie en CSS et a eu 6/10 à la relecture indépendante (non livrée) ;
+  - la v4 construit dans Blender le téléphone (capot bleu qui s'envole, batterie « Co · Cobalt · Katanga RDC »), le minerai en relief et le colis PitUp, sur un fond clair ;
+  - (leçon de la relecture, de moi) **relire `1-essentiel/regles.md` avant chaque motion** : la v3 enfreignait des règles écrites (carte dessinée, fond sombre à halo, logo absent des 3 premières secondes, trop de mots à l'écran, téléphone trop petit et presque immobile).
+  Rangé : `2-dossiers/motion-identite.md`, `2-dossiers/references-motion.md`, script `pitup/tools/b3d_identite.py`.
+
 ## 2026-12-10
 
 - **Motion identitaire : le script « robots de circulation » (v3 proposée) refusé.** Ses mots : « Non, le script n'est pas bon. […] Utilise l'outil que j'avais ajouté pour scanner les vidéos, les scripts, et mesurer la rétention. Toi, tu m'envoies des trucs pour que moi-même je valide. […] C'est vraiment pas bon. »
