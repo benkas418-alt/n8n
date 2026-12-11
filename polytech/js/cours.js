@@ -3,6 +3,8 @@
 // ::def Terme | texte · ::note texte · ::retiens texte · ::demo Titre … ::end
 // ::ex Énoncé | source … "- étape" … "= réponse" … ::end · ::q Question | a | *b | c | explication
 // ::table … "| a | b |" … ::end · ::viz nom Légende (schéma interactif) · lignes "- " = liste.
+// ::type Titre | exercices du recueil … ::fin : un type de problème (lignes demande:, sens:, loi:, etape:, piege:, et des ::ex).
+// ::reco Énoncé | a | *b | c | explication : « quel type de problème ? », repris dans l'entraînement mélangé.
 
 const loaded = {};
 let katexReady = null;
@@ -12,7 +14,7 @@ function loadScript(src) {
 }
 function loadKatex() {
   if (!katexReady) {
-    const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'vendor/katex/katex.min.css'; document.head.appendChild(l);
+    if (!document.querySelector('link[href$="katex.min.css"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'vendor/katex/katex.min.css'; document.head.appendChild(l); }
     katexReady = window.katex ? Promise.resolve() : loadScript('vendor/katex/katex.min.js');
   }
   return katexReady;
@@ -38,7 +40,7 @@ export function parse(src) {
   for (let i = 0; i < lines.length; i++) {
     const raw = lines[i], l = raw.trim();
     if (!l) { flush(); continue; }
-    if (l.startsWith('# ')) { flush(); ch = { t: l.slice(2), intro: [], sections: [] }; chapters.push(ch); sec = null; continue; }
+    if (l.startsWith('# ')) { flush(); ch = { t: l.slice(2), intro: [], sections: [], types: [], reco: [] }; chapters.push(ch); sec = null; continue; }
     if (!ch) continue;
     if (l.startsWith('## ')) { flush(); sec = { t: l.slice(3), blocks: [] }; ch.sections.push(sec); continue; }
     if (l.startsWith('$$')) { flush(); let e = l; while (!e.endsWith('$$') || e === '$$') e += ' ' + lines[++i].trim(); target().push({ k: 'eq', t: e.slice(2, -2).trim() }); continue; }
@@ -48,6 +50,8 @@ export function parse(src) {
       if (tag === 'def') { const [a, ...b] = arg.split(' | '); target().push({ k: 'def', a, t: b.join(' | ') }); continue; }
       if (tag === 'viz') { target().push({ k: 'viz', t: arg.split(' ')[0], cap: arg.split(' ').slice(1).join(' ') }); continue; }
       if (tag === 'note' || tag === 'retiens') { target().push({ k: tag, t: arg }); continue; }
+      if (tag === 'type') { const body = []; while (i + 1 < lines.length && lines[i + 1].trim() !== '::fin') body.push(lines[++i].trim()); i++; ch.types.push(ptype(arg, body)); continue; }
+      if (tag === 'reco') { const parts = arg.split(' | '); const q = parts.shift(), e = parts.pop(); ch.reco.push({ k: 'q', q, c: parts.map((x) => x.replace(/^\*/, '')), r: parts.findIndex((x) => x.startsWith('*')), e }); continue; }
       if (tag === 'q') { const parts = arg.split(' | '); const q = parts.shift(), e = parts.pop(); target().push({ k: 'q', q, c: parts.map((x) => x.replace(/^\*/, '')), r: parts.findIndex((x) => x.startsWith('*')), e }); continue; }
       if (tag === 'demo' || tag === 'ex' || tag === 'table') {
         const body = []; while (i + 1 < lines.length && lines[i + 1].trim() !== '::end') body.push(lines[++i].trim()); i++;
@@ -63,6 +67,21 @@ export function parse(src) {
   }
   flush();
   return chapters;
+}
+// Un type de problème : ce qu'on demande, ce que ça veut dire, la loi, la méthode, les pièges, des exercices résolus.
+function ptype(arg, body) {
+  const [t, src] = arg.split(' | '), T = { k: 'type', t, src: src || '', demande: [], sens: [], loi: [], etape: [], piege: [], exs: [] };
+  for (let j = 0; j < body.length; j++) {
+    const l = body[j];
+    if (l.startsWith('::ex ')) {
+      const ex = []; while (j + 1 < body.length && body[j + 1] !== '::end') ex.push(body[++j]); j++;
+      const [q, s] = l.slice(5).split(' | ');
+      T.exs.push({ k: 'ex', q, src: s || '', pas: join(ex.filter((x) => x.startsWith('- ')).map((x) => x.slice(2))), r: ex.filter((x) => x.startsWith('= ')).map((x) => x.slice(2)).join(' ') });
+      continue;
+    }
+    const m = l.match(/^(demande|sens|loi|etape|piege): (.*)$/); if (m) T[m[1]].push(m[2]);
+  }
+  return T;
 }
 // Une ligne "$$…$$" seule dans une démonstration s'attache à l'étape qui la précède.
 function join(lines) {
@@ -97,11 +116,25 @@ function block(b, n) {
   }
   return '';
 }
+const ROWS = [['demande', 'On te demande'], ['sens', 'Ce que ça veut dire'], ['loi', 'Ce que tu utilises'], ['etape', 'La méthode'], ['piege', 'Attention']];
+function typeCard(T, i, total, exHTML) {
+  const dd = (k, xs) => k === 'etape' ? `<ol class="pt-steps">${xs.map((x) => `<li>${inline(x)}</li>`).join('')}</ol>` : k === 'piege' ? `<ul>${xs.map((x) => `<li>${inline(x)}</li>`).join('')}</ul>` : xs.map((x) => `<p>${inline(x)}</p>`).join('');
+  return `<section class="ptype" id="t${i + 1}"><h3><span class="pt-n">${i + 1}</span>${inline(T.t)}</h3>
+    <dl class="pt">${ROWS.filter(([k]) => T[k].length).map(([k, n]) => `<div class="r r-${k}"><dt>${n}</dt><dd>${dd(k, T[k])}</dd></div>`).join('')}</dl>
+    ${exHTML}${T.src ? `<p class="pt-src">${inline(T.src)}</p>` : ''}</section>`;
+}
 export const slug = (i) => `s${i + 1}`;
 export function chapterHTML(ch) {
   let n = 0; const exs = [];
   const render = (bs) => bs.map((b) => { if (b.k === 'ex') exs.push(b); return block(b, b.k === 'ex' ? n++ : 0); }).join('');
-  const html = `${render(ch.intro)}
+  const types = ch.types || [], reco = ch.reco || [];
+  const tHTML = types.length ? `<section class="ptypes" aria-labelledby="pt-h"><h2 id="pt-h">Les problèmes de ce chapitre</h2>
+    <p class="lead-s">${types.length} type${types.length > 1 ? 's' : ''} de problème${types.length > 1 ? 's' : ''}. Pour chacun : ce qu’on te demande, la loi à utiliser, la méthode, les pièges, puis un exercice résolu.</p>
+    ${types.length > 1 ? `<ol class="pt-list">${types.map((T, i) => `<li><a href="#" data-to="t${i + 1}">${inline(T.t)}</a></li>`).join('')}</ol>` : ''}
+    ${types.map((T, i) => typeCard(T, i, types.length, render(T.exs))).join('')}
+    ${reco.length ? `<section class="reco"><h3>Reconnais le type</h3><p class="muted">Avant de calculer, il faut savoir quel type de problème on a devant soi.</p>${render(reco)}</section>` : ''}</section>
+    <h2 class="part">Le cours : d’où viennent ces lois</h2>` : '';
+  const html = `${render(ch.intro)}${tHTML}
     ${ch.sections.length > 2 ? `<nav class="toc" aria-label="Sections du chapitre"><p class="kicker">Dans ce chapitre</p><ol>${ch.sections.map((s, i) => `<li><a href="#" data-to="${slug(i)}">${inline(s.t)}</a></li>`).join('')}</ol></nav>` : ''}
     ${ch.sections.map((s, i) => `<section class="csec" id="${slug(i)}"><h2>${inline(s.t)}</h2>${render(s.blocks)}</section>`).join('')}`;
   return { html, exs };
@@ -117,10 +150,10 @@ export function bind(root, exs) {
   });
   root.querySelectorAll('.cq').forEach((f) => f.querySelectorAll('.choices button').forEach((b) => b.onclick = () => {
     if (f.dataset.done) return; f.dataset.done = 1; const r = +f.dataset.r;
-    b.classList.add(+b.dataset.j === r ? 'ok' : 'ko'); f.querySelectorAll('.choices button')[r].classList.add('ok'); f.querySelector('.expl').hidden = false; fitMath(f.querySelector('.expl'));
+    b.classList.add(+b.dataset.j === r ? 'ok' : 'ko'); f.querySelectorAll('.choices button')[r].classList.add('ok'); f.querySelector('.expl').hidden = false; fitMath(f.querySelector('.expl')); f.parentElement.querySelector('.reco-link')?.removeAttribute('hidden');
   }));
   fitMath(root);
-  root.querySelectorAll('.toc a').forEach((a) => a.onclick = (e) => { e.preventDefault(); root.querySelector('#' + a.dataset.to)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+  root.querySelectorAll('.toc a, .pt-list a').forEach((a) => a.onclick = (e) => { e.preventDefault(); root.querySelector('#' + a.dataset.to)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 }
 // Une formule en ligne trop large pour l'écran passe sur sa propre ligne, qui défile de côté.
 export function fitMath(root) {
@@ -132,11 +165,13 @@ export function fitMath(root) {
 }
 export { loadKatex };
 // Pour la table des matières : longueur et contenu de chaque chapitre.
-const allBlocks = (ch) => [...ch.intro, ...ch.sections.flatMap((s) => s.blocks)];
+const typeText = (T) => ({ k: 'p', t: [T.t, ...T.demande, ...T.sens, ...T.loi, ...T.etape, ...T.piege].join(' ') });
+const allBlocks = (ch) => [...ch.intro, ...(ch.types || []).flatMap((T) => [typeText(T), ...T.exs]), ...ch.sections.flatMap((s) => s.blocks)];
 export function chapterWords(ch) { return plain(allBlocks(ch)).split(/\s+/).length; }
 export function chapterCounts(ch) {
   const b = allBlocks(ch), n = (k) => b.filter((x) => x.k === k).length, ex = n('ex'), de = n('demo');
-  return [ex && `${ex} exercice${ex > 1 ? 's' : ''} corrigé${ex > 1 ? 's' : ''}`, de && `${de} démonstration${de > 1 ? 's' : ''}`].filter(Boolean).join(' · ') || `${ch.sections.length} sections`;
+  const ty = (ch.types || []).length;
+  return [ty && `${ty} type${ty > 1 ? 's' : ''} de problème${ty > 1 ? 's' : ''}`, ex && `${ex} exercice${ex > 1 ? 's' : ''} corrigé${ex > 1 ? 's' : ''}`, de && `${de} démonstration${de > 1 ? 's' : ''}`].filter(Boolean).join(' · ') || `${ch.sections.length} sections`;
 }
 
 // Texte brut de chaque section, pour la recherche de l'onglet Demander.
@@ -145,7 +180,21 @@ export async function allChunks() {
   const out = [];
   for (const c of (window.FORGE_COURSES || []).filter((x) => x.cours)) {
     const chs = await load(c.id).catch(() => []);
-    chs.forEach((ch, k) => ch.sections.forEach((s) => out.push({ src: `Cours · ${c.titre} · ${ch.t}`, lesson: c.id, chap: k, text: `${s.t}. ${plain(s.blocks)}` })));
+    chs.forEach((ch, k) => {
+      (ch.types || []).forEach((T) => out.push({ src: `Cours · ${c.titre} · ${ch.t} · type de problème`, lesson: c.id, chap: k, text: `${T.t}. ${plain([typeText(T), ...T.exs])}` }));
+      ch.sections.forEach((s) => out.push({ src: `Cours · ${c.titre} · ${ch.t}`, lesson: c.id, chap: k, text: `${s.t}. ${plain(s.blocks)}` }));
+    });
   }
   return out;
+}
+
+// Entraînement mélangé : toutes les questions « quel type ? » du cours, dans le désordre.
+export async function recoAll(id) {
+  const chs = await load(id), out = [];
+  chs.forEach((ch, k) => (ch.reco || []).forEach((q) => out.push({ ...q, chap: k, cht: ch.t })));
+  for (let i = out.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [out[i], out[j]] = [out[j], out[i]]; }
+  return out;
+}
+export function recoHTML(list, id) {
+  return list.map((q) => `<div class="reco-q">${block(q, 0).replace('<legend>Vérifie : ', '<legend>')}<p class="reco-link" hidden><a href="#/cours/${id}/${q.chap}">Revoir le chapitre : ${inline(q.cht)}</a></p></div>`).join('');
 }

@@ -30,13 +30,17 @@ const browser = await chromium.launch();
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
   const errors = []; page.on('pageerror', (e) => errors.push(e.message)); page.on('console', (m) => m.type() === 'error' && !/status of 50[01]|status of 404/.test(m.text()) && errors.push(m.text()));
-  await page.goto(base); await page.waitForSelector('.courses a');
-  ok((await page.locator('.courses a').count()) === 17, 'accueil : les 17 cours du programme');
-  ok((await page.locator('.unit').count()) === 7, 'accueil : 7 unités d’enseignement');
-  ok((await page.locator('.greet h1').textContent()).includes('Aujourd’hui'), 'accueil : phrase du jour');
+  await page.goto(base); await page.waitForSelector('#pick');
+  ok((await page.locator('#pick .pk').count()) === 17 && (await page.locator('#pick fieldset').count()) === 7, 'premier passage : choix parmi les 17 cours, par unité');
+  ok(await page.isDisabled('#psave'), 'choix des cours : rien de coché, bouton bloqué');
+  if (shots) await page.screenshot({ path: shots + '/0-choix.png', fullPage: true });
+  for (const b of await page.locator('#pick input').all()) await b.check();
+  await page.click('#psave'); await page.waitForSelector('.mine a');
+  ok((await page.locator('.mine a').count()) === 17, 'accueil : les cours choisis');
+  ok((await page.locator('.greet .btn').count()) === 1, 'accueil : une seule action principale');
   if (shots) await page.screenshot({ path: shots + '/1-accueil.png', fullPage: true });
 
-  const C = await page.evaluate(() => window.FORGE_COURSES.map((c) => [c.id, c.viz]));
+  const C = await page.evaluate(() => window.FORGE_COURSES.map((c) => [c.id, c.cours ? null : c.viz]));
   for (const [id, viz] of C) {
     await page.goto(base + '#/c/' + id); await page.waitForSelector('h1');
     if (viz) { await page.waitForSelector('.viz canvas'); ok((await page.locator('.viz canvas').count()) >= 1, `cours ${id} : schéma ${viz}`); }
@@ -87,11 +91,13 @@ try {
   ok(await page.evaluate(() => Object.values(JSON.parse(localStorage.forge_p).cards).some((c) => c.box === 2)), 'révision : intervalle allongé après « Je savais »');
 
   // Accueil après étude
-  await page.goto(base); await page.waitForSelector('.tiles');
+  await page.goto(base); await page.waitForSelector('.greet');
   ok((await page.textContent('#streak')).includes('1 jour'), 'série de jours affichée');
 
   // Thermodynamique : cours en chapitres, exemples du recueil, cycles moteurs
-  await page.goto(base + '#/c/thermo'); await page.waitForSelector('.chap');
+  await page.goto(base + '#/c/thermo'); await page.waitForSelector('.chap', { state: 'attached' });
+  ok((await page.locator('dl.formulas .katex').count()) >= 10 && (await page.locator('.katex-error').count()) === 0, 'formules dessinées comme sur papier (KaTeX)');
+  ok(!(await page.isVisible('.notions')), 'cours complet : la révision express est repliée');
   ok((await page.locator('.chap').count()) === 7 && (await page.locator('.panel.ex').count()) === 9, 'thermo : 7 chapitres et 9 exemples résolus');
   ok((await page.textContent('.panel.ex[data-k="4"]')).includes('Exercice 33'), 'thermo : exemple relié au numéro du recueil');
   await page.goto(base + '#/s/thermo/4'); await page.waitForSelector('.stage .choices');
@@ -123,7 +129,7 @@ try {
   await page.fill('#g-rheo', '4'); await page.click('#gsave');
   await page.goto(base); await page.waitForSelector('.greet');
   ok((await page.textContent('.greet h1')).toLowerCase().includes('rhéologie'), 'cotes : un cours faible passe en premier');
-  ok((await page.locator('.pill.warn').count()) === 1, 'cotes : badge « Prioritaire »');
+  ok((await page.locator('.mine .warn-text').count()) === 1, 'cotes : mention « prioritaire »');
   await page.goto(base + '#/ask'); await page.fill('#q', 'heterogenite cobalt'); await page.press('#q', 'Enter');
   await page.waitForSelector('.msg.bot .passage'); ok((await page.textContent('.msg.bot')).includes('Cours hydro'), 'Demander : cite le cours ajouté');
   await page.fill('#q', 'four a arc electrodes'); await page.press('#q', 'Enter');
@@ -211,6 +217,8 @@ try {
   ok((await page.locator('.cc-list li').count()) === 11, 'thermo complet : 11 chapitres listés');
   await page.goto(base + '#/cours/thermo/3'); await page.waitForSelector('.cviz .viz .tbil tr');
   ok((await page.textContent('.cours h1')).includes('transformations'), 'thermo complet : chapitre IV ouvert');
+  ok((await page.locator('.ptype').count()) >= 3 && (await page.locator('.ptype dl.pt .r-piege').count()) >= 1, 'types de problèmes : fiches avec méthode et pièges');
+  ok(await page.evaluate(() => document.querySelector('.ptypes').compareDocumentPosition(document.querySelector('.csec')) & 4), 'types de problèmes : avant la théorie');
   ok((await page.locator('.cours .katex-error').count()) === 0, 'thermo complet : aucune formule en erreur');
   const tz = page.locator('.cviz .viz').first();
   await tz.locator('.seg:not(.dir) button', { hasText: 'Isotherme' }).click(); await page.waitForTimeout(900);
@@ -226,8 +234,24 @@ try {
   await page.goto(base + '#/ask?q=polytropique'); await page.waitForSelector('.passage');
   ok(await page.locator('.passage a[href^="#/cours/thermo/"]').count() > 0, 'Demander : trouve la polytropique dans le cours de thermodynamique');
 
+  // Reconnaître le type : entraînement mélangé
+  await page.goto(base + '#/reco/thermo'); await page.waitForSelector('.reco-q');
+  ok((await page.locator('.reco-q').count()) >= 10, 'reconnaître le type : questions de tous les chapitres');
+  await page.locator('.reco-q').first().locator('.choices button').first().click();
+  ok(await page.locator('.reco-q').first().locator('.reco-link').isVisible(), 'reconnaître le type : lien vers le chapitre après la réponse');
+  // Séance : formules dessinées dans une notion
+  await page.goto(base + '#/c/fec'); await page.waitForSelector('dl.formulas .katex');
+  ok((await page.locator('.katex-error').count()) === 0, 'cours court : formules sans erreur');
+  // Modifier mes cours
+  await page.goto(base + '#/choix'); await page.waitForSelector('#pick');
+  for (const b of await page.locator('#pick input').all()) await b.uncheck();
+  await page.check('#pick input[value="thermo"]'); await page.check('#pick input[value="metgen"]'); await page.click('#psave');
+  await page.waitForFunction(() => document.querySelectorAll('.mine a').length === 2);
+  ok(true, 'modifier mes cours : l’accueil ne montre que les 2 cours gardés');
+  if (shots) await page.screenshot({ path: shots + '/1-accueil.png', fullPage: true });
+
   // Grand écran
-  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(base); await page.waitForSelector('.courses a');
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto(base); await page.waitForSelector('.mine a');
   ok(await page.isVisible('.nav .brand'), 'grand écran : navigation à gauche');
   await page.goto(base + '#/lab/haut-fourneau'); await page.waitForSelector('.lab3d canvas'); await page.waitForTimeout(500);
   if (shots) await page.screenshot({ path: shots + '/9-labo-bureau.png' });

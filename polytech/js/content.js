@@ -23,7 +23,7 @@ window.FORGE_COURSES = [
       { t: 'Justesse et fidélité', x: 'Fidèle : les mesures répétées sont proches entre elles. Juste : leur moyenne est proche de la vraie valeur. On peut être fidèle et faux à cause d’une erreur systématique, par exemple une balance mal réglée.' }
     ],
     exemple: { q: '10,0 mL d’HCl sont dosés par NaOH à 0,100 mol/L. L’équivalence est à 12,5 mL. Concentration de l’acide ?', pas: ['À l’équivalence : Ca·Va = Cb·Vb.', 'Ca = Cb·Vb / Va = 0,100 × 12,5 / 10,0.', 'Les volumes sont dans la même unité : pas de conversion.'], r: 'Ca = 0,125 mol/L' },
-    formules: [['Équivalence (1 pour 1)', 'Ca · Va = Cb · Vb'], ['pH', 'pH = −log [H₃O⁺]'], ['Beer-Lambert', 'A = ε · l · c'], ['Écart-type relatif', 'CV = s / x̄ × 100']],
+    formules: [['Équivalence (1 pour 1)', 'Ca · Va = Cb · Vb', 'C_a\\,V_a = C_b\\,V_b'], ['pH', 'pH = −log [H₃O⁺]', '\\mathrm{pH} = -\\log\\,[\\mathrm{H_3O^+}]'], ['Beer-Lambert', 'A = ε · l · c', 'A = \\varepsilon\\, l\\, c'], ['Écart-type relatif', 'CV = s / x̄ × 100', 'CV = \\dfrac{s}{\\bar{x}} \\times 100']],
     retenir: ['Équivalence = quantités de matière égales.', 'Acide fort + base forte : saut de pH autour de 7.', 'A = ε·l·c : l’absorbance est proportionnelle à la concentration.', 'Fidèle ≠ juste.'],
     quiz: [
       { q: 'Pour HCl dosé par NaOH, le pH à l’équivalence vaut…', c: ['environ 3', 'environ 7', 'environ 11'], r: 1, e: 'Acide fort et base forte donnent une solution neutre (NaCl dans l’eau).' },
@@ -43,7 +43,7 @@ window.FORGE_COURSES = [
       { t: 'Équilibre et vitesse', x: 'La thermodynamique dit si une réaction est possible (ΔG < 0). La cinétique dit si elle est rapide. Une réaction peut être possible et pourtant très lente : le diamant devient graphite, mais sur des millions d’années.' }
     ],
     exemple: { q: 'Une réaction d’ordre 1 a k = 0,0231 min⁻¹. Demi-vie ?', pas: ['t½ = ln 2 / k.', 't½ = 0,693 / 0,0231.'], r: 't½ ≈ 30 min' },
-    formules: [['Ordre 1', 'C = C₀ · e^(−k·t)'], ['Demi-vie (ordre 1)', 't½ = ln 2 / k'], ['Arrhenius', 'k = A · e^(−Ea / R·T)'], ['Deux températures', 'ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂)']],
+    formules: [['Ordre 1', 'C = C₀ · e^(−k·t)', 'C = C_0\\, e^{-k t}'], ['Demi-vie (ordre 1)', 't½ = ln 2 / k', 't_{1/2} = \\dfrac{\\ln 2}{k}'], ['Arrhenius', 'k = A · e^(−Ea / R·T)', 'k = A\\, e^{-E_a/(R T)}'], ['Deux températures', 'ln(k₂/k₁) = (Ea/R)(1/T₁ − 1/T₂)', '\\ln\\dfrac{k_2}{k_1} = \\dfrac{E_a}{R}\\left(\\dfrac{1}{T_1} - \\dfrac{1}{T_2}\\right)']],
     retenir: ['Possible (ΔG < 0) ne veut pas dire rapide.', 'Ordre 1 : demi-vie constante, t½ = ln 2 / k.', 'Plus Ea est grande, plus la température compte.', 'T toujours en kelvins.'],
     quiz: [
       { q: 'Ordre 1, il reste 25 % du réactif. Combien de demi-vies sont passées ?', c: ['1', '2', '4'], r: 1, e: '100 → 50 → 25 % : deux demi-vies.' },
@@ -63,7 +63,7 @@ window.FORGE_COURSES = [
       { t: 'La loi de Faraday', x: 'La masse déposée est proportionnelle à la charge : m = M·I·t / (n·F). Une partie du courant se perd en réactions parasites : le rendement de courant est souvent de 85 à 95 %. Joue avec le courant et la durée.' }
     ],
     exemple: { q: 'Une cellule fonctionne à 300 A pendant 24 h, rendement 90 %. Masse de cuivre ?', pas: ['t = 24 × 3600 = 86 400 s.', 'm théorique = 63,55 × 300 × 86 400 / (2 × 96 485) ≈ 8 536 g.', 'm réelle = 8 536 × 0,90.'], r: 'm ≈ 7,7 kg de cuivre' },
-    formules: [['Faraday', 'm = M · I · t / (n · F)'], ['Nernst (25 °C)', 'E = E° − (0,0592 / n) · log Q'], ['Constante de Faraday', 'F = 96 485 C/mol']],
+    formules: [['Faraday', 'm = M · I · t / (n · F)', 'm = \\dfrac{M\\, I\\, t}{n\\, F}'], ['Nernst (25 °C)', 'E = E° − (0,0592 / n) · log Q', 'E = E^\\circ - \\dfrac{0{,}0592}{n}\\,\\log Q'], ['Constante de Faraday', 'F = 96 485 C/mol', 'F = 96\\,485\\ \\mathrm{C/mol}']],
     retenir: ['Anode = oxydation, cathode = réduction.', 'Le métal au E° le plus bas se corrode en premier.', 'SX purifie, EW dépose.', '1 A pendant 1 h dépose environ 1,19 g de cuivre.'],
     quiz: [
       { q: 'Acier recouvert de zinc, rayé : quel métal se corrode d’abord ?', c: ['Le fer', 'Le zinc'], r: 1, e: 'E°(Zn) = −0,76 V < E°(Fe) = −0,44 V : le zinc s’oxyde et protège le fer.' },
@@ -83,7 +83,7 @@ window.FORGE_COURSES = [
       { t: 'Prévenir plutôt que traiter', x: 'Recycler l’eau, neutraliser les effluents à la chaux, couvrir les résidus, mesurer les rejets. Une étude d’impact environnemental est exigée avant d’ouvrir un projet minier.' }
     ],
     exemple: { q: 'Un épaississeur reçoit 100 t/h de pulpe à 30 % de solides. La sous-verse sort à 60 % de solides. Débit de sous-verse ?', pas: ['Solides entrants : 100 × 0,30 = 30 t/h.', 'Tous les solides sortent en sous-verse : 30 = Q × 0,60.', 'Q = 30 / 0,60.'], r: 'Q = 50 t/h (et 50 t/h d’eau claire en surverse)' },
-    formules: [['Bilan matière', 'Entrée = Sortie + Accumulation'], ['Bilan sur un composant', 'Σ (débit × teneur) entrée = Σ (débit × teneur) sortie']],
+    formules: [['Bilan matière', 'Entrée = Sortie + Accumulation', '\\text{Entrée} = \\text{Sortie} + \\text{Accumulation}'], ['Bilan sur un composant', 'Σ (débit × teneur) entrée = Σ (débit × teneur) sortie', '\\sum_{\\text{entrée}} \\dot{m}_i\\, x_i = \\sum_{\\text{sortie}} \\dot{m}_j\\, x_j']],
     retenir: ['En régime permanent : entrée = sortie.', 'Faire le bilan élément par élément.', 'Le SO₂ capté devient de l’acide sulfurique.', 'Pyrite + air + eau = drainage acide.'],
     quiz: [
       { q: 'En régime permanent, l’accumulation dans un réacteur vaut…', c: ['l’entrée', 'zéro', 'la sortie'], r: 1, e: 'Rien ne change dans le temps : pas d’accumulation.' },
@@ -107,7 +107,7 @@ window.FORGE_COURSES = [
       { t: 'Les minéraux du Katanga', x: 'Un minéral a une composition et une maille définies. Malachite Cu₂CO₃(OH)₂ et chrysocolle : cuivre oxydé. Chalcopyrite CuFeS₂ : cuivre sulfuré. Hétérogénite CoO(OH) : cobalt. Le type de minéral décide du procédé.' }
     ],
     exemple: { q: 'Fer α (CC), a = 0,2866 nm. Distance d₁₁₀ ?', pas: ['Cubique : d = a / √(h² + k² + l²).', 'Pour (110) : √(1 + 1 + 0) = √2 ≈ 1,414.', 'd = 0,2866 / 1,414.'], r: 'd₁₁₀ ≈ 0,2027 nm' },
-    formules: [['CC', 'a = 4R / √3'], ['CFC', 'a = 2√2 · R'], ['Distance interréticulaire', 'd = a / √(h² + k² + l²)'], ['Bragg', 'n · λ = 2 · d · sin θ'], ['Masse volumique', 'ρ = n · M / (N_A · a³)']],
+    formules: [['CC', 'a = 4R / √3', 'a = \\dfrac{4R}{\\sqrt{3}}'], ['CFC', 'a = 2√2 · R', 'a = 2\\sqrt{2}\\, R'], ['Distance interréticulaire', 'd = a / √(h² + k² + l²)', 'd_{hkl} = \\dfrac{a}{\\sqrt{h^2 + k^2 + l^2}}'], ['Bragg', 'n · λ = 2 · d · sin θ', 'n\\,\\lambda = 2\\, d \\sin\\theta'], ['Masse volumique', 'ρ = n · M / (N_A · a³)', '\\rho = \\dfrac{n\\, M}{N_A\\, a^3}']],
     retenir: ['CC : 2 atomes, compacité 0,68 (Fe α, Cr, W).', 'CFC : 4 atomes, 0,74 (Cu, Al, Ni, Fe γ).', 'HC : 0,74 (Zn, Mg, Co, Ti).', 'Bragg relie l’angle mesuré à la distance entre plans.'],
     quiz: [
       { q: 'Combien d’atomes dans une maille CFC ?', c: ['2', '4', '6'], r: 1, e: '8 × 1/8 + 6 × 1/2 = 4.' },
@@ -128,7 +128,7 @@ window.FORGE_COURSES = [
       { t: 'La règle des leviers', x: 'Dans une zone à deux phases, trace l’horizontale. La part d’une phase est la longueur du segment opposé divisée par la longueur totale. Acier à 0,4 % C sous 727 °C : perlite = (0,4 − 0,022) / (0,77 − 0,022) ≈ 51 %.' }
     ],
     exemple: { q: 'Acier à 0,20 % C refroidi lentement sous 727 °C. Part de perlite ?', pas: ['Hypoeutectoïde : ferrite proeutectoïde + perlite.', 'w_P = (C₀ − 0,022) / (0,77 − 0,022).', 'w_P = 0,178 / 0,748.'], r: 'w_P ≈ 24 % de perlite, 76 % de ferrite proeutectoïde' },
-    formules: [['Règle des phases (P fixée)', 'V = C − P + 1'], ['Règle des leviers', 'w_α = (C_β − C₀) / (C_β − C_α)'], ['Perlite (hypoeutectoïde)', 'w_P = (C₀ − 0,022) / (0,77 − 0,022)']],
+    formules: [['Règle des phases (P fixée)', 'V = C − P + 1', 'V = C - P + 1'], ['Règle des leviers', 'w_α = (C_β − C₀) / (C_β − C_α)', 'w_\\alpha = \\dfrac{C_\\beta - C_0}{C_\\beta - C_\\alpha}'], ['Perlite (hypoeutectoïde)', 'w_P = (C₀ − 0,022) / (0,77 − 0,022)', 'w_P = \\dfrac{C_0 - 0{,}022}{0{,}77 - 0{,}022}']],
     retenir: ['Eutectoïde : 727 °C, 0,77 % C → perlite.', 'Eutectique : 1147 °C, 4,3 % C → lédéburite.', 'Acier < 2,11 % C < fonte.', 'Point invariant : V = 0.'],
     quiz: [
       { q: 'Un alliage Fe-C à 3 % C est…', c: ['un acier', 'une fonte'], r: 1, e: 'Au-delà de 2,11 % C, c’est une fonte.' },
@@ -149,7 +149,7 @@ window.FORGE_COURSES = [
       { t: 'Le diagramme d’Ellingham', x: 'Il donne ΔG° de formation des oxydes en fonction de T. Un élément dont la droite est plus bas réduit l’oxyde d’un élément plus haut. La droite de C → CO descend quand T monte : le carbone réduit beaucoup d’oxydes à chaud.' }
     ],
     exemple: { q: 'Alimentation 2 % Cu, concentré 25 % Cu, rejet 0,2 % Cu. Récupération ?', pas: ['R = c·(f − t) / [f·(c − t)] × 100.', 'R = 25 × (2 − 0,2) / [2 × (25 − 0,2)] × 100.', 'R = 45 / 49,6 × 100.'], r: 'R ≈ 90,7 %' },
-    formules: [['Récupération (deux produits)', 'R = c·(f − t) / [f·(c − t)] × 100'], ['Rapport de concentration', 'K = (c − t) / (f − t)']],
+    formules: [['Récupération (deux produits)', 'R = c·(f − t) / [f·(c − t)] × 100', 'R = \\dfrac{c\\,(f - t)}{f\\,(c - t)} \\times 100'], ['Rapport de concentration', 'K = (c − t) / (f − t)', 'K = \\dfrac{c - t}{f - t}']],
     retenir: ['Concentrer d’abord, extraire ensuite.', 'Teneur et récupération s’opposent.', 'Pyro, hydro, électro.', 'Ellingham : plus bas réduit plus haut.'],
     quiz: [
       { q: 'La flottation sépare les grains selon…', c: ['leur densité', 'leur hydrophobie', 'leur couleur'], r: 1, e: 'Les grains rendus hydrophobes s’accrochent aux bulles.' },
@@ -169,7 +169,7 @@ window.FORGE_COURSES = [
       { t: 'Le fluage', x: 'Sous charge constante et à chaud (au-dessus d’environ 0,4 fois la température de fusion en kelvins), un métal s’allonge lentement : fluage primaire, secondaire à vitesse constante, puis tertiaire jusqu’à la rupture.' }
     ],
     exemple: { q: 'Une pulpe de Bingham : τ₀ = 12 Pa, ηp = 0,05 Pa·s. Contrainte à γ̇ = 200 s⁻¹ ?', pas: ['τ = τ₀ + ηp·γ̇.', 'τ = 12 + 0,05 × 200 = 12 + 10.'], r: 'τ = 22 Pa' },
-    formules: [['Newton', 'τ = η · γ̇'], ['Bingham', 'τ = τ₀ + ηp · γ̇'], ['Loi puissance', 'τ = K · γ̇ⁿ'], ['Viscosité apparente', 'η_app = τ / γ̇']],
+    formules: [['Newton', 'τ = η · γ̇', '\\tau = \\eta\\, \\dot{\\gamma}'], ['Bingham', 'τ = τ₀ + ηp · γ̇', '\\tau = \\tau_0 + \\eta_p\\, \\dot{\\gamma}'], ['Loi puissance', 'τ = K · γ̇ⁿ', '\\tau = K\\, \\dot{\\gamma}^{\\,n}'], ['Viscosité apparente', 'η_app = τ / γ̇', '\\eta_{app} = \\dfrac{\\tau}{\\dot{\\gamma}}']],
     retenir: ['Newtonien : viscosité constante.', 'Bingham : seuil τ₀ avant d’écouler.', 'Maxwell = série, Kelvin-Voigt = parallèle.', 'Fluage : à chaud, sous charge, avec le temps.'],
     quiz: [
       { q: 'Une pâte qui ne coule pas tant qu’on ne pousse pas assez fort est…', c: ['newtonienne', 'un fluide de Bingham', 'rhéoépaississante'], r: 1, e: 'Elle a un seuil d’écoulement τ₀.' },
@@ -191,7 +191,7 @@ window.FORGE_COURSES = [
       { t: 'Les pertes de charge', x: 'Le frottement fait perdre de la pression : Δp = f·(L/D)·(ρV²/2). En laminaire, f = 64/Re. La pompe doit fournir ces pertes plus la hauteur à monter.' }
     ],
     exemple: { q: 'Eau (ρ = 1000 kg/m³, μ = 0,001 Pa·s) à 1 m/s dans un tuyau de 5 cm. Régime ?', pas: ['Re = ρ·V·D / μ.', 'Re = 1000 × 1 × 0,05 / 0,001 = 50 000.', '50 000 > 4000.'], r: 'Re = 50 000 : écoulement turbulent' },
-    formules: [['Hydrostatique', 'p = p₀ + ρ · g · h'], ['Débit', 'Q = S · V'], ['Bernoulli', 'p + ½ρV² + ρgz = cte'], ['Reynolds', 'Re = ρ · V · D / μ'], ['Darcy-Weisbach', 'Δp = f · (L/D) · ρV²/2']],
+    formules: [['Hydrostatique', 'p = p₀ + ρ · g · h', 'p = p_0 + \\rho\\, g\\, h'], ['Débit', 'Q = S · V', 'Q = S\\, V'], ['Bernoulli', 'p + ½ρV² + ρgz = cte', 'p + \\tfrac{1}{2}\\rho V^2 + \\rho g z = \\text{cte}'], ['Reynolds', 'Re = ρ · V · D / μ', 'Re = \\dfrac{\\rho\\, V\\, D}{\\mu}'], ['Darcy-Weisbach', 'Δp = f · (L/D) · ρV²/2', '\\Delta p = f\\, \\dfrac{L}{D}\\, \\dfrac{\\rho V^2}{2}']],
     retenir: ['Section plus petite = vitesse plus grande.', 'Vitesse plus grande = pression plus basse (Bernoulli).', 'Re < 2000 laminaire, Re > 4000 turbulent.', 'Laminaire : f = 64/Re.'],
     quiz: [
       { q: 'Le diamètre d’un tuyau est divisé par 2. La vitesse est multipliée par…', c: ['2', '4', '0,5'], r: 1, e: 'S ∝ D² : la section est divisée par 4, donc V × 4.' },
@@ -211,7 +211,7 @@ window.FORGE_COURSES = [
       { t: 'Le cisaillement', x: 'Deux forces opposées qui veulent faire glisser une section : τ = F / S. C’est le cas d’un boulon ou d’un rivet. Un boulon en double cisaillement travaille sur deux sections.' }
     ],
     exemple: { q: 'Barre d’acier Ø 20 mm, Re = 250 MPa, s = 2. Force maximale en traction ?', pas: ['S = π·d²/4 = π × 20² / 4 ≈ 314 mm².', 'σ admissible = Re / s = 125 MPa.', 'F = σ × S = 125 × 314 ≈ 39 270 N.'], r: 'F ≈ 39 kN' },
-    formules: [['Contrainte', 'σ = F / S₀'], ['Hooke', 'σ = E · ε'], ['Condition de résistance', 'σ ≤ Re / s'], ['Flexion', 'σ = M · y / I'], ['Rectangle', 'I = b · h³ / 12']],
+    formules: [['Contrainte', 'σ = F / S₀', '\\sigma = \\dfrac{F}{S_0}'], ['Hooke', 'σ = E · ε', '\\sigma = E\\, \\varepsilon'], ['Condition de résistance', 'σ ≤ Re / s', '\\sigma \\le \\dfrac{R_e}{s}'], ['Flexion', 'σ = M · y / I', '\\sigma = \\dfrac{M\\, y}{I}'], ['Rectangle', 'I = b · h³ / 12', 'I = \\dfrac{b\\, h^3}{12}']],
     retenir: ['Domaine élastique : réversible, pente = E.', 'Re : début de la déformation permanente.', 'Doubler la hauteur d’une poutre : 8 fois plus rigide.', 'Toujours un coefficient de sécurité.'],
     quiz: [
       { q: 'Section 50 mm², force 20 kN. Contrainte ?', c: ['40 MPa', '400 MPa', '4 MPa'], r: 1, e: '20 000 N / 50 mm² = 400 MPa.' },
@@ -231,7 +231,7 @@ window.FORGE_COURSES = [
       { t: 'Les organes de machine', x: 'Arbres (torsion et flexion), roulements (guident la rotation), clavettes (lient la roue à l’arbre), accouplements (relient deux arbres). Chacun se dimensionne avec la résistance des matériaux.' }
     ],
     exemple: { q: 'Moteur 15 kW à 1450 tr/min, réducteur i = 5, rendement 0,95. Couple en sortie ?', pas: ['N sortie = 1450 / 5 = 290 tr/min.', 'ω = 2π × 290 / 60 ≈ 30,4 rad/s.', 'P sortie = 15 000 × 0,95 = 14 250 W.', 'C = P / ω = 14 250 / 30,4.'], r: 'C ≈ 469 N·m' },
-    formules: [['Puissance', 'P = C · ω'], ['Vitesse angulaire', 'ω = 2π · N / 60'], ['Engrenages', 'i = N₁ / N₂ = Z₂ / Z₁'], ['Rendement', 'η = P_s / P_e']],
+    formules: [['Puissance', 'P = C · ω', 'P = C\\, \\omega'], ['Vitesse angulaire', 'ω = 2π · N / 60', '\\omega = \\dfrac{2\\pi N}{60}'], ['Engrenages', 'i = N₁ / N₂ = Z₂ / Z₁', 'i = \\dfrac{N_1}{N_2} = \\dfrac{Z_2}{Z_1}'], ['Rendement', 'η = P_s / P_e', '\\eta = \\dfrac{P_s}{P_e}']],
     retenir: ['P = C·ω : vitesse contre couple.', 'i = Z₂ / Z₁.', 'Les rendements se multiplient.', 'ω en rad/s, pas en tr/min.'],
     quiz: [
       { q: 'Pignon 20 dents, roue 60 dents. Rapport de réduction ?', c: ['1/3', '3', '40'], r: 1, e: 'i = Z₂ / Z₁ = 60 / 20 = 3.' },
@@ -288,7 +288,7 @@ window.FORGE_COURSES = [
       { ch: 5, src: 'Exercice 51 a du recueil', q: 'Essence assimilée à l’octane C₈H₁₈. Rapport stœchiométrique air / combustible (en masse) ?', pas: ['C₈H₁₈ + 12,5 O₂ → 8 CO₂ + 9 H₂O : il faut 8 + 18/4 = 12,5 mol d’O₂.', 'Air : 12,5 × 4,76 = 59,5 mol d’air par mol d’octane.', 'Masses : air 59,5 × 28,97 ≈ 1 724 g ; octane 8 × 12 + 18 × 1 = 114 g.'], r: 'A/C ≈ 15,1 kg d’air par kg d’essence. Avec λ = 1,2 : 18,1 kg.' },
       { ch: 6, src: 'Exercice 58 du recueil', q: 'Air à 860 kPa et 190 °C, tuyère convergente-divergente, sortie 1,03 bar, débit 2 kg/s, vitesse d’entrée négligeable. Sections au col et à la sortie ?', pas: ['Col : p* = 0,528 × 860 ≈ 454 kPa ; T* = 463 × 2/2,4 ≈ 386 K ; c* = √(γ·r·T*) ≈ 394 m/s ; v* = r·T*/p* ≈ 0,244 m³/kg.', 'A col = ṁ·v*/c* = 2 × 0,244 / 394 ≈ 12,4 cm².', 'Sortie : T = 463 × (103/860)^0,286 ≈ 253 K ; c = √(2 × 1 005 × 211) ≈ 651 m/s ; v = 0,287 × 253 / 103 ≈ 0,704 m³/kg.', 'A sortie = 2 × 0,704 / 651 ≈ 21,6 cm².'], r: 'Col ≈ 12,4 cm², sortie ≈ 21,6 cm². L’air sort à environ 650 m/s.' }
     ],
-    formules: [['Gaz parfait (1 kg)', 'p · v = r · T, r = 8 314 / M'], ['Mayer', 'cp − cv = r, γ = cp / cv'], ['Polytropique', 'p · vⁿ = cte, W fourni = (p₁V₁ − p₂V₂)/(n − 1)'], ['Premier principe, fermé', 'Q + W = ΔU (reçus positifs)'], ['Premier principe, ouvert', 'q + w = Δh + Δc²/2 + g·Δz'], ['Débit', 'ṁ = A · c / v'], ['Entropie, gaz parfait', 'Δs = cp·ln(T₂/T₁) − r·ln(p₂/p₁)'], ['Isentropique', 'T₂/T₁ = (p₂/p₁)^((γ−1)/γ)'], ['Rendement de turbine', 'η = (h₁ − h₂) / (h₁ − h₂s)'], ['Vapeur humide', 'h = h_f + x · h_fg'], ['Otto', 'η = 1 − 1 / r^(γ−1)'], ['Brayton', 'η = 1 − 1 / π^((γ−1)/γ)'], ['Carnot', 'η = 1 − T_f / T_c'], ['Air de combustion', '4,76 mol d’air par mol d’O₂'], ['Pression critique (air)', 'p* = 0,528 · p₀'], ['Vitesse en tuyère', 'c = √(2 · cp · (T₀ − T))']],
+    formules: [['Gaz parfait (1 kg)', 'p · v = r · T, r = 8 314 / M', 'p\\, v = r\\, T, \\qquad r = \\dfrac{8\\,314}{M}'], ['Mayer', 'cp − cv = r, γ = cp / cv', 'c_p - c_v = r, \\qquad \\gamma = \\dfrac{c_p}{c_v}'], ['Polytropique', 'p · vⁿ = cte, W fourni = (p₁V₁ − p₂V₂)/(n − 1)', 'p\\, v^n = \\text{cte}, \\qquad W_{\\text{fourni}} = \\dfrac{p_1 V_1 - p_2 V_2}{n - 1}'], ['Premier principe, fermé', 'Q + W = ΔU (reçus positifs)', 'Q + W = \\Delta U'], ['Premier principe, ouvert', 'q + w = Δh + Δc²/2 + g·Δz', 'q + w = \\Delta h + \\dfrac{\\Delta c^2}{2} + g\\,\\Delta z'], ['Débit', 'ṁ = A · c / v', '\\dot{m} = \\dfrac{A\\, c}{v}'], ['Entropie, gaz parfait', 'Δs = cp·ln(T₂/T₁) − r·ln(p₂/p₁)', '\\Delta s = c_p \\ln\\dfrac{T_2}{T_1} - r \\ln\\dfrac{p_2}{p_1}'], ['Isentropique', 'T₂/T₁ = (p₂/p₁)^((γ−1)/γ)', '\\dfrac{T_2}{T_1} = \\left(\\dfrac{p_2}{p_1}\\right)^{\\frac{\\gamma - 1}{\\gamma}}'], ['Rendement de turbine', 'η = (h₁ − h₂) / (h₁ − h₂s)', '\\eta_s = \\dfrac{h_1 - h_2}{h_1 - h_{2s}}'], ['Vapeur humide', 'h = h_f + x · h_fg', 'h = h_f + x\\, h_{fg}'], ['Otto', 'η = 1 − 1 / r^(γ−1)', '\\eta = 1 - \\dfrac{1}{r^{\\gamma - 1}}'], ['Brayton', 'η = 1 − 1 / π^((γ−1)/γ)', '\\eta = 1 - \\dfrac{1}{\\pi^{(\\gamma - 1)/\\gamma}}'], ['Carnot', 'η = 1 − T_f / T_c', '\\eta = 1 - \\dfrac{T_f}{T_c}'], ['Air de combustion', '4,76 mol d’air par mol d’O₂', '1\\ \\mathrm{mol\\ O_2} \\;\\rightarrow\\; 4{,}76\\ \\text{mol d’air}'], ['Pression critique (air)', 'p* = 0,528 · p₀', 'p^* = 0{,}528\\, p_0'], ['Vitesse en tuyère', 'c = √(2 · cp · (T₀ − T))', 'c = \\sqrt{2\\, c_p\\, (T_0 - T)}']],
     retenir: ['Toujours les 7 étapes : système, entrée, sortie, transformation, diagramme, modèle du fluide, bilans.', 'Fermé : on suit U. Ouvert : on suit h.', 'Une convention de signe, et une seule, du début à la fin.', 'Isochore : W = 0. Isotherme : ΔU = 0. Adiabatique : Q = 0.', 'Détente adiabatique avec Δs > 0 : irréversible.', 'Réel = idéal corrigé par le rendement isentropique.', 'Vapeur : on lit les tables, pas p·v = r·T.', 'Otto : η ne dépend que de r. Brayton : que de π.', 'Combustion : 4,76 mol d’air par mol d’O₂.', 'Tuyère : au col, p* = 0,528·p₀ pour l’air, puis A = ṁ·v / c.'],
     retenirCh: [0, 0, 1, 1, 2, 2, 3, 4, 5, 6],
     quiz: [
@@ -334,7 +334,7 @@ window.FORGE_COURSES = [
       { t: 'La mise en plan', x: 'On projette la pièce en vues : face, dessus, gauche. En projection européenne, utilisée chez nous, la vue de gauche se place à droite de la vue de face. On ajoute les cotes, les tolérances et le cartouche.' },
       { t: 'L’assemblage', x: 'On place les pièces les unes par rapport aux autres avec des liaisons (coïncidence, axe commun). On vérifie qu’elles ne se chevauchent pas : la détection d’interférences.' }
     ],
-    formules: [['Échelle', 'cote sur le plan = cote réelle × échelle'], ['Tolérance', 'cote = nominale ± écart (ex. 20 ± 0,1)']],
+    formules: [['Échelle', 'cote sur le plan = cote réelle × échelle', '\\text{cote sur le plan} = \\text{cote réelle} \\times \\text{échelle}'], ['Tolérance', 'cote = nominale ± écart (ex. 20 ± 0,1)', '\\text{cote} = \\text{nominale} \\pm \\text{écart} \\quad (20 \\pm 0{,}1)']],
     retenir: ['Esquisse définie = esquisse stable.', 'Extrusion ou révolution.', 'Projection européenne : vue de gauche à droite.', 'Le plan coté est ce que l’atelier lit.'],
     quiz: [
       { q: 'Pour modéliser un arbre cylindrique, l’opération la plus directe est…', c: ['l’extrusion d’un carré', 'la révolution d’un profil', 'un congé'], r: 1, e: 'Un profil qui tourne autour de l’axe donne directement l’arbre.' },
@@ -354,7 +354,7 @@ window.FORGE_COURSES = [
       { t: 'Les limites', x: 'Un modèle n’est pas meilleur que ses données. Des données d’une seule usine ou d’une seule saison donnent un modèle qui se trompe ailleurs. Et un modèle de langage peut écrire des choses fausses avec assurance : vérifie toujours.' }
     ],
     exemple: { q: 'Régression : teneur = 0,5 × (indice XRF) + 0,2. Indice mesuré 4,0. Teneur prévue ?', pas: ['Remplacer : 0,5 × 4,0 + 0,2.', '= 2,0 + 0,2.'], r: 'Teneur prévue : 2,2 %' },
-    formules: [['Régression linéaire', 'ŷ = a · x + b'], ['Erreur quadratique moyenne', 'EQM = (1/n) · Σ (yᵢ − ŷᵢ)²']],
+    formules: [['Régression linéaire', 'ŷ = a · x + b', '\\hat{y} = a\\, x + b'], ['Erreur quadratique moyenne', 'EQM = (1/n) · Σ (yᵢ − ŷᵢ)²', '\\mathrm{EQM} = \\dfrac{1}{n} \\sum_{i=1}^{n} (y_i - \\hat{y}_i)^2']],
     retenir: ['Supervisé = exemples avec réponses.', 'Toujours tester sur des données jamais vues.', 'Surapprentissage : bon à l’entraînement, mauvais au test.', 'Un modèle vaut ce que valent ses données.'],
     quiz: [
       { q: 'Prévoir un nombre (une teneur) est un problème de…', c: ['classification', 'régression', 'regroupement'], r: 1, e: 'Sortie numérique continue : régression.' },
@@ -376,7 +376,7 @@ window.FORGE_COURSES = [
       { t: 'La valeur actuelle nette', x: 'Un dollar dans 5 ans vaut moins qu’un dollar aujourd’hui. On actualise : VAN = Σ Fₜ / (1 + i)ᵗ − I₀. Si la VAN est positive, le projet crée de la valeur au taux i.' }
     ],
     exemple: { q: 'Coûts fixes 120 000 $ par mois, prix 9 000 $/t, coût variable 6 000 $/t. Seuil de rentabilité ?', pas: ['Marge par tonne : 9 000 − 6 000 = 3 000 $.', 'Q = 120 000 / 3 000.'], r: 'Q = 40 t par mois' },
-    formules: [['Bilan', 'Actif = Passif'], ['Résultat', 'Produits − Charges'], ['Seuil de rentabilité', 'Q = CF / (P − CVu)'], ['Amortissement linéaire', '(Valeur − Valeur résiduelle) / Durée'], ['VAN', 'Σ Fₜ / (1 + i)ᵗ − I₀']],
+    formules: [['Bilan', 'Actif = Passif', '\\text{Actif} = \\text{Passif}'], ['Résultat', 'Produits − Charges', '\\text{Résultat} = \\text{Produits} - \\text{Charges}'], ['Seuil de rentabilité', 'Q = CF / (P − CVu)', 'Q = \\dfrac{CF}{P - CV_u}'], ['Amortissement linéaire', '(Valeur − Valeur résiduelle) / Durée', 'A = \\dfrac{\\text{Valeur} - \\text{Valeur résiduelle}}{\\text{Durée}}'], ['VAN', 'Σ Fₜ / (1 + i)ᵗ − I₀', '\\mathrm{VAN} = \\sum_{t=1}^{n} \\dfrac{F_t}{(1 + i)^t} - I_0']],
     retenir: ['Bilan = photo, résultat = film.', 'Actif = passif, toujours.', 'Seuil : la marge paie les coûts fixes.', 'VAN > 0 : le projet crée de la valeur.'],
     quiz: [
       { q: 'L’électricité consommée par tonne produite est un coût…', c: ['fixe', 'variable'], r: 1, e: 'Elle augmente avec la production.' },
@@ -398,7 +398,7 @@ window.FORGE_COURSES = [
       { t: 'Échantillon et population', x: 'On mesure un échantillon pour connaître une population (tout un tas de minerai). Plus l’échantillon est grand et pris au hasard, plus la moyenne mesurée est proche de la vraie.' }
     ],
     exemple: { q: 'Teneur moyenne 2,0 % Cu, écart-type 0,1 %. Une analyse donne 2,35 %. Est-ce rare ?', pas: ['z = (2,35 − 2,0) / 0,1.', 'z = 3,5.', '|z| > 3 : moins de 0,3 % des cas.'], r: 'Très rare : refaire l’analyse avant de conclure' },
-    formules: [['Moyenne', 'x̄ = (1/n) · Σ xᵢ'], ['Écart-type (échantillon)', 's = √[ Σ (xᵢ − x̄)² / (n − 1) ]'], ['Cote z', 'z = (x − μ) / σ'], ['Union', 'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)']],
+    formules: [['Moyenne', 'x̄ = (1/n) · Σ xᵢ', '\\bar{x} = \\dfrac{1}{n} \\sum_{i=1}^{n} x_i'], ['Écart-type (échantillon)', 's = √[ Σ (xᵢ − x̄)² / (n − 1) ]', 's = \\sqrt{\\dfrac{\\sum (x_i - \\bar{x})^2}{n - 1}}'], ['Cote z', 'z = (x − μ) / σ', 'z = \\dfrac{x - \\mu}{\\sigma}'], ['Union', 'P(A ∪ B) = P(A) + P(B) − P(A ∩ B)', 'P(A \\cup B) = P(A) + P(B) - P(A \\cap B)']],
     retenir: ['68 – 95 – 99,7 % à 1, 2, 3 écarts-types.', '|z| > 3 : à vérifier.', 'Indépendants : on multiplie.', 'Échantillon : n − 1.'],
     quiz: [
       { q: 'Loi normale : part des valeurs entre μ − 2σ et μ + 2σ ?', c: ['68 %', '95 %', '99,7 %'], r: 1, e: 'Règle 68 – 95 – 99,7.' },
@@ -419,7 +419,7 @@ window.FORGE_COURSES = [
       { t: 'Le carnet de stage', x: 'Chaque jour : date, section visitée, schéma à main levée, chiffres relevés, une chose comprise, une question. Ce carnet fait la moitié du rapport.' },
       { t: 'Le rapport', x: 'Introduction (entreprise, objectifs), description du procédé avec schéma, un bilan matière d’une section, une observation critique avec une proposition, conclusion. Cite tes sources. Montre les chiffres que tu as relevés.' }
     ],
-    formules: [['Bilan d’une section', 'Σ débits × teneurs (entrée) = Σ débits × teneurs (sortie)']],
+    formules: [['Bilan d’une section', 'Σ débits × teneurs (entrée) = Σ débits × teneurs (sortie)', '\\sum_{\\text{entrée}} \\dot{m}_i\\, x_i = \\sum_{\\text{sortie}} \\dot{m}_j\\, x_j']],
     retenir: ['Préparer ses questions avant.', 'Sécurité : EPI, ne rien manipuler.', 'Carnet quotidien.', 'Un bilan matière dans le rapport.'],
     quiz: [
       { q: 'Avant d’intervenir sur une machine, on la…', c: ['consigne (arrêt et cadenas)', 'ralentit', 'nettoie'], r: 0, e: 'La consignation empêche un redémarrage pendant l’intervention.' },
