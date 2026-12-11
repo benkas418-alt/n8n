@@ -33,7 +33,7 @@ Ces fichiers sont à redemander au fondateur (liste dans `3-atelier/outils.md`, 
 
 ## Index des dossiers
 
-- `2-dossiers/motion-identite.md` : motion identitaire « Congolais, … » (10 déc.) : Ishango, premier réacteur d'Afrique, robots de circulation, Lubumbashi, PitUp ; v2 en vrais plans africains plein écran façon « Rejoignez-nous », livrée, en attente.
+- `2-dossiers/motion-identite.md` : motion identitaire « Congolais, … » ; v2 (Ishango, réacteur, robots) non retenue ; v3 « cobalt » (« il y a du Katanga dans ton téléphone ») livrée le 11 déc., en attente.
 - `2-dossiers/performances-tiktok.md` : vues TikTok au 10 déc. : record 10,9 K = un motion (images de Lubumbashi) ; « Toi qui vis à Lubumbashi… » 1,6 K en un jour ; règle : la rétention d'abord dans chaque motion.
 - `2-dossiers/motion-shopping.md` : essai « Shopping » d'après @snipzy.ae (5 déc.) : barres de verre, « simple. » sur le drop, file de 14 vrais articles, colis PitUp ; musique Mixkit « Stylz » ; essai 1 livré, en attente.
 - `2-dossiers/motion-chaussures.md` : motion « chaussures » sans voix (5 déc.), recette du collage, musique Mixkit « Head Bang », article de Mr chad boutique ; essai 1.

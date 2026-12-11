@@ -62,7 +62,8 @@
     {"titre": "Doechii - Anxiety (version solo, différente de celle de Sleepy Hallow)", "fichier": "doechii", "videos": ["collage essai 2 (5 déc., intro instrumentale à partir de 1,40 s ; le couplet a des paroles explicites, inutilisable)"]},
     {"titre": "Thizzy52 - BALOTELLI", "fichier": "balotelli", "videos": ["accroche 3D test (à partir de 104,97 s)", "motion 3D v1 (à partir de 105,02 s, coup de 107,67 s sur la sortie de la basket)"]},
     {"titre": "Mixkit - Head Bang (n° 431, licence Stock Music Free)", "fichier": "headbang", "videos": ["motion chaussures essai 1 (5 déc., à partir de 13,70 s)"]},
-    {"titre": "Mixkit - Stylz (n° 726, licence Stock Music Free)", "fichier": "stylz", "videos": ["essai Shopping (5 déc., à partir de 7,0 s, drop sur 7,38 s)"]}
+    {"titre": "Mixkit - Stylz (n° 726, licence Stock Music Free)", "fichier": "stylz", "videos": ["essai Shopping (5 déc., à partir de 7,0 s, drop sur 7,38 s)"]},
+    {"titre": "Mixkit n° 614 (licence Stock Music Free)", "fichier": "614", "videos": ["motion identitaire v3 (11 déc., à partir de 57,35 s, coup sur 69,8 s)"]}
   ],
   "musiques_bannies": ["amapiano", "Obsessed With You"]
 }

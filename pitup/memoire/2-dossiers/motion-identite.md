@@ -2,7 +2,37 @@
 
 **Demande** : un motion sur l'identité congolaise et son histoire avec la technologie, qui aboutit à PitUp. Voix off, plans et images libres de droit. Style voulu : celui de la pub « Rejoignez-nous » (vrais plans plein écran). Les images doivent refléter l'environnement africain.
 
-**État** : v2 livrée le 10 déc. (33,2 s), **non retenue** le même jour : recette de « Rejoignez-nous » recopiée (mêmes plans), images qui ne s'expliquent pas (feu tricolore, coupure de presse), trop de faits historiques. Un nouveau récit v3 est proposé, en attente de son accord. La v1 (motion typographique sur fond clair) n'a pas été envoyée : elle ne correspondait pas à « dans ce sens ».
+**État** : v2 livrée le 10 déc. (33,2 s), **non retenue** le même jour : recette de « Rejoignez-nous » recopiée (mêmes plans), images qui ne s'expliquent pas (feu tricolore, coupure de presse), trop de faits historiques. Le script « robots de circulation » (v3 proposée par écrit) a été refusé : il fallait le passer au crible de ses outils de rétention et ne pas lui demander de valider un brouillon. **v3 « cobalt » livrée le 11 déc. (28,6 s)**, en attente de son retour. La v1 (motion typographique sur fond clair) n'a jamais été envoyée.
+
+## v3 « cobalt » (11 déc.)
+
+**Idée** : un seul fait que chacun peut vérifier dans sa poche. Nos téléphones marchent au cobalt du Katanga ; longtemps on a vendu la pierre et d'autres faisaient la technologie ; aujourd'hui, des jeunes de Lubumbashi la font. Fin en écho : « Le cobalt vient de chez nous. Maintenant, la technologie aussi. »
+
+**Voix** (sœur, VoxCPM2, prises c_0 a_1 b_2 c_3 a_4 b_5 b_6, 26,7 s) : « Congolais, il y a du Katanga dans ton téléphone. / Le cobalt de sa batterie vient le plus souvent de chez nous. / Pendant longtemps, on a vendu la pierre. Et la technologie, d'autres la faisaient. / Aujourd'hui, à Lubumbashi, des jeunes la font eux-mêmes. / Ils ont mis les boutiques de la ville dans une appli. / Tu commandes, on te livre, et tu paies à la livraison. / Le cobalt vient de chez nous. Maintenant, la technologie aussi. Pit-ap, le commerce, simplement. » « Katanga » est dit à 1,6 s.
+
+**Faits** : USGS, Mineral Commodity Summaries 2026 : la RDC a extrait environ 73 % du cobalt mondial en 2025 (230 000 t sur 310 000 t) ; le cobalt sert aux batteries lithium-ion des téléphones ; il vient de la ceinture cuprifère du Katanga (Haut-Katanga, Lualaba). Aucun chiffre à l'écran.
+
+**Grille des outils, passée avant fabrication** : `virality` 8 points sur 8 (image qui bouge dès la 1re image, objet reconnaissable, révélation avant 3 s, phrase-choc vers 1,6 s, premier mot avant 0,5 s, compréhensible sans le son, parle du téléphone du spectateur) ; `viral-hooks` : noms concrets, boucle de curiosité, promesse tenue, texte d'accroche court ; `storytelling-hooks` : curiosité, miroir (fierté), conflit, retournement, trois actes, écho final ; `viral-psychology-strategist` : on s'arrête pour un fait identitaire surprenant, on partage pour « c'est nous ». Point faible : la phrase d'accroche dure 2,9 s.
+
+| Temps | Image | Texte |
+|---|---|---|
+| 0–3,5 s | Téléphone 3D vu de dos qui tourne ; sur « Katanga », la coque part et montre la batterie « Co · cobalt · KATANGA · RDC » | Congolais, / il y a du *Katanga* dans ton téléphone. |
+| 3,5–6,5 s | Vrai minerai de cobalt du Katanga (hétérogénite, détourée) | Le *cobalt* de sa batterie / Minerai de cobalt du Katanga, RDC |
+| 6,5–10 s | Carte de l'Afrique (Natural Earth), la RDC s'allume, point sur le Katanga ; des pierres partent vers le nord | vient de *chez nous.* / Pendant longtemps, on a vendu *la pierre.* |
+| 10–12,5 s | Bras robot d'une usine d'électronique (Pexels 32386614) | Et la technologie, *d'autres* la faisaient. |
+| 12,5–14,2 s | Vraie place de Lubumbashi (Katanga-Mousse, 2011) | Aujourd'hui, à *Lubumbashi,* |
+| 14,2–15,8 s | Deux jeunes Africains devant un écran (Pexels 6986946) | des jeunes la font *eux-mêmes.* |
+| 15,8–21,5 s | Téléphone 3D sur bleu : vraie capture de la place de marché, puis fiche de la chemise | Les boutiques de la ville dans une *appli.* / Tu commandes. On te *livre.* Tu paies à la livraison. |
+| 21,5–24,6 s | Le minerai à gauche, puis le téléphone à droite | Le cobalt vient de chez nous. / Maintenant, la technologie *aussi.* |
+| 24,6–28,6 s | Écran de fin bleu (logo, signature, badges, crédits) | le commerce, *simplement.* |
+
+**Sources** : minerai : Vassia Atanassova (Wikimedia Commons, CC BY-SA 3.0) ; place de Lubumbashi : T. Thielemans (Commons, CC BY 3.0) ; carte : Natural Earth (domaine public) ; vidéos Pexels 32386614 et 6986946 ; capture de l'appli : la vidéo d'écran déjà utilisée (`pitup-gh/assets/scr/app.mp4`).
+
+**Son** : Mixkit n° 614 (licence gratuite Mixkit), départ à 57,35 s du morceau : son creux suivi d'un coup tombe dans la pause avant « Aujourd'hui ». Bruitages : souffle léger quand la coque part, pop sur la fiche. −13,8 LUFS, crête −1,4 dB. Charte : 0 erreur.
+
+**Fabrication** : projet `hf/videos/pitup-ident3` (dossier de travail, non versionné), voix `ident3/voix.wav`, mix `ident3/mix3.py`. Rendu : `SON=assets/mix.wav bash pitup/tools/livrer.sh <projet> PitUp-Motion-Identite-v3.mp4 --musique mixkit-614:57.35`.
+
+**Sujets à surveiller** : la mine est un sujet sensible en RDC (travail des enfants, entreprises étrangères) ; le texte reste sur la fierté et ne parle pas des conditions d'extraction. Le clip des jeunes est un bureau sans ville nommée, et la ville n'est affichée que sur la vraie photo.
 
 ## Texte de la voix (voix de la sœur, VoxCPM2)
 
