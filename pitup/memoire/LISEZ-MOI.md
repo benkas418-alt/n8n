@@ -33,7 +33,7 @@ Ces fichiers sont à redemander au fondateur (liste dans `3-atelier/outils.md`, 
 
 ## Index des dossiers
 
-- `2-dossiers/motion-identite.md` : motion identitaire « Congolais, … » ; v2 (Ishango, réacteur, robots) non retenue ; v3 « cobalt » (« il y a du Katanga dans ton téléphone ») 6/10 en relecture, non livrée ; v4 en vraie 3D Blender en cours (11 déc.).
+- `2-dossiers/motion-identite.md` : motion identitaire « Congolais, … » ; v2 (Ishango, réacteur, robots) non retenue ; v3 « cobalt » (« il y a du Katanga dans ton téléphone ») 6/10 en relecture, non livrée ; v4 en vraie 3D Blender livrée le 11 déc. (relecture 8/10), en attente de retour.
 - `2-dossiers/performances-tiktok.md` : vues TikTok au 10 déc. : record 10,9 K = un motion (images de Lubumbashi) ; « Toi qui vis à Lubumbashi… » 1,6 K en un jour ; règle : la rétention d'abord dans chaque motion.
 - `2-dossiers/motion-shopping.md` : essai « Shopping » d'après @snipzy.ae (5 déc.) : barres de verre, « simple. » sur le drop, file de 14 vrais articles, colis PitUp ; musique Mixkit « Stylz » ; essai 1 livré, en attente.
 - `2-dossiers/motion-chaussures.md` : motion « chaussures » sans voix (5 déc.), recette du collage, musique Mixkit « Head Bang », article de Mr chad boutique ; essai 1.
