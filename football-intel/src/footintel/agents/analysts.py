@@ -103,7 +103,16 @@ class GitHubModels:
                 self.model = self.models[self.models.index(self.model) + 1]
                 continue
             r.raise_for_status()
-            choice = r.json()["choices"][0]
+            try:
+                choice = r.json()["choices"][0]
+            except (ValueError, KeyError, IndexError):
+                # 11/12: an answer that is not the expected JSON; say what came back, try the next model.
+                log.warning("GitHub Models: %s answered %s %s: %r", self.model, r.status_code,
+                            r.headers.get("content-type"), r.text[:300])
+                if self.model != self.models[-1]:
+                    self.model = self.models[self.models.index(self.model) + 1]
+                    continue
+                raise
             stop = "end_turn" if choice.get("finish_reason") == "stop" else choice.get("finish_reason")
             return SimpleNamespace(stop_reason=stop,
                                    content=[SimpleNamespace(type="text", text=choice["message"].get("content") or "")])
