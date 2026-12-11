@@ -4,6 +4,17 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-12-11 (soir)
+
+- **Motion identitaire v4 (Blender, relue 8/10) refusée.** Ses mots, au plus près : « c'est pas encore ça […] les couleurs, le color grading, les images de la visualisation. Je t'ai demandé d'utiliser Blender, mais pas pour tout et rien. Toi, tu as tout utilisé Blender […] Par rapport aux images et aux plans, utiliser même le récit de la fille, ce n'est pas maîtrisé. […] utiliser toujours l'indice de rétention. La note de viralité, c'est viralité. » Avec une nouvelle référence Instagram (reel DgY9I6Lp9Ui).
+  Retenu :
+  - **Blender seulement là où la 3D apporte quelque chose** (un ou deux plans forts), pas comme décor de toute la vidéo ; le reste en vrais plans et images ;
+  - **l'étalonnage et le choix des images sont jugés en premier** : fond gris-bleu clair et rendu « maquette » = pas premium ;
+  - **la voix de la sœur doit porter le récit et les images doivent suivre ce récit** (interprétation : l'image doit illustrer exactement chaque phrase, au bon moment) ;
+  - **une note de relecture (8/10) ne vaut pas validation** : il veut l'indice de rétention et la note de viralité de ses outils, chiffrés, avant de livrer ;
+  - (interprétation) la note de viralité = la grille du skill `virality` (et l'outil payant `virality_predictor` de Higgsfield, à ne lancer qu'avec son accord).
+  Rangé : `2-dossiers/motion-identite.md`.
+
 ## 2026-12-11
 
 - **« Je t'ai fait installer Blender, pourquoi tu ne l'utilises pas ? »** Avec un reel de référence « Claude + Blender » (une rue japonaise construite en 8 étapes par des scripts Python : maquette, modèle, couleurs, textures, matières, ciel, soleil, brume ; caméra fixe, aucune vidéo générée par IA).
