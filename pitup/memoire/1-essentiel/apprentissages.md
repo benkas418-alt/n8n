@@ -4,6 +4,16 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-12-12
+
+- **Ses rushes de Lubumbashi (5 vidéos TikTok) : « Uniformise le colorgrading et sélectionne des plans clairs (haute et bonne résolution). »** Puis : « pour ce qui est des droits, j'ai leur accord, mais il faudrait supprimer les filigrammes des créateurs TikTok et reconstruire les parties en question […] pour que ça ne semble pas que c'est flouté. »
+  Retenu :
+  - **un filigrane se retire en recadrant ou en reconstruisant l'image (outil `pitup/tools/demark.py`), jamais en floutant** ; vérifier chaque plan en grand avant et après ;
+  - **un seul étalonnage pour tous les plans en couleur** (`match_grade.py` puis la même chaîne chaude), les archives à part en noir et blanc chaud ;
+  - les créateurs des rushes ont donné leur accord (selon le fondateur) ; leurs fichiers restent hors du dépôt ;
+  - (interprétation) leurs vidéos ne font que 576 p : préférer les plans déjà verticaux et le dire honnêtement plutôt que promettre de la haute définition.
+  Rangé : `2-dossiers/motion-identite.md`.
+
 ## 2026-12-11 (soir)
 
 - **Motion identitaire v4 (Blender, relue 8/10) refusée.** Ses mots, au plus près : « c'est pas encore ça […] les couleurs, le color grading, les images de la visualisation. Je t'ai demandé d'utiliser Blender, mais pas pour tout et rien. Toi, tu as tout utilisé Blender […] Par rapport aux images et aux plans, utiliser même le récit de la fille, ce n'est pas maîtrisé. […] utiliser toujours l'indice de rétention. La note de viralité, c'est viralité. » Avec une nouvelle référence Instagram (reel DgY9I6Lp9Ui).
