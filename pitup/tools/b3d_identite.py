@@ -4,6 +4,7 @@
 #         then the ore alone, which leaves the frame ("on a vendu la pierre").
 # Shot B: the phone from the front with the real app (marketplace scroll, then a real product page), then a PitUp parcel.
 # Shot C: the ore and the phone side by side ("le cobalt vient de chez nous. Maintenant, la technologie aussi").
+# Shot D (v6, 12 Dec.): the phone alone, from the front, on a PitUp-blue backdrop, the real Marché scroll then the product page.
 # usage: blender -b -noaudio --python b3d_identite.py -- <tex dir> <out dir> <shot A|B|C> [frames "a-b"] [res% spp]
 import bpy, bmesh, math, sys, os
 import numpy as np
@@ -16,7 +17,7 @@ RES = int(a[4]) if len(a) > 4 else 100
 SPP = int(a[5]) if len(a) > 5 else 32
 FPS = 30
 S = lambda t: round(t * FPS) + 1   # seconds (local to the shot) -> frame
-LEN = {"A": 9.9, "B": 5.7, "C": 3.15}[SHOT]
+LEN = {"A": 9.9, "B": 5.7, "C": 3.15, "D": 2.3}[SHOT]
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -53,6 +54,10 @@ ramp.color_ramp.elements[1].position = .7; ramp.color_ramp.elements[1].color = (
 wm.node_tree.links.new(ramp.outputs[0], b.inputs["Base Color"]); b.inputs["Roughness"].default_value = .9
 wm.node_tree.links.new(ramp.outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = 1.9
 wall.materials.append(wm)
+if SHOT == "D":   # v6: the blue of the PitUp end card instead of the light backdrop
+    ramp.color_ramp.elements[0].color = (*srgb("#1672ab"), 1); ramp.color_ramp.elements[1].color = (*srgb("#3aa2df"), 1)
+    b.inputs["Emission Strength"].default_value = 1.0
+    w.node_tree.nodes["Background"].inputs[0].default_value = (*srgb("#1f88c9"), 1)
 
 # ---------- helpers (same as b3d_produit.py)
 def rrect_pts(w, h, r, seg=14):
@@ -313,6 +318,20 @@ elif SHOT == "C":
     key(ph, S(3.15), loc=(.33, .05, -.28), rot=(R(1), 0, R(-6)))
     cam_keys(cam, ((0, (0, -5.2, .1), (0, 0, -.12)), (3.15, (0, -4.75, .05), (0, 0, -.14))))
     key(focus, S(0), loc=(0, -.05, -.3)); cam.data.dof.aperture_fstop = 6
+
+elif SHOT == "D":
+    # local 0 = 9.8 s ("dans ton téléphone"); 1.25 s ("Tu choisis" 11.04): the real product page
+    for o in (cov, stone_root, stone): vis(o, 1, False)
+    sa = scr_app.data.materials[0].node_tree.nodes["Image Texture"].image_user; sa.frame_start = S(0) - 30
+    vis(scr_app, 1, True); vis(scr_card, 1, False); vis(scr_app, S(1.25), False); vis(scr_card, S(1.25), True)
+    key(ph, S(0), loc=(0, .6, -.75), rot=(R(8), 0, R(-26)))
+    key(ph, S(.55), loc=(0, 0, -.3), rot=(R(3), 0, R(-10)))
+    key(ph, S(1.2), loc=(0, 0, -.29), rot=(R(2), 0, R(2)))
+    key(ph, S(1.3), loc=(0, 0, -.29), rot=(R(2), 0, R(6)))
+    key(ph, S(2.3), loc=(0, -.05, -.28), rot=(R(1), 0, R(-4)))
+    ease(ph, {S(0)}, 'EXPO', 'EASE_OUT'); ease(ph, {S(1.2)}, 'BACK', 'EASE_OUT')
+    cam_keys(cam, ((0, (0, -3.5, .15), (0, 0, .02)), (2.3, (0, -3.2, .12), (0, 0, .0))))
+    key(focus, S(0), loc=(0, -.05, -.3)); cam.data.dof.aperture_fstop = 8
 
 os.makedirs(OUT, exist_ok=True)
 f0, f1 = (int(x) for x in FR.split("-")) if FR else (sc.frame_start, sc.frame_end)

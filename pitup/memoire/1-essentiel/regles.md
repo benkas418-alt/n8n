@@ -34,10 +34,11 @@ Une règle ne se supprime que si le fondateur dit le contraire ; noter alors la 
 - **Pas de plan déjà publié** (14 nov.) : il reconnaît les plans « vus et revus ». Aucun plan réutilisé dans une même vidéo.
 - **Ne jamais faire passer une autre ville pour Lubumbashi** (14 nov.) : bâtiments, taxis, plaques le trahissent. L'identité culturelle passe par ces détails.
 - **Continuité de lumière** (14 nov.) : si le plan suivant est de jour, l'ouverture est de jour.
-- Interdits : moto, fumeur, supermarché (exception : façade d'Alilac Center), logo de grande marque visible, filigrane TikTok.
+- Interdits : moto, fumeur, supermarché (exception : façade d'Alilac Center), filigrane TikTok.
+- **Les marques ne sont pas interdites** (12 déc., ses mots : « je n'ai pas interdit à ce que les marques figurent […] je n'ai jamais dit ça ») : une marque visible dans un plan, une voiture, un stade ou un article de l'appli ne pose pas problème. L'ancienne ligne « logo de grande marque visible » est retirée. Les prix et les chiffres à l'écran restent interdits.
 - Personnes non filmées en Afrique : gros plans sans décor reconnaissable seulement.
 - **Vendeurs PitUp** (14 nov., corrigé le 17 nov.) : boutiques d'habillement, chaussures, accessoires. **Ne pas parler de vente de téléphones** : il n'y a pas encore vraiment de boutique de téléphones. Les étals de vivres ne servent qu'à illustrer la ville ou le commerce en général.
-- Visuels de l'appli : vraies captures ou vrais enregistrements d'écran dans un **téléphone 3D**, de face, sans grain ni vignettage. Varier les écrans.
+- Visuels de l'appli : vraies captures ou vrais enregistrements d'écran dans un **téléphone 3D**, de face, sans grain ni vignettage. Varier les écrans. **Un bon téléphone 3D (Blender), et l'écran ajusté comme un vrai téléphone** (12 déc.) : la capture remplit tout l'écran, à la bonne proportion, rien de coupé sur les bords. Un rectangle arrondi plat n'est pas un téléphone.
 - **Le texte suit le son** (17 nov.) : grosse caisse → le mot tombe d'un coup ; clic de déclencheur photo → la phrase apparaît d'un coup ; clics de clavier → lettre après lettre, une lettre par clic.
 - Fin de vidéo : « **Disponible sur** » au-dessus des badges des stores (17 nov.).
 - **Pas de liste numérotée** à l'écran (14 nov.) : « ça donne l'effet liste ». Animer les mots.
