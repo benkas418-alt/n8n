@@ -6,6 +6,8 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-12
 
+- **Compte Instagram de PitUp : `pitup.rdc`.** À mettre dans `pitup/instagram/voice.md` (ligne « Handle : À COMPLÉTER », fichier sur la branche principale, ajouté par la PR #144). Les 13 compétences `ig-*` ont été contrôlées le 12 déc. : aucun appel réseau dans leurs scripts, aucun hook, aucun réglage modifié, elles ne publient jamais. Seul `ig-viral` demande d'utiliser un navigateur pour lire des reels, à vitesse humaine, sans jamais se connecter à Instagram à la place du fondateur.
+
 - **Ses rushes de Lubumbashi (5 vidéos TikTok) : « Uniformise le colorgrading et sélectionne des plans clairs (haute et bonne résolution). »** Puis : « pour ce qui est des droits, j'ai leur accord, mais il faudrait supprimer les filigrammes des créateurs TikTok et reconstruire les parties en question […] pour que ça ne semble pas que c'est flouté. »
   Retenu :
   - **un filigrane se retire en recadrant ou en reconstruisant l'image (outil `pitup/tools/demark.py`), jamais en floutant** ; vérifier chaque plan en grand avant et après ;
