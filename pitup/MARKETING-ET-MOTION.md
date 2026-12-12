@@ -153,3 +153,58 @@ vidéo d'explication en motion design (texte qui entre mot à mot, interface qui
 l'écran). **(PitUp)** Même structure pour une vidéo « PitUp en 20 secondes » : l'écran d'accueil
 de l'appli, 3 gestes (chercher, commander, suivre la livraison), puis le prix payé à la livraison.
 Les règles du § 5 s'appliquent.
+
+## 8. Les 19 règles d'expérience et d'animation (reel DgtLoz2p3c7, 12 décembre 2026)
+
+Complètent les 18 règles du § 5. Chaque règle avec son usage dans l'appli PitUp.
+
+| # | Règle | Ce que ça veut dire | Pour PitUp |
+|---|---|---|---|
+| 1 | Chiffres qui roulent | les chiffres défilent vers le haut ou le bas | total du panier, frais de livraison qui changent |
+| 2 | Cascade | les éléments arrivent l'un après l'autre | liste des boutiques et des articles (§ 5 règle 3) |
+| 3 | Exagération | un retour franc et visible | tout le champ du code tremble si le code est faux |
+| 4 | Élément partagé | la même image passe de la carte à la page | photo de l'article, de la liste à sa fiche |
+| 5 | Sortir du point touché | l'élément naît là où on a appuyé | menu « filtres » qui s'ouvre depuis son bouton |
+| 6 | Morphose | un élément se transforme au lieu d'être remplacé | « Ajouter au panier » qui devient « Dans le panier ✓ » |
+| 7 | Arrêt net du carrousel | un glissement s'arrête sur une carte entière | carrousel des boutiques et des promos |
+| 8 | Écrasement et étirement | une petite élasticité rend l'objet vivant | icône du panier qui reçoit un article |
+| 9 | Bande élastique | au-delà du bord, ça résiste puis revient | fin de liste, « tirer pour actualiser » |
+| 10 | Illusion du travail | montrer ce qui se passe pendant l'attente | « On cherche un livreur… », « La boutique prépare ta commande » |
+| 11 | Seuil de 0,4 s | répondre en moins de 400 ms | réaction immédiate à chaque appui, même si le serveur est lent (réseau de Lubumbashi) |
+| 12 | Anticipation | un petit élan avant l'action | le bouton « Commander » se tasse avant d'envoyer |
+| 13 | Squelette de page | des blocs gris à la place d'une roue qui tourne | pages boutique et article pendant le chargement |
+| 14 | Loi de Fitts | ce qui compte est grand et près du pouce | « Commander » en bas de l'écran, pleine largeur |
+| 15 | Effet de contraste | le choix important ressort | l'option de livraison conseillée se distingue des autres |
+| 16 | Aveuglement au changement | animer l'objet jusqu'à sa destination | l'article « vole » jusqu'à l'icône du panier |
+| 17 | Mouvement interruptible | on peut annuler une animation en cours | fermer une fiche d'article pendant qu'elle s'ouvre |
+| 18 | Règle de la fin | on retient le meilleur moment et la fin | écran « Commande confirmée » avec une petite fête (confettis, reçu qui s'imprime, § 6) |
+| 19 | Lancer pour fermer | un geste rapide suffit à fermer | glisser vers le bas pour fermer une fiche, même sur un petit trajet |
+
+À retenir pour PitUp, par ordre d'impact :
+- **Règles 10, 11 et 13 d'abord.** Le réseau est souvent lent à Lubumbashi : l'attente doit paraître courte et utile.
+- **Règle 18** pour la fin de commande et la livraison reçue : c'est ce que le client retient.
+- **Règle 14** : bouton « Commander » en bas, grand (au moins 44 px de haut).
+- Garder l'option « réduire les animations » du téléphone, comme sur le site Football Intel.
+
+## 9. Compétences Instagram (12 décembre 2026)
+
+13 commandes pour le compte Instagram de PitUp, dans `.claude/skills/ig-*` (MIT, Jake Schincariol).
+Elles écrivent des brouillons ; **elles ne publient jamais**, c'est le fondateur qui poste.
+
+| Commande | Usage pour PitUp |
+|---|---|
+| `/ig-plan` | la semaine : quoi publier, quel format, quand |
+| `/ig-reel` | une idée en reel : 3 accroches notées, script, texte à l'écran, minutage |
+| `/ig-caption` | la légende, avec ce qui reste visible avant « … plus » |
+| `/ig-carousel` | carrousels 1080 × 1350 (ex. : « 5 boutiques mode à Lubumbashi ») |
+| `/ig-story` | les stories du jour et les autocollants (sondage, question) |
+| `/ig-profile` | note du profil sur 100 et corrections |
+| `/ig-viral` | ce qui marche chez des comptes proches, classé |
+| `/ig-audit` | bilan des posts déjà publiés (à partir des statistiques collées) |
+| `/ig-reply`, `/ig-comment`, `/ig-dm` | réponses aux commentaires, commentaires chez d'autres, messages privés |
+| `/ig-repurpose` | une vidéo longue en plusieurs reels |
+| `/ig-human` | enlève les tics d'écriture d'IA |
+
+- Leurs fichiers de travail sont dans `pitup/instagram/` : `voice.md` (déjà rempli depuis MEMORY.md, avec des « À COMPLÉTER »), puis `swipe.md`, `plan.md` et `log.md` quand ils sont créés.
+- **Limite** : l'outil `/ig-human` et sa liste de mots sont faits pour l'anglais. En français, ses notes sont indicatives seulement ; relire soi-même.
+- Les règles de MEMORY.md (pas de chiffres inventés, pas de prix, badges des stores à la fin) passent avant les conseils de ces commandes.
