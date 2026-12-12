@@ -3,6 +3,7 @@
 > À lire en premier dans toute nouvelle session : « Lis `pitup/MEMORY.md` et reprends le travail PitUp ».
 > Dernière mise à jour : 4 novembre 2026.
 > Marketing, biais, éléments du site et 18 règles d'animation (21 novembre 2026) : `pitup/MARKETING-ET-MOTION.md`.
+> 19 règles d'expérience (§ 8) et commandes Instagram `/ig-*` (§ 9), 12 décembre 2026 : même fichier. Voix Instagram : `pitup/instagram/voice.md`.
 
 ## 1. Contexte
 
