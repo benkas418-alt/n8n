@@ -6,6 +6,12 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-13
 
+- **v6 après publication : « Les plans sont flous (la majorité). »** C'est vrai : ses rushes sont des vidéos TikTok retéléchargées en 1024 × 576 à environ 1 Mb/s, recadrées en vertical, donc agrandies environ 3 fois. Je l'avais signalé, mais j'ai monté quand même. Or la règle « Netteté d'abord » (14 nov.) dit qu'un plan flou est refusé, même s'il est le seul à montrer Lubumbashi. Retenu :
+  - **aucune source sous 1080 p dans le sens de la vidéo** : un plan horizontal en 576 p ne va pas dans une vidéo verticale ;
+  - **demander les fichiers d'origine aux créateurs** (il a leur accord) au lieu de travailler sur des copies TikTok ;
+  - **mesurer la netteté avant de monter**, et refuser le plan s'il est mou, même quand la relecture donne 8/10 ;
+  - la relecture indépendante avait relevé « un peu mous » comme défaut faible : à l'avenir, c'est un défaut bloquant.
+
 - **Motion identitaire v6 : « OK la vidéo ».** C'est la première version de cette série qu'il valide. Retenu, ce qui a marché :
   - **ses vrais rushes de Lubumbashi**, avec les filigranes retirés sans flou ;
   - **un seul étalonnage** pour tous les plans ;
