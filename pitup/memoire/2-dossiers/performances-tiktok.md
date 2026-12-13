@@ -19,3 +19,8 @@ Erreur à ne pas refaire : j'avais lu « motion = peu de vues, visages = beaucou
 ## Reste à mesurer
 
 Les vues ne sont pas des commandes : demander « par quelle vidéo nous avez-vous connus ? » ou donner un code par vidéo.
+
+
+## Publications suivies
+
+- **13 déc. 2026 : motion identitaire v6 publiée** (« Lubumbashi, ton cuivre a fait le tour du monde… », 21,2 s, avec la description livrée). Accroche notée 5,5/8 avec la grille virality, rétention notée 7/10 à la relecture. Statistiques à demander vers le 15 ou 16 déc. : vues, durée moyenne de visionnage, taux de visionnage complet, partages, enregistrements, commentaires, et surtout commandes ou nouvelles boutiques. Les comparer au record de 10,9 K et aux 1,6 K de « Toi qui vis à Lubumbashi ».
