@@ -4,7 +4,7 @@
 
 **État** : v2 livrée le 10 déc. (33,2 s), **non retenue** le même jour : recette de « Rejoignez-nous » recopiée (mêmes plans), images qui ne s'expliquent pas (feu tricolore, coupure de presse), trop de faits historiques. Le script « robots de circulation » (v3 proposée par écrit) a été refusé : il fallait le passer au crible de ses outils de rétention et ne pas lui demander de valider un brouillon. **v3 « cobalt » (28,6 s, 11 déc.) non livrée** : 6/10 à la relecture indépendante (carte dessinée, fond sombre à halo, logo trop tardif, mots à l'écran trop nombreux, téléphone HTML trop petit). Le fondateur a demandé pourquoi Blender n'était pas utilisé : **v4 Blender livrée le 11 déc.** (28,6 s, même voix, même musique), après relecture indépendante 7/10 puis **8/10**, en attente de son retour. La v1 (motion typographique sur fond clair) n'a jamais été envoyée.
 
-## v6 « le tour du monde, le tour de la ville » (livrée le 13 déc., en attente de retour)
+## v6 « le tour du monde, le tour de la ville » (livrée et validée le 13 déc. : « OK la vidéo »)
 
 Relectures indépendantes : 6,5/10 (prix « 0.90$ » sur un panneau, logo dans la zone masquée par TikTok, carton de fin de 4 s, supermarché sur « Tu choisis »), puis 8/10 et 7/10 en rétention après corrections (grille OpenMontage 4/4, accroche virality 5,5/8). Ensuite, le téléphone plat a été remplacé par le téléphone 3D de Blender (plan D de `b3d_identite.py`, fond bleu PitUp) après sa remarque. 21,2 s, −14,5 LUFS, musique Mixkit 614 déjà utilisée dans la v3 (non publiée). Reste perfectible : l'accroche avant 3 s, aucun plan de remise du colis contre paiement, l'archive des mineurs (1,4 à 2,4 s) à faire trancher, la moto à confirmer (interdite dans `regles.md`).
 

@@ -4,6 +4,19 @@ Tenu par la compétence `pitup-apprentissage`. Une entrée par retour du fondate
 Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce que j'en retiens · où c'est rangé.
 « (interprétation) » marque ce qui vient de moi et non de lui.
 
+## 2026-12-13
+
+- **Motion identitaire v6 : « OK la vidéo ».** C'est la première version de cette série qu'il valide. Retenu, ce qui a marché :
+  - **ses vrais rushes de Lubumbashi**, avec les filigranes retirés sans flou ;
+  - **un seul étalonnage** pour tous les plans ;
+  - **un texte qui part d'un vrai problème de la ville** (« Lubumbashi, ton cuivre a fait le tour du monde. Mais pour une chemise, tu fais encore le tour de la ville »), avec PitUp dans la 2e phrase ;
+  - **1 à 3 mots à l'écran**, calés mot à mot sur la voix ;
+  - **le téléphone 3D de Blender**, pour un seul plan ;
+  - **des plans de 1 à 2,5 s**, avec un carton de fin court ;
+  - deux relectures indépendantes avant livraison (8/10).
+  - (interprétation) la moto et l'archive des mineurs sont acceptées dans cette vidéo. Il n'a pas répondu à ces deux questions : ne pas en faire une règle générale.
+  Rangé : `2-dossiers/motion-identite.md`.
+
 ## 2026-12-12
 
 - **Sur la v6 en cours : « ce que j'ai toujours dit par rapport au téléphone. Un téléphone en 3D, un bon téléphone 3D. Et quand tu mets les choses à l'intérieur, tu t'assures que tout est ajusté de manière à ce que ça ressemble à un vrai téléphone. »** J'avais mis l'appli dans un rectangle arrondi plat, avec des bords coupés. Retenu : l'appli va toujours dans le téléphone 3D de Blender (`b3d_identite.py`, plan D sur fond bleu PitUp), avec l'écran ajusté à la bonne proportion.
