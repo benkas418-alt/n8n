@@ -23,7 +23,15 @@ done
 [ -x "$H/ext/bpyvenv/bin/python" ] || { python3 -m venv "$H/ext/bpyvenv" && "$H/ext/bpyvenv/bin/pip" install -q bpy==5.2.5; }
 "$H/ext/bpyvenv/bin/python" -c "import bpy; print('Blender', bpy.app.version_string)"
 if [ ! -d "$H/ext/OpenMontage/.venv" ]; then
-  mkdir -p "$H/ext" && { [ -d "$H/ext/OpenMontage" ] || git clone -q --depth 1 https://github.com/calesthio/OpenMontage.git "$H/ext/OpenMontage"; }
+  mkdir -p "$H/ext" && { [ -d "$H/ext/OpenMontage" ] || git clone -q --depth 1 https://github.com/OpenMontageInc/OpenMontage.git "$H/ext/OpenMontage"; }
   (cd "$H/ext/OpenMontage" && env -u VIRTUAL_ENV make setup >/dev/null 2>&1) && echo "OpenMontage ok" || echo "OpenMontage: setup failed"
+fi
+# 17 Dec.: video-use (MIT; transcription with local faster-whisper, never ElevenLabs) and brag-slim (MIT, launch videos).
+SK=$HOME/.claude/skills
+if [ ! -d "$H/ext/video-use" ]; then git clone -q --depth 1 https://github.com/browser-use/video-use.git "$H/ext/video-use"; fi
+[ -d "$SK/video-use" ] || { mkdir -p "$SK/video-use" && cp "$H/ext/video-use/SKILL.md" "$SK/video-use/" &&
+  printf '\n## PitUp\nNever ElevenLabs: transcribe word by word with /home/user/fw (faster-whisper). Tools in /home/user/ext/video-use.\n' >> "$SK/video-use/SKILL.md"; }
+if [ ! -d "$SK/brag-slim" ]; then
+  git clone -q --depth 1 https://github.com/latent-spaces/brag.git "$H/ext/brag" && cp -r "$H/ext/brag/skills/brag-slim" "$SK/"
 fi
 exit 0

@@ -232,3 +232,17 @@ Regardés avec vidIQ. Ce sont des listes d'outils, pas des leçons de marketing.
 - **RePixel** (appli de bureau, gratuite, hors ligne) : agrandit et nettoie les photos. Utile pour les photos produits des boutiques. À installer sur le PC si besoin.
 - Pour le site pi-tup.com : **Lenis** (défilement fluide, MIT) et **Vanta.js** (fonds animés 3D, MIT). Le skill `gsap` est déjà là. Garder l'option « réduire les animations ».
 - Logiciels d'animation gratuits pour le PC : Motion Canvas (vidéos en code), Friction (graphismes animés), OpenToonz, Synfig, Pencil2D (dessin animé), Natron (effets), FreeMoCap (capture de mouvement avec une webcam).
+
+### 10 bis. Lot du 17 décembre (soir) : 8 vidéos TikTok et la liste « GitHub repositories for video editing »
+- Les vidéos montrent ce que d'autres créateurs font avec Claude Code : montage de reels avec sous-titres animés, motion de site produit, salle de sport en Blender, avant/après d'étalonnage, et la pub Higgsfield « /miracle color grading ». Leurs propres skills sont privés (« lien en bio »). Les deux liens vm.tiktok.com ne sont pas lisibles ici (TikTok n'est pas autorisé sur le réseau).
+- Le nombre d'étoiles de la liste n'a pas pu être vérifié ici ; il paraît gonflé.
+- Installés (hors dépôt, par `pitup/tools/atelier_cloud.sh`) :
+  - `browser-use/video-use` (MIT) : montage de rushs filmés (coupes, étalonnage par plan, sous-titres, contrôle du rendu). Il demande une clé ElevenLabs : on la remplace par faster-whisper en local, jamais ElevenLabs.
+  - `latent-spaces/brag`, skill `brag-slim` (MIT) : vidéo de lancement à partir d'un site, pour présenter une fonction de l'appli.
+  - OpenMontage a déménagé chez `OpenMontageInc` : même projet, remis à jour.
+- Déjà là : hyperframes, lemo-opuscar, video-shotcraft, ffmpeg-skill.
+- Non installés :
+  - `JuneYaooo/rea-video` : doublon, déjà écarté.
+  - `zhouxiaoka/autoclip` (MIT) : il découpe de longues vidéos (podcasts, lives) en courts extraits. Il demande une clé d'IA ou Ollama, et PitUp n'a pas de longues vidéos à découper.
+  - `nexu-io/openmotion` (Apache-2.0) : ses skills passent par son service en ligne (compte OAuth) et par des générateurs payants. On garde son idée de fiche plan par plan, qui est déjà notre `REFERENCE.md`.
+- Étalonnage : `pitup/tools/grade.py` (un seul look pour tout le film) sur chaque vidéo, et les préréglages de `video-use` pour les rushs filmés. Higgsfield « /miracle color grading » est payant : ne pas l'utiliser sans l'accord du fondateur.
