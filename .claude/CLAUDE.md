@@ -20,7 +20,7 @@ a tool or a lesson must survive the session. Keep it under 150 lines.
   marketing, biases and 18 animation rules). Use the `prediction-modeling` skill for what to log.
 - Work branches: `ccr-4d6bcf99-mmbgxo` and `claude/branche-higgsfield-974raq`; push both.
 
-## Skills in .claude/skills (160) — pick by theme
+## Skills in .claude/skills (161) — pick by theme
 
 38 come from master (marketingskills v2: copywriting, ad-creative, social, sms, offers,
 referrals, onboarding, analytics, aso…; skill-creator, brainstorming, deep-research…).
@@ -31,7 +31,7 @@ Where names overlapped, master's newer version was kept. Main ones added by us:
 | Agents, AI apps, automation | ai-agent-engineering, vercel-ai-sdk, activepieces-automation, agent-designer, agent-workflow-designer, rag-architect, senior-prompt-engineer |
 | Claude Code itself | claude-code-workflow (+ Boris Cherny tips), karpathy-guidelines, fable-method (explicit only), deep-work-mode (our own), claude-agent-sdk-app (build own agents, e.g. Cassie) |
 | Football data and models | football-data-sources, prediction-modeling, statistical-analyst, senior-data-scientist, experiment-designer, pandas-pro |
-| Video (Higgsfield) | seedance-video (our own), html-reel, video-to-superprompt, video-content-strategist, cinematic-scroll-site |
+| Video (Higgsfield) | watchreel (watch any reel or video: frames, transcript, reel facts; per-project notes in its references/our-projects.md), seedance-video (our own), html-reel, video-to-superprompt, video-content-strategist, cinematic-scroll-site |
 | Marketing, copy, social | copywriting, copy-editing, content-strategy, content-humanizer, social-content, social-media-manager, social-media-analyzer, ad-creative, paid-ads, marketing-psychology, launch-strategy, referral-program, pricing-strategy, marketing-context, marketing-ideas |
 | Growth, product (PitUp) | ig-* (13 Instagram skills, MIT; files in pitup/instagram/), decision-council (our own: 5 views + verdict), page-cro, signup-flow-cro, onboarding-cro, churn-prevention, ab-test-setup, analytics-tracking, campaign-analytics, local-seo-manager, app-store-optimization, product-discovery, product-analytics, roast |
 | Design, UI/UX, 3D | impeccable (Apache-2.0; audits, critiques, polish; its hooks stay off), design-critic, design-system-creator, design-trend-analyzer (some_claude_skills), design-taste-frontend, no-ai-design-slop, audit-ai-design-slop, ui-design-system, ux-researcher-designer, landing-page, pricing-page, tailwindcss, gsap, animation-systems, build-awwwards-quality-sites, cinematic-scroll-storytelling, threejs, build-threejs-scroll-worlds, webgl-3d-object, 3d-orbit-inspect-demo, react-3d-web, design-first-ui-prompting |
@@ -83,6 +83,7 @@ newest one when the owner says "reprends où on s'est arrêtés". Project plugin
 | higgsfield-ai/higgsfield, o3de, ai-agent frameworks lists, aragondev/artex (2026-11-28) | Not relevant (GPU training framework; game engine — owner may revisit). artex: copy of BaaRai/ARTEX, AGPL-3.0, an LLM-driven penetration-testing platform (attack tools, Docker, own LLM key); legal only on systems he owns; not installed |
 | langchain-ai/lca-managed-agents (2026-11-27) | Not installed: LangChain course starter (design agent in Slack), needs a paid Anthropic key and LangSmith |
 | ranxianglei/billion-context + 13 reels (2026-11-30) | billion-context not installed: MIT proxy that reads and rewrites every request between the agent and the model API (certificate interception for some clients); Claude Code already compacts and cloud sessions cannot route through it. Skills reel: find-skills and Superpowers parts (brainstorming, dispatching-parallel-agents) already here; claude-mem rejected like ora-mcp; Impeccable installed 2026-12-02 (owner said yes); Watch skill + free Gemini key proposed. Open-source list: Chatwoot noted for PitUp chat. Marketing reels in pitup/MARKETING-ET-MOTION.md § 7 |
+| chevgan/watchreel, bradautomates/claude-video, mfrashad/video-analyze, criscatalyst/video-breakdown-skill (2026-12-17) | watchreel installed (MIT, skill + CLI 0.8.1, no key, no telemetry); in the cloud Instagram shows a login page and OCR models (modelscope.cn) are blocked, so it fully works on the owner's PC (cookies.txt for Instagram). claude-video not kept (needs a paid or Gemini key, SessionStart hook); video-analyze redundant; video-breakdown-skill does not exist. 12 Instagram reels of 2026-12-17 not watched yet: login wall, vidIQ had 60 credits (6 reels) |
 | 3641397194-wq/gpt6-Astra, claude-code-best/claude-code, asgeirtj/system_prompts_leaks | Refused: jailbreak injector with unknown relay; unauthorised reconstruction of proprietary code; leaked confidential prompts |
 
 ## Owner's betting habits (betPawa; stated 2026-10-30)
