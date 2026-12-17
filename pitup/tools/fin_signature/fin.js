@@ -15,16 +15,16 @@
   const STORE_PLAY = '<svg viewBox="0 0 24 24"><path fill="#00d7fe" d="M3.6 1.8 13.6 12 3.6 22.2c-.4-.2-.6-.6-.6-1.1V2.9c0-.5.2-.9.6-1.1z"/><path fill="#00f076" d="M3.6 1.8 16.9 9.4 13.6 12z"/><path fill="#f8384b" d="M3.6 22.2 13.6 12l3.3 2.6z"/><path fill="#fdbd00" d="M16.9 9.4 21 11.7c.5.3.5.9 0 1.2l-4.1 1.7-3.3-2.6z"/></svg>';
   const CSS = `
 #pfE{position:absolute;inset:0;z-index:50;opacity:0;background:var(--pf-bg,#1f88c9);overflow:hidden}
-#pfCv{position:absolute;left:124px;top:640px;width:1500px;height:1900px;transform-origin:0 0;transform:scale(0.4)}
+#pfCv{position:absolute;left:240px;top:640px;width:1500px;height:1900px;transform-origin:0 0;transform:scale(0.4)}
 #pfCv img,#pfCv .m{position:absolute;left:0;top:0;width:1500px;height:1900px}
 #pfMo{-webkit-mask-image:url(A/mask_out.png);mask-image:url(A/mask_out.png);-webkit-mask-size:100% 100%;mask-size:100% 100%}
 #pfPs{-webkit-mask-image:url(A/arrow_white.png),linear-gradient(#000,#000);-webkit-mask-size:1500px 1900px,100% 100%;-webkit-mask-repeat:no-repeat;-webkit-mask-position:0px 0px,0 0;-webkit-mask-composite:xor;mask-composite:exclude}
 #pfFin{opacity:0}
-#pfWord{position:absolute;left:50%;top:1010px;width:470px;margin-left:-235px;opacity:0}
-#pfTag{position:absolute;left:50%;top:1210px;width:520px;margin-left:-260px;opacity:0}
-#pfUrl{position:absolute;left:0;right:0;top:1300px;text-align:center;color:#fff;font:600 40px Poppins,sans-serif;opacity:0}
-#pfAv{position:absolute;left:0;right:0;top:1410px;text-align:center;color:#fff;font:500 34px Poppins,sans-serif;opacity:0}
-#pfSt{position:absolute;left:0;right:0;top:1480px;display:flex;justify-content:center;gap:24px}
+#pfWord{position:absolute;left:50%;top:910px;width:470px;margin-left:-235px;opacity:0}
+#pfTag{position:absolute;left:50%;top:1110px;width:520px;margin-left:-260px;opacity:0}
+#pfUrl{position:absolute;left:0;right:0;top:1200px;text-align:center;color:#fff;font:600 40px Poppins,sans-serif;opacity:0}
+#pfAv{position:absolute;left:0;right:0;top:1310px;text-align:center;color:#fff;font:500 34px Poppins,sans-serif;opacity:0}
+#pfSt{position:absolute;left:0;right:0;top:1380px;display:flex;justify-content:center;gap:24px}
 #pfSt .bdg{display:flex;align-items:center;gap:14px;height:96px;padding:0 28px 0 20px;border-radius:18px;background:#000;border:2px solid #a6a6a6;color:#fff;font-family:Poppins,sans-serif;opacity:0}
 #pfSt svg{width:52px;height:52px;display:block}
 #pfSt span{display:flex;flex-direction:column;line-height:1}
@@ -62,7 +62,7 @@
     tl.fromTo(o, { x: dx, y: dy }, { x: 0, y: 0, duration: 0.85, ease: "power3.out", onUpdate: put }, ARR);
     tl.set("#pfFin", { opacity: 1 }, ARR + 0.85);           // the finished icon hides the seam between the two masks
     tl.set("#pfPs, #pfMo", { opacity: 0 }, ARR + 0.86);
-    tl.to("#pfCv", { y: -170, duration: 0.6, ease: "power3.inOut" }, ARR + 0.75);
+    tl.to("#pfCv", { y: -270, duration: 0.6, ease: "power3.inOut" }, ARR + 0.75);
     tl.fromTo("#pfWord", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.55, ease: "expo.out" }, ARR + 0.9);
     tl.fromTo("#pfTag", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.5, ease: "expo.out" }, ARR + 1.1);
     tl.fromTo("#pfUrl", { opacity: 0 }, { opacity: 0.9, duration: 0.5 }, ARR + 1.3);
