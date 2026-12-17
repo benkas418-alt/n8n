@@ -166,3 +166,12 @@ Le fondateur a choisi les idées 1, 3, 4 et 7 comme vidéos à produire.
 - **Règle du fondateur (redite deux fois)** : **l'appli et le site apparaissent toujours dans un téléphone 3D**, jamais à plat en plein écran. Le site sur ordinateur apparaît dans un **ordinateur portable 3D** avec la **vraie page `/marketplace`** qui défile (la page d'accueil « Pour vous » n'est pas représentative). Voir `tools/build_quoi3.py` : téléphone et ordinateur en 3D placés à la racine du document, ce qui permet de mettre des vidéos sur l'écran du téléphone.
 - Vidéo de DJEUDY : accord confirmé. **Aucun flou ni aucun nom dans une pub** (règle du fondateur) : la signature « Directed by DJEUDY » et le badge « @djeudy243 » sont **effacés et le décor reconstruit** avec LaMa (`tools/lama_wm.py` et `tools/lama_clip.py` ; modèle ONNX dans `/root/.cache/lama/lama.onnx`, à retélécharger depuis HF `Carve/LaMa-ONNX`). Ne jamais utiliser `delogo` ni le flou.
 - **5 novembre** : « PitUp, c'est quoi ? » v4 **validée** (« C'est bon, on passe »).
+
+## Vidéo « Toutes les boutiques en même temps » v1 (17 déc.)
+
+- Rue de Lubumbashi en 3D (Blender, `pitup/tools/lubumbashi_3d/`), d'après ses photos. Détails reconnaissables :
+  terre-plein rayé rouge et blanc, lampadaires rouges, taxis jaunes, toits en tôle de couleur, terril et cheminée.
+  Pas de noms de boutiques (sa demande). Les articles sont des photos détourées.
+- Montage : la rue rétrécit dans un téléphone ; vraie page produit (prix masqués) ; « Acheter maintenant » devient « Commande envoyée » ; puis fin signature.
+- Voix de la sœur (VoxCPM2, une prise retenue sur 3 par phrase). Musique : Mixkit « Tonight » (déjà utilisée, ne pas reprendre).
+- Mesuré : 22,1 s, −14,2 LUFS, crête −1,7 dB. Son avis : en attente.
