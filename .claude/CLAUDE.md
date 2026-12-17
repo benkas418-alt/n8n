@@ -1,14 +1,12 @@
 # Project memory (owner: benkas418)
 
-Loaded in every Claude Code session on this repository. Update it when a decision,
-a tool or a lesson must survive the session. Keep it under 150 lines.
+Loaded in every Claude Code session on this repository. Update it when a decision, a tool or a lesson must survive the session. Keep it under 150 lines.
 
 ## Owner and projects
 
 - The owner writes in French; answer in French. Preferences: direct, verified results,
   honest limits, no automatic agreement.
-- **Reports to the owner (2026-11-13: "Tes rapports, je ne les comprends pas")**: plain words,
-  short sentences, few numbers. No jargon (log loss, ECE, PSI, IC, millième, calibration, edge).
+- **Reports to the owner (2026-11-13: "Tes rapports, je ne les comprends pas")**: plain words, short sentences, few numbers. No jargon (log loss, ECE, PSI, IC, millième, calibration, edge).
   Say what happened, what it means for his bets, and what to do. One example beats a table.
 - **football-intel/**: football prediction platform (Python, FastAPI, PostgreSQL).
   Source of truth: `football-intel/docs/DECISIONS.md` (D1–D136), `docs/RESULTS.md`,
@@ -18,12 +16,11 @@ a tool or a lesson must survive the session. Keep it under 150 lines.
 - **PitUp**: delivery marketplace in Lubumbashi (customers, partner shops, couriers).
   The app is not in this repository; its video sources and notes are in `pitup/` (MEMORY.md; MARKETING-ET-MOTION.md for
   marketing, biases and 18 animation rules). Use the `prediction-modeling` skill for what to log.
-  PitUp's current memory is on branch `claude/pitup-video-direction-jpjm8l` (`pitup/memoire/`). Every video ends with
-  the animated signature logo: `pitup/tools/fin_signature/` (check with `check_fin.sh`). Reinstall the video workshop
-  (skills, VoxCPM2, earshot, Blender bpy, OpenMontage) with `bash pitup/tools/atelier_cloud.sh`.
+  Current memory: branch `claude/pitup-video-direction-jpjm8l`. Every video ends with `pitup/tools/fin_signature/`
+  (animated logo; `check_fin.sh`). Video workshop: `bash pitup/tools/atelier_cloud.sh`.
 - Work branches: `ccr-4d6bcf99-mmbgxo` and `claude/branche-higgsfield-974raq`. 2026-12-17: owner said no to also pushing a session's own branch there; push only to the branch the session names.
 
-## Skills in .claude/skills (177) — pick by theme
+## Skills in .claude/skills (177; ~180 more via atelier_cloud.sh) — pick by theme
 
 38 come from master (marketingskills v2: copywriting, ad-creative, social, sms, offers,
 referrals, onboarding, analytics, aso…; skill-creator, brainstorming, deep-research…).
