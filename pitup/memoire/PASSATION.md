@@ -53,6 +53,15 @@ Ce fichier est un point d'entrée : il résume l'essentiel et dit où se trouve 
 - Outils et pièges : `3-atelier/outils.md`. Réinstallation : `bash pitup/memoire/3-atelier/installer.sh tout` (écrit pour Linux ; sous Windows, passer par WSL ou Git Bash).
 - Liste des compétences et de leurs dépôts GitHub : `3-atelier/skills-et-depots.md`.
 
+
+## 5 bis. Mise à jour du 17 déc. (à lire avant la section 5)
+
+- **Motion identitaire v6 « ton cuivre a fait le tour du monde » : validée et publiée le 13 déc.** Fiche : `2-dossiers/motion-identite.md`. Statistiques TikTok demandées, pas encore reçues : les ranger dans `2-dossiers/performances-tiktok.md`.
+- **Retour après publication : « les plans sont flous ».** Les rushes de Lubumbashi étaient des copies TikTok en 576p. Règle : aucune source sous 1080p, demander les fichiers originaux aux créateurs (accord déjà obtenu). Une v6 nette sera refaite avec les originaux, même montage.
+- **Fin de toutes les vidéos = logo signature animé** : le P apparaît, la flèche entre dans le P, puis « PitUp », la signature, « Disponible sur » et les badges, pi-tup.com. Pièces : `python3 pitup/tools/logo_split2.py pitup/shared-assets/icon_white.png <assets>` ; montage : bloc `#cv` de la v6 (ou `pitup/tools/build_rj2.py`), avec `icon_final.png` affiché quand la flèche se cale.
+- **Les marques ne sont pas interdites** (seuls les prix et les chiffres à l'écran le sont). **L'appli va toujours dans un vrai téléphone 3D Blender.**
+- Compte Instagram : `pitup.rdc` (à reporter dans `pitup/instagram/voice.md`, fichier sur la branche principale).
+
 ## 5. Où en sont les vidéos (9 déc.)
 
 | Dossier | État |
