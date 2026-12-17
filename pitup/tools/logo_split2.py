@@ -4,6 +4,8 @@
 #   p_solid.png     the P with the arrow filled in (the page cuts the arrow out of it with a moving CSS mask)
 #   arrow_white.png the arrow alone, white
 #   mask_out.png    white outside the P: the arrow is drawn white only there, while it is still outside the P
+#   icon_final.png  the finished logo at the same place: swap it in when the arrow lands, so no thin edge stays
+#                   where the two moving masks meet
 # usage: python3 logo_split2.py <icon_white.png> <out dir>
 import sys, os
 import numpy as np
@@ -36,4 +38,5 @@ canvas(arrow).save(f"{out}/arrow_white.png")
 full = np.zeros((CH, CW), np.float32); full[OY:OY + ic.height, OX:OX + ic.width] = solid
 mo = Image.new("RGBA", (CW, CH), (255, 255, 255, 0)); mo.putalpha(Image.fromarray(((1 - full) * 255 + .5).astype(np.uint8)))
 mo.save(f"{out}/mask_out.png")
+canvas(ia).save(f"{out}/icon_final.png")
 print("ok", ic.size)
