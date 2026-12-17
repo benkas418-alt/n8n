@@ -18,6 +18,9 @@ a tool or a lesson must survive the session. Keep it under 150 lines.
 - **PitUp**: delivery marketplace in Lubumbashi (customers, partner shops, couriers).
   The app is not in this repository; its video sources and notes are in `pitup/` (MEMORY.md; MARKETING-ET-MOTION.md for
   marketing, biases and 18 animation rules). Use the `prediction-modeling` skill for what to log.
+  PitUp's current memory is on branch `claude/pitup-video-direction-jpjm8l` (`pitup/memoire/`). Every video ends with
+  the animated signature logo: `pitup/tools/fin_signature/` (check with `check_fin.sh`). Reinstall the video workshop
+  (skills, VoxCPM2, earshot, Blender bpy, OpenMontage) with `bash pitup/tools/atelier_cloud.sh`.
 - Work branches: `ccr-4d6bcf99-mmbgxo` and `claude/branche-higgsfield-974raq`. 2026-12-17: owner said no to also pushing a session's own branch there; push only to the branch the session names.
 
 ## Skills in .claude/skills (177) — pick by theme

@@ -5,6 +5,14 @@
 > Marketing, biais, éléments du site et 18 règles d'animation (21 novembre 2026) : `pitup/MARKETING-ET-MOTION.md`.
 > 19 règles d'expérience (§ 8) et commandes Instagram `/ig-*` (§ 9), 12 décembre 2026 : même fichier. Voix Instagram : `pitup/instagram/voice.md`.
 
+## Mise à jour du 17 décembre : atelier complet et fin de vidéo
+
+- **La mémoire PitUp à jour est sur la branche `claude/pitup-video-direction-jpjm8l`** (`pitup/memoire/`, PASSATION.md, règles, recettes). Ce fichier-ci date du 4 novembre.
+- **Fin de toutes les vidéos** : le logo signature animé (le P apparaît, la flèche entre dans le P, « PitUp », « Le commerce, simplement. », pi-tup.com, « Disponible sur » et les badges). Module prêt : `pitup/tools/fin_signature/` (`fin.js`, mode d'emploi, `check_fin.sh` qui refuse une page sans cette fin). Testé le 17 déc.
+- **Atelier** : `bash pitup/tools/atelier_cloud.sh` réinstalle tout (≈ 180 compétences, VoxCPM2, faster-whisper, earshot, sound design, Blender 5.2.5 en module `bpy`, OpenMontage). Testé le 17 déc.
+- **Format qui marche** (vidéo « Collage », beaucoup de vues) : la voix ouvre sur Lubumbashi (« Toi qui vis à Lubumbashi, tu n'as plus besoin de faire toutes les boutiques pour t'habiller »), les articles (chaussures, polos, t-shirts) arrivent sur les temps, environ 6 coupes par 10 s, 20 à 22 s, puis la fin signature.
+- **Voix** : clonage avec Voicebox sur le PC du fondateur (MIT ; moteurs Qwen3-TTS ou Chatterbox pour un usage commercial, jamais OmniVoice qui est non commercial) ou VoxCPM2 dans le cloud. Consentement écrit de la personne dont la voix est clonée ; ses enregistrements ne vont jamais dans ce dépôt public.
+
 ## 1. Contexte
 
 - **PitUp** : marketplace de Lubumbashi (RDC). Les clients commandent dans des boutiques partenaires (**+100 boutiques**, chiffre confirmé). PitUp livre. **Paiement à la livraison** uniquement.

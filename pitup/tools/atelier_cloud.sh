@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Reinstalls the whole PitUp video and motion workshop in a fresh cloud container (tested 17 Dec. 2026).
+# usage (from the n8n repository root): bash pitup/tools/atelier_cloud.sh
+# What it installs, outside the repository (lost when the container is reset):
+#   - the PitUp installer from branch claude/pitup-video-direction-jpjm8l (installer.sh tout):
+#     ~180 skills in ~/.claude/skills (HyperFrames, GSAP, motionsmith, motion-doctrine, earshot, sound,
+#     sound-effects, free-audio, remotion, mg-styles, lemo-opuscar, virality, ig-*...), VoxCPM2 voice cloning,
+#     faster-whisper, earshot, the sound-design venv;
+#   - Blender 5.2.5 LTS as the official bpy module from PyPI (download.blender.org is blocked here);
+#     run Blender scripts with /home/user/ext/bpyvenv/bin/python script.py (Cycles CPU works, Eevee needs EGL);
+#   - OpenMontage (AGPL-3.0: use it as a tool, never copy its code into this public repository).
+# About 20 GB of disk. No key, no payment.
+set -u
+S=${TMPDIR:-/tmp}/pitup-atelier; H=/home/user
+git fetch -q origin claude/pitup-video-direction-jpjm8l
+[ -d "$S" ] || git worktree add -f --detach "$S" FETCH_HEAD -q
+(cd "$S" && bash pitup/memoire/3-atelier/installer.sh tout)
+[ -x "$H/ext/bpyvenv/bin/python" ] || { python3 -m venv "$H/ext/bpyvenv" && "$H/ext/bpyvenv/bin/pip" install -q bpy==5.2.5; }
+"$H/ext/bpyvenv/bin/python" -c "import bpy; print('Blender', bpy.app.version_string)"
+if [ ! -d "$H/ext/OpenMontage/.venv" ]; then
+  mkdir -p "$H/ext" && { [ -d "$H/ext/OpenMontage" ] || git clone -q --depth 1 https://github.com/calesthio/OpenMontage.git "$H/ext/OpenMontage"; }
+  (cd "$H/ext/OpenMontage" && env -u VIRTUAL_ENV make setup >/dev/null 2>&1) && echo "OpenMontage ok" || echo "OpenMontage: setup failed"
+fi
+exit 0
