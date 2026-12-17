@@ -45,8 +45,8 @@ Changer `VERSION` dans `sw.js` à chaque changement de fichier, sinon les télé
 - **Vidéo de cours → texte** : le skill `watchreel` (dans `.claude/skills/`) transcrit une vidéo de cours.
   Coller le texte dans « Mes cours ». Vérifier les chiffres et les unités : la transcription peut se tromper.
 - **Sujet → vidéo d'explication** : `Vincentwei1021/anything2explainer` (licence non commerciale :
-  permis pour Forge, cours personnels, jamais pour PitUp). Installé dans les sessions cloud par le
-  script de démarrage de l'environnement.
+  permis pour Forge, jamais pour PitUp). Pas installé : sa voix ne parle que chinois ou anglais.
+  À cloner à la demande pour une vidéo de cours en anglais.
 - **Animations de maths et de physique** : Manim (`ManimCommunity/manim`, MIT, Python) fait des
   vidéos à la façon 3Blue1Brown. Utile pour une courbe de traction ou le diagramme Fe-C animé.
   Les animations de Forge restent en JavaScript dans la page, pour fonctionner hors ligne.
