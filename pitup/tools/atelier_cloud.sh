@@ -13,8 +13,13 @@
 set -u
 S=${TMPDIR:-/tmp}/pitup-atelier; H=/home/user
 git fetch -q origin claude/pitup-video-direction-jpjm8l
-[ -d "$S" ] || git worktree add -f --detach "$S" FETCH_HEAD -q
+if [ -d "$S" ]; then git -C "$S" checkout -q --detach FETCH_HEAD; else git worktree add -f --detach "$S" FETCH_HEAD -q; fi
 (cd "$S" && bash pitup/memoire/3-atelier/installer.sh tout)
+# The founder's own skills live in that branch's .claude/skills: pitup-studio (orchestrator: which skill at which
+# step), pitup-motion (image chain), pitup-son (sound chain), pitup-apprentissage (memory). Load pitup-studio first.
+for n in pitup-studio pitup-motion pitup-son pitup-apprentissage pitup-content-engine conversion-copywriting-engine viral-psychology-strategist; do
+  [ -d "$S/.claude/skills/$n" ] && rm -rf "$HOME/.claude/skills/$n" && cp -r "$S/.claude/skills/$n" "$HOME/.claude/skills/"
+done
 [ -x "$H/ext/bpyvenv/bin/python" ] || { python3 -m venv "$H/ext/bpyvenv" && "$H/ext/bpyvenv/bin/pip" install -q bpy==5.2.5; }
 "$H/ext/bpyvenv/bin/python" -c "import bpy; print('Blender', bpy.app.version_string)"
 if [ ! -d "$H/ext/OpenMontage/.venv" ]; then

@@ -15,10 +15,10 @@ Loaded in every Claude Code session on this repository. Update it when a decisio
   follow the choice; the e-mail stays on Hermès. Bookmakers > LightGBM > Hermès on goals (D108). Line-ups and late news are already in the closing price (D117) and betPawa follows Pinnacle within minutes (D118).
 - **PitUp**: delivery marketplace in Lubumbashi (customers, partner shops, couriers).
   The app is not in this repository; its video sources and notes are in `pitup/` (MEMORY.md; MARKETING-ET-MOTION.md for
-  marketing, biases and 18 animation rules). Use the `prediction-modeling` skill for what to log.
-  Current memory: branch `claude/pitup-video-direction-jpjm8l`. Every video ends with `pitup/tools/fin_signature/`
-  (animated logo; `check_fin.sh`). Video workshop: `bash pitup/tools/atelier_cloud.sh`.
-- Work branches: `ccr-4d6bcf99-mmbgxo` and `claude/branche-higgsfield-974raq`. 2026-12-17: owner said no to also pushing a session's own branch there; push only to the branch the session names.
+  marketing, biases and 18 animation rules); `prediction-modeling` for what to log. Memory: branch `claude/pitup-video-direction-jpjm8l` (`pitup/memoire/`). Every video ends with `pitup/tools/fin_signature/`
+  (`check_fin.sh`). Workshop: `bash pitup/tools/atelier_cloud.sh`. Owner's rule (17 Dec.): load skill `pitup-studio` first
+  (it picks the skill for each step), then `pitup-motion`/`pitup-son`; grade every film with `pitup/tools/grade.py`; find-skills for gaps.
+- Push only to the branch the session names (owner, 2026-12-17: not also to ccr-4d6bcf99-mmbgxo or claude/branche-higgsfield-974raq).
 
 ## Skills in .claude/skills (177; ~180 more via atelier_cloud.sh) — pick by theme
 
