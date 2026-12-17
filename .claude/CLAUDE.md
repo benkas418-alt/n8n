@@ -20,7 +20,7 @@ a tool or a lesson must survive the session. Keep it under 150 lines.
   marketing, biases and 18 animation rules). Use the `prediction-modeling` skill for what to log.
 - Work branches: `ccr-4d6bcf99-mmbgxo` and `claude/branche-higgsfield-974raq`; push both.
 
-## Skills in .claude/skills (165) — pick by theme
+## Skills in .claude/skills (177) — pick by theme
 
 38 come from master (marketingskills v2: copywriting, ad-creative, social, sms, offers,
 referrals, onboarding, analytics, aso…; skill-creator, brainstorming, deep-research…).
@@ -29,7 +29,7 @@ Where names overlapped, master's newer version was kept. Main ones added by us:
 | Theme | Skills |
 |---|---|
 | Agents, AI apps, automation | ai-agent-engineering, vercel-ai-sdk, activepieces-automation, agent-designer, agent-workflow-designer, rag-architect, senior-prompt-engineer |
-| Claude Code itself | claude-code-workflow (+ Boris Cherny tips), karpathy-guidelines, fable-method (explicit only), deep-work-mode (our own), claude-agent-sdk-app (build own agents, e.g. Cassie) |
+| Claude Code itself | claude-code-workflow (+ Boris Cherny tips), karpathy-guidelines, fable-method (explicit only), deep-work-mode (our own), claude-agent-sdk-app (build own agents, e.g. Cassie). Plan and code (obra/superpowers chain): brainstorming → spec-driven-development → writing-plans → executing-plans → test-driven-development, systematic-debugging → verification-before-completion → requesting/receiving-code-review → finishing-a-development-branch; using-git-worktrees; subagent-driven-development only when the owner asks for agents; shipping-and-launch; find-skills (search new skills) |
 | Football data and models | football-data-sources, prediction-modeling, statistical-analyst, senior-data-scientist, experiment-designer, pandas-pro |
 | Video (Higgsfield) | watchreel (watch any reel or video: frames, transcript, reel facts; per-project notes in its references/our-projects.md), business-motion-film, motionmaxxing, lemo-opuscar (~100 code film styles), ffmpeg-skill, seedance-video (our own), html-reel, video-to-superprompt, video-content-strategist, cinematic-scroll-site |
 | Marketing, copy, social | copywriting, copy-editing, content-strategy, content-humanizer, social-content, social-media-manager, social-media-analyzer, ad-creative, paid-ads, marketing-psychology, launch-strategy, referral-program, pricing-strategy, marketing-context, marketing-ideas |
@@ -84,6 +84,7 @@ newest one when the owner says "reprends où on s'est arrêtés". Project plugin
 | langchain-ai/lca-managed-agents (2026-11-27) | Not installed: LangChain course starter (design agent in Slack), needs a paid Anthropic key and LangSmith |
 | ranxianglei/billion-context + 13 reels (2026-11-30) | billion-context not installed: MIT proxy that reads and rewrites every request between the agent and the model API (certificate interception for some clients); Claude Code already compacts and cloud sessions cannot route through it. Skills reel: find-skills and Superpowers parts (brainstorming, dispatching-parallel-agents) already here; claude-mem rejected like ora-mcp; Impeccable installed 2026-12-02 (owner said yes); Watch skill + free Gemini key proposed. Open-source list: Chatwoot noted for PitUp chat. Marketing reels in pitup/MARKETING-ET-MOTION.md § 7 |
 | chevgan/watchreel + 7 Instagram reels (2026-12-17) | Installed: watchreel (MIT; full on the owner's PC, in the cloud Instagram shows a login page and OCR models are blocked), business-motion-film (echris6/motion-video-kit), motionmaxxing, lemo-opuscar, ffmpeg-skill (MIT/Apache, no keys; ffmpeg-skill not yet run here). Forge only, on request: Vincentwei1021/anything2explainer (PolyForm Noncommercial, never for PitUp; voice in Chinese or English only, so not auto-installed). Not installed: rea-video, huashu-motion (watermark), video-talkcraft (non-commercial), openfilm, FreeVideo (8 GB GPU), claude-video (keys), Sujar-Henry/pitch-replay (broadcast tracking, no betting value, D117). Notes: pitup/MARKETING-ET-MOTION.md § 10, polytech/README.md. Instagram share links: resolve to /reel/ with headless Chromium before vidIQ. 5 reels left (EQhy85tcL, ER9CubO7d, DczVBSZ1e, EGCbDrSkb, FU4eBuSu9) after the 31 Dec credit reset |
+| obra/superpowers, addyosmani/agent-skills, vercel-labs/skills find-skills (2026-12-17) | Installed: 11 superpowers skills (MIT; using-superpowers and its SessionStart hook left out, "superpowers:" prefixes removed), addyosmani's spec-driven-development and shipping-and-launch (the rest overlaps), find-skills updated. Search: `NODE_USE_ENV_PROXY=1 npx -y skills find <words>` (skills.sh and www.skills.sh allowed in the environment; without the variable Node skips the proxy and prints "No skills found") |
 | 3641397194-wq/gpt6-Astra, claude-code-best/claude-code, asgeirtj/system_prompts_leaks | Refused: jailbreak injector with unknown relay; unauthorised reconstruction of proprietary code; leaked confidential prompts |
 
 ## Owner's betting habits (betPawa; stated 2026-10-30)
@@ -129,8 +130,7 @@ The cloud container is reset between sessions. Reinstall the external tools with
 
 - `pkill -f`/`pgrep -f` with a pattern that also appears in the current command kills
   the current shell (exit 144). Find PIDs in one call, kill them in another.
-- uv in the image is old (0.11): install a recent uv with pip in a venv for Python 3.14.
-- sofascore_scraper crashes on Python 3.13 (`_ThreadHandle`); use Python 3.14.
+- uv in the image is old (0.11): install a recent uv with pip in a venv for Python 3.14. sofascore_scraper crashes on Python 3.13 (`_ThreadHandle`); use Python 3.14.
 - Big GitHub repos (hudl/open-data) stall through the proxy; fetch only needed folders.
 - Shot/feature files change column names between seasons: check coverage per period. football-data.co.uk: each file the morning after the site updates it, results Mon/Thu, fixtures Wed/Sat, via its cache (D126); never commit its CSVs.
 - Environment setup script runs before the repo exists: it must be self-contained and end with `exit 0`.
