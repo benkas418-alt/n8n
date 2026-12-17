@@ -34,4 +34,9 @@ if [ ! -d "$H/ext/video-use" ]; then git clone -q --depth 1 https://github.com/b
 if [ ! -d "$SK/brag-slim" ]; then
   git clone -q --depth 1 https://github.com/latent-spaces/brag.git "$H/ext/brag" && cp -r "$H/ext/brag/skills/brag-slim" "$SK/"
 fi
+# Blender method skills (arjun988/blender-skills, MIT), the film subset only, renamed blender-<name>.
+if [ ! -d "$SK/blender-realistic-style" ]; then
+  git clone -q --depth 1 https://github.com/arjun988/blender-skills.git "$H/ext/blender-skills" && for s in blender-director realistic-style lighting rendering lookdev materials texture-workflow set-dressing environment-artist scene-assembly camera-cinematography compositing vegetation-artist archviz procedural-modeling geometry-nodes prop-artist vehicle-artist qa-review animation vfx-fx uv-workflow; do
+    d="$SK/blender-${s#blender-}"; cp -r "$H/ext/blender-skills/.claude/skills/$s" "$d" && sed -i "0,/^name: .*/s//name: $(basename "$d")/" "$d/SKILL.md"; done
+fi
 exit 0
