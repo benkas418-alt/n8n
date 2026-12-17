@@ -1,0 +1,128 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Poppins;font-weight:500;src:url(assets/fonts/poppins-500.woff2)}
+@font-face{font-family:Poppins;font-weight:600;src:url(assets/fonts/poppins-600.woff2)}
+@font-face{font-family:Poppins;font-weight:700;src:url(assets/fonts/poppins-700.woff2)}
+@font-face{font-family:Poppins;font-weight:800;src:url(assets/fonts/poppins-800.woff2)}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2)}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#efe9dd;font-family:Poppins,sans-serif}
+/* the street film, later shrunk into the phone screen */
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px;overflow:hidden}
+#b3d,#b3dLast{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,22,.55) 0%,rgba(8,14,22,0) 30%,rgba(8,14,22,0) 68%,rgba(8,14,22,.5) 100%)}
+/* phone frame: flat, front view (graphics stay flat in the brand style) */
+#dev{position:absolute;left:325px;top:510px;width:430px;height:900px;transform-origin:215px 450px;pointer-events:none}
+#dev .bz{position:absolute;inset:0;border-radius:70px;border:16px solid #050506;box-sizing:border-box;
+  box-shadow:0 0 0 4px #c9ccd1,0 0 0 6px #6d7076,0 0 0 7px #0a0a0c,0 40px 80px rgba(13,27,42,.28)}
+#dev .isl{position:absolute;left:50%;top:30px;width:120px;height:34px;margin-left:-60px;border-radius:17px;background:#050506}
+#hole{position:absolute;left:16px;top:16px;width:398px;height:868px;border-radius:54px;overflow:hidden}
+#app{position:absolute;left:0;top:0;width:398px;height:868px;opacity:0}
+#app img{position:absolute;left:0;top:0;width:100%;height:100%}
+#tap{position:absolute;left:73.8%;top:86.1%;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid rgba(31,136,201,.9);opacity:0}
+#sent{position:absolute;left:52.1%;top:83.6%;width:43.6%;height:5.0%;border-radius:10px;background:#1f88c9;color:#fff;
+  display:flex;align-items:center;justify-content:center;gap:6px;font:600 12.5px Poppins;white-space:nowrap;opacity:0}
+#sent svg{width:15px;height:15px}
+/* type */
+.cap{position:absolute;left:70px;right:70px;color:#fff;font-weight:800;letter-spacing:-2px;line-height:1.02;text-shadow:0 6px 28px rgba(0,0,0,.35)}
+.cap .w{display:inline-block;opacity:0}
+.it{font-family:"Instrument Serif";font-style:italic;font-weight:400;letter-spacing:0}
+.dark{color:#0d1b2a;text-shadow:none}
+#kick{position:absolute;left:0;right:0;top:206px;text-align:center;color:#fff;font:600 30px Poppins;letter-spacing:10px;opacity:0;text-shadow:0 4px 20px rgba(0,0,0,.4)}
+#hook{top:262px;font-size:104px;text-align:center}
+#hook .it{font-size:118px}
+.lab{top:1540px;font-size:84px;text-align:center}
+.lab .it{font-size:96px}
+#cent{top:250px;text-align:center}
+#cent .big{font-size:230px;letter-spacing:-8px;display:block;line-height:.9}
+#cent .mid{font-size:96px}
+#cent .it{font-size:100px}
+#tout{top:160px;font-size:84px;text-align:center}
+#tout .it{font-size:100px;color:#1f88c9}
+.cmd{top:150px;font-size:76px;text-align:center}
+.cmd .it{color:#1f88c9;font-size:90px}
+#wipe{position:absolute;inset:0;background:#1f88c9;z-index:40;clip-path:circle(0px at 677px 1626px)}
+</style>
+<script src="gsap.min.js"></script><script src="fin.js"></script>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="22.1" data-width="1080" data-height="1920">
+  <div id="stage">
+    <img id="b3dLast" src="assets/b3d_last.jpg" alt="">
+    <video id="b3d" class="clip" src="assets/b3d.mp4" data-start="0" data-duration="12.533" data-track-index="0" muted playsinline></video>
+    <div id="shade"></div>
+  </div>
+  <div id="dev"><div id="hole"><div id="app"><img src="assets/product.png" alt=""><div id="tap"></div>
+    <div id="sent"><svg viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Commande envoyée</div></div></div>
+    <div class="bz"></div><div class="isl"></div></div>
+
+  <div id="kick">LUBUMBASHI</div>
+  <div class="cap" id="hook"><span class="w">Toutes</span> <span class="w">les</span> <span class="w">boutiques</span><br><span class="w it">en même temps ?</span></div>
+  <div class="cap lab" id="l1"><span class="w">Un</span> <span class="w">polo</span> <span class="w it">ici.</span></div>
+  <div class="cap lab" id="l2"><span class="w">Des</span> <span class="w">baskets</span> <span class="w it">là-bas.</span></div>
+  <div class="cap lab" id="l3"><span class="w">Tu</span> <span class="w">compares,</span><br><span class="w it">tu choisis.</span></div>
+  <div class="cap" id="cent"><span class="w big">+100</span><span class="w mid">boutiques</span><br><span class="w it">sans bouger de chez toi.</span></div>
+  <div class="cap dark" id="tout"><span class="w">Et</span> <span class="w">tout</span> <span class="w">ça,</span><br><span class="w it">depuis ton téléphone.</span></div>
+  <div class="cap dark cmd" id="c1"><span class="w">Tu</span> <span class="w it">commandes.</span></div>
+  <div class="cap dark cmd" id="c2"><span class="w">On</span> <span class="w">te</span> <span class="w it">livre.</span></div>
+  <div class="cap dark cmd" id="c3"><span class="w">Tu</span> <span class="w">paies</span> <span class="w">à</span> <span class="w it">la livraison.</span></div>
+  <div id="wipe"></div>
+</div>
+<script>
+// Times in seconds, set on the voice (word times from whisper).
+const T = window.T || {hook:.3, polo:3.85, basket:4.95, compare:6.2, cent:8.6, zoom:11.0, tout:12.5, app:14.1, tap:15.7,
+  c1:15.4, c2:16.04, c3:16.8, wipe:17.4, fin:17.95};
+const tl = gsap.timeline({paused:true});
+const root = document.getElementById("root");
+PitUpFin.mount(root, {assets:"assets/fin"});
+
+const words = (sel, t, st = .07) => tl.fromTo(sel + " .w", {opacity:0, y:46}, {opacity:1, y:0, duration:.55, stagger:st, ease:"expo.out"}, t);
+const out = (sel, t) => tl.to(sel, {opacity:0, y:-24, duration:.3, ease:"power2.in"}, t);
+
+// street film: the opening shade fades as we reach the windows
+tl.fromTo("#kick", {opacity:0, y:20}, {opacity:1, y:0, duration:.8, ease:"expo.out"}, T.hook);
+words("#hook", T.hook + .15, .09);
+out("#kick, #hook", T.polo - .35);
+tl.to("#shade", {opacity:.55, duration:.6}, T.polo - .3);
+words("#l1", T.polo); out("#l1", T.basket - .3);
+words("#l2", T.basket); out("#l2", T.compare - .3);
+words("#l3", T.compare); out("#l3", T.cent - .35);
+tl.to("#shade", {opacity:1, duration:.5}, T.cent - .4);
+words("#cent", T.cent, .12); out("#cent", T.zoom + .3);
+tl.to("#shade", {opacity:0, duration:.6}, T.zoom);
+
+// the street shrinks into the phone screen: one progress value drives the film and the frame together
+const K = 1.45, CY = 212, HW = 398, HH = 868;
+const S = Math.max(HW * K / 1080, HH * K / 1920);
+const z = {p:0};
+const stage = document.getElementById("stage"), dev = document.getElementById("dev");
+const sm = (a, b, x) => { const u = Math.min(1, Math.max(0, (x - a) / (b - a))); return u * u * (3 - 2 * u); };
+const put = () => {
+  const p = z.p, s = 1 + (S - 1) * p, q = sm(0, .45, p);
+  const f = (Math.max(1080 / HW, 1920 / HH) * (1 - q) + (K / S) * q) * s;   // frame scale: its hole always matches the visible film
+  const iw = Math.max(0, (1080 - HW * f / s) / 2), ih = Math.max(0, (1920 - HH * f / s) / 2), r = 54 * f / s;
+  stage.style.transform = `translateY(${CY * p}px) scale(${s})`;
+  stage.style.clipPath = `inset(${ih}px ${iw}px round ${r * q}px)`;
+  dev.style.transform = `translateY(${CY * p - 0}px) scale(${f})`;
+  dev.style.opacity = q > .02 ? 1 : 0;
+};
+tl.set(z, {p:0, onUpdate:put}, 0);
+tl.to(z, {p:1, duration:1.6, ease:"power3.inOut", onUpdate:put}, T.zoom);
+words("#tout", T.tout, .08); out("#tout", T.c1 - .3);
+
+// the app: product page slides up over the street, a tap on "Acheter maintenant", the order is sent
+tl.fromTo("#app", {opacity:1, yPercent:100}, {yPercent:0, duration:.7, ease:"expo.out"}, T.app);
+tl.fromTo("#tap", {opacity:0, scale:.4}, {opacity:1, scale:1, duration:.18, ease:"power2.out"}, T.tap - .25);
+tl.to("#tap", {opacity:0, scale:1.6, duration:.35, ease:"power2.out"}, T.tap - .05);
+tl.fromTo("#sent", {opacity:0, scale:.92}, {opacity:1, scale:1, duration:.3, ease:"back.out(2.2)"}, T.tap);
+words("#c1", T.c1); out("#c1", T.c2 - .25);
+words("#c2", T.c2); out("#c2", T.c3 - .25);
+words("#c3", T.c3); out("#c3", T.wipe + .1);
+
+// blue grows out of the button, then the signature ending
+tl.to("#wipe", {clipPath:"circle(2300px at 677px 1626px)", duration:.6, ease:"power3.in"}, T.wipe);
+const end = PitUpFin.add(tl, T.fin);
+tl.set({}, {}, end + 1.6);
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl; tl.seek(0);
+</script></body></html>
