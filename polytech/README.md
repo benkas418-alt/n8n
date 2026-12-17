@@ -39,3 +39,17 @@ Changer `VERSION` dans `sw.js` à chaque changement de fichier, sinon les télé
 - Diagramme Fe-C simplifié (lignes droites, zone δ omise).
 - La clé Gemini est stockée sur l'appareil, en clair, dans `localStorage`.
 - pdf.js 4.10.38 (Apache-2.0) est copié dans `vendor/pdfjs/`.
+
+## Outils vidéo et idées (17 décembre 2026)
+
+- **Vidéo de cours → texte** : le skill `watchreel` (dans `.claude/skills/`) transcrit une vidéo de cours.
+  Coller le texte dans « Mes cours ». Vérifier les chiffres et les unités : la transcription peut se tromper.
+- **Sujet → vidéo d'explication** : `Vincentwei1021/anything2explainer` (licence non commerciale :
+  permis pour Forge, cours personnels, jamais pour PitUp). Installé dans les sessions cloud par le
+  script de démarrage de l'environnement.
+- **Animations de maths et de physique** : Manim (`ManimCommunity/manim`, MIT, Python) fait des
+  vidéos à la façon 3Blue1Brown. Utile pour une courbe de traction ou le diagramme Fe-C animé.
+  Les animations de Forge restent en JavaScript dans la page, pour fonctionner hors ligne.
+- **Idée vue dans un reel (ahaboard.ai)** : l'étudiant envoie la photo d'un exercice, l'appli dessine la
+  solution étape par étape avec la voix. Forge a déjà les animations et la lecture à voix haute ; une
+  version « photo d'exercice → solution guidée » avec la clé Gemini gratuite serait la suite logique.

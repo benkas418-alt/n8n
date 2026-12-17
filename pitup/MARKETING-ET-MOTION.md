@@ -208,3 +208,27 @@ Elles écrivent des brouillons ; **elles ne publient jamais**, c'est le fondateu
 - Leurs fichiers de travail sont dans `pitup/instagram/` : `voice.md` (déjà rempli depuis MEMORY.md, avec des « À COMPLÉTER »), puis `swipe.md`, `plan.md` et `log.md` quand ils sont créés.
 - **Limite** : l'outil `/ig-human` et sa liste de mots sont faits pour l'anglais. En français, ses notes sont indicatives seulement ; relire soi-même.
 - Les règles de MEMORY.md (pas de chiffres inventés, pas de prix, badges des stores à la fin) passent avant les conseils de ces commandes.
+
+## 10. Reels du 17 décembre 2026 : outils vidéo et animation
+
+Regardés avec vidIQ. Ce sont des listes d'outils, pas des leçons de marketing.
+
+**Installés dans `.claude/skills/`** (pour les pubs et reels PitUp) :
+
+| Skill | À quoi il sert pour PitUp |
+|---|---|
+| `watchreel` | Regarder un reel (concurrent ou PitUp) : accroche, coupes, rythme, appel à l'action. Complet sur le PC du fondateur ; dans le cloud, Instagram bloque |
+| `business-motion-film` | Pub courte (15–40 s) qui vend un résultat réel : une commande, une boutique partenaire. Règle : ne rien promettre que les boutiques ne tiennent pas |
+| `motionmaxxing` | Film promo ou animation de marque « fait par un pro », en HTML/GSAP avec HyperFrames. Voix ElevenLabs facultative |
+| `lemo-opuscar` | Bibliothèque d'environ 100 styles de film faits en code (aquarelle, ukiyo-e, éclaté produit…) : choisir un style pour la direction artistique |
+| `ffmpeg-skill` | Montage rapide : couper, sous-titrer, passer en vertical, régler le son, exporter pour Reels/TikTok |
+
+**Pas installés, à garder en tête** :
+- `alchaincyf/huashu-motion` (MIT) : fait la même chose que motionmaxxing et ajoute par défaut « Made with huashu-motion » à la fin des films.
+- `JuneYaooo/rea-video` (Apache-2.0) : décortique une vidéo plan par plan ; `reverse-any-video` et `watchreel` le font déjà.
+- `Vincentwei1021/video-talkcraft` et `anything2explainer` : licence **non commerciale**, donc interdits pour PitUp.
+- `openfilm/openfilm` : éditeur de film dans le navigateur, une appli entière plutôt qu'un skill.
+- `FlashML-org/FreeVideo` : génère des vidéos IA sur le PC, mais il faut une carte graphique d'au moins 8 Go.
+- **RePixel** (appli de bureau, gratuite, hors ligne) : agrandit et nettoie les photos. Utile pour les photos produits des boutiques. À installer sur le PC si besoin.
+- Pour le site pi-tup.com : **Lenis** (défilement fluide, MIT) et **Vanta.js** (fonds animés 3D, MIT). Le skill `gsap` est déjà là. Garder l'option « réduire les animations ».
+- Logiciels d'animation gratuits pour le PC : Motion Canvas (vidéos en code), Friction (graphismes animés), OpenToonz, Synfig, Pencil2D (dessin animé), Natron (effets), FreeMoCap (capture de mouvement avec une webcam).
