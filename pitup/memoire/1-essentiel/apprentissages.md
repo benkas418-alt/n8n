@@ -6,6 +6,8 @@ Format : date · contexte · ce qu'il a dit (au plus près de ses mots) · ce qu
 
 ## 2026-12-13
 
+- **« Il y a certaines choses que tu as changées par rapport à l'ending des vidéos. Les logos arrivent seulement comme ça avec les badges […] Alors qu'avant, il y avait la flèche. D'abord, le P de PitUp apparaissait. La flèche venait entrer dans le P. Ça faisait une belle animation. Mais tu as bougé ça. »** Cause : depuis les motions de décembre, j'ai écrit chaque fin à la main avec le logo entier qui glisse. Les pièces de l'animation (`logo_split.py`) étaient restées dans le dossier temporaire, effacé depuis. Retenu : la fin signature est une règle (`regles.md`) ; ses pièces se refont avec `pitup/tools/logo_split2.py`, qui est dans le dépôt. Les autres ajouts (compétences, script d'installation) restent comme ils sont.
+
 - **v6 après publication : « Les plans sont flous (la majorité). »** C'est vrai : ses rushes sont des vidéos TikTok retéléchargées en 1024 × 576 à environ 1 Mb/s, recadrées en vertical, donc agrandies environ 3 fois. Je l'avais signalé, mais j'ai monté quand même. Or la règle « Netteté d'abord » (14 nov.) dit qu'un plan flou est refusé, même s'il est le seul à montrer Lubumbashi. Retenu :
   - **aucune source sous 1080 p dans le sens de la vidéo** : un plan horizontal en 576 p ne va pas dans une vidéo verticale ;
   - **demander les fichiers d'origine aux créateurs** (il a leur accord) au lieu de travailler sur des copies TikTok ;

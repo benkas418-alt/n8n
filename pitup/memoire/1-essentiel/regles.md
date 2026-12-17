@@ -123,6 +123,7 @@ Une règle ne se supprime que si le fondateur dit le contraire ; noter alors la 
 
 - **L'accroche nomme Lubumbashi et promet quelque chose au spectateur** (3 déc.) : modèle qui a fait plus de 10K vues et 850 likes : « À Lubumbashi, tu peux trouver tout ce que tu veux ». Refusé : une phrase abstraite ou poétique (« Derrière chaque logo, quelqu'un d'ici »). Test : la phrase dit-elle au spectateur ce qu'il y gagne, dans sa ville, dès la première seconde ?
 
+- **Fin de vidéo = le logo signature animé** (13 déc., ses mots : « d'abord, le P de PitUp apparaissait. La flèche venait entrer dans le P. Ça faisait une belle animation. Mais tu as bougé ça ») : le P plein apparaît, la flèche monte le long de sa tige et entre dans le P, puis le mot « PitUp », le slogan, pi-tup.com et les badges. Ne jamais remplacer par un logo qui apparaît d'un bloc. Pièces : `python3 pitup/tools/logo_split2.py pitup/shared-assets/icon_white.png <assets>` ; code de la page : bloc `#cv` / `#ps` / `#aw` de `pitup/tools/build_rj2.py`. Son : un souffle quand la flèche part, un pop quand elle se cale.
 - **La marque dans les 3 premières secondes** (19 nov.) : « une nouvelle personne… comment il va savoir que c'est PitUp ? En regardant jusqu'à la fin. » Nommer PitUp dans la 1re ou 2e phrase et montrer le logo 2D dès la première image.
 
 - Accroche : **un plan large un peu aérien, puis un ou deux plans de détail** (« un grand truc, poup, un petit truc »). Cinq secondes sans texte ni voix.
