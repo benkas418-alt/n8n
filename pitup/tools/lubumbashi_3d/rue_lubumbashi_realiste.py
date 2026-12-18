@@ -206,11 +206,11 @@ for mm, bright in ((m_bar_wht, 1.9),):     # white paint: lift the grey concrete
 BAR_M = bar_src.matrix_world.copy()
 
 # ---------- materials ----------
-FAC = [("beige_wall_001", "#f3ead8", 1.05), ("damaged_plaster", "#e9c690", 1.15), ("painted_concrete", "#dcbc8e", 1.1),
-       ("painted_concrete", "#b9d2dc", 1.15), ("beige_wall_001", "#c4dccb", 1.05), ("concrete_wall_008", "#f4efe6", 1.35),
+FAC = [("beige_wall_001", "#f6eedf", 1.6), ("damaged_plaster", "#e9c690", 1.15), ("beige_wall_001", "#e6c28f", 1.55),
+       ("blue_plaster_weathered", None, 1.0), ("beige_wall_001", "#c9e0cf", 1.55), ("beige_wall_001", "#fbf6ee", 1.7),
        ("damaged_plaster", "#eab79a", 1.1)]
 m_fac = [pbr(f"fac{i}", t, 2.2, tint, br, .6, grime=.9) for i, (t, tint, br) in enumerate(FAC)]
-m_white = pbr("white", "painted_concrete", 2.0, "#fbf7ef", 1.25, .4, grime=.8)
+m_white = pbr("white", "beige_wall_001", 2.0, "#fdfaf4", 1.75, .4, grime=.8)
 m_trim = mat("trim", "#0d1b2a", .45)
 m_road = pbr("road", "asphalt_02", 3.0, None, .85, .8, road_dust=True)
 m_laterite = pbr("laterite", "cracked_red_ground", 2.5, "#e0a080", 1.0, 1.0)
@@ -226,11 +226,11 @@ m_shutter = pbr("shutter", "corrugated_iron", .6, "#c4c8ca", 1.1, .5, metal=.7)
 m_awn = mat("awning", "#1f88c9", .6)
 m_glass = mat("shopglass", "#1a2633", .04)
 m_uglass = mat("upglass", "#2a3a48", .03, metal=.2)
-m_inside = pbr("inside", "painted_concrete", 3.0, "#efe6d8", 1.25, .15)
+m_inside = pbr("inside", "beige_wall_001", 3.0, "#f3ece2", 1.6, .1)
 m_pod = mat("pod", "#f7f3ec", .35, coat=.4)
 m_slag = pbr("slag", "dirt", 8.0, "#4a4442", .9, 1.0)
 m_brick = pbr("brick", "concrete_wall_008", 2.0, "#9a4c34", 1.3, .6)
-m_band = pbr("band", "painted_concrete", 2.0, "#e8e0d2", 1.1, .4)
+m_band = pbr("band", "beige_wall_001", 2.0, "#efe8dc", 1.6, .4)
 m_red = mat("redpaint", "#b5241e", .38, coat=.3)
 m_lane = mat("lane", "#e9e6df", .7)
 m_iron = mat("iron", "#1c1c1c", .5, metal=.5)
