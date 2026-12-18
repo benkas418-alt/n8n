@@ -280,8 +280,15 @@ def day_tickets(matches: list[dict], journal: dict, today: date, n_days: int = 2
         for m in sorted(by_day[d], key=lambda m: str(m.get("kickoff_utc") or "")):
             legs = match_legs(m, journal, BUILDERS[builder][2])
             if BUILDERS[builder][3]:
-                from footintel.analysis.checks import against, check
+                from footintel.analysis.checks import MEASURED_MARGIN, against, check, market_family
 
+                # D140: an estimated price uses the margin measured on the owner's real betPawa
+                # prices when there is one, as check 4 does; prices read on betPawa stay as read.
+                for x in legs:
+                    mg = MEASURED_MARGIN.get(market_family(x["key"]))
+                    if not x["known"] and mg is not None:
+                        x["price"] = round(1 / x["prob"] * (1 - mg), 2)
+                        x["ev"] = round(x["price"] * x["prob"] - 1, 4)
                 counter = against(m.get("counter") or [], "h" if m["p1"] >= m["p2"] else "a")
                 legs = [x | check(x, m, cell_of(x["key"], x["prob"], m["p1"], m["p2"]), counter,
                                   margin(x["key"], x["prob"])) for x in legs]
