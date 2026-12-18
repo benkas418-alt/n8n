@@ -757,3 +757,12 @@ nav a, :root[data-theme="light"] nav a, .tab, :root[data-theme="light"] .tab { c
 .ticket .tk-link, .finding .open-link { display: inline-flex; align-items: center; min-height: 44px; }
 .finding.warn { border: 1px solid var(--warn); background: color-mix(in srgb, var(--warn) 10%, var(--bg)); color: var(--text); }
 .finding.warn b { color: var(--text); }
+
+/* D138: Scénarios du week-end. */
+.scenario h3 { font-size: var(--fs-sm, .9rem); margin: var(--space-4, 16px) 0 4px; color: var(--muted); font-weight: 600; }
+.scenes { list-style: none; margin: 0; padding: 0; }
+.scenes li { display: grid; grid-template-columns: 1fr; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.scenes li:last-child { border-bottom: 0; }
+.scenes .sc-text { font-weight: 600; }
+.scenes .sc-now, .scenes .sc-past { font-size: var(--fs-sm, .9rem); }
+@media (min-width: 720px) { .scenes li { grid-template-columns: 2fr 1fr 1.6fr; align-items: baseline; gap: 12px; } }

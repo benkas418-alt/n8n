@@ -679,12 +679,30 @@ def tickets(model: str = "hermes") -> dict:
     with every alternative of each match. Market 1X2 and over 2.5 when known, else the model's."""
     from datetime import UTC, datetime
 
-    from footintel.analysis import scenario_adjust
-    from footintel.analysis.decision import decide
-    from footintel.analysis.tickets import LOCAL_OFFSET, day_tickets, load_journal
-    from footintel.config import get_settings
+    from footintel.analysis.tickets import BUILDER, LOCAL_OFFSET, day_tickets, load_journal
 
     board = value_board(days=4, model=model)["matches"]
+    matches = decided_matches(board, model)
+    today = (datetime.now(UTC) + LOCAL_OFFSET).date()
+    journal = load_journal()
+    # Phase 0 (D130): the exact inputs of the day's tickets, so a test can rebuild them.
+    LAST_BOARD[model] = board
+    LAST_TICKET_INPUTS[model] = {"view": model, "today": today.isoformat(), "builder": BUILDER, "matches": matches,
+                           "journal": [[h, a, k, p] for (h, a, k), p in journal.items()]}
+    return {"view": model, "days": day_tickets(matches, journal, today),
+            "note": "Cotes betPawa vérifiées sur les captures du propriétaire quand « vérifiée », sinon estimées "
+                    "par la marge mesurée de chaque marché (docs/RESULTS.md). Aucun avantage démontré sur le marché."}
+
+
+def decided_matches(board: list[dict], model: str = "hermes") -> list[dict]:
+    """The board's matches still to play, with the probabilities the tickets use (D131) and each
+    team's domestic league (to find the owner's teams in cups)."""
+    from datetime import UTC, datetime
+
+    from footintel.analysis import scenario_adjust
+    from footintel.analysis.decision import decide
+    from footintel.config import get_settings
+
     lightgbm = model == "lightgbm"
     learnt = scenario_adjust.load(get_settings().artifacts_dir)
     ids = [m["id"] for m in board]
@@ -715,15 +733,59 @@ def tickets(model: str = "hermes") -> dict:
         matches.append({k: m[k] for k in ("id", "kickoff_date", "kickoff_utc", "competition", "home", "away")}
                        | d | {"home_league": (leagues.get(m["id"]) or {}).get("home_league"),
                               "away_league": (leagues.get(m["id"]) or {}).get("away_league")})
+    return matches
+
+
+@lru_cache(maxsize=2)
+def scenario_history(day: str) -> dict:
+    """D138: how often each weekend scene happened in past league matches, by competition and
+    favourite strength (fair market chances, half-time scores). Cached for the day."""
+    import pandas as pd
+
+    from footintel.analysis.demargin import fair_probs
+    from footintel.analysis.weekend import history
+    from footintel.features.dataset import load_matches
+
+    df = load_matches(get_engine())
+    df = df[df["competition_type"] == "league"].copy()
+    fair = [fair_probs([h, d, a]) if not any(pd.isna(x) for x in (h, d, a)) else None
+            for h, d, a in zip(df["odds_h"], df["odds_d"], df["odds_a"], strict=True)]
+    df["p1"] = [f[0] if f else np.nan for f in fair]
+    df["p2"] = [f[2] if f else np.nan for f in fair]
+    return history(df)
+
+
+@router.get("/scenarios")
+def scenarios() -> dict:
+    """D138: Scénarios du week-end — each match of the owner's teams from Friday to Sunday with
+    its scenes (now and in the past), its timing and its counter-signals."""
+    from datetime import UTC, datetime
+
+    from footintel.analysis import counter as C
+    from footintel.analysis import weekend as W
+    from footintel.analysis.tickets import LOCAL_OFFSET, is_followed, local_day
+
     today = (datetime.now(UTC) + LOCAL_OFFSET).date()
-    journal = load_journal()
-    # Phase 0 (D130): the exact inputs of the day's tickets, so a test can rebuild them.
-    LAST_BOARD[model] = board
-    LAST_TICKET_INPUTS[model] = {"view": model, "today": today.isoformat(), "matches": matches,
-                           "journal": [[h, a, k, p] for (h, a, k), p in journal.items()]}
-    return {"view": model, "days": day_tickets(matches, journal, today),
-            "note": "Cotes betPawa vérifiées sur les captures du propriétaire quand « vérifiée », sinon estimées "
-                    "par la marge mesurée de chaque marché (docs/RESULTS.md). Aucun avantage démontré sur le marché."}
+    start, end = W.weekend_days(today)
+    board = value_board(days=(end - today).days + 2)["matches"]
+    matches = [m for m in decided_matches(board) if start <= local_day(m) <= end and is_followed(m)]
+    hist = scenario_history(today.isoformat())
+    facts = counter_facts(today.isoformat())
+    out = []
+    for m in sorted(matches, key=lambda m: str(m.get("kickoff_utc") or m["kickoff_date"])):
+        names = {"h": m["home"], "a": m["away"]}
+        p1, p2 = float(m["p1"]), float(m["p2"])
+        f = facts.get(m["id"])
+        rd = C.reading({**f, "p1": p1, "px": 1 - p1 - p2, "p2": p2, "p_over": m.get("p_over")}, names,
+                       _counter_records()) if f else None
+        out.append({"match_id": m["id"], "date": local_day(m).isoformat(), "kickoff_utc": m.get("kickoff_utc"),
+                    "competition": m["competition"], "home": m["home"], "away": m["away"],
+                    "source": "bookmakers" if m["source"] == "marché" else "site",
+                    "p": [p1, 1 - p1 - p2, p2], "scenes": W.scenes(p1, p2, m.get("p_over"), m["competition"], names, hist),
+                    "timing": W.timing(f, names),
+                    "signals": [x for x in (rd or {}).get("signals", []) if x["best"] != "bruit"],
+                    "verdict": (rd or {}).get("verdict"), "level": (rd or {}).get("level", "aucun")})
+    return {"from": start.isoformat(), "to": end.isoformat(), "matches": out}
 
 
 @router.get("/settings")

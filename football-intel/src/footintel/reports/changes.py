@@ -91,6 +91,12 @@ NEWS: list[tuple[str, str]] = [
                     "à lui. Le code du style a aussi été allégé, sans rien changer à l'affichage.")),
     ("2026-12-11", ("La « Lecture du jour » revient : depuis le 20 novembre, une heure de match mal lue l'empêchait "
                     "d'être écrite chaque matin.")),
+    ("2026-12-18", ("Nouvelle page « Scénarios du week-end » : pour chaque match de tes équipes, le scénario attendu, "
+                   "le contre-scénario et les retournements, avec combien de fois c'est arrivé dans des matchs du même genre "
+                   "et à quel moment (avant ou après la pause).")),
+    ("2026-12-18", ("Nouveau ticket E, cote 5 en 3 à 5 sélections, affiché en premier : sur 2023-2026 il a gagné environ "
+                   "1 fois sur 5 et a rendu à peu près la mise. Le bonus gagnant de betPawa est revu à la baisse "
+                   "(environ 26 % pour 12 sélections, pas 39 %), d'après tes coupons.")),
 ]
 
 
