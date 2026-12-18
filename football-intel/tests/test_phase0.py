@@ -121,3 +121,13 @@ def test_inputs_without_builder_are_rebuilt_with_version_1():
     new = bilan.rebuild({"inputs": {"today": "2026-12-06", "builder": "2", "matches": matches, "journal": []}})
     assert "E" not in {t["tag"] for t in old[0]["tickets"]}
     assert new[0]["tickets"][0]["tag"] == "E" and new[0]["tickets"][0]["odds"] >= 5
+
+
+def test_btts_no_is_named_plainly_from_builder_3():
+    """D139: the old words stay on days built by versions 1 and 2."""
+    from footintel.analysis.tickets import BUILDERS, match_legs
+
+    m = {"home": "Barcelona", "away": "Sociedad", "p1": 0.8, "p2": 0.07, "p_over": 0.78}
+    new = {x["key"]: x["label"] for x in match_legs(m, {})}
+    old = {x["key"]: x["label"] for x in match_legs(m, {}, BUILDERS["2"][2])}
+    assert new["BTTS_N"] == "Au moins une équipe ne marque pas" and old["BTTS_N"] == "Les deux ne marquent pas"
