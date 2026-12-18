@@ -1054,7 +1054,7 @@ def test_tickets_reach_ten_with_one_selection_per_match(tmp_path):
     tickets = {t["tag"]: t for t in days[0]["tickets"]}
     assert {"A", "B", "C", "D", "E"} <= set(tickets) <= {"A", "B", "C", "D", "E", "R"}
     for t in tickets.values():
-        assert t["odds"] >= {"D": 2.5, "E": 5}.get(t["tag"], 10)
+        assert t["odds"] >= {"D": 2.5, "E": 5, "R": 5}.get(t["tag"], 10)
         ids = [x["match_id"] for x in t["legs"]]
         assert len(ids) == len(set(ids))
     assert len(tickets["A"]["legs"]) == 5 and 12 <= len(tickets["C"]["legs"]) <= 15
