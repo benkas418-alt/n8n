@@ -766,3 +766,10 @@ nav a, :root[data-theme="light"] nav a, .tab, :root[data-theme="light"] .tab { c
 .scenes .sc-text { font-weight: 600; }
 .scenes .sc-now, .scenes .sc-past { font-size: var(--fs-sm, .9rem); }
 @media (min-width: 720px) { .scenes li { grid-template-columns: 2fr 1fr 1.6fr; align-items: baseline; gap: 12px; } }
+
+/* D140: the four checks and the reason under each ticket selection. */
+.checks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.chk { font-size: var(--fs-xs, 12px); padding: 1px 6px; border-radius: 999px; border: 1px solid var(--line); }
+.chk.ok { color: var(--home); background: var(--home-soft); border-color: transparent; }
+.chk.no { color: var(--down); background: var(--down-soft); border-color: transparent; }
+.reason { display: block; font-size: var(--fs-xs, 12px); color: var(--muted); margin-top: 4px; line-height: 1.4; }

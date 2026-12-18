@@ -684,6 +684,8 @@ def tickets(model: str = "hermes") -> dict:
     board = value_board(days=4, model=model)["matches"]
     matches = decided_matches(board, model)
     today = (datetime.now(UTC) + LOCAL_OFFSET).date()
+    for m in matches:  # D140: the recorded counter-signals of each match, for check 3
+        m["counter"] = match_counter(m, today.isoformat())
     journal = load_journal()
     # Phase 0 (D130): the exact inputs of the day's tickets, so a test can rebuild them.
     LAST_BOARD[model] = board
@@ -734,6 +736,21 @@ def decided_matches(board: list[dict], model: str = "hermes") -> list[dict]:
                        | d | {"home_league": (leagues.get(m["id"]) or {}).get("home_league"),
                               "away_league": (leagues.get(m["id"]) or {}).get("away_league")})
     return matches
+
+
+def match_counter(m: dict, day: str) -> list[dict]:
+    """D140: the counter-signals of one match that have a record ("confirmé" or "piste"),
+    flattened for analysis/checks.py. Empty without league facts."""
+    from footintel.analysis import counter as C
+
+    f = counter_facts(day).get(m["id"])
+    if not f:
+        return []
+    p1, p2 = float(m["p1"]), float(m["p2"])
+    rd = C.reading({**f, "p1": p1, "px": 1 - p1 - p2, "p2": p2, "p_over": m.get("p_over")},
+                   {"h": m["home"], "a": m["away"]}, _counter_records())
+    return [{"text": s["text"], "side": s["side"], "outcome": r["outcome"], "effect": r["effect"], "status": r["status"]}
+            for s in (rd or {}).get("signals", []) for r in s["records"] if r["status"] in ("confirmé", "piste")]
 
 
 @lru_cache(maxsize=2)

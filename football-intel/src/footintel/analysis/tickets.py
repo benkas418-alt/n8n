@@ -61,8 +61,12 @@ LABELS = {"1": "Victoire {h}", "X": "Match nul", "2": "Victoire {a}", "1X": "Dou
 LABELS_V1 = LABELS
 LABELS = LABELS_V1 | {"BTTS_Y": "Les deux équipes marquent", "BTTS_N": "Au moins une équipe ne marque pas"}
 # Builder versions: saved ticket inputs name theirs, so a past day is rebuilt exactly (D130).
-BUILDERS = {"1": (SIZES_V1, BONUS_D67, LABELS_V1), "2": (SIZES, BONUS, LABELS_V1), "3": (SIZES, BONUS, LABELS)}
-BUILDER = "3"
+# D140: the reasoned ticket R takes only selections that pass the four checks (analysis/checks.py).
+SIZES_R = (("R", "Raisonné", 3, 6, 5.0),) + SIZES
+# (sizes, bonus, labels, checks): version 4 adds the four checks and a reason to every selection.
+BUILDERS = {"1": (SIZES_V1, BONUS_D67, LABELS_V1, False), "2": (SIZES, BONUS, LABELS_V1, False),
+            "3": (SIZES, BONUS, LABELS, False), "4": (SIZES_R, BONUS, LABELS, True)}
+BUILDER = "4"
 # Journal market and selection -> key of this module.
 JOURNAL_KEYS = {("1X2", "H"): "1", ("1X2", "D"): "X", ("1X2", "A"): "2", ("DC", "1X"): "1X", ("DC", "X2"): "X2",
                 ("DC", "12"): "12", ("1UP", "1"): "1UP_1", ("1UP", "2"): "1UP_2", ("2UP", "1"): "2UP_1",
@@ -79,6 +83,26 @@ def margin(key: str, prob: float) -> float:
     if key[0] in "+-":
         return MARGIN["over" if key[0] == "+" else "under"]
     return MARGIN.get(key, MARGIN.get(key.split("_")[0], .05))
+
+
+def cell_of(key: str, prob: float, p1: float, p2: float) -> str:
+    """D140: the kind of bet seen from the favourite, and its 10-point band of chance, e.g.
+    "1UP favori 70-80" (key of reference/leg_calibration.json)."""
+    fav = "1" if p1 >= p2 else "2"
+    side = {"1": "1", "2": "2", "1X": "1", "X2": "2"}.get(key) or (key[-1] if key[-2:] in ("_1", "_2") else None)
+    who = None if side is None else ("favori" if side == fav else "outsider")
+    if key in ("1", "2"):
+        kind = f"victoire {who}"
+    elif key in ("1X", "X2"):
+        kind = f"double chance {who} ou nul"
+    elif key.startswith("DC1UP_") and key != "DC1UP_12":
+        kind = f"DC 1UP {'favori' if key == ('DC1UP_1X' if fav == '1' else 'DC1UP_X2') else 'outsider'} ou nul"
+    elif who:
+        kind = f"{key.split('_')[0]} {who}"
+    else:
+        kind = {"X": "nul", "12": "pas de nul", "DC1UP_12": "DC 1UP pas de nul"}.get(key, key)
+    lo = min(int(prob * 10), 9) * 10
+    return f"{kind} {lo}-{lo + 10}"
 
 
 def label(key: str, home: str, away: str, labels: dict | None = None) -> str:
@@ -255,6 +279,19 @@ def day_tickets(matches: list[dict], journal: dict, today: date, n_days: int = 2
         rows = []
         for m in sorted(by_day[d], key=lambda m: str(m.get("kickoff_utc") or "")):
             legs = match_legs(m, journal, BUILDERS[builder][2])
+            if BUILDERS[builder][3]:
+                from footintel.analysis.checks import MEASURED_MARGIN, against, check, market_family
+
+                # D140: an estimated price uses the margin measured on the owner's real betPawa
+                # prices when there is one, as check 4 does; prices read on betPawa stay as read.
+                for x in legs:
+                    mg = MEASURED_MARGIN.get(market_family(x["key"]))
+                    if not x["known"] and mg is not None:
+                        x["price"] = round(1 / x["prob"] * (1 - mg), 2)
+                        x["ev"] = round(x["price"] * x["prob"] - 1, 4)
+                counter = against(m.get("counter") or [], "h" if m["p1"] >= m["p2"] else "a")
+                legs = [x | check(x, m, cell_of(x["key"], x["prob"], m["p1"], m["p2"]), counter,
+                                  margin(x["key"], x["prob"])) for x in legs]
             base = {"match_id": m["id"], "match": f"{m['home']} – {m['away']}", "kickoff_utc": m.get("kickoff_utc"),
                     "competition": m["competition"], "followed": is_followed(m), "source": m.get("source", "marché"),
                     "scenarios": m.get("scenarios", []), "p1": m["p1"], "p2": m["p2"],
@@ -265,13 +302,15 @@ def day_tickets(matches: list[dict], journal: dict, today: date, n_days: int = 2
         pool_mine = [x for x in pool_all if x["followed"] and x["ticket_ok"]]
         n_mine = len({x["match_id"] for x in pool_mine})
         tickets, missing = [], []
-        sizes, bonus, _labels = BUILDERS[builder]
+        sizes, bonus, _labels, _checks = BUILDERS[builder]
         for tag, name, lo, hi, min_odds in sizes:
-            t = best_ticket(pool_mine, lo, hi, min_odds=min_odds, bonus=bonus) if n_mine >= lo else None
+            pool = [x for x in pool_mine if x.get("ok")] if tag == "R" else pool_mine
+            n_pool = len({x["match_id"] for x in pool})
+            t = best_ticket(pool, lo, hi, min_odds=min_odds, bonus=bonus) if n_pool >= lo else None
             if t:
                 tickets.append({"tag": tag, "name": name, "size": [lo, hi]} | t)
             else:
-                missing.append({"tag": tag, "name": name, "needs": lo})
+                missing.append({"tag": tag, "name": name, "needs": lo} | ({"why": "checks"} if tag == "R" else {}))
         # Shown: the 12 best alternatives of each match, plus any selection a ticket uses.
         chosen = {(x["match_id"], x["key"]) for t in tickets for x in t["legs"]}
         for r in rows:
