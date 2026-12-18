@@ -30,8 +30,11 @@ LOCAL_OFFSET = timedelta(hours=2)
 MIN_ODDS = 10.0
 # (tag, name, fewest legs, most legs, lowest total odds). D80: each leg loses betPawa's margin,
 # so a short ticket keeps more of the stake on average than a long one, even with the Win Bonus.
-SIZES = (("A", "Restreint", 5, 5, MIN_ODDS), ("B", "Large", 6, 9, MIN_ODDS), ("C", "Très large", 12, 15, MIN_ODDS),
-         ("D", "Court", 2, 3, 2.5))
+SIZES_V1 = (("A", "Restreint", 5, 5, MIN_ODDS), ("B", "Large", 6, 9, MIN_ODDS), ("C", "Très large", 12, 15, MIN_ODDS),
+            ("D", "Court", 2, 3, 2.5))
+# D137: the owner wants odds 5 to 6 that win often enough. Odds 5 in 3 to 5 legs won about one
+# ticket in five on 2023-2026 and kept the stake (scripts/ticket_odds5_check.py); shown first.
+SIZES = (("E", "Cote 5", 3, 5, 5.0),) + SIZES_V1
 # The owner's followed teams; the site reads them through /settings (owner_settings).
 FOLLOWED = {"ENG-PL": "*", "GER-BL": "*", "ITA-SA": {"Lazio", "Inter", "Milan", "Como", "Bologna"},
             "ESP-LL": {"Barcelona", "Ath Madrid", "Real Madrid", "Villarreal", "Betis"}, "FRA-L1": {"Paris SG"}}
@@ -39,8 +42,14 @@ FOLLOWED = {"ENG-PL": "*", "GER-BL": "*", "ITA-SA": {"Lazio", "Inter", "Milan", 
 # ticket takes a selection from a match they play, whoever the opponent is.
 NOT_IN_TICKETS_TEAMS = {"Man City", "Chelsea", "Aston Villa"}
 # Win Bonus of betPawa RDC by number of selections priced 1.20 or more (D67).
-BONUS = {3: .04, 4: .07, 5: .12, 6: .17, 7: .21, 8: .25, 9: .27, 10: .32, 11: .34, 12: .39, 13: .44,
-         14: .49, 15: .53, 16: .58}
+BONUS_D67 = {3: .04, 4: .07, 5: .12, 6: .17, 7: .21, 8: .25, 9: .27, 10: .32, 11: .34, 12: .39, 13: .44,
+             14: .49, 15: .53, 16: .58}
+# D137: betPawa now computes the bonus per slip, with no table. Two real slips with 12 legs at
+# 1.20 or more paid 26-27 %, not 39 %: the D67 table scaled by 0.68 until more slips are read.
+BONUS = {k: round(v * 0.68, 3) for k, v in BONUS_D67.items()}
+# Builder versions: saved ticket inputs name theirs, so a past day is rebuilt exactly (D130).
+BUILDERS = {"1": (SIZES_V1, BONUS_D67), "2": (SIZES, BONUS)}
+BUILDER = "2"
 BONUS_MIN_ODDS = 1.2
 # Share of the fair price that betPawa keeps, by market (docs/RESULTS.md, 2026-10-30).
 MARGIN = {"1": .065, "2": .07, "X": .019, "1X": .038, "X2": .045, "12": .066, "BTTS_Y": .095,
@@ -163,17 +172,18 @@ def _family(key: str) -> str:
     return key[0] if key[0] in "+-" else key.split("_")[0] if "_" in key else ("DC" if len(key) == 2 else "1X2")
 
 
-def evaluate(legs: list[dict]) -> tuple[float, float, float]:
+def evaluate(legs: list[dict], table: dict | None = None) -> tuple[float, float, float]:
     """Expected value with the Win Bonus, probability and total odds of a combo."""
+    table = BONUS if table is None else table
     prob = math.prod(x["prob"] for x in legs)
     odds = math.prod(x["price"] for x in legs)
     eligible = sum(x["price"] >= BONUS_MIN_ODDS for x in legs)
-    bonus = BONUS.get(min(eligible, 16), 0) if eligible >= 3 else 0
+    bonus = table.get(min(eligible, 16), 0) if eligible >= 3 else 0
     return prob * (1 + (odds - 1) * (1 + bonus)) - 1, prob, odds
 
 
 def best_ticket(pool: list[dict], n_min: int, n_max: int, beam: int = 200,
-                min_odds: float = MIN_ODDS) -> dict | None:
+                min_odds: float = MIN_ODDS, bonus: dict | None = None) -> dict | None:
     """Beam search over one selection per match: the most likely combo with total odds of
     `min_odds` or more, no market family repeated more than about a third of the legs, and
     an expected value above -6 % (else the best expected value found)."""
@@ -190,7 +200,7 @@ def best_ticket(pool: list[dict], n_min: int, n_max: int, beam: int = 200,
                 if x["match_id"] in used or fam[_family(x["key"])] >= max(2, math.ceil(n_max / 3)):
                     continue
                 ns = st + [x]
-                ev, prob, odds = evaluate(ns)
+                ev, prob, odds = evaluate(ns, bonus)
                 # Most likely first, but a combo behind the pace towards min_odds is penalised.
                 cand.append((math.log(prob) - 6 * max(0.0, pace - math.log(odds)) + 0.5 * ev, ns))
         cand.sort(key=lambda c: -c[0])
@@ -205,7 +215,7 @@ def best_ticket(pool: list[dict], n_min: int, n_max: int, beam: int = 200,
                 break
         if n >= n_min:
             for st in states:
-                ev, prob, odds = evaluate(st)
+                ev, prob, odds = evaluate(st, bonus)
                 if odds < min_odds:
                     continue
                 if ev > -0.06 and (best is None or prob > best[1]):
@@ -228,7 +238,8 @@ def local_day(m: dict) -> date:
     return (t + LOCAL_OFFSET).date()
 
 
-def day_tickets(matches: list[dict], journal: dict, today: date, n_days: int = 2) -> list[dict]:
+def day_tickets(matches: list[dict], journal: dict, today: date, n_days: int = 2,
+                builder: str = BUILDER) -> list[dict]:
     """Tickets A, B and C for the next `n_days` local days with matches, built from the
     owner's teams only. A size with too few of their matches is listed in `missing`."""
     by_day: dict[date, list[dict]] = {}
@@ -251,8 +262,9 @@ def day_tickets(matches: list[dict], journal: dict, today: date, n_days: int = 2
         pool_mine = [x for x in pool_all if x["followed"] and x["ticket_ok"]]
         n_mine = len({x["match_id"] for x in pool_mine})
         tickets, missing = [], []
-        for tag, name, lo, hi, min_odds in SIZES:
-            t = best_ticket(pool_mine, lo, hi, min_odds=min_odds) if n_mine >= lo else None
+        sizes, bonus = BUILDERS[builder]
+        for tag, name, lo, hi, min_odds in sizes:
+            t = best_ticket(pool_mine, lo, hi, min_odds=min_odds, bonus=bonus) if n_mine >= lo else None
             if t:
                 tickets.append({"tag": tag, "name": name, "size": [lo, hi]} | t)
             else:

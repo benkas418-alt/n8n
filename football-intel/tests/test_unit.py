@@ -1052,13 +1052,15 @@ def test_tickets_reach_ten_with_one_selection_per_match(tmp_path):
                 "p2": 0.27, "p_over": 0.55} for i in range(16)]
     days = day_tickets(matches, prices, date(2026, 10, 31))
     tickets = {t["tag"]: t for t in days[0]["tickets"]}
-    assert set(tickets) == {"A", "B", "C", "D"}
+    assert set(tickets) == {"A", "B", "C", "D", "E"}
     for t in tickets.values():
-        assert t["odds"] >= (2.5 if t["tag"] == "D" else 10)
+        assert t["odds"] >= {"D": 2.5, "E": 5}.get(t["tag"], 10)
         ids = [x["match_id"] for x in t["legs"]]
         assert len(ids) == len(set(ids))
     assert len(tickets["A"]["legs"]) == 5 and 12 <= len(tickets["C"]["legs"]) <= 15
     assert 2 <= len(tickets["D"]["legs"]) <= 3 and tickets["D"]["prob"] > tickets["A"]["prob"]
+    assert 3 <= len(tickets["E"]["legs"]) <= 5 and tickets["D"]["prob"] > tickets["E"]["prob"] > tickets["A"]["prob"]
+    assert days[0]["tickets"][0]["tag"] == "E"  # D137: shown first
     chelsea_like = next(x for x in days[0]["matches"] if x["match_id"] == 0)["alternatives"]
     assert any(x["key"] == "DC1UP_1X" and x["known"] and x["price"] == 1.22 for x in chelsea_like)
     assert best_ticket([], 5, 5) is None
@@ -1108,7 +1110,7 @@ def test_tickets_use_the_owner_teams_in_every_competition_only():
     others = [{"id": i, "kickoff_date": date(2026, 11, 4), "kickoff_utc": None, "competition": "ESP-CDR",
                "home": f"H{i}", "away": f"A{i}", "p1": 0.45, "p2": 0.3, "p_over": 0.5} for i in range(8)]
     day = day_tickets(others, {}, date(2026, 11, 4))[0]
-    assert day["tickets"] == [] and day["n_followed"] == 0 and len(day["missing"]) == 4
+    assert day["tickets"] == [] and day["n_followed"] == 0 and len(day["missing"]) == 5
 
 
 def test_scenario_weights_switch_off_a_league_that_failed_its_check():
@@ -1489,8 +1491,8 @@ def test_value_ledger_owner_files_are_consistent():
                    for x in mine)
     m = coupon_money(coupons)
     # 24-26/11: 14 000 FC staked; 28/11: three lost coupons, 4 500 FC more;
-    # 29/11-2/12: five lost coupons, 17 500 FC more.
-    assert m["stakes"] == 36000 and abs(m["returned"] - 93663.23) < 0.01
+    # 29/11-2/12: five lost coupons, 17 500 FC more; 16/12: one lost cup coupon, 3 000 FC more.
+    assert m["stakes"] == 39000 and abs(m["returned"] - 93663.23) < 0.01
 
 
 def test_backtest_compares_models_and_market_on_the_same_matches():
