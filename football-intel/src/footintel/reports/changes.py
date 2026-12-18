@@ -99,6 +99,10 @@ NEWS: list[tuple[str, str]] = [
                    "(environ 26 % pour 12 sélections, pas 39 %), d'après tes coupons.")),
     ("2026-12-19", ("Le pari « Les deux ne marquent pas » s'appelle maintenant « Au moins une équipe ne marque pas » : "
                    "l'ancien nom faisait croire à un match sans but, alors qu'un 3-0 le fait gagner.")),
+    ("2026-12-19", ("Nouveau ticket R « raisonné », affiché en premier : il ne prend que des sélections qui passent "
+                   "4 contrôles (chances des bookmakers, le passé confirme ce type de pari, aucun signal contre, "
+                   "betPawa garde peu). Sous chaque sélection, le site écrit maintenant la raison du choix. "
+                   "S'il n'y a pas assez de bonnes sélections, pas de ticket R : c'est voulu.")),
 ]
 
 

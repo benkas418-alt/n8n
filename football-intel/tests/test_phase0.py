@@ -131,3 +131,29 @@ def test_btts_no_is_named_plainly_from_builder_3():
     new = {x["key"]: x["label"] for x in match_legs(m, {})}
     old = {x["key"]: x["label"] for x in match_legs(m, {}, BUILDERS["2"][2])}
     assert new["BTTS_N"] == "Au moins une équipe ne marque pas" and old["BTTS_N"] == "Les deux ne marquent pas"
+
+
+def test_reasoned_ticket_takes_only_selections_that_pass_the_four_checks():
+    """D140: ticket R uses checked selections only; every selection carries its reason."""
+    from footintel.analysis.tickets import day_tickets
+
+    teams = [("Arsenal", "Everton"), ("Liverpool", "Fulham"), ("Brentford", "Leeds"), ("Newcastle", "Burnley"),
+             ("Tottenham", "Wolves"), ("Brighton", "Hull"), ("Bournemouth", "Sunderland")]
+    matches = [{"id": i, "kickoff_date": "2026-12-20", "kickoff_utc": f"2026-12-20T{12 + i}:00:00Z",
+                "competition": "ENG-PL", "home": h, "away": a, "p1": 0.55 + 0.03 * i, "p2": 0.18, "p_over": 0.55,
+                "source": "marché", "scenarios": [],
+                "counter": [{"text": "Everton marque souvent", "side": "a", "outcome": "dog_scores", "effect": 0.03,
+                             "status": "piste"}] if i == 0 else []} for i, (h, a) in enumerate(teams)]
+    day = day_tickets(matches, {}, date(2026, 12, 20))[0]
+    legs = [x for m in day["matches"] for x in m["alternatives"]]
+    assert all(len(x["checks"]) == 4 and x["reason"] for x in legs)
+    arsenal = {x["key"]: x for x in day["matches"][0]["alternatives"]}
+    assert arsenal["1UP_1"]["checks"][2] is False and "Everton marque souvent" in arsenal["1UP_1"]["reason"]
+    # BTTS "no" is overestimated in 2016-2026 (D140): it never passes check 2.
+    assert all(not x["checks"][1] for x in legs if x["key"] == "BTTS_N")
+    r = [t for t in day["tickets"] if t["tag"] == "R"]
+    assert all(x["ok"] for t in r for x in t["legs"])
+    assert r or any(m.get("why") == "checks" for m in day["missing"])
+    # A match priced by the site alone fails check 1.
+    alone = day_tickets([matches[1] | {"source": "modèle"}], {}, date(2026, 12, 20))[0]
+    assert all(not x["checks"][0] for x in alone["matches"][0]["alternatives"])
