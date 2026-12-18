@@ -1169,7 +1169,7 @@ function ticketsView(t) {
       <div class="grid">${tickets}</div>
       <div class="card" style="margin-top:var(--space-4)"><h2>Toutes les alternatives du jour</h2>
         <p class="question">Chaque match avec tous ses pronostics, du plus sûr au moins sûr après la marge de betPawa.</p>${all}</div></section>`;
-  }).join("") + `<p class="meta">Un ticket vise une cote d'au moins 10 avec la meilleure chance de passer. Ne prends une sélection que si betPawa affiche au moins la cote indiquée. ✔ = cote vérifiée sur betPawa ; « est. » = cote estimée, à vérifier. ${esc(t.note || "")}</p>`;
+  }).join("") + `<p class="meta">Le ticket E vise une cote d'au moins 5 (il passe environ 1 fois sur 5) ; A, B et C visent 10 ou plus ; D, environ 2,5. Chacun prend la meilleure chance de passer pour sa cote. Ne prends une sélection que si betPawa affiche au moins la cote indiquée. ✔ = cote vérifiée sur betPawa ; « est. » = cote estimée, à vérifier. ${esc(t.note || "")}</p>`;
 }
 
 let homeFilter = (() => { try { return localStorage.getItem("fi_home_filter") || "mine"; } catch { return "mine"; } })();
@@ -1564,7 +1564,7 @@ async function today() {
     : "";
   // On phones the tickets come before the two summary cards (CSS order, D125).
   return `<div class="today-page"><div class="today-top">${head}${staleNote(d.last_prediction)}</div>${overview(b, now)}
-    <section class="today-block tickets-block"><h2>Vos tickets <small>Vos équipes, cote 10 ou plus. Le ticket court vise environ 2,5.</small></h2>${tickets}</section>
+    <section class="today-block tickets-block"><h2>Vos tickets <small>Vos équipes. Le ticket E vise une cote de 5 (environ 1 fois sur 5), A, B et C 10 ou plus, le ticket court environ 2,5.</small></h2>${tickets}</section>
     ${yesterdayBlock(b, now, true)}${lecture}${notes}${matches}</div>`;
 }
 
@@ -1762,7 +1762,54 @@ async function valeur() {
 }
 
 /* ---------------- Router ---------------- */
-const PAGES = { "": today, hier: hierPage, matchs: home, tickets: ticketsPage, bilan, valeur, tendances: overview, competitions, teams, match: matchPage, performance, picks, admin,
+/* ---------------- Scénarios du week-end (D138) ----------------
+   The owner's first idea: for each match of his teams, the scenario the prices expect, the
+   counter-scenario and the turn-arounds, each with how often it happened in past matches of the
+   same strength, and when the two teams usually score. Every figure comes from /scenarios. */
+const timesIn = (r) => (r == null ? "n/d" : r >= 0.095 ? `${Math.round(r * 10)} fois sur 10`
+  : r > 0 ? `1 fois sur ${Math.round(1 / r)}` : "jamais");
+function sceneRow(x) {
+  const now = x.now != null ? `<span class="sc-now">ce match : <b>${timesIn(x.now)}</b></span>` : "";
+  const past = x.past ? `<span class="sc-past">dans le passé : <b>${timesIn(x.past.rate)}</b> <span class="muted">(${x.past.n} matchs${x.given ? `, ${esc(x.given)}` : ""})</span></span>`
+    : `<span class="sc-past muted">pas assez de matchs passés</span>`;
+  return `<li><span class="sc-text">${esc(x.text)}</span>${now}${past}</li>`;
+}
+async function scenariosPage() {
+  const d = await get("/scenarios").catch(() => null);
+  const head = `<div class="page-head"><div><h1>Scénarios du week-end</h1>
+    <p>Pour chaque match de vos équipes : ce qui devrait se passer, ce qui peut le contredire, et combien de fois c'est arrivé dans des matchs du même genre.</p></div></div>`;
+  if (!d || !(d.matches || []).length) {
+    return head + `<div class="empty"><p class="muted">Pas encore de matchs de vos équipes pour ce week-end. La page se remplit au cycle du matin.</p></div>`;
+  }
+  const time = (k) => (k ? new Date(k).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }) : "");
+  const days = [...new Set(d.matches.map((m) => m.date))];
+  const LEVEL = { "sérieux": "Contre-scénario sérieux", "possible": "Contre-scénario possible" };
+  const card = (m) => {
+    const sc = m.scenes;
+    const src = m.source === "bookmakers" ? "chiffres des bookmakers"
+      : "chiffres du site seul : les bookmakers n'ont pas encore publié leurs cotes";
+    const signals = (m.signals || []).length
+      ? `<div class="finding"><b>Signaux de retournement</b>${m.signals.map((s) => `<p>${esc(s.text)}<br><span class="muted small">${s.records
+          .filter((r) => r.status !== "bruit").map((r) => esc(r.text)).join(" · ")}</span></p>`).join("")}</div>` : "";
+    return `<div class="card scenario">
+      <h2><a href="#/match?id=${m.match_id}">${esc(m.home)} – ${esc(m.away)}</a> <span class="muted small">${esc(time(m.kickoff_utc))}</span>
+        ${LEVEL[m.level] ? `<span class="badge">${LEVEL[m.level]}</span>` : ""}</h2>
+      <p class="question">${esc(sc.band.charAt(0).toUpperCase() + sc.band.slice(1))} · ${esc(m.home)} ${pct(m.p[0], 0)}, nul ${pct(m.p[1], 0)}, ${esc(m.away)} ${pct(m.p[2], 0)}
+        <span class="muted small">(${esc(src)})</span></p>
+      <h3>Le scénario attendu</h3><ul class="scenes">${sc.main.map(sceneRow).join("")}</ul>
+      <h3>Le contre-scénario</h3><ul class="scenes">${sc.counter.map(sceneRow).join("")}</ul>
+      <h3>Les retournements</h3><ul class="scenes">${sc.turns.map(sceneRow).join("")}</ul>
+      ${(m.timing || []).length ? `<h3>À quel moment</h3>${m.timing.map((t) => `<p>${esc(t)}</p>`).join("")}` : ""}
+      ${signals}
+      <p class="muted small">Matchs passés comparables : ${sc.past_n} ${esc(sc.where)}, avec un favori de même force.${m.verdict ? ` ${esc(m.verdict)}` : ""}</p>
+    </div>`;
+  };
+  return head + days.map((dt) => `<section class="today-block"><h2>${esc(dayLabel(dt))}</h2><div class="grid">${d.matches
+    .filter((m) => m.date === dt).map(card).join("")}</div></section>`).join("")
+    + `<p class="meta">« Ce match » : ce que disent les cotes de ce match (ou le site, sans cotes). « Dans le passé » : ce qui est vraiment arrivé dans les matchs de championnat avec un favori de même force, depuis 2016. Les moments viennent des scores à la mi-temps : l'historique n'a pas la minute des buts. Un scénario fréquent n'est pas forcément un bon pari : les bookmakers le voient aussi.</p>`;
+}
+
+const PAGES = { "": today, hier: hierPage, scenarios: scenariosPage, matchs: home, tickets: ticketsPage, bilan, valeur, tendances: overview, competitions, teams, match: matchPage, performance, picks, admin,
   ...(window.fiPages || {}) };
 // D91: each navigation gets a number; a slow page that finishes after the user moved on is
 // dropped, so it cannot paint over the tab now on screen (quick taps or swipes).
@@ -1774,7 +1821,7 @@ async function route() {
   const page = (location.hash.replace(/^#\/?/, "").split("?")[0]) || "";
   const navPage = page === "match" ? "matchs" : page === "tickets" ? "" : page;
   document.querySelectorAll("nav a[data-page]").forEach((a) => a.classList.toggle("active", a.dataset.page === navPage));
-  const CRUMB = { "": "Aujourd'hui", hier: "Hier", matchs: "Matchs", tickets: "Tous les choix", bilan: "Bilan", match: "Matchs", picks: "Mes pronostics", competitions: "Compétitions", teams: "Équipes",
+  const CRUMB = { "": "Aujourd'hui", hier: "Hier", scenarios: "Scénarios du week-end", matchs: "Matchs", tickets: "Tous les choix", bilan: "Bilan", match: "Matchs", picks: "Mes pronostics", competitions: "Compétitions", teams: "Équipes",
     performance: "Fiabilité du modèle", valeur: "Valeur de mes paris", tendances: "Tendances", admin: "Administration", ...(window.fiCrumbs || {}) };
   document.getElementById("crumb").textContent = CRUMB[page] || "Football Intel";
   document.getElementById("sidebar").classList.remove("open");

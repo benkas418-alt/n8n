@@ -258,4 +258,6 @@ def rebuild(saved: dict) -> list[dict]:
 
     inp = saved["inputs"]
     journal = {(h, a, k): p for h, a, k, p in inp["journal"]}
-    return json.loads(json.dumps(day_tickets(inp["matches"], journal, date.fromisoformat(inp["today"])), default=str))
+    # Inputs saved before D137 carry no builder: they were made by version 1.
+    return json.loads(json.dumps(day_tickets(inp["matches"], journal, date.fromisoformat(inp["today"]),
+                                             builder=inp.get("builder", "1")), default=str))

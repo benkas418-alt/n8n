@@ -43,7 +43,7 @@ def tickets_text(data: dict, today: date, briefs: dict | None = None) -> tuple[s
               "Lazio, Barcelone, Real Madrid, Atlético, Betis, Villarreal et le PSG, dans toutes les compétitions.",
               "Sélections : tous les matchs avec des cotes de bookmakers, et tous ceux de vos 25 sélections.", ""]
     if not day["tickets"]:
-        lines.append(f"{_few(day.get('n_followed', 0)).capitalize()} : pas assez pour un ticket à 10 ou plus.")
+        lines.append(f"{_few(day.get('n_followed', 0)).capitalize()} : pas assez pour un ticket.")
     missing = day.get("missing") or []
     if missing and day["tickets"]:
         # One line for all the tickets that could not be built (D85).

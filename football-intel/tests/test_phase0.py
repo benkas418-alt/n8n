@@ -73,9 +73,9 @@ def test_saved_inputs_rebuild_the_same_tickets(tmp_path):
     matches = [match | {"id": i, "home": h, "away": a}
                for i, (h, a) in enumerate([("Arsenal", "Everton"), ("Liverpool", "Fulham"), ("Brentford", "Leeds"),
                                            ("Newcastle", "Burnley"), ("Tottenham", "Wolves"), ("Brighton", "Hull")])]
-    from footintel.analysis.tickets import day_tickets
+    from footintel.analysis.tickets import BUILDER, day_tickets
 
-    inputs = {"view": "hermes", "today": "2026-12-06", "matches": matches, "journal": []}
+    inputs = {"view": "hermes", "today": "2026-12-06", "builder": BUILDER, "matches": matches, "journal": []}
     out = {"days": json.loads(json.dumps(day_tickets(matches, {}, date(2026, 12, 6)), default=str))}
     path = bilan.save_inputs(tmp_path, inputs, out)
     saved = json.loads(path.read_text())
@@ -107,3 +107,17 @@ def test_lecture_inputs_accept_a_datetime_kickoff():
     assert out[0][1]["matchs"][0]["heure_utc"] == "17:45"
     assert group_inputs({"date": "2026-12-12", "matches": [m | {"kickoff_utc": "2026-12-12 17:45:00+00:00"}]}
                         )[0][1]["matchs"][0]["heure_utc"] == "17:45"
+
+
+def test_inputs_without_builder_are_rebuilt_with_version_1():
+    """D137: days saved before the odds-5 ticket keep their old tickets (no ticket E)."""
+    match = {"id": 1, "kickoff_date": "2026-12-06", "kickoff_utc": "2026-12-06T15:00:00Z", "competition": "ENG-PL",
+             "home": "Arsenal", "away": "Everton", "p1": 0.62, "p2": 0.15, "p_over": 0.55, "source": "marché",
+             "scenarios": [], "home_league": "ENG-PL", "away_league": "ENG-PL"}
+    matches = [match | {"id": i, "home": h, "away": a}
+               for i, (h, a) in enumerate([("Arsenal", "Everton"), ("Liverpool", "Fulham"), ("Brentford", "Leeds"),
+                                           ("Newcastle", "Burnley"), ("Tottenham", "Wolves"), ("Brighton", "Hull")])]
+    old = bilan.rebuild({"inputs": {"today": "2026-12-06", "matches": matches, "journal": []}})
+    new = bilan.rebuild({"inputs": {"today": "2026-12-06", "builder": "2", "matches": matches, "journal": []}})
+    assert "E" not in {t["tag"] for t in old[0]["tickets"]}
+    assert new[0]["tickets"][0]["tag"] == "E" and new[0]["tickets"][0]["odds"] >= 5
