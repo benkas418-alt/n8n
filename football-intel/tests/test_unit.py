@@ -1021,7 +1021,7 @@ def test_tickets_leave_out_dc2up_and_name_both_teams():
     labels = {x["key"]: x["label"] for x in legs}
     assert labels["DC1UP_12"] == "DC 1UP Betis ou Real Madrid (pas de nul)"
     assert labels["12"] == "Double chance Betis ou Real Madrid (pas de nul)"
-    assert all("Betis" in v or "Real Madrid" in v or "buts" in v or "nul" == v.split()[-1] or "marquent" in v
+    assert all("Betis" in v or "Real Madrid" in v or "buts" in v or "nul" == v.split()[-1] or "marque" in v
                for v in labels.values())
 
 

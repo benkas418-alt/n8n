@@ -47,9 +47,6 @@ BONUS_D67 = {3: .04, 4: .07, 5: .12, 6: .17, 7: .21, 8: .25, 9: .27, 10: .32, 11
 # D137: betPawa now computes the bonus per slip, with no table. Two real slips with 12 legs at
 # 1.20 or more paid 26-27 %, not 39 %: the D67 table scaled by 0.68 until more slips are read.
 BONUS = {k: round(v * 0.68, 3) for k, v in BONUS_D67.items()}
-# Builder versions: saved ticket inputs name theirs, so a past day is rebuilt exactly (D130).
-BUILDERS = {"1": (SIZES_V1, BONUS_D67), "2": (SIZES, BONUS)}
-BUILDER = "2"
 BONUS_MIN_ODDS = 1.2
 # Share of the fair price that betPawa keeps, by market (docs/RESULTS.md, 2026-10-30).
 MARGIN = {"1": .065, "2": .07, "X": .019, "1X": .038, "X2": .045, "12": .066, "BTTS_Y": .095,
@@ -60,6 +57,12 @@ LABELS = {"1": "Victoire {h}", "X": "Match nul", "2": "Victoire {a}", "1X": "Dou
           "DC1UP_X2": "DC 1UP {a} ou nul", "DC1UP_12": "DC 1UP {h} ou {a} (pas de nul)", "DC2UP_1X": "DC 2UP {h} ou nul",
           "DC2UP_X2": "DC 2UP {a} ou nul", "DC2UP_12": "DC 2UP {h} ou {a} (pas de nul)", "FG_1": "{h} marque en premier",
           "FG_2": "{a} marque en premier", "BTTS_Y": "Les deux marquent", "BTTS_N": "Les deux ne marquent pas"}
+# D139: "Les deux ne marquent pas" read as "no goal at all". Builders before 3 keep the old words.
+LABELS_V1 = LABELS
+LABELS = LABELS_V1 | {"BTTS_Y": "Les deux équipes marquent", "BTTS_N": "Au moins une équipe ne marque pas"}
+# Builder versions: saved ticket inputs name theirs, so a past day is rebuilt exactly (D130).
+BUILDERS = {"1": (SIZES_V1, BONUS_D67, LABELS_V1), "2": (SIZES, BONUS, LABELS_V1), "3": (SIZES, BONUS, LABELS)}
+BUILDER = "3"
 # Journal market and selection -> key of this module.
 JOURNAL_KEYS = {("1X2", "H"): "1", ("1X2", "D"): "X", ("1X2", "A"): "2", ("DC", "1X"): "1X", ("DC", "X2"): "X2",
                 ("DC", "12"): "12", ("1UP", "1"): "1UP_1", ("1UP", "2"): "1UP_2", ("2UP", "1"): "2UP_1",
@@ -78,10 +81,10 @@ def margin(key: str, prob: float) -> float:
     return MARGIN.get(key, MARGIN.get(key.split("_")[0], .05))
 
 
-def label(key: str, home: str, away: str) -> str:
+def label(key: str, home: str, away: str, labels: dict | None = None) -> str:
     if key[0] in "+-":
         return f"{'Plus' if key[0] == '+' else 'Moins'} de {key[1:].replace('.', ',')} buts"
-    return LABELS[key].format(h=home, a=away)
+    return (LABELS if labels is None else labels)[key].format(h=home, a=away)
 
 
 def load_journal(path: Path = JOURNAL, pasted: list[dict] | None = None) -> dict[tuple[str, str, str], float]:
@@ -152,7 +155,7 @@ def is_followed(m: dict) -> bool:
 NOT_IN_TICKETS = ("DC2UP",)
 
 
-def match_legs(m: dict, journal: dict) -> list[dict]:
+def match_legs(m: dict, journal: dict, labels: dict | None = None) -> list[dict]:
     """Every selection of one match with its probability, fair odds and betPawa price,
     best first (probability net of the betPawa margin)."""
     probs = probabilities(m["p1"], m["p2"], m.get("p_over"))
@@ -162,7 +165,7 @@ def match_legs(m: dict, journal: dict) -> list[dict]:
             continue
         known = journal.get((m["home"], m["away"], key))
         price = known or round(1 / p * (1 - margin(key, p)), 2)
-        legs.append({"key": key, "label": label(key, m["home"], m["away"]), "prob": round(p, 4),
+        legs.append({"key": key, "label": label(key, m["home"], m["away"], labels), "prob": round(p, 4),
                      "fair": round(1 / p, 2), "price": price, "known": known is not None,
                      "ev": round(price * p - 1, 4)})
     return sorted(legs, key=lambda x: -x["prob"] * (1 + min(x["ev"], 0)))
@@ -251,7 +254,7 @@ def day_tickets(matches: list[dict], journal: dict, today: date, n_days: int = 2
     for d in sorted(by_day)[:n_days]:
         rows = []
         for m in sorted(by_day[d], key=lambda m: str(m.get("kickoff_utc") or "")):
-            legs = match_legs(m, journal)
+            legs = match_legs(m, journal, BUILDERS[builder][2])
             base = {"match_id": m["id"], "match": f"{m['home']} – {m['away']}", "kickoff_utc": m.get("kickoff_utc"),
                     "competition": m["competition"], "followed": is_followed(m), "source": m.get("source", "marché"),
                     "scenarios": m.get("scenarios", []), "p1": m["p1"], "p2": m["p2"],
@@ -262,7 +265,7 @@ def day_tickets(matches: list[dict], journal: dict, today: date, n_days: int = 2
         pool_mine = [x for x in pool_all if x["followed"] and x["ticket_ok"]]
         n_mine = len({x["match_id"] for x in pool_mine})
         tickets, missing = [], []
-        sizes, bonus = BUILDERS[builder]
+        sizes, bonus, _labels = BUILDERS[builder]
         for tag, name, lo, hi, min_odds in sizes:
             t = best_ticket(pool_mine, lo, hi, min_odds=min_odds, bonus=bonus) if n_mine >= lo else None
             if t:

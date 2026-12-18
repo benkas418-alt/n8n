@@ -97,6 +97,8 @@ NEWS: list[tuple[str, str]] = [
     ("2026-12-18", ("Nouveau ticket E, cote 5 en 3 à 5 sélections, affiché en premier : sur 2023-2026 il a gagné environ "
                    "1 fois sur 5 et a rendu à peu près la mise. Le bonus gagnant de betPawa est revu à la baisse "
                    "(environ 26 % pour 12 sélections, pas 39 %), d'après tes coupons.")),
+    ("2026-12-19", ("Le pari « Les deux ne marquent pas » s'appelle maintenant « Au moins une équipe ne marque pas » : "
+                   "l'ancien nom faisait croire à un match sans but, alors qu'un 3-0 le fait gagner.")),
 ]
 
 
