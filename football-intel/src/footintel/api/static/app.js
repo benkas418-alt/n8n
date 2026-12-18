@@ -1127,10 +1127,14 @@ function myFlag(m) {
 // One short line for the tickets that could not be built, instead of one line each.
 function missingLine(missing, nFollowed) {
   if (!missing || !missing.length) return "";
+  const r = missing.find((m) => m.why === "checks");
+  const rLine = r ? `<p class="muted small">Ticket R (raisonné) non construit : pas assez de sélections de vos équipes passent les 4 contrôles pour atteindre la cote 5. C'est voulu : mieux vaut pas de ticket qu'un ticket mal fondé.</p>` : "";
+  missing = missing.filter((m) => m.why !== "checks");
+  if (!missing.length) return rLine;
   const tags = missing.map((m) => m.tag);
   const list = tags.length === 1 ? tags[0] : `${tags.slice(0, -1).join(", ")} et ${tags[tags.length - 1]}`;
   const needs = Math.min(...missing.map((m) => m.needs));
-  return `<p class="muted small">${tags.length === 1 ? "Ticket" : "Tickets"} ${esc(list)} non ${tags.length === 1 ? "construit" : "construits"} : il faut au moins ${needs} matchs de vos équipes, il y en a ${nFollowed}.</p>`;
+  return rLine + `<p class="muted small">${tags.length === 1 ? "Ticket" : "Tickets"} ${esc(list)} non ${tags.length === 1 ? "construit" : "construits"} : il faut au moins ${needs} matchs de vos équipes, il y en a ${nFollowed}.</p>`;
 }
 
 /* Tickets du jour (D69): three combos of 10 or more per match day, with every alternative
@@ -1153,7 +1157,7 @@ function ticketsView(t) {
       const once = Math.round(1 / tk.prob);
       const legs = tk.legs.map((l) => fold(
         `<span class="leg"><span class="muted">${time(l.kickoff_utc)}</span> <b>${esc(l.match)}</b> · ${esc(l.label)}
-          <span class="leg-odds">${pct(l.prob, 0)} · ${price(l)}</span></span>`,
+          <span class="leg-odds">${pct(l.prob, 0)} · ${price(l)}</span>${checkLine(l)}</span>`,
         altTable(byId.get(l.match_id)?.alternatives || [], l.key), { inner: true, note: "autres choix" })).join("");
       return `<div class="card ticket"><h2>Ticket ${esc(tk.tag)} · ${esc(tk.name)}</h2>
         <p class="question">${tk.legs.length} sélections · cote ${odds2(tk.odds)} · passe environ 1 fois sur ${once} ·
@@ -1169,7 +1173,7 @@ function ticketsView(t) {
       <div class="grid">${tickets}</div>
       <div class="card" style="margin-top:var(--space-4)"><h2>Toutes les alternatives du jour</h2>
         <p class="question">Chaque match avec tous ses pronostics, du plus sûr au moins sûr après la marge de betPawa.</p>${all}</div></section>`;
-  }).join("") + `<p class="meta">Le ticket E vise une cote d'au moins 5 (il passe environ 1 fois sur 5) ; A, B et C visent 10 ou plus ; D, environ 2,5. Chacun prend la meilleure chance de passer pour sa cote. Ne prends une sélection que si betPawa affiche au moins la cote indiquée. ✔ = cote vérifiée sur betPawa ; « est. » = cote estimée, à vérifier. ${esc(t.note || "")}</p>`;
+  }).join("") + `<p class="meta">Le ticket R vise une cote de 5 avec seulement des sélections qui passent les 4 contrôles : chances des bookmakers, le passé confirme, aucun signal contre, betPawa garde peu. Le ticket E vise aussi une cote de 5 (environ 1 fois sur 5), sans ces contrôles ; A, B et C visent 10 ou plus ; D, environ 2,5. Chacun prend la meilleure chance de passer pour sa cote. Ne prends une sélection que si betPawa affiche au moins la cote indiquée. ✔ = cote vérifiée sur betPawa ; « est. » = cote estimée, à vérifier. ${esc(t.note || "")}</p>`;
 }
 
 let homeFilter = (() => { try { return localStorage.getItem("fi_home_filter") || "mine"; } catch { return "mine"; } })();
@@ -1381,12 +1385,19 @@ let copyTexts = [];
 const ICON_WARN = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></svg>`;
 const ICON_COPY = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>`;
 const ICON_CHECK = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>`;
+/* D140: the four checks of a selection (bookmakers, past, signals, betPawa) and its reason. */
+const CHECK_NAMES = ["bookmakers", "passé", "signaux", "betPawa"];
+function checkLine(l) {
+  if (!l.checks) return "";
+  const marks = l.checks.map((ok, i) => `<span class="chk ${ok ? "ok" : "no"}" title="${CHECK_NAMES[i]}">${ok ? "✓" : "✗"} ${CHECK_NAMES[i]}</span>`).join("");
+  return `<span class="checks" aria-label="Contrôles : ${l.checks.filter(Boolean).length} sur 4">${marks}</span><span class="reason">${esc(l.reason || "")}</span>`;
+}
 // D125: one card per ticket, as in the reel the owner sent: its letter, total odds, how often
 // it passes in words and as a bar, the selections with their fair odds, then the betPawa rule.
 function ticketCard(tk) {
   const once = Math.round(1 / tk.prob);
   const legs = tk.legs.map((l) => `<li><span class="t">${hhmm(l.kickoff_utc)}</span>
-    <span>${esc(l.match)}<br><span class="muted">${esc(l.label)} · ${pct(l.prob, 0)} de chances</span></span>
+    <span>${esc(l.match)}<br><span class="muted">${esc(l.label)} · ${pct(l.prob, 0)} de chances</span>${checkLine(l)}</span>
     <span class="o" title="Cote juste">${odds2(l.fair)}</span></li>`).join("");
   const fr = window.frNames || ((s) => s);
   const id = copyTexts.push([`Ticket ${tk.tag} · ${tk.name} · cote ${odds2(tk.odds)}`,
@@ -1564,7 +1575,7 @@ async function today() {
     : "";
   // On phones the tickets come before the two summary cards (CSS order, D125).
   return `<div class="today-page"><div class="today-top">${head}${staleNote(d.last_prediction)}</div>${overview(b, now)}
-    <section class="today-block tickets-block"><h2>Vos tickets <small>Vos équipes. Le ticket E vise une cote de 5 (environ 1 fois sur 5), A, B et C 10 ou plus, le ticket court environ 2,5.</small></h2>${tickets}</section>
+    <section class="today-block tickets-block"><h2>Vos tickets <small>Vos équipes. Le ticket R (raisonné) ne prend que des sélections qui passent les 4 contrôles ; E vise une cote de 5 (environ 1 fois sur 5), A, B et C 10 ou plus, le ticket court environ 2,5.</small></h2>${tickets}</section>
     ${yesterdayBlock(b, now, true)}${lecture}${notes}${matches}</div>`;
 }
 

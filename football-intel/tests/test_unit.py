@@ -1052,15 +1052,15 @@ def test_tickets_reach_ten_with_one_selection_per_match(tmp_path):
                 "p2": 0.27, "p_over": 0.55} for i in range(16)]
     days = day_tickets(matches, prices, date(2026, 10, 31))
     tickets = {t["tag"]: t for t in days[0]["tickets"]}
-    assert set(tickets) == {"A", "B", "C", "D", "E"}
+    assert {"A", "B", "C", "D", "E"} <= set(tickets) <= {"A", "B", "C", "D", "E", "R"}
     for t in tickets.values():
-        assert t["odds"] >= {"D": 2.5, "E": 5}.get(t["tag"], 10)
+        assert t["odds"] >= {"D": 2.5, "E": 5, "R": 5}.get(t["tag"], 10)
         ids = [x["match_id"] for x in t["legs"]]
         assert len(ids) == len(set(ids))
     assert len(tickets["A"]["legs"]) == 5 and 12 <= len(tickets["C"]["legs"]) <= 15
     assert 2 <= len(tickets["D"]["legs"]) <= 3 and tickets["D"]["prob"] > tickets["A"]["prob"]
     assert 3 <= len(tickets["E"]["legs"]) <= 5 and tickets["D"]["prob"] > tickets["E"]["prob"] > tickets["A"]["prob"]
-    assert days[0]["tickets"][0]["tag"] == "E"  # D137: shown first
+    assert days[0]["tickets"][0]["tag"] in ("R", "E")  # D140: R first when built, else E
     chelsea_like = next(x for x in days[0]["matches"] if x["match_id"] == 0)["alternatives"]
     assert any(x["key"] == "DC1UP_1X" and x["known"] and x["price"] == 1.22 for x in chelsea_like)
     assert best_ticket([], 5, 5) is None
@@ -1110,7 +1110,7 @@ def test_tickets_use_the_owner_teams_in_every_competition_only():
     others = [{"id": i, "kickoff_date": date(2026, 11, 4), "kickoff_utc": None, "competition": "ESP-CDR",
                "home": f"H{i}", "away": f"A{i}", "p1": 0.45, "p2": 0.3, "p_over": 0.5} for i in range(8)]
     day = day_tickets(others, {}, date(2026, 11, 4))[0]
-    assert day["tickets"] == [] and day["n_followed"] == 0 and len(day["missing"]) == 5
+    assert day["tickets"] == [] and day["n_followed"] == 0 and len(day["missing"]) == 6
 
 
 def test_scenario_weights_switch_off_a_league_that_failed_its_check():

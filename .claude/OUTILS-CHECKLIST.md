@@ -42,7 +42,22 @@ Supabase, Vercel, Gmail, Google Agenda et Drive, recherche web, vidIQ (vidéos c
 4. **Google Stitch** (stitch-skills, Apache-2.0) : dessine des écrans à partir d'une description. Demande une clé Stitch et son serveur ; à essayer seulement pour un nouvel écran PitUp.
 5. **awesome-design-md** (MIT) : 134 DESIGN.md de grandes marques. Utile comme exemple de format, pas pour copier l'allure d'une marque.
 
-## 6. Vus et écartés le 19/12 (vidéos du propriétaire)
+## 6. Graphify, essayé le 19/12
+
+Carte du code de Football Intel : 159 fichiers, 2 298 éléments, 6 274 liens, sans coût (lecture du code seule).
+Commande : `graphify update <copie de football-intel>` (CLI `graphifyy` 0.9.103, installé par le script de session).
+
+- **Utile pour** : demander « qui appelle quoi » (`graphify explain "day_tickets()"`) ou « ces deux parties
+  sont-elles reliées » (`graphify path "A" "B"`). Exemple réel : il a confirmé que la fabrication des tickets
+  n'utilisait pas les signaux de scénario, ce qui a conduit au ticket raisonné (D140).
+- **Le rapport** montre les pièces centrales (réglages, accès à la base, chargement des matchs) et les gros
+  fichiers peu cohérents à découper un jour (`football_data_uk.py`, `service.py`, `betpawa_value.py`). Aucun
+  import circulaire.
+- **Limites** : il ne voit pas les appels faits par un alias de module (`C.reading`) ni les pages web
+  appelées par adresse. Il ne sait donc pas trouver le code mort de façon fiable ; il ne remplace pas les tests.
+- Ne pas le lancer sur tout le dépôt n8n (trop gros) ; ne pas versionner `graphify-out/`.
+
+## 7. Vus et écartés le 19/12 (vidéos du propriétaire)
 
 | Outil | Pourquoi pas |
 |---|---|
