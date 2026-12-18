@@ -35,4 +35,10 @@ for d in out["tickets"]:
                 print(f"  {t['tag']} {x['match']} : {x['label']} {x['checks']}\n     {x['reason']}")
 passing = [x for d in tk["days"] for m in d["matches"] for x in m["alternatives"] if x.get("ok") and m["followed"]]
 print(f"selections of the owner's teams passing the four checks: {len(passing)}")
+for d in tk["days"]:
+    ok = [(m["match"], x["key"], x["prob"], x["price"], m["ticket_ok"]) for m in d["matches"] if m["followed"]
+          for x in m["alternatives"] if x.get("ok")]
+    print(d["date"], len({o[0] for o in ok}), "matches with a passing selection")
+    for o in ok:
+        print("   ", o)
 sys.exit(0 if sc["matches"] else 1)
