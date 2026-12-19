@@ -3,13 +3,15 @@
 Plain text, readable on a phone. Same SMTP settings as the weekly report.
 """
 
+import os
 from datetime import UTC, date, datetime
 
 from footintel.analysis.tickets import LOCAL_OFFSET
 from footintel.names_fr import fr_names
 from footintel.notify.briefs import explain_match
 
-SITE = "https://benkassiyfootball.vercel.app"
+# D143: set FI_SITE_URL to move the e-mail links to another host (Cloudflare Pages).
+SITE = (os.environ.get("FI_SITE_URL") or "https://benkassiyfootball.vercel.app").rstrip("/")
 DAYS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
 
