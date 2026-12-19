@@ -20,7 +20,7 @@ a tool or a lesson must survive the session. Keep it under 150 lines.
   marketing, biases and 18 animation rules). Use the `prediction-modeling` skill for what to log.
 - Work branches: `ccr-4d6bcf99-mmbgxo` and `claude/branche-higgsfield-974raq`; push both.
 
-## Skills in .claude/skills (160) — pick by theme
+## Skills in .claude/skills (162) — pick by theme
 
 38 come from master (marketingskills v2: copywriting, ad-creative, social, sms, offers,
 referrals, onboarding, analytics, aso…; skill-creator, brainstorming, deep-research…).
@@ -31,7 +31,7 @@ Where names overlapped, master's newer version was kept. Main ones added by us:
 | Agents, AI apps, automation | ai-agent-engineering, vercel-ai-sdk, activepieces-automation, agent-designer, agent-workflow-designer, rag-architect, senior-prompt-engineer |
 | Claude Code itself | claude-code-workflow (+ Boris Cherny tips), karpathy-guidelines, fable-method (explicit only), deep-work-mode (our own), claude-agent-sdk-app (build own agents, e.g. Cassie) |
 | Football data and models | football-data-sources, prediction-modeling, statistical-analyst, senior-data-scientist, experiment-designer, pandas-pro |
-| Video (Higgsfield) | seedance-video (our own), html-reel, video-to-superprompt, video-content-strategist, cinematic-scroll-site |
+| Video (Higgsfield), 3D characters | seedance-video (our own), html-reel, video-to-superprompt, video-content-strategist, cinematic-scroll-site, image-to-3d-character (image → Tripo 3D → rig), anime-style (Blender cel look) |
 | Marketing, copy, social | copywriting, copy-editing, content-strategy, content-humanizer, social-content, social-media-manager, social-media-analyzer, ad-creative, paid-ads, marketing-psychology, launch-strategy, referral-program, pricing-strategy, marketing-context, marketing-ideas |
 | Growth, product (PitUp) | ig-* (13 Instagram skills, MIT; files in pitup/instagram/), decision-council (our own: 5 views + verdict), page-cro, signup-flow-cro, onboarding-cro, churn-prevention, ab-test-setup, analytics-tracking, campaign-analytics, local-seo-manager, app-store-optimization, product-discovery, product-analytics, roast |
 | Design, UI/UX, 3D | impeccable (Apache-2.0; audits, critiques, polish; its hooks stay off), design-critic, design-system-creator, design-trend-analyzer (some_claude_skills), design-taste-frontend, no-ai-design-slop, audit-ai-design-slop, ui-design-system, ux-researcher-designer, landing-page, pricing-page, tailwindcss, gsap, animation-systems, build-awwwards-quality-sites, cinematic-scroll-storytelling, threejs, build-threejs-scroll-worlds, webgl-3d-object, 3d-orbit-inspect-demo, react-3d-web, design-first-ui-prompting |
