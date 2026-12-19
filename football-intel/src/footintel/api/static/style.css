@@ -773,3 +773,8 @@ nav a, :root[data-theme="light"] nav a, .tab, :root[data-theme="light"] .tab { c
 .chk.ok { color: var(--home); background: var(--home-soft); border-color: transparent; }
 .chk.no { color: var(--down); background: var(--down-soft); border-color: transparent; }
 .reason { display: block; font-size: var(--fs-xs, 12px); color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+/* D142: names that lead to a team or a competition, and the ticket opened from Hier. */
+a.tm { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
+a.tm:hover { color: var(--home); }
+.card.flash { outline: 2px solid var(--home); outline-offset: 2px; }

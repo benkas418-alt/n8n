@@ -106,6 +106,9 @@ NEWS: list[tuple[str, str]] = [
     ("2026-12-19", ("Le calcul de « les deux équipes marquent » est corrigé : le site l'annonçait environ 3 fois "
                    "sur 100 trop bas (et « au moins une équipe ne marque pas » trop haut). Testé sur 4 saisons "
                    "qu'il n'avait pas vues : il est maintenant juste dans toutes les tranches.")),
+    ("2026-12-19", ("Navigation : un nom d'équipe ouvre son profil, une compétition ouvre sa page, et un ticket "
+                   "d'hier ouvre le ticket entier dans le Bilan. La page Valeur montre « Mes paris en chiffres » : "
+                   "plus grosse chute, plus longue série de pertes, série en cours.")),
 ]
 
 
