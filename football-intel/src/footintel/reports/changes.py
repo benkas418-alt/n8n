@@ -109,6 +109,8 @@ NEWS: list[tuple[str, str]] = [
     ("2026-12-19", ("Navigation : un nom d'équipe ouvre son profil, une compétition ouvre sa page, et un ticket "
                    "d'hier ouvre le ticket entier dans le Bilan. La page Valeur montre « Mes paris en chiffres » : "
                    "plus grosse chute, plus longue série de pertes, série en cours.")),
+    ("2026-12-19", ("Le site déménage chez Cloudflare : nouvelle adresse https://benkassiyfootball.pages.dev. "
+                   "Les liens des e-mails y mènent. L'ancienne adresse Vercel marche encore quelques jours.")),
 ]
 
 
