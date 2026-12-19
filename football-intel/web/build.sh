@@ -10,6 +10,19 @@ mkdir -p "$dist"
 cp "$static"/{index.html,app.js,names.js,nav.js,style.css,value.html,value.js,value.css} "$here"/{site.js,site.css,config.js,betpawa-paste.js} "$dist"/
 cp "$here/vercel.json" "$here/manifest.webmanifest" "$here/sw.js" "$dist"/
 cp -r "$here/icons" "$dist"/
+# D143: Cloudflare Pages reads the same security headers from _headers.
+python3 - "$here/vercel.json" "$dist/_headers" <<'PY'
+import json, sys
+rules = json.load(open(sys.argv[1]))["headers"]
+out = []
+for rule in rules:
+    out.append("/*" if rule["source"] == "/(.*)" else rule["source"])
+    out += [f"  {h['key']}: {h['value']}" for h in rule["headers"]]
+open(sys.argv[2], "w").write("\n".join(out) + "\n")
+PY
+# Cloudflare Pages strips ".html" with a redirect; serve the old names directly so the
+# offline cache (sw.js) and existing links keep working.
+printf '/index.html / 200\n/value.html /value 200\n' > "$dist/_redirects"
 
 SUPABASE_JS='<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>'
 # D127: installable app (manifest, icons, theme colour for the phone's status bar).
