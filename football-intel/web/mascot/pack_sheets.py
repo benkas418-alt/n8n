@@ -16,10 +16,17 @@ CLIPS = ("idle", "drop", "recover", "win")
 COLS = 8
 
 
+def clean(im):
+    """Drop the faint haze the shadow catcher leaves over the whole floor; keep the real shadow."""
+    a = im.getchannel("A").point(lambda v: 0 if v < 26 else v)
+    im.putalpha(a)
+    return im
+
+
 def main() -> None:
     src, out = Path(sys.argv[1]), Path(sys.argv[2])
     height = int(sys.argv[3]) if len(sys.argv) > 3 else 360
-    frames = {c: [Image.open(p).convert("RGBA") for p in sorted((src / c).glob("*.png"))] for c in CLIPS}
+    frames = {c: [clean(Image.open(p).convert("RGBA")) for p in sorted((src / c).glob("*.png"))] for c in CLIPS}
     box = None
     for imgs in frames.values():
         for im in imgs:
