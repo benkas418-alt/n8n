@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Poppins;font-weight:700;src:url(assets/fonts/poppins-700.woff2)}
+@font-face{font-family:Poppins;font-weight:800;src:url(assets/fonts/poppins-800.woff2)}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;src:url(assets/fonts/instrument-serif-latin-400-italic.woff2)}
+html,body{margin:0;background:#000}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#0d1b2a;font-family:Poppins,sans-serif}
+.clip{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+/* a light shade at the top only, so the words stay readable on the sky and the bokeh */
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,22,.5) 0%,rgba(8,14,22,0) 34%);pointer-events:none}
+/* the brand from the first image: the flat white PitUp logo */
+#brand{position:absolute;left:50%;top:96px;width:250px;margin-left:-125px;opacity:0}
+.ln{position:absolute;left:40px;right:40px;top:250px;text-align:center;color:#fff;font-weight:800;font-size:144px;
+  letter-spacing:-5px;line-height:1.02;text-shadow:0 8px 34px rgba(0,0,0,.38);opacity:0;white-space:nowrap}
+.ln.s{font-size:118px;letter-spacing:-4px}
+.ln .it{font-family:"Instrument Serif";font-style:italic;font-weight:400;letter-spacing:0;font-size:1.12em}
+.ln.ph{top:170px}
+</style>
+<script src="gsap.min.js"></script><script src="fin.js"></script>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17.1" data-width="1080" data-height="1920">
+  <video id="street" class="clip" src="assets/street.mp4" data-start="0" data-duration="8.433" data-track-index="0" muted playsinline></video>
+  <video id="phone" class="clip" src="assets/phone.mp4" data-start="8.433" data-duration="4.567" data-track-index="1" muted playsinline></video>
+  <div id="shade"></div>
+  <img id="brand" src="assets/fin/logo_word_white.png" alt="PitUp">
+
+  <div class="ln" id="w1" data-start="0.550" data-duration="0.820" data-track-index="3">Lubumbashi</div>
+  <div class="ln" id="w2" data-start="1.390" data-duration="0.340" data-track-index="4">ta tenue</div>
+  <div class="ln" id="w3" data-start="1.750" data-duration="0.720" data-track-index="5"><span class="it">des fêtes</span></div>
+  <div class="ln" id="w4" data-start="2.490" data-duration="0.840" data-track-index="6">t'attend déjà</div>
+  <div class="ln s" id="w5" style="font-size:106px" data-start="3.350" data-duration="1.030" data-track-index="7">dans ton <span class="it">téléphone.</span></div>
+  <div class="ln" id="w6" data-start="4.750" data-duration="0.980" data-track-index="8">Sur PitUp,</div>
+  <div class="ln s" id="w7" style="font-size:96px;letter-spacing:-3px" data-start="5.750" data-duration="0.460" data-track-index="9">toutes les boutiques</div>
+  <div class="ln" id="w8" data-start="6.230" data-duration="0.380" data-track-index="10">de la ville</div>
+  <div class="ln" id="w9" data-start="6.630" data-duration="1.150" data-track-index="11">dans ta <span class="it">poche.</span></div>
+  <div class="ln ph" id="w10" data-start="9.000" data-duration="0.540" data-track-index="12">Tu choisis</div>
+  <div class="ln ph" id="w11" data-start="9.560" data-duration="0.700" data-track-index="13">ta <span class="it">tenue,</span></div>
+  <div class="ln ph s" id="w12" data-start="10.280" data-duration="0.700" data-track-index="14">on te la <span class="it">livre.</span></div>
+  <div class="ln ph" id="w13" data-start="11.200" data-duration="0.580" data-track-index="15">Tu paies</div>
+  <div class="ln ph s" id="w14" data-start="11.800" data-duration="1.030" data-track-index="16">à la <span class="it">livraison.</span></div>
+</div>
+<script>
+// Word times from whisper on each chosen take, plus the time the take is placed in the mix.
+const H = .25, B = 4.75, C = 9.0, D = 11.2, FIN = 12.95;
+const CUES = [["#w1", H + .30], ["#w2", H + 1.14], ["#w3", H + 1.50], ["#w4", H + 2.24], ["#w5", H + 3.10, H + 4.15],
+  ["#w6", B + .0], ["#w7", B + 1.0], ["#w8", B + 1.48], ["#w9", B + 1.88, B + 3.05],
+  ["#w10", C + .0], ["#w11", C + .56], ["#w12", C + 1.28, C + 2.0],
+  ["#w13", D + .0], ["#w14", D + .60, FIN - .1]];
+const tl = gsap.timeline({paused:true});
+tl.set(".ln", {opacity:0}, 0);
+const root = document.getElementById("root");
+PitUpFin.mount(root, {assets:"assets/fin"});
+tl.fromTo("#brand", {opacity:0, y:-12}, {opacity:.95, y:0, duration:.5, ease:"expo.out"}, 0.05);
+tl.to("#brand", {opacity:0, duration:.35}, B - .2);
+// one phrase at a time, in the same place: it enters as a block and fades out just before the next one
+CUES.forEach(([sel, t, end], i) => {
+  const next = end !== undefined ? end : CUES[i + 1][1];
+  tl.fromTo(sel, {opacity:0, y:36, scale:.98}, {opacity:1, y:0, scale:1, duration:.38, ease:"expo.out", immediateRender:false}, t);
+});
+tl.to("#shade", {opacity:.0, duration:.3}, FIN - .3);
+const end = PitUpFin.add(tl, FIN);
+tl.set({}, {}, Math.max(end + 1.6, 17.1));
+window.__timelines = window.__timelines || {};
+window.__timelines["main"] = tl; tl.seek(0);
+</script></body></html>

@@ -41,3 +41,11 @@ PCT=50 FRAMES=0-375 python rue_lubumbashi.py anim/f_ 20           # rendu (≈ 2
 - Voix : prises v_1, v_3, v_7, v_9, v_13 placées à 0,3 / 3,85 / 8,6 / 12,5 / 15,4 s.
 - Musique : Mixkit « Tonight » (n° 841, licence Stock Music Free), à partir de 52 s.
 - Mixage : `motion_mix.py` avec `MM_DEPTH=-12 MM_RIDEMAX=10 MM_LAST_DB=-4`.
+
+## v3 (December 2026): festive avenue, items in relief, real 3D phone
+
+- `scene_v3.py`: Blender scene (Cycles, CPU). Items are reliefs built from each cut-out photo and its depth map (`relief_depth.py`, Depth Anything V2 small). `SHOT=phone` renders the 3D phone shot.
+- `rendu_v3.sh`: renders both shots (about 3 h on this machine; frames already on disk are skipped, so a restart resumes).
+- `finition_v3.sh`: one colour grade for both shots (`grade.py`), HyperFrames montage, mix at -14 LUFS.
+- `montage_v3/index.html`: words, logo and ending. Each line carries its own `data-start`/`data-duration`: stacked GSAP fade-outs left words on screen in the HyperFrames render, even though the timeline looked right in a browser.
+- Not committed: renders, voice takes, music, product photos.
