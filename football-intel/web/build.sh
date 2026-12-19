@@ -9,6 +9,11 @@ rm -rf "$dist"
 mkdir -p "$dist"
 cp "$static"/{index.html,app.js,names.js,nav.js,style.css,value.html,value.js,value.css} "$here"/{anime.min.js,site.js,site.css,config.js,betpawa-paste.js} "$dist"/
 cp "$here/vercel.json" "$here/manifest.webmanifest" "$here/sw.js" "$dist"/
+# D150: every deploy changes sw.js (cache name + build id), so installed apps notice it,
+# take the new files and reload once (site.js).
+build_id="${CF_PAGES_COMMIT_SHA:-$(git -C "$here" rev-parse HEAD 2>/dev/null || date +%s)}"
+sed -i "s/^const SHELL = \"\(fi-shell-v[0-9]*\)\";/const SHELL = \"\1-${build_id:0:8}\";/" "$dist/sw.js"
+grep -q "^const SHELL = \"fi-shell-v[0-9]*-" "$dist/sw.js"
 cp -r "$here/icons" "$dist"/
 # D146: sign-in mascot sprite sheets (rendered with Blender, packed by mascot/pack_sheets.py).
 mkdir -p "$dist/mascot" && cp "$here"/mascot/*.webp "$here/mascot/mascot.json" "$dist/mascot"/
@@ -28,7 +33,7 @@ printf '/index.html / 200\n/value.html /value 200\n' > "$dist/_redirects"
 
 SUPABASE_JS='<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js" integrity="sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o" crossorigin="anonymous"></script>'
 # D127: installable app (manifest, icons, theme colour for the phone's status bar).
-PWA_HEAD='<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#173a23">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Football Intel">'
+PWA_HEAD='<link rel="manifest" href="manifest.webmanifest">\n<meta name="theme-color" content="#000000">\n<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-title" content="Football Intel">'
 for page in index.html:app.js value.html:value.js; do
   file="$dist/${page%%:*}"
   script="${page##*:}"
