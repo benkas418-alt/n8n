@@ -3,6 +3,7 @@
    Loaded before app.js / value.js, which wait for window.fiReady. */
 (() => {
   const cfg = window.FI_CONFIG;
+  const SITE = (cfg.siteUrl || location.origin).replace(/\/$/, "");
   const sb = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseKey, {
     auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true },
   });
@@ -98,7 +99,7 @@
       document.getElementById("fi-forgot").onclick = async () => {
         const email = document.querySelector("#fi-login [name=email]").value;
         if (!email) return msg("fi-m", "Saisissez d'abord votre e-mail.");
-        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: location.origin + "/" });
+        const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE + "/" });
         msg("fi-m", error ? fr(error) : "Si un compte existe, un lien de réinitialisation a été envoyé.", !error);
       };
     } else {
@@ -108,7 +109,7 @@
         msg("fi-m", "Envoi…", true);
         const { data, error } = await sb.auth.signUp({
           email: f.get("email"), password: f.get("password"),
-          options: { emailRedirectTo: location.origin + "/",
+          options: { emailRedirectTo: SITE + "/",
                      data: { display_name: f.get("name"), invite_code: String(f.get("code")).trim().toUpperCase() } },
         });
         if (error) return msg("fi-m", fr(error));
@@ -178,6 +179,8 @@
       const out = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`;
       const paste = `<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2M8 12h8M8 16h5"/></svg>`;
       if (profile.role === "superadmin") foot.insertAdjacentHTML("beforeend", `<a href="#/releve" data-page="releve">${paste}Relevé betPawa</a><a href="#/comptes" data-page="comptes">${users}Comptes</a>`);
+      const sliders = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>`;
+      foot.insertAdjacentHTML("beforeend", `<a href="#/choix" data-page="choix">${sliders}Mes choix</a>`);
       foot.insertAdjacentHTML("beforeend", `<a href="#" id="fi-account" title="${h(profile.email)}">${out}Se déconnecter (${h(profile.display_name || profile.email)})</a>`);
       document.getElementById("fi-account").onclick = (e) => { e.preventDefault(); sb.auth.signOut(); };
     }
@@ -204,7 +207,7 @@
                suspendu: b("actif", "Réactiver"), refuse: b("actif", "Approuver") }[u.status] || "";
     };
     const pending = p.data.filter((u) => u.status === "en_attente").length;
-    const link = (c) => `${location.origin}/?invite=${encodeURIComponent(c)}`;
+    const link = (c) => `${SITE}/?invite=${encodeURIComponent(c)}`;
     setTimeout(bindAccounts, 0);
     return `<h1>Comptes</h1>
       <div class="card"><h2>Demandes et comptes</h2><p class="question">${pending} demande(s) en attente.</p>
@@ -252,7 +255,7 @@
       const f = new FormData(e.target);
       const { data, error } = await sb.rpc("create_invite", { p_note: f.get("note") || null, p_max_uses: Number(f.get("uses")), p_days: Number(f.get("days")) });
       if (error) return msg("fi-new", fr(error));
-      msg("fi-new", `Code créé : ${data}. Lien : ${location.origin}/?invite=${data}`, true);
+      msg("fi-new", `Code créé : ${data}. Lien : ${SITE}/?invite=${data}`, true);
       setTimeout(reload, 2500);
     };
   }
@@ -327,8 +330,142 @@
     });
   }
 
-  window.fiPages = { comptes: accounts, releve };
-  window.fiCrumbs = { comptes: "Comptes", releve: "Relevé betPawa" };
+
+  /* ---------- D144: each account's own choices (teams, market, background) ---------- */
+  let prefs; // undefined: not read yet or unreadable; null: no choices saved yet
+  window.fiLoadPrefs = async () => {
+    if (!profile) return undefined;
+    if (fromCopy) {
+      const copy = await readCopy("user_prefs", { select: "prefs", user_id: `eq.${profile.id}` });
+      prefs = copy ? copy.prefs : undefined;
+      return prefs;
+    }
+    const { data, error } = await sb.from("user_prefs").select("prefs").eq("user_id", profile.id).maybeSingle();
+    if (error) return undefined;
+    prefs = data ? data.prefs : null;
+    return prefs;
+  };
+  // A partial save (the background button) only updates choices already saved.
+  window.fiSavePrefs = async (part, whole = false) => {
+    if (!profile || fromCopy || (!whole && !prefs)) return false;
+    const next = whole ? part : { ...prefs, ...part };
+    const { error } = await sb.from("user_prefs").upsert({ user_id: profile.id, prefs: next, updated_at: new Date().toISOString() });
+    if (error) throw new Error(error.message);
+    prefs = next;
+    return true;
+  };
+
+  const MARKETS = { fg: "Premier but et 1UP", btts: "Les deux équipes marquent" };
+  const THEME_OPTS = [["light", "Clair", "Crème et vert, pour le jour"], ["dark", "Nuit verte", "Sombre, nuances de vert"], ["graphite", "Gris-noir", "Sombre, gris neutre"]];
+  let draft = null;
+
+  async function choix() {
+    const first = new URLSearchParams(location.hash.split("?")[1] || "").get("first") === "1";
+    const comps = (await window.fiGet("/competitions")).filter((c) => c.is_target && c.type === "league");
+    const lists = await Promise.all(comps.map((c) => window.fiGet(`/teams?competition=${c.code}`).catch(() => [])));
+    const base = prefs || window.fiCommonSettings?.() || { followed: {}, markets: {} };
+    draft = { followed: { ...(base.followed || {}) }, markets: { ...(base.markets || {}) }, theme: window.fiThemeNow?.() || "light" };
+    const leagues = comps.map((c, i) => {
+      const f = draft.followed[c.code];
+      const names = [...new Set([...lists[i].map((t) => t.name), ...(Array.isArray(f) ? f : [])])].sort((a, b) => a.localeCompare(b, "fr"));
+      const all = f === "*";
+      const chips = names.map((n) => `<button type="button" class="team-chip" data-team="${h(n)}" data-c="${c.code}" aria-pressed="${Array.isArray(f) && f.includes(n)}">${h(n)}</button>`).join("");
+      return { c, f, all, chips, names };
+    });
+    const steps = [
+      `<section class="prefs-step" data-step="0"><h2>Tes championnats</h2><p class="muted">Coche ceux que tu suis. Tu pourras changer plus tard dans « Mes choix ».</p>
+        ${leagues.map((l) => `<div class="league-pick"><label><input type="checkbox" data-league="${l.c.code}" ${l.f ? "checked" : ""}> ${h(l.c.name)}</label></div>`).join("")}</section>`,
+      `<section class="prefs-step" data-step="1"><h2>Tes équipes</h2><p class="muted">Pour chaque championnat suivi : toutes les équipes, ou seulement celles que tu touches.</p>
+        ${leagues.map((l) => `<div class="league-pick" data-box="${l.c.code}" ${l.f ? "" : "hidden"}><label>${h(l.c.name)}</label>
+          <div class="prefs-row"><label><input type="radio" name="all-${l.c.code}" value="all" ${l.all || !l.f ? "checked" : ""}> Toutes les équipes</label>
+          <label><input type="radio" name="all-${l.c.code}" value="some" ${Array.isArray(l.f) ? "checked" : ""}> Seulement certaines</label></div>
+          <div class="team-chips" data-chips="${l.c.code}" ${Array.isArray(l.f) ? "" : "hidden"}>${l.chips || '<span class="muted">Liste des équipes indisponible.</span>'}</div></div>`).join("")}</section>`,
+      `<section class="prefs-step" data-step="2"><h2>Ton pari préféré</h2><p class="muted">Le site met en avant ce pari sur les matchs de tes équipes.</p>
+        ${leagues.map((l) => `<div class="league-pick" data-box="${l.c.code}" ${l.f ? "" : "hidden"}><label>${h(l.c.name)}</label><div class="prefs-row">
+          ${Object.entries(MARKETS).map(([k, v]) => `<label><input type="radio" name="mk-${l.c.code}" value="${k}" ${(draft.markets[l.c.code] || "fg") === k ? "checked" : ""}> ${v}</label>`).join("")}</div></div>`).join("")}
+        <h2 style="margin-top:20px">Fond d'écran</h2><div class="prefs-themes">
+        ${THEME_OPTS.map(([k, n, d]) => `<button type="button" class="theme-opt" data-theme-opt="${k}" aria-pressed="${draft.theme === k}"><i class="sw-${k}"></i><span><b>${n}</b><br><span class="muted">${d}</span></span></button>`).join("")}</div></section>`,
+    ];
+    setTimeout(() => bindChoix(first), 0);
+    return `<div class="page-head"><h1>${first ? "Bienvenue" : "Mes choix"}</h1>
+      <p class="muted">${first ? "Trois questions pour régler le site sur tes championnats et tes équipes." : "Tes championnats, tes équipes, ton pari préféré et le fond d'écran. Ces choix suivent ton compte sur tous tes appareils."}</p></div>
+      <div class="card">${first ? '<div class="prefs-dots"><i class="on"></i><i></i><i></i></div>' : ""}${steps.join("")}
+      <div class="prefs-actions">${first ? '<button class="btn ghost" type="button" id="fi-prev" hidden>Retour</button><button class="btn" type="button" id="fi-next">Suivant</button>' : ""}
+      <button class="btn" type="button" id="fi-save" ${first ? "hidden" : ""}>${first ? "Enregistrer et commencer" : "Enregistrer"}</button></div>
+      <p id="fi-pm" class="fi-msg" aria-live="polite"></p>
+      <p class="legend-note">Les tickets restent fabriqués sur la liste commune du site : tes choix changent la vue « Mes équipes », les pages et les paris mis en avant.</p></div>`;
+  }
+
+  function bindChoix(first) {
+    const root = document.getElementById("app");
+    // A page replaced before this ran (two quick navigations) has no buttons left to bind.
+    if (!root || !draft || !document.getElementById("fi-save")) return;
+    const q = (s) => root.querySelectorAll(s);
+    let step = 0;
+    const show = () => {
+      if (!first) return;
+      q(".prefs-step").forEach((el) => { el.hidden = Number(el.dataset.step) !== step; });
+      q(".prefs-dots i").forEach((el, i) => el.classList.toggle("on", i <= step));
+      document.getElementById("fi-prev").hidden = step === 0;
+      document.getElementById("fi-next").hidden = step === 2;
+      document.getElementById("fi-save").hidden = step !== 2;
+      window.scrollTo(0, 0);
+    };
+    q("[data-league]").forEach((cb) => cb.onchange = () => {
+      const c = cb.dataset.league;
+      if (cb.checked) draft.followed[c] = draft.followed[c] || "*"; else delete draft.followed[c];
+      q(`[data-box="${c}"]`).forEach((b) => { b.hidden = !cb.checked; });
+    });
+    q('input[type="radio"][name^="all-"]').forEach((r) => r.onchange = () => {
+      const c = r.name.slice(4);
+      const some = r.value === "some" && r.checked;
+      root.querySelector(`[data-chips="${c}"]`).hidden = !some;
+      draft.followed[c] = some ? [...root.querySelectorAll(`[data-chips="${c}"] [aria-pressed="true"]`)].map((b) => b.dataset.team) : "*";
+    });
+    q(".team-chip").forEach((b) => b.onclick = () => {
+      b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+      const c = b.dataset.c;
+      draft.followed[c] = [...root.querySelectorAll(`[data-chips="${c}"] [aria-pressed="true"]`)].map((x) => x.dataset.team);
+    });
+    q('input[type="radio"][name^="mk-"]').forEach((r) => r.onchange = () => { if (r.checked) draft.markets[r.name.slice(3)] = r.value; });
+    q("[data-theme-opt]").forEach((b) => b.onclick = () => {
+      draft.theme = b.dataset.themeOpt;
+      q("[data-theme-opt]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      window.fiSetTheme?.(draft.theme);
+    });
+    const check = () => {
+      const empty = Object.entries(draft.followed).find(([, t]) => Array.isArray(t) && !t.length);
+      if (!Object.keys(draft.followed).length) return "Choisis au moins un championnat.";
+      if (empty) return "Choisis au moins une équipe, ou « Toutes les équipes », pour chaque championnat coché.";
+      return "";
+    };
+    if (first) {
+      document.getElementById("fi-next").onclick = () => {
+        const err = step === 0 && !Object.keys(draft.followed).length ? "Choisis au moins un championnat." : step === 1 ? check() : "";
+        if (err) return msg("fi-pm", err);
+        msg("fi-pm", "", true);
+        step += 1; show();
+      };
+      document.getElementById("fi-prev").onclick = () => { step -= 1; show(); };
+    }
+    document.getElementById("fi-save").onclick = async (e) => {
+      const err = check();
+      if (err) return msg("fi-pm", err);
+      const markets = Object.fromEntries(Object.keys(draft.followed).map((c) => [c, draft.markets[c] || "fg"]));
+      const next = { followed: draft.followed, markets, theme: draft.theme };
+      e.target.disabled = true;
+      try {
+        await window.fiSavePrefs(next, true);
+      } catch (ex) { e.target.disabled = false; return msg("fi-pm", `Enregistrement impossible : ${ex.message}`); }
+      window.fiApplyPrefs?.(next);
+      msg("fi-pm", "Enregistré.", true);
+      setTimeout(() => { location.hash = first ? "#/" : "#/choix"; if (!first) e.target.disabled = false; }, first ? 400 : 900);
+    };
+    show();
+  }
+
+  window.fiPages = { comptes: accounts, releve, choix };
+  window.fiCrumbs = { comptes: "Comptes", releve: "Relevé betPawa", choix: "Mes choix" };
 
   /* ---------- Installable app and offline copy (D127) ---------- */
   const pill = document.createElement("div");
