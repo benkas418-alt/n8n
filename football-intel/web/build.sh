@@ -7,7 +7,7 @@ static="$here/../src/footintel/api/static"
 dist="$here/dist"
 rm -rf "$dist"
 mkdir -p "$dist"
-cp "$static"/{index.html,app.js,names.js,nav.js,style.css,value.html,value.js,value.css} "$here"/{site.js,site.css,config.js,betpawa-paste.js} "$dist"/
+cp "$static"/{index.html,app.js,names.js,nav.js,style.css,value.html,value.js,value.css} "$here"/{anime.min.js,site.js,site.css,config.js,betpawa-paste.js} "$dist"/
 cp "$here/vercel.json" "$here/manifest.webmanifest" "$here/sw.js" "$dist"/
 cp -r "$here/icons" "$dist"/
 # D146: sign-in mascot sprite sheets (rendered with Blender, packed by mascot/pack_sheets.py).
@@ -35,7 +35,7 @@ for page in index.html:app.js value.html:value.js; do
   grep -q "<script src=\"$script\"></script>" "$file"
   sed -i \
     -e "s|</head>|<meta name=\"robots\" content=\"noindex, nofollow\">\n<link rel=\"stylesheet\" href=\"site.css\">\n$PWA_HEAD\n</head>|" \
-    -e "s|<script src=\"$script\"></script>|$SUPABASE_JS\n<script src=\"config.js\"></script>\n<script src=\"betpawa-paste.js\"></script>\n<script src=\"site.js\"></script>\n<script src=\"$script\"></script>|" \
+    -e "s|<script src=\"$script\"></script>|$SUPABASE_JS\n<script src=\"config.js\"></script>\n<script src=\"betpawa-paste.js\"></script>\n<script src=\"anime.min.js\"></script>\n<script src=\"site.js\"></script>\n<script src=\"$script\"></script>|" \
     "$file"
 done
 # CDN_COMMIT=<sha>: serve the scripts and styles from jsDelivr at that pushed commit, with
