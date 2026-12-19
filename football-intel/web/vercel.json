@@ -45,6 +45,11 @@
   ],
   "redirects": [
     {
+      "source": "/",
+      "destination": "https://benkassiyfootball.pages.dev/",
+      "permanent": false
+    },
+    {
       "source": "/:path*",
       "destination": "https://benkassiyfootball.pages.dev/:path*",
       "permanent": false
