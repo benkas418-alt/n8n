@@ -216,3 +216,7 @@ html.fi-locked, html.fi-locked body { overflow: hidden; }
   .fi-art.fi-studio .fi-player { left: 70%; bottom: 3%; height: 94%; }
   .fi-studio .fi-spot { clip-path: polygon(58% 0, 82% 0, 100% 100%, 40% 100%); }
 }
+@media (max-width: 899px) {
+  .fi-art.fi-studio .fi-spot { background: radial-gradient(ellipse 30% 7% at 70% 92%, var(--st-floor), transparent 70%), linear-gradient(180deg, var(--st-beam), transparent 75%); }
+  .fi-art.fi-studio .fi-spot::after { background: radial-gradient(ellipse 32% 8% at 70% 92%, var(--st-floor), transparent 72%); }
+}
