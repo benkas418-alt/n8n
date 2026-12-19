@@ -93,7 +93,9 @@ def fair_prob(market: str, sel: str, p: tuple, p_over: float | None,
         return over if sel == "O" else 1 - over
     if market == "BTTS":
         lh, la = _fit_lambdas(h, a, (eh, ea), p_over)
-        yes = (1 - np.exp(-lh)) * (1 - np.exp(-la))
+        from footintel.analysis.derived import btts_fixed
+
+        yes = btts_fixed((1 - np.exp(-lh)) * (1 - np.exp(-la)))  # D141
         return yes if sel == "Y" else 1 - yes
     if market in ("DC1UP", "DC2UP"):
         lh, la = _fit_lambdas(h, a, (eh, ea), p_over)

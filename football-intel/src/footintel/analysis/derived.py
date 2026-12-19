@@ -6,6 +6,10 @@ The early-payout markets and the first goal rest on ASSUMPTION: the history has 
 minutes, so these markets are derived, never checked on their own.
 """
 
+import json
+from functools import lru_cache
+from pathlib import Path
+
 import numpy as np
 from scipy.stats import poisson
 
@@ -13,6 +17,28 @@ from footintel.analysis.value import _fit_lambdas, path_markets
 
 ASSUMPTION = ("1UP, 2UP and first goal: goals of each team come from independent Poisson rates fitted "
               "to the 1X2 and the over 2.5, in random order (D58, D66). Not checked on goal minutes.")
+
+
+BTTS_FIX = Path(__file__).resolve().parents[3] / "reference" / "btts_fix.json"
+
+
+@lru_cache(maxsize=1)
+def _btts_coefficients() -> tuple[float, float] | None:
+    if not BTTS_FIX.exists():
+        return None
+    d = json.loads(BTTS_FIX.read_text(encoding="utf-8"))
+    return d["a"], d["b"]
+
+
+def btts_fixed(p: float) -> float:
+    """D141: independent Poisson rates under-announce "both teams score" by about 3 points
+    (goals of the two teams are not independent). Logistic correction fitted on 18,637 matches
+    (scripts/btts_fix_check.py, reference/btts_fix.json); p unchanged when the file is missing."""
+    ab = _btts_coefficients()
+    if ab is None:
+        return float(p)
+    q = min(max(float(p), 1e-6), 1 - 1e-6)
+    return float(1 / (1 + np.exp(-(ab[0] + ab[1] * np.log(q / (1 - q))))))
 
 
 def dc_up(lh: float, la: float, need: int, n_max: int = 16) -> tuple[float, float, float]:
@@ -36,8 +62,9 @@ def dc_up(lh: float, la: float, need: int, n_max: int = 16) -> tuple[float, floa
     return float(out[0]), float(out[1]), float(out[2])
 
 
-def selections(p1: float, p2: float, p_over: float | None) -> dict[str, float]:
-    """Every selection's probability from a fair 1X2 and over 2.5. See ASSUMPTION."""
+def selections(p1: float, p2: float, p_over: float | None, btts_fix: bool = True) -> dict[str, float]:
+    """Every selection's probability from a fair 1X2 and over 2.5. See ASSUMPTION. `btts_fix`
+    False keeps the uncorrected "both teams score" of tickets built before D141."""
     lh, la = _fit_lambdas(p1, p2, (1.4, 1.1), p_over)
     pm = path_markets(lh, la)
     goals = np.arange(11)
@@ -49,6 +76,8 @@ def selections(p1: float, p2: float, p_over: float | None) -> dict[str, float]:
     f1, fx = float(np.tril(grid, -1).sum()), float(np.trace(grid))
     f2 = 1 - f1 - fx
     btts = (1 - np.exp(-lh)) * (1 - np.exp(-la))
+    if btts_fix:
+        btts = btts_fixed(btts)
     out = {"1": p1, "X": px, "2": p2, "1X": p1 + px, "X2": px + p2, "12": p1 + p2,
            "1UP_1": p1 + pm["up1_home"] - f1, "1UP_2": p2 + pm["up1_away"] - f2,
            "2UP_1": p1 + pm["up2_home"] - f1, "2UP_2": p2 + pm["up2_away"] - f2,

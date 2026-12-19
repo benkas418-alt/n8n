@@ -149,11 +149,24 @@ def test_reasoned_ticket_takes_only_selections_that_pass_the_four_checks():
     assert all(len(x["checks"]) == 4 and x["reason"] for x in legs)
     arsenal = {x["key"]: x for x in day["matches"][0]["alternatives"]}
     assert arsenal["1UP_1"]["checks"][2] is False and "Everton marque souvent" in arsenal["1UP_1"]["reason"]
-    # BTTS "no" is overestimated in 2016-2026 (D140): it never passes check 2.
-    assert all(not x["checks"][1] for x in legs if x["key"] == "BTTS_N")
+    # After the D141 correction, "both teams score" is as announced in the past: check 2 passes.
+    assert all(x["checks"][1] for x in legs if x["key"] in ("BTTS_N", "BTTS_Y") and 0.3 <= x["prob"] < 0.7)
     r = [t for t in day["tickets"] if t["tag"] == "R"]
     assert all(x["ok"] for t in r for x in t["legs"])
     assert r or any(m.get("why") == "checks" for m in day["missing"])
     # A match priced by the site alone fails check 1.
     alone = day_tickets([matches[1] | {"source": "modèle"}], {}, date(2026, 12, 20))[0]
     assert all(not x["checks"][0] for x in alone["matches"][0]["alternatives"])
+
+
+def test_btts_correction_raises_yes_and_keeps_old_builders():
+    """D141: "both teams score" is corrected from builder 5 on; older days keep the raw value."""
+    from footintel.analysis.derived import selections
+    from footintel.analysis.tickets import match_legs
+
+    raw = selections(0.55, 0.2, 0.55, btts_fix=False)["BTTS_Y"]
+    fixed = selections(0.55, 0.2, 0.55)["BTTS_Y"]
+    assert 0.01 < fixed - raw < 0.06
+    m = {"home": "A", "away": "B", "p1": 0.55, "p2": 0.2, "p_over": 0.55}
+    old = {x["key"]: x["prob"] for x in match_legs(m, {}, btts_fix=False)}
+    assert abs(old["BTTS_Y"] - round(raw, 4)) < 1e-9

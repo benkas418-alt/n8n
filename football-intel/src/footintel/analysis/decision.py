@@ -18,7 +18,7 @@ from sqlalchemy.engine import Engine
 
 from footintel.analysis.derived import selections
 
-ENGINE_VERSION = "1"
+ENGINE_VERSION = "2"  # D141: BTTS_Y corrected
 MODES = ("off", "shadow", "on")
 # Base markets kept each morning; every other selection follows from them through derived.py.
 MARKETS = ("1", "X", "2", "O2.5", "BTTS_Y")
