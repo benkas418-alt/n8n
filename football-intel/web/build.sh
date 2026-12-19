@@ -10,6 +10,8 @@ mkdir -p "$dist"
 cp "$static"/{index.html,app.js,names.js,nav.js,style.css,value.html,value.js,value.css} "$here"/{site.js,site.css,config.js,betpawa-paste.js} "$dist"/
 cp "$here/vercel.json" "$here/manifest.webmanifest" "$here/sw.js" "$dist"/
 cp -r "$here/icons" "$dist"/
+# D146: sign-in mascot sprite sheets (rendered with Blender, packed by mascot/pack_sheets.py).
+mkdir -p "$dist/mascot" && cp "$here"/mascot/*.webp "$here/mascot/mascot.json" "$dist/mascot"/
 # D143: Cloudflare Pages reads the same security headers from _headers.
 python3 - "$here/vercel.json" "$dist/_headers" <<'PY'
 import json, sys
