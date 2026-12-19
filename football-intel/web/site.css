@@ -182,3 +182,37 @@ html.fi-locked, html.fi-locked body { overflow: hidden; }
 @media (max-width: 899px) { .fi-wrap > .fi-card { align-self: start; margin-top: 12px; } }
 .fi-wrap { min-height: 100vh; min-height: 100dvh; } .fi-loader { padding-top: 48px; }
 .fi-wrap.solo { grid-template-rows: 1fr; }
+
+/* D146: the Blender mascot, drawn on a canvas over the scene (the drawn players are left out). */
+.fi-player { position: absolute; left: 50%; bottom: 7%; height: 64%; width: auto; aspect-ratio: auto; transform: translateX(-50%);
+  opacity: 0; transition: opacity 0.4s ease; pointer-events: none; }
+.fi-player.on { opacity: 1; }
+.fi-hero .fi-player { bottom: 4%; height: 92%; }
+@media (max-width: 899px) { .fi-art .fi-player { bottom: 3%; height: 94%; left: 58%; } }
+@media (max-width: 899px) {
+  .fi-art { height: 230px; }
+  .fi-art .fi-player { height: 96%; bottom: 2%; left: 72%; }
+  .fi-tag { max-width: 52%; }
+}
+
+/* D147: the mascot alone in a photo studio (no drawn landscape): a backdrop lit from above,
+   a soft spot on the floor. The studio follows the theme; Gris-noir is the default. */
+.fi-studio { --st-top: #2c2d32; --st-mid: #141417; --st-edge: #050506; --st-floor: rgb(255 255 255 / 0.12); --st-beam: rgb(255 255 255 / 0.07);
+  --st-tag: #f2f2f4;
+  background: radial-gradient(ellipse 70% 60% at 50% 36%, var(--st-top) 0%, var(--st-mid) 52%, var(--st-edge) 100%); isolation: isolate; }
+:root[data-theme="dark"]:not([data-palette="graphite"]) .fi-studio { --st-top: #1f3a2a; --st-mid: #0c1811; --st-edge: #030604;
+  --st-floor: rgb(185 224 143 / 0.13); --st-beam: rgb(185 224 143 / 0.06); --st-tag: #e8f2e0; }
+:root[data-theme="light"] .fi-studio { --st-top: #ffffff; --st-mid: #ebe8df; --st-edge: #c9c4b6; --st-floor: rgb(23 35 27 / 0.12);
+  --st-beam: rgb(255 255 255 / 0.55); --st-tag: #173a23; }
+.fi-studio .fi-spot { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse 34% 7% at 50% 90%, var(--st-floor), transparent 70%),
+              linear-gradient(180deg, var(--st-beam), transparent 75%);
+  clip-path: polygon(38% 0, 62% 0, 86% 100%, 14% 100%); }
+.fi-studio .fi-spot::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse 36% 8% at 50% 90%, var(--st-floor), transparent 72%); clip-path: none; }
+.fi-studio .fi-tag { color: var(--st-tag); }
+.fi-art.fi-studio .fi-player { left: 50%; bottom: 5%; height: 80%; }
+.fi-hero.fi-studio .fi-player { left: 50%; bottom: 3%; height: 94%; }
+@media (max-width: 899px) {
+  .fi-art.fi-studio .fi-player { left: 70%; bottom: 3%; height: 94%; }
+  .fi-studio .fi-spot { clip-path: polygon(58% 0, 82% 0, 100% 100%, 40% 100%); }
+}

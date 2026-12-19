@@ -1,7 +1,7 @@
 /* D127: offline copy of the private site. Online, every request goes to the network first and
    the answer is stored; offline, or when the network is too slow, the last stored copy answers.
    Sign-in calls (/auth/v1/) are never stored. Signing out deletes the stored data. */
-const SHELL = "fi-shell-v8";
+const SHELL = "fi-shell-v10";
 const DATA = "fi-data-v2";
 const SUPABASE = "https://mnwyipiakbleihdfpegg.supabase.co";
 const SHELL_FILES = ["./", "index.html", "value.html", "app.js", "names.js", "nav.js", "style.css", "value.css",

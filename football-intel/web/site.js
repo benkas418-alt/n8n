@@ -9,6 +9,7 @@
   });
   const h = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
   let profile = null;
+  let celebrate = false; // D146: the sign-in came from the form, so the mascot celebrates
   let release;
   // D127: true while the page runs on the stored copy because the sign-in could not be renewed.
   let fromCopy = false;
@@ -65,59 +66,80 @@
   // D145: an animated loader while the session is checked, instead of an empty screen.
   gate.innerHTML = `<div class="fi-wrap solo">${loaderHtml()}</div>`;
 
-  /* D145: a hand-drawn football scene (original drawing, soft watercolour look): two players
-     pass a ball over green hills while clouds drift. Pure SVG and CSS, so the security rules
-     stay the same; it stops moving when the phone asks for less motion. */
-  let sceneN = 0;
-  const SCENE = (cls = "") => { const k = `fi${++sceneN}`; return `<svg class="fi-scene ${cls}" viewBox="0 0 400 260" preserveAspectRatio="xMidYMax ${cls === "small" ? "slice" : "meet"}" role="img" aria-label="Deux joueurs se passent le ballon sur une colline">
-    <defs>
-      <linearGradient id="${k}-fi-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sk1"/><stop offset="1" class="sk2"/></linearGradient>
-      <radialGradient id="${k}-fi-sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" class="sun1"/><stop offset="1" class="sun2"/></radialGradient>
-      <filter id="${k}-fi-paint" x="-150%" y="-10%" width="400%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter>
-    </defs>
-    <circle class="sun" cx="318" cy="62" r="46" fill="url(#${k}-fi-sun)"/>
-    <g class="stars"><circle cx="40" cy="30" r="1.2"/><circle cx="120" cy="52" r="1"/><circle cx="210" cy="24" r="1.3"/><circle cx="262" cy="70" r="0.9"/><circle cx="372" cy="34" r="1.1"/></g>
-    <g class="cloud c1"><ellipse cx="70" cy="58" rx="34" ry="12"/><ellipse cx="92" cy="50" rx="20" ry="12"/><ellipse cx="54" cy="52" rx="16" ry="9"/></g>
-    <g class="cloud c2"><ellipse cx="230" cy="40" rx="28" ry="9"/><ellipse cx="248" cy="34" rx="16" ry="9"/></g>
-    <g class="birds"><path d="M150 70q4-4 8 0q4-4 8 0"/><path d="M172 60q3-3 6 0q3-3 6 0"/></g>
-    <g filter="url(#${k}-fi-paint)">
-      <path class="hill far" d="M-500 150 L0 150 C60 120 120 128 180 140 S300 112 400 132 L900 138 V420 H-500Z"/>
-      <path class="hill mid" d="M-500 176 L0 178 C70 150 150 160 220 170 S340 150 400 164 L900 168 V420 H-500Z"/>
-      <path class="hill near" d="M-500 202 L0 204 C90 192 200 196 290 200 S370 196 400 198 L900 200 V420 H-500Z"/>
-    </g>
-    <path class="line" d="M24 236 H376" />
-    <g class="goal"><path d="M352 232 V196 H392 V232" /><path class="net" d="M356 200 H388 M356 208 H388 M356 216 H388 M356 224 H388 M362 196 V232 M372 196 V232 M382 196 V232"/></g>
-    <g class="grass"><path d="M30 236q2-8 0-14M34 236q3-7 6-12M200 238q-2-8 0-13M206 238q3-6 6-10M300 236q2-7-1-12"/></g>
-    <ellipse class="shadow s-ball" cx="0" cy="236" rx="7" ry="2.2"/>
-    <g class="player pa">
-      <ellipse class="shadow" cx="110" cy="236" rx="16" ry="3"/>
-      <g class="leg kick"><path d="M112 212 L118 234"/><path class="sock home-s" d="M116.6 227 L118 233"/><ellipse class="boot" cx="120" cy="235" rx="4.2" ry="2.2"/></g>
-      <path class="leg" d="M106 212 L102 234"/><path class="sock home-s" d="M103.4 227 L102 233"/><ellipse class="boot" cx="100" cy="235" rx="4.2" ry="2.2"/>
-      <path class="shorts" d="M100 204 h16 l2 10 h-20z"/>
-      <path class="arm" d="M99 187 q-6 6-8 13 M117 187 q6 5 9 11"/>
-      <path class="shirt home" d="M98 182 q10-6 20 0 l3 22 h-26z"/><text class="num" x="108" y="198">10</text>
-      <circle class="skin s1" cx="108" cy="172" r="9"/><path class="hair" d="M99 171 q1-12 10-12 q9 0 9 11 q-3-6-9-6 q-6 0-10 7z"/>
-    </g>
-    <g class="player pb">
-      <ellipse class="shadow" cx="290" cy="236" rx="16" ry="3"/>
-      <g class="leg kick"><path d="M288 212 L282 234"/><path class="sock away-s" d="M283.4 227 L282 233"/><ellipse class="boot" cx="280" cy="235" rx="4.2" ry="2.2"/></g>
-      <path class="leg" d="M294 212 L298 234"/><path class="sock away-s" d="M296.6 227 L298 233"/><ellipse class="boot" cx="300" cy="235" rx="4.2" ry="2.2"/>
-      <path class="shorts" d="M284 204 h16 l2 10 h-20z"/>
-      <path class="arm" d="M283 187 q-6 5-9 11 M301 187 q6 6 8 13"/>
-      <path class="shirt away" d="M282 182 q10-6 20 0 l3 22 h-26z"/><text class="num" x="292" y="198">7</text>
-      <circle class="skin s2" cx="292" cy="172" r="9"/><path class="hair" d="M283 170 q0-11 9-12 q10 1 9 9 q-4-4-9-3 q-6 0-9 6z"/>
-    </g>
-    <g class="ball-x"><g class="ball-y"><g class="ball"><circle r="6.5" class="ball-w"/><path class="ball-p" d="M0-3l2.8 2-1 3.3h-3.6l-1-3.3z"/></g></g></g>
-  </svg>`; };
   const MARK = `<span class="brand-mark fi-mark" aria-hidden="true"><i></i><i></i><i></i></span>`;
+  /* D146: the 3D mascot made in Blender (web/mascot): a player with locs juggles; a wrong
+     password makes him drop the ball, a good one sends it into the sky. Frames come from
+     WebP sprite sheets drawn on a canvas, so each clip starts exactly where the last ends. */
+  const mascot = (() => {
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let meta = null, sheets = {}, clip = "idle", i = 0, hold = 0, queue = null, winDone = null, last = 0, started = false;
+    const sheet = (k) => new Promise((ok) => {
+      const im = new Image(); im.onload = () => { sheets[k] = im; ok(); }; im.onerror = ok; im.src = meta.clips[k].file;
+    });
+    // The juggling loop first (about 300 KB), the other clips after it, in the background.
+    const load = () => meta ? Promise.resolve() : fetch("mascot/mascot.json").then((r) => r.json()).then((m) => {
+      meta = m;
+      return sheet("idle").then(() => { Object.keys(m.clips).filter((k) => k !== "idle").forEach(sheet); });
+    });
+    function draw() {
+      const cv = document.querySelector(".fi-player");
+      if (!cv || !meta || !sheets[clip]) return;
+      if (cv.width !== meta.w) { cv.width = meta.w; cv.height = meta.h; }
+      const ctx = cv.getContext("2d");
+      ctx.clearRect(0, 0, meta.w, meta.h);
+      ctx.drawImage(sheets[clip], (i % meta.cols) * meta.w, Math.floor(i / meta.cols) * meta.h, meta.w, meta.h, 0, 0, meta.w, meta.h);
+      cv.classList.add("on");
+    }
+    function step() {
+      const n = meta.clips[clip].n;
+      if (clip === "idle") {
+        if (queue === "drop" && i === 17) { queue = null; if (sheets.drop && sheets.recover) { clip = "drop"; i = 0; return; } }
+        if (queue === "win" && i === n - 1) {
+          queue = null;
+          if (sheets.win) { clip = "win"; i = 0; return; }
+          if (winDone) { const d = winDone; winDone = null; d(); }
+        }
+        i = (i + 1) % n;
+      } else if (i < n - 1) i += 1;
+      else if (clip === "drop") { if (++hold > 14) { hold = 0; clip = "recover"; i = 0; } }
+      else if (clip === "recover") { clip = "idle"; i = 0; }
+      else if (clip === "win" && winDone) { const d = winDone; winDone = null; d(); }
+    }
+    function tick(t) {
+      requestAnimationFrame(tick);
+      if (!meta || document.hidden) return;
+      if (t - last < 1000 / meta.fps) return;
+      last = t;
+      if (!still) step();
+      draw();
+    }
+    return {
+      start() {
+        if (started) return draw();
+        started = true;
+        load().then(() => { if (still) { clip = "idle"; i = 6; } draw(); requestAnimationFrame(tick); }).catch(() => {});
+      },
+      fail() {
+        if (still) { clip = "drop"; i = (meta?.clips.drop.n || 1) - 1; return draw(); }
+        if (clip === "idle") queue = "drop";
+      },
+      win() {
+        if (still || !meta) return Promise.resolve();
+        return new Promise((done) => { winDone = done; if (clip === "idle") queue = "win"; else { clip = "win"; i = 0; } });
+      },
+    };
+  })();
+  window.fiMascot = mascot;
+
   window.fiLoader = loaderHtml;
 
   function screen(title, body, withScene = true) {
-    gate.innerHTML = `<div class="fi-wrap${withScene ? "" : " solo"}">${withScene ? `<div class="fi-art">${SCENE()}<p class="fi-tag">Les scénarios du week-end, lus avant le coup d'envoi.</p></div>` : ""}
+    gate.innerHTML = `<div class="fi-wrap${withScene ? "" : " solo"}">${withScene ? `<div class="fi-art fi-studio"><i class="fi-spot" aria-hidden="true"></i><canvas class="fi-player" aria-hidden="true"></canvas><p class="fi-tag">Les scénarios du week-end, lus avant le coup d'envoi.</p></div>` : ""}
       <div class="fi-card"><div class="fi-brand">${MARK} Football Intel</div><h1>${h(title)}</h1>${body}</div></div>`;
     gate.hidden = false;
     document.documentElement.classList.add("fi-locked");
     bindEyes(gate);
+    if (withScene) mascot.start();
   }
   // D145: "Afficher" beside every password field.
   const EYE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
@@ -171,8 +193,9 @@
         const f = new FormData(e.target);
         msg("fi-m", "Connexion…", true);
         busy(e.target, true);
+        celebrate = true;
         const { error } = await sb.auth.signInWithPassword({ email: f.get("email"), password: f.get("password") });
-        if (error) { busy(e.target, false); msg("fi-m", fr(error)); }
+        if (error) { celebrate = false; busy(e.target, false); msg("fi-m", fr(error)); mascot.fail(); }
       };
       document.getElementById("fi-forgot").onclick = async () => {
         const email = document.querySelector("#fi-login [name=email]").value;
@@ -241,6 +264,11 @@
       const [t, b] = STATUS_TEXT[profile.status] || ["Accès refusé", ""];
       screen(t, `<p>${h(b)}</p><p class="fi-note">${h(profile.email)}</p><button class="btn" id="fi-out" type="button">Se déconnecter</button>`);
       return bindOut();
+    }
+    // D146: after a sign-in from the form, let the mascot send the ball up first (1.6 s at most).
+    if (celebrate) {
+      celebrate = false;
+      await Promise.race([mascot.win(), new Promise((ok) => setTimeout(ok, 1600))]);
     }
     gate.hidden = true;
     document.documentElement.classList.remove("fi-locked");
@@ -436,7 +464,7 @@
   };
 
   const MARKETS = { fg: "Premier but et 1UP", btts: "Les deux équipes marquent" };
-  const THEME_OPTS = [["light", "Clair", "Crème et vert, pour le jour"], ["dark", "Nuit verte", "Sombre, nuances de vert"], ["graphite", "Gris-noir", "Sombre, gris neutre"]];
+  const THEME_OPTS = [["graphite", "Gris-noir", "Sombre, gris neutre (par défaut)"], ["dark", "Nuit verte", "Sombre, nuances de vert"], ["light", "Clair", "Crème et vert, pour le jour"]];
   let draft = null;
 
   async function choix() {
@@ -444,7 +472,7 @@
     const comps = (await window.fiGet("/competitions")).filter((c) => c.is_target && c.type === "league");
     const lists = await Promise.all(comps.map((c) => window.fiGet(`/teams?competition=${c.code}`).catch(() => [])));
     const base = prefs || window.fiCommonSettings?.() || { followed: {}, markets: {} };
-    draft = { followed: { ...(base.followed || {}) }, markets: { ...(base.markets || {}) }, theme: window.fiThemeNow?.() || "light" };
+    draft = { followed: { ...(base.followed || {}) }, markets: { ...(base.markets || {}) }, theme: window.fiThemeNow?.() || "graphite" };
     const leagues = comps.map((c, i) => {
       const f = draft.followed[c.code];
       const names = [...new Set([...lists[i].map((t) => t.name), ...(Array.isArray(f) ? f : [])])].sort((a, b) => a.localeCompare(b, "fr"));
@@ -466,10 +494,10 @@
         <h2 style="margin-top:20px">Fond d'écran</h2><div class="prefs-themes">
         ${THEME_OPTS.map(([k, n, d]) => `<button type="button" class="theme-opt" data-theme-opt="${k}" aria-pressed="${draft.theme === k}"><i class="sw-${k}"></i><span><b>${n}</b><br><span class="muted">${d}</span></span></button>`).join("")}</div></section>`,
     ];
-    setTimeout(() => bindChoix(first), 0);
+    setTimeout(() => { bindChoix(first); if (first) mascot.start(); }, 0);
     return `<div class="page-head"><h1>${first ? "Bienvenue" : "Mes choix"}</h1>
       <p class="muted">${first ? "Trois questions pour régler le site sur tes championnats et tes équipes." : "Tes championnats, tes équipes, ton pari préféré et le fond d'écran. Ces choix suivent ton compte sur tous tes appareils."}</p></div>
-      ${first ? `<div class="fi-hero">${SCENE("small")}</div>` : ""}
+      ${first ? `<div class="fi-hero fi-studio"><i class="fi-spot" aria-hidden="true"></i><canvas class="fi-player" aria-hidden="true"></canvas></div>` : ""}
       <div class="card">${first ? '<div class="prefs-dots"><i class="on"></i><i></i><i></i></div>' : ""}${steps.join("")}
       <div class="prefs-actions">${first ? '<button class="btn ghost" type="button" id="fi-prev" hidden>Retour</button><button class="btn" type="button" id="fi-next">Suivant</button>' : ""}
       <button class="btn" type="button" id="fi-save" ${first ? "hidden" : ""}>${first ? "Enregistrer et commencer" : "Enregistrer"}</button></div>
