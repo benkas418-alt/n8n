@@ -193,6 +193,31 @@ function params() {
   const q = location.hash.split("?")[1] || "";
   return Object.fromEntries(new URLSearchParams(q));
 }
+/* D142: team and competition names lead to their pages. The map of team names comes from the
+   team lists of the followed leagues, loaded once. */
+let TEAM_MAP = null;
+async function teamMap() {
+  if (TEAM_MAP) return TEAM_MAP;
+  const map = {};
+  try {
+    const comps = (await get("/competitions")).filter((x) => x.is_target && x.type === "league");
+    await Promise.all(comps.map(async (c) => {
+      const list = await get(`/teams?competition=${c.code}`).catch(() => []);
+      (list || []).forEach((t) => { if (!map[t.name]) map[t.name] = { id: t.id, c: c.code }; });
+    }));
+  } catch { /* offline or not loaded: names stay plain text */ }
+  TEAM_MAP = map;
+  return map;
+}
+function teamA(name) {
+  const t = TEAM_MAP && TEAM_MAP[name];
+  return t ? `<a class="tm" href="#/teams?c=${encodeURIComponent(t.c)}&t=${t.id}">${esc(name)}</a>` : esc(name);
+}
+function matchA(text) {
+  const [h, a] = String(text || "").split(" – ");
+  return a === undefined ? esc(text) : `${teamA(h)} – ${teamA(a)}`;
+}
+const compA = (code, label) => `<a class="tm" href="#/competitions?c=${encodeURIComponent(code)}">${esc(label)}</a>`;
 function go(page, p = {}) {
   const q = new URLSearchParams(Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined && v !== ""))).toString();
   location.hash = `#/${page}${q ? "?" + q : ""}`;
@@ -504,10 +529,10 @@ async function matchPage() {
   const played = m.home_goals != null;
   let html = `<p class="small"><a class="back-link" href="#/matchs">Retour aux matchs</a></p>
     <div class="match-top">
-      <div class="team-side">${crest(m.home, "h")}<span class="team-name">${esc(m.home)}</span>${H ? formDots(H.form_all.slice(0, 5)) : ""}</div>
+      <div class="team-side">${crest(m.home, "h")}<span class="team-name">${teamA(m.home)}</span>${H ? formDots(H.form_all.slice(0, 5)) : ""}</div>
       <div class="match-mid"><h1>${esc(m.home)} ${played ? `${m.home_goals} – ${m.away_goals}` : "–"} ${esc(m.away)}</h1>
-        <p>${esc(compName(m.competition, m.competition_name))}${m.round ? `, ${esc(roundFr(m.round))}` : ""}<br>${esc(when)}${m.neutral_venue ? ", terrain neutre" : ""}</p></div>
-      <div class="team-side a">${crest(m.away, "a")}<span class="team-name">${esc(m.away)}</span>${A ? formDots(A.form_all.slice(0, 5)) : ""}</div>
+        <p>${compA(m.competition, compName(m.competition, m.competition_name))}${m.round ? `, ${esc(roundFr(m.round))}` : ""}<br>${esc(when)}${m.neutral_venue ? ", terrain neutre" : ""}</p></div>
+      <div class="team-side a">${crest(m.away, "a")}<span class="team-name">${teamA(m.away)}</span>${A ? formDots(A.form_all.slice(0, 5)) : ""}</div>
     </div>`;
 
   html += `<div class="tabs" role="tablist" aria-label="Sections du match">${TABS.map(([k, label]) =>
@@ -1397,7 +1422,7 @@ function checkLine(l) {
 function ticketCard(tk) {
   const once = Math.round(1 / tk.prob);
   const legs = tk.legs.map((l) => `<li><span class="t">${hhmm(l.kickoff_utc)}</span>
-    <span>${esc(l.match)}<br><span class="muted">${esc(l.label)} · ${pct(l.prob, 0)} de chances</span>${checkLine(l)}</span>
+    <span>${matchA(l.match)}<br><span class="muted">${esc(l.label)} · ${pct(l.prob, 0)} de chances</span>${checkLine(l)}</span>
     <span class="o" title="Cote juste">${odds2(l.fair)}</span></li>`).join("");
   const fr = window.frNames || ((s) => s);
   const id = copyTexts.push([`Ticket ${tk.tag} · ${tk.name} · cote ${odds2(tk.odds)}`,
@@ -1468,9 +1493,9 @@ function yesterdayBlock(b, now, teaser = false) {
     const lost = t.legs.filter((l) => l.won === 0);
     const wait = t.legs.filter((l) => l.won == null);
     const why = lost.length
-      ? `<p class="muted small">Raté : ${lost.map((l) => `${esc(l.match)} ${esc(l.score || "")}, « ${esc(l.label)} »`).join(" ; ")}</p>`
+      ? `<p class="muted small">Raté : ${lost.map((l) => `${matchA(l.match)} ${esc(l.score || "")}, « ${esc(l.label)} »`).join(" ; ")}</p>`
       : wait.length ? `<p class="muted small">En attente : ${wait.map((l) => esc(l.match)).join(", ")}</p>` : "";
-    return `<li><span class="t">${odds2(t.odds)}</span><span>Ticket ${esc(t.tag)} · ${esc(t.name || "")}
+    return `<li><span class="t">${odds2(t.odds)}</span><span><a class="tm" href="#/bilan?k=${esc(day)}-${esc(t.tag)}">Ticket ${esc(t.tag)} · ${esc(t.name || "")}</a>
       <br><span class="muted small">${t.right} sélection${t.right > 1 ? "s" : ""} juste${t.right > 1 ? "s" : ""} sur ${t.legs.length}</span>${legBar(t.legs)}${why}</span>
       <span class="state ${cls}">${esc(word)}</span></li>`;
   });
@@ -1482,7 +1507,7 @@ function yesterdayBlock(b, now, teaser = false) {
       sub = `<span class="muted small">Le site voyait ${i === 1 ? "le nul" : esc(i === 0 ? m.home : m.away)} (${pct(m.model[i], 0)})</span>`;
       pill = `<span class="state ${m.model_right ? "won" : "lost"}">${m.model_right ? "juste" : "raté"}</span>`;
     }
-    return `<li><span class="t">${esc(m.score)}</span><span>${esc(m.home)} – ${esc(m.away)}<br>${sub}</span>${pill}</li>`;
+    return `<li><span class="t">${esc(m.score)}</span><span>${teamA(m.home)} – ${teamA(m.away)}<br>${sub}</span>${pill}</li>`;
   };
   const tally = (xs) => { const p = xs.filter((m) => m.model); return p.length ? ` · site juste ${p.filter((m) => m.model_right).length} sur ${p.length}` : ""; };
   const mine = games.filter((m) => isMine(m));
@@ -1666,7 +1691,7 @@ async function bilan() {
   const mark = (w) => (w === 1 ? `<span class="state won">gagné</span>` : w === 0 ? `<span class="state lost">perdu</span>` : `<span class="state open">en attente</span>`);
   const stateCls = { "gagné": "won", "perdu": "lost", "en cours": "open" };
   const tk = b.tickets.length
-    ? b.tickets.map((d) => `<h3>${esc(dayLabel(d.date))}</h3><div class="grid">${d.tickets.map((t) => `<div class="card">
+    ? b.tickets.map((d) => `<h3>${esc(dayLabel(d.date))}</h3><div class="grid">${d.tickets.map((t) => `<div class="card" id="tk-${esc(d.date)}-${esc(t.tag)}">
         <h2>Ticket ${esc(t.tag)} · cote ${odds2(t.odds)} <span class="state ${stateCls[t.state]}">${esc(t.state)}</span></h2>
         <p class="question">${t.right} sélection${t.right > 1 ? "s" : ""} juste${t.right > 1 ? "s" : ""} sur ${t.legs.length}${legBar(t.legs)}</p>
         <ul class="legs-plain">${t.legs.map((l) => `<li><span class="t">${esc(l.score || "—")}</span>
@@ -1692,7 +1717,7 @@ async function bilan() {
   const ok = (r) => (r ? `<span class="state won">juste</span>` : `<span class="state lost">raté</span>`);
   const byDate = [...new Set(ms.map((m) => m.date))];
   const list = byDate.map((dt) => `<h3>${esc(dayLabel(dt))}</h3><div class="card"><ul class="legs-plain results">${ms.filter((m) => m.date === dt).map((m) =>
-    `<li><span class="t">${esc(m.score)}</span><span>${esc(m.home)} – ${esc(m.away)}<br>
+    `<li><span class="t">${esc(m.score)}</span><span>${teamA(m.home)} – ${teamA(m.away)}<br>
       <span class="muted">Modèle : ${esc(side(m, m.model))} ${ok(m.model_right)}${m.market ? ` · Bookmakers : ${esc(side(m, m.market))} ${ok(m.market_right)}` : ""}</span></span><span></span></li>`).join("")}</ul></div>`).join("");
   return `<div class="page-head"><div><h1>Bilan</h1><p>Ce qu'ont donné vos tickets et les pronostics des derniers jours.</p></div></div>
     <section class="today-block"><h2>Vos tickets</h2>${tkRing}${tk}</section>
@@ -1725,6 +1750,34 @@ function valueRows(stats, played) {
       <br>${valueStat(s.clv, "Écart à la cote de clôture")}<br>${valueStat(s.ev_place, "Valeur au moment du pari")}</span><span></span></li>`;
   }).join("")}</ul>`;
 }
+/* D142: "Mes paris en chiffres": the risk of the owner's real coupons, from the same history as
+   the cumulative chart: the biggest fall from a high point, the longest run of lost coupons, the
+   current run, and the biggest single loss. */
+function riskBlock(h) {
+  if (h.length < 2) return "";
+  let peak = 0, peakDate = null, drop = 0, dropFrom = null, dropTo = null, run = 0, best = 0, worst = 0;
+  h.forEach((x) => {
+    if (x.cumulative > peak) { peak = x.cumulative; peakDate = x.date; }
+    if (peak - x.cumulative > drop) { drop = peak - x.cumulative; dropFrom = peakDate; dropTo = x.date; }
+    run = x.status === "perdu" ? run + 1 : x.status === "gagné" ? 0 : run;
+    best = Math.max(best, run);
+    worst = Math.min(worst, x.net);
+  });
+  const lost = (n) => `${n} coupon${n > 1 ? "s" : ""} perdu${n > 1 ? "s" : ""}`;
+  const last = h[h.length - 1];
+  const nowRun = run;
+  return `<h3>Mes paris en chiffres</h3><div class="grid kpis">
+    <div class="card"><div class="kpi-label">Plus grosse chute</div><div class="kpi-value">${drop ? fc(-drop) : "0 FC"}</div>
+      <div class="kpi-note">${drop ? `Entre le ${esc(fdate(dropFrom || h[0].date))} et le ${esc(fdate(dropTo))}, depuis ton meilleur moment.` : "Aucune perte depuis ton meilleur moment."}</div></div>
+    <div class="card"><div class="kpi-label">Plus longue série de pertes</div><div class="kpi-value">${best}</div>
+      <div class="kpi-note">${best ? `${lost(best)} de suite.` : "Pas de perte à la suite."} À cote 5, une série de 10 à 20 pertes arrive normalement.</div></div>
+    <div class="card"><div class="kpi-label">Série en cours</div><div class="kpi-value">${nowRun}</div>
+      <div class="kpi-note">${nowRun ? `${lost(nowRun)} depuis le dernier gain.` : `Dernier coupon (${esc(fdate(last.date))}) gagné.`}</div></div>
+    <div class="card"><div class="kpi-label">Plus grosse perte d'un coupon</div><div class="kpi-value">${fc(worst)}</div>
+      <div class="kpi-note">Une mise fixe et petite limite ce chiffre.</div></div>
+  </div>`;
+}
+
 async function valeur() {
   const d = await get("/valeur");
   const m = d.money;
@@ -1747,7 +1800,7 @@ async function valeur() {
     : `<p class="muted small">Aucune donnée manquante.</p>`;
   const html = `<div class="page-head"><div><h1>Valeur de mes paris</h1>
       <p>Ce que tes coupons ont rapporté, et si betPawa paie au-dessus de la cote juste.</p></div></div>
-    <section class="today-block"><h2>Tes coupons (argent réel)</h2>${money}${hist}</section>
+    <section class="today-block"><h2>Tes coupons (argent réel)</h2>${money}${riskBlock(d.history || [])}${hist}</section>
     <section class="today-block"><h2>Les cotes que tu as prises</h2>
       <p class="lead">Chaque sélection de tes coupons. L'argent est compté plus haut, coupon par coupon.</p>
       <div class="card">${valueRows(d.played, true)}</div></section>
@@ -1803,8 +1856,9 @@ async function scenariosPage() {
       ? `<div class="finding"><b>Signaux de retournement</b>${m.signals.map((s) => `<p>${esc(s.text)}<br><span class="muted small">${s.records
           .filter((r) => r.status !== "bruit").map((r) => esc(r.text)).join(" · ")}</span></p>`).join("")}</div>` : "";
     return `<div class="card scenario">
-      <h2><a href="#/match?id=${m.match_id}">${esc(m.home)} – ${esc(m.away)}</a> <span class="muted small">${esc(time(m.kickoff_utc))}</span>
+      <h2>${teamA(m.home)} – ${teamA(m.away)} <span class="muted small">${esc(time(m.kickoff_utc))}</span>
         ${LEVEL[m.level] ? `<span class="badge">${LEVEL[m.level]}</span>` : ""}</h2>
+      <p class="small"><a class="tm" href="#/match?id=${m.match_id}">Voir le match</a> · ${compA(m.competition, compName(m.competition))}</p>
       <p class="question">${esc(sc.band.charAt(0).toUpperCase() + sc.band.slice(1))} · ${esc(m.home)} ${pct(m.p[0], 0)}, nul ${pct(m.p[1], 0)}, ${esc(m.away)} ${pct(m.p[2], 0)}
         <span class="muted small">(${esc(src)})</span></p>
       <h3>Le scénario attendu</h3><ul class="scenes">${sc.main.map(sceneRow).join("")}</ul>
@@ -1842,6 +1896,7 @@ async function route() {
   // D90: a page-shaped skeleton while the data load; the text stays for screen readers.
   app.innerHTML = `<div class="skeleton" aria-busy="true"><span class="sr-only">Chargement…</span><i class="h1"></i><i class="line"></i><i class="card"></i><i class="card"></i><i class="line"></i></div>`;
   try {
+    await teamMap();
     const html = await (PAGES[page] || overview)();
     if (seq !== routeSeq) return;
     app.innerHTML = viewBanner(page) + html;
@@ -1851,7 +1906,9 @@ async function route() {
     if (seq !== routeSeq) return;
     app.innerHTML = `<div class="empty"><h2>Cette page n'a pas pu être chargée</h2><p class="muted">Le serveur a répondu : ${esc(e.message)}. Vérifiez que le service tourne, puis rechargez la page.</p></div>`;
   }
-  window.scrollTo(0, 0);
+  // D142: a link to one ticket of Bilan opens the page on that ticket.
+  const target = page === "bilan" && params().k ? document.getElementById(`tk-${params().k}`) : null;
+  if (target) { target.scrollIntoView({ block: "start" }); target.classList.add("flash"); } else window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 
