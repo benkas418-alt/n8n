@@ -29,8 +29,11 @@ def bookmaker_goals(m1x2: tuple[float, float, float], over: float, start: tuple[
     from footintel.analysis.value import _fit_lambdas
 
     lh, la = _fit_lambdas(m1x2[0], m1x2[2], start, over)
+    from footintel.analysis.derived import btts_fixed
+
     out = markets_from_rates(lh, la)
     out["p_over_2_5"] = float(over)  # their own price, not the fitted one
+    out["p_btts"] = btts_fixed(out["p_btts"])  # D141
     return out
 
 
