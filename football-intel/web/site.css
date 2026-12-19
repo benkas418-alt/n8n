@@ -220,3 +220,9 @@ html.fi-locked, html.fi-locked body { overflow: hidden; }
   .fi-art.fi-studio .fi-spot { background: radial-gradient(ellipse 30% 7% at 70% 92%, var(--st-floor), transparent 70%), linear-gradient(180deg, var(--st-beam), transparent 75%); }
   .fi-art.fi-studio .fi-spot::after { background: radial-gradient(ellipse 32% 8% at 70% 92%, var(--st-floor), transparent 72%); }
 }
+
+/* D149: Gris-noir sign-in in deep black: the page and the studio fade from a soft black to pure black. */
+:root[data-theme="dark"][data-palette="graphite"] #fi-gate {
+  background: radial-gradient(ellipse 120% 80% at 30% 0%, #141416 0%, #070708 50%, #000 100%); }
+:root[data-theme="dark"][data-palette="graphite"] .fi-studio { --st-top: #1d1d21; --st-mid: #08080a; --st-edge: #000;
+  --st-floor: rgb(255 255 255 / 0.10); --st-beam: rgb(255 255 255 / 0.06); }

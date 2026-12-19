@@ -123,6 +123,8 @@ NEWS: list[tuple[str, str]] = [
     ("2026-12-19", ("Connexion : le joueur a de nouveaux mouvements (jongle pied, genou ; ballon raté qu'il récupère ; "
                     "retourné quand la connexion réussit). La carte de connexion apparaît en douceur, tremble sur "
                     "un mot de passe faux, et les boutons rebondissent quand on appuie.")),
+    ("2026-12-19", ("Le fond Gris-noir devient un noir profond, en dégradé vers le noir pur, sur tout le site et "
+                    "l'écran de connexion. Les cartes restent un peu plus claires pour bien se lire.")),
 ]
 
 

@@ -819,3 +819,12 @@ a.tm:hover { color: var(--home); }
 .prefs-actions [hidden], .league-pick[hidden], .team-chips[hidden] { display: none !important; }
 .prefs-row label, .league-pick > label { width: auto; }
 .prefs-row input[type="radio"], .league-pick input[type="checkbox"] { width: 20px !important; min-width: 0; flex: 0 0 20px; margin: 0; padding: 0; }
+
+/* D149: Gris-noir becomes a deep black with a soft black gradient (owner's request, 19/12).
+   Cards stay a little lighter than the page so they still stand out. */
+:root[data-theme="dark"][data-palette="graphite"] {
+  --bg: #060607; --surface: #121214; --sunk: #19191b; --raised: #232326; --line: #232326;
+  --home-ink: #060607; --away-ink: #060607; --primary-ink: #060607; --side: #000; --side-on: #1a1a1c; }
+:root[data-theme="dark"][data-palette="graphite"] body {
+  background: radial-gradient(ellipse 120% 70% at 50% -10%, #17171a 0%, #08080a 45%, #000 100%) fixed var(--bg); }
+.theme-opt .sw-graphite { background: linear-gradient(90deg, #000 0 26%, #121214 26%); }
