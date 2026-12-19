@@ -116,6 +116,10 @@ NEWS: list[tuple[str, str]] = [
                    "Nuit verte, Gris-noir. Les liens d'invitation mènent maintenant à l'adresse Cloudflare.")),
     ("2026-12-19", ("Nouvel écran de connexion : une petite scène animée (deux joueurs qui se passent le ballon), "
                    "un logo animé, un ballon qui rebondit pendant le chargement et un bouton pour afficher le mot de passe.")),
+    ("2026-12-19", ("Sur l'écran de connexion, un joueur en 3D (fait avec Blender) jongle avec le ballon. "
+                   "Mot de passe faux : il laisse tomber le ballon. Connexion réussie : il l'envoie dans le ciel.")),
+    ("2026-12-19", ("Le joueur de la connexion est présenté seul, dans un studio éclairé qui suit le thème. "
+                   "Le site s'ouvre maintenant en Gris-noir par défaut ; chacun peut changer dans « Mes choix ».")),
 ]
 
 
