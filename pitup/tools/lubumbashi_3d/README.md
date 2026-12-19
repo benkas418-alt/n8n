@@ -49,3 +49,12 @@ PCT=50 FRAMES=0-375 python rue_lubumbashi.py anim/f_ 20           # rendu (≈ 2
 - `finition_v3.sh`: one colour grade for both shots (`grade.py`), HyperFrames montage, mix at -14 LUFS.
 - `montage_v3/index.html`: words, logo and ending. Each line carries its own `data-start`/`data-duration`: stacked GSAP fade-outs left words on screen in the HyperFrames render, even though the timeline looked right in a browser.
 - Not committed: renders, voice takes, music, product photos.
+
+## v4 : vitrines seules (19/12/2026)
+
+Le fondateur a demandé de quitter la ville : une devanture à trois vitrines pleines, puis les mêmes articles dans l'appli.
+
+- `scene_v4.py` (avec `helpers.py` et `phone_build.py`) : devanture, socles, portant, guirlande, plan rue (`SHOT` vide) et plan téléphone (`SHOT=phone`).
+- `captures_v4.cjs` : captures des pages produits (Jacket cuir, Samba, Air Jordan), prix masqués.
+- `rendu_v4.sh` puis `finition_v4.sh` : rendu, étalonnage unique (`grade.py`), montage HyperFrames (`montage_v4/`), son à −14 LUFS.
+- Les photos, la voix et la musique restent hors du dépôt.
