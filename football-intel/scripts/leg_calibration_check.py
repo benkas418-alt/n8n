@@ -57,7 +57,7 @@ def load(folder: Path) -> list[dict]:
                 f, fo = fair_probs(prices), fair_probs(ou)
                 if not f or not fo or day > LAST_DAY:
                     continue
-                rows.append({"home": r["HomeTeam"], "away": r["AwayTeam"], "p1": f[0], "p2": f[2], "p_over": fo[0],
+                rows.append({"season": path.name.split("_")[0], "home": r["HomeTeam"], "away": r["AwayTeam"], "p1": f[0], "p2": f[2], "p_over": fo[0],
                              "hg": hg, "ag": ag, "hh": hh, "ha": ha})
     return rows
 

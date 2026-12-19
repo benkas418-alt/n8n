@@ -103,6 +103,9 @@ NEWS: list[tuple[str, str]] = [
                    "4 contrôles (chances des bookmakers, le passé confirme ce type de pari, aucun signal contre, "
                    "betPawa garde peu). Sous chaque sélection, le site écrit maintenant la raison du choix. "
                    "S'il n'y a pas assez de bonnes sélections, pas de ticket R : c'est voulu.")),
+    ("2026-12-19", ("Le calcul de « les deux équipes marquent » est corrigé : le site l'annonçait environ 3 fois "
+                   "sur 100 trop bas (et « au moins une équipe ne marque pas » trop haut). Testé sur 4 saisons "
+                   "qu'il n'avait pas vues : il est maintenant juste dans toutes les tranches.")),
 ]
 
 

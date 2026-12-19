@@ -63,10 +63,12 @@ LABELS = LABELS_V1 | {"BTTS_Y": "Les deux équipes marquent", "BTTS_N": "Au moin
 # Builder versions: saved ticket inputs name theirs, so a past day is rebuilt exactly (D130).
 # D140: the reasoned ticket R takes only selections that pass the four checks (analysis/checks.py).
 SIZES_R = (("R", "Raisonné", 3, 6, 5.0),) + SIZES
-# (sizes, bonus, labels, checks): version 4 adds the four checks and a reason to every selection.
-BUILDERS = {"1": (SIZES_V1, BONUS_D67, LABELS_V1, False), "2": (SIZES, BONUS, LABELS_V1, False),
-            "3": (SIZES, BONUS, LABELS, False), "4": (SIZES_R, BONUS, LABELS, True)}
-BUILDER = "4"
+# Version 4 adds the four checks and a reason to every selection (D140).
+# (sizes, bonus, labels, checks, corrected BTTS): version 5 corrects "both teams score" (D141).
+BUILDERS = {"1": (SIZES_V1, BONUS_D67, LABELS_V1, False, False), "2": (SIZES, BONUS, LABELS_V1, False, False),
+            "3": (SIZES, BONUS, LABELS, False, False), "4": (SIZES_R, BONUS, LABELS, True, False),
+            "5": (SIZES_R, BONUS, LABELS, True, True)}
+BUILDER = "5"
 # Journal market and selection -> key of this module.
 JOURNAL_KEYS = {("1X2", "H"): "1", ("1X2", "D"): "X", ("1X2", "A"): "2", ("DC", "1X"): "1X", ("DC", "X2"): "X2",
                 ("DC", "12"): "12", ("1UP", "1"): "1UP_1", ("1UP", "2"): "1UP_2", ("2UP", "1"): "2UP_1",
@@ -179,10 +181,10 @@ def is_followed(m: dict) -> bool:
 NOT_IN_TICKETS = ("DC2UP",)
 
 
-def match_legs(m: dict, journal: dict, labels: dict | None = None) -> list[dict]:
+def match_legs(m: dict, journal: dict, labels: dict | None = None, btts_fix: bool = True) -> list[dict]:
     """Every selection of one match with its probability, fair odds and betPawa price,
     best first (probability net of the betPawa margin)."""
-    probs = probabilities(m["p1"], m["p2"], m.get("p_over"))
+    probs = probabilities(m["p1"], m["p2"], m.get("p_over"), btts_fix)
     legs = []
     for key, p in probs.items():
         if p <= 0.02 or key.split("_")[0] in NOT_IN_TICKETS:
@@ -278,7 +280,7 @@ def day_tickets(matches: list[dict], journal: dict, today: date, n_days: int = 2
     for d in sorted(by_day)[:n_days]:
         rows = []
         for m in sorted(by_day[d], key=lambda m: str(m.get("kickoff_utc") or "")):
-            legs = match_legs(m, journal, BUILDERS[builder][2])
+            legs = match_legs(m, journal, BUILDERS[builder][2], BUILDERS[builder][4])
             if BUILDERS[builder][3]:
                 from footintel.analysis.checks import MEASURED_MARGIN, against, check, market_family
 
@@ -302,7 +304,7 @@ def day_tickets(matches: list[dict], journal: dict, today: date, n_days: int = 2
         pool_mine = [x for x in pool_all if x["followed"] and x["ticket_ok"]]
         n_mine = len({x["match_id"] for x in pool_mine})
         tickets, missing = [], []
-        sizes, bonus, _labels, _checks = BUILDERS[builder]
+        sizes, bonus = BUILDERS[builder][:2]
         for tag, name, lo, hi, min_odds in sizes:
             pool = [x for x in pool_mine if x.get("ok")] if tag == "R" else pool_mine
             n_pool = len({x["match_id"] for x in pool})
