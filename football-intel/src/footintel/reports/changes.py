@@ -114,6 +114,8 @@ NEWS: list[tuple[str, str]] = [
     ("2026-12-19", ("Chaque compte choisit ses championnats, ses équipes et son pari préféré (page « Mes choix ») ; "
                    "un nouveau venu le fait en trois étapes à sa première connexion. Trois fonds d'écran : Clair, "
                    "Nuit verte, Gris-noir. Les liens d'invitation mènent maintenant à l'adresse Cloudflare.")),
+    ("2026-12-19", ("Nouvel écran de connexion : une petite scène animée (deux joueurs qui se passent le ballon), "
+                   "un logo animé, un ballon qui rebondit pendant le chargement et un bouton pour afficher le mot de passe.")),
 ]
 
 
