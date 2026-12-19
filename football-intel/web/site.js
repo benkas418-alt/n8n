@@ -638,7 +638,21 @@
     // A phone can have a network but no internet: sw.js says when it answered with a stored copy.
     navigator.serviceWorker.addEventListener("message", (e) => { if (e.data?.fi) setPill(e.data.fi); });
     navigator.serviceWorker.startMessages();
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    /* D150: an installed app is often resumed, not reopened, so it never saw a new version.
+       Check for one each time the app comes back to the screen (at most every 10 minutes),
+       and reload once when the new version takes over, unless the user is typing. */
+    const hadWorker = !!navigator.serviceWorker.controller;
+    let reloaded = false, pending = false, checked = 0;
+    const typing = () => /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || "");
+    const reload = () => { if (reloaded) return; if (typing()) { pending = true; return; } reloaded = true; location.reload(); };
+    navigator.serviceWorker.addEventListener("controllerchange", () => { if (hadWorker) reload(); });
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then((reg) => {
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState !== "visible") return;
+        if (pending) return reload();
+        if (Date.now() - checked > 10 * 60 * 1000) { checked = Date.now(); reg.update().catch(() => {}); }
+      });
+    }).catch(() => {}));
   }
   // Offline, an expired token cannot be refreshed: Supabase keeps it, but retries for about
   // 25 seconds before it answers. The stored copy is enough to show the last data.

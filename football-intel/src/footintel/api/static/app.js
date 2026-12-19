@@ -1959,7 +1959,13 @@ function setTheme(t, keep = true) {
   root.dataset.theme = t === "graphite" ? "dark" : t;
   if (t === "graphite") root.dataset.palette = "graphite"; else delete root.dataset.palette;
   if (keep) try { localStorage.setItem("fi_theme", t); } catch { /* storage blocked */ }
+  themeBar(t);
   themeLabel();
+}
+// D150: the phone's status bar in the installed app takes the colour of the chosen background.
+function themeBar(t) {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (meta) meta.content = { light: "#173a23", dark: "#0a0f0b", graphite: "#000000" }[t] || "#000000";
 }
 window.fiSetTheme = setTheme;
 window.fiThemeNow = themeNow;
@@ -1972,6 +1978,7 @@ themeBtn.onclick = () => {
   route();
 };
 themeLabel();
+themeBar(themeNow());
 document.getElementById("menu-close").onclick = () => {
   document.getElementById("sidebar").classList.remove("open");
   document.getElementById("menu-btn").setAttribute("aria-expanded", "false");

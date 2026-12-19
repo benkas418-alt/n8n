@@ -125,6 +125,8 @@ NEWS: list[tuple[str, str]] = [
                     "un mot de passe faux, et les boutons rebondissent quand on appuie.")),
     ("2026-12-19", ("Le fond Gris-noir devient un noir profond, en dégradé vers le noir pur, sur tout le site et "
                     "l'écran de connexion. Les cartes restent un peu plus claires pour bien se lire.")),
+    ("2026-12-19", ("L'appli installée sur le téléphone se met maintenant à jour toute seule : quand une nouvelle "
+                    "version sort, elle se recharge une fois en revenant à l'écran. Sa barre du haut passe au noir.")),
 ]
 
 
