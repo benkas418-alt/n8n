@@ -11,7 +11,7 @@ from footintel.names_fr import fr_names
 from footintel.notify.briefs import explain_match
 
 # D143: set FI_SITE_URL to move the e-mail links to another host (Cloudflare Pages).
-SITE = (os.environ.get("FI_SITE_URL") or "https://benkassiyfootball.vercel.app").rstrip("/")
+SITE = (os.environ.get("FI_SITE_URL") or "https://benkassiyfootball.pages.dev").rstrip("/")
 DAYS_FR = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"]
 
 

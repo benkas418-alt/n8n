@@ -12,8 +12,10 @@ flowchart LR
 - `site.js`: sign-in, account request with an invitation code, accounts page for the
   super admin, data read from the `snapshots` table.
 - `build.sh`: copies the dashboard from `src/footintel/api/static` into `dist/` and adds
-  the Supabase layer. Vercel runs it at each deployment.
-- Site: https://benkassiyfootball.vercel.app (Vercel project `benkassiyfootball`).
+  the Supabase layer, `_headers` and `_redirects`. Cloudflare Pages runs it at each deployment.
+- Site: https://benkassiyfootball.pages.dev (Cloudflare Pages project `benkassiyfootball`:
+  root directory `football-intel/web`, command `bash build.sh`, output `dist`, variable
+  `SKIP_DEPENDENCY_INSTALL=1`). The old Vercel address stays until D143 ends.
 - `../supabase/migrations/`: tables, row level security, account functions.
 - `.github/workflows/util-football-intel-daily.yml`: daily cycle, encrypted state in the
   Actions cache, export to Supabase.
@@ -68,7 +70,7 @@ Open signup stays off (`open_signup = 'false'`). Only invitation codes work.
 ## One-time setup (owner)
 
 1. Supabase, Authentication > URL Configuration: set Site URL to
-   `https://benkassiyfootball.vercel.app` and add `https://benkassiyfootball.vercel.app/**`
+   `https://benkassiyfootball.pages.dev` and add `https://benkassiyfootball.pages.dev/**`
    to Redirect URLs. Without it, confirmation and password links point to localhost.
 2. Supabase, Project Settings > API Keys: create a secret key.
 3. GitHub, repository Settings > Secrets and variables > Actions:
