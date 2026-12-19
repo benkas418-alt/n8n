@@ -76,7 +76,8 @@
     const sheet = (k) => new Promise((ok) => {
       const im = new Image(); im.onload = () => { sheets[k] = im; ok(); }; im.onerror = ok; im.src = meta.clips[k].file;
     });
-    // The juggling loop first (about 300 KB), the other clips after it, in the background.
+    // The juggling loop first (about 270 KB), the other clips after it, in the background.
+    // D148: the drop clip starts like idle frame 40, so a miss waits for frame 39 of the loop.
     const load = () => meta ? Promise.resolve() : fetch("mascot/mascot.json").then((r) => r.json()).then((m) => {
       meta = m;
       return sheet("idle").then(() => { Object.keys(m.clips).filter((k) => k !== "idle").forEach(sheet); });
@@ -93,8 +94,9 @@
     function step() {
       const n = meta.clips[clip].n;
       if (clip === "idle") {
-        if (queue === "drop" && i === 17) { queue = null; if (sheets.drop && sheets.recover) { clip = "drop"; i = 0; return; } }
-        if (queue === "win" && i === n - 1) {
+        if (queue === "drop" && i === 39) { queue = null; if (sheets.drop && sheets.recover) { clip = "drop"; i = 0; return; } }
+        // D148: the win clip starts on a right-foot touch, which the loop plays at frames 0 and 20.
+        if (queue === "win" && (i === n - 1 || i === 19)) {
           queue = null;
           if (sheets.win) { clip = "win"; i = 0; return; }
           if (winDone) { const d = winDone; winDone = null; d(); }
@@ -131,15 +133,57 @@
   })();
   window.fiMascot = mascot;
 
+  /* D148: anime.js (web/anime.min.js, MIT) for what plain CSS does badly here: the sign-in
+     card comes in line by line, shakes on a wrong password and leaves instead of vanishing;
+     buttons give a small spring when pressed. Nothing moves when the system asks for less motion. */
+  const motion = (() => {
+    const A = window.anime;
+    const off = !A || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const run = (fn) => { if (off) return Promise.resolve(); try { return fn() || Promise.resolve(); } catch { return Promise.resolve(); } };
+    if (!off) {
+      const PRESS = ".btn, .chip, .fi-tabs button, nav button, nav a, .tab";
+      const back = (el) => A.animate(el, { scale: 1, ease: A.spring({ bounce: 0.5, duration: 380 }) });
+      document.addEventListener("pointerdown", (e) => {
+        const el = e.target.closest?.(PRESS);
+        if (!el || el.disabled) return;
+        A.animate(el, { scale: 0.96, duration: 90, ease: "outQuad" });
+        const up = () => { back(el); removeEventListener("pointerup", up); removeEventListener("pointercancel", up); };
+        addEventListener("pointerup", up); addEventListener("pointercancel", up);
+      }, { passive: true });
+    }
+    return {
+      enter(root) {
+        run(() => {
+          const card = root.querySelector(".fi-card");
+          if (!card) return;
+          A.animate(card.querySelectorAll(":scope > .fi-brand, :scope > h1, :scope > .fi-tabs, .fi-form > *, :scope > p, :scope > .btn"),
+            { opacity: [0, 1], y: [12, 0], delay: A.stagger(45), duration: 420, ease: "outCubic" });
+          const spot = root.querySelector(".fi-spot");
+          if (spot) A.animate(spot, { opacity: [0, 1], duration: 800, ease: "outQuad" });
+        });
+      },
+      shake(el) { run(() => { if (el) A.animate(el, { x: [0, -9, 8, -6, 4, -2, 0], duration: 460, ease: "inOutSine" }); }); },
+      leave(el) {
+        return run(() => new Promise((ok) => {
+          A.animate(el, { opacity: [1, 0], scale: [1, 1.015], duration: 340, ease: "inQuad", onComplete: () => ok() });
+          setTimeout(ok, 600); // never keep the user waiting on an animation
+        }));
+      },
+    };
+  })();
+
   window.fiLoader = loaderHtml;
 
   function screen(title, body, withScene = true) {
     gate.innerHTML = `<div class="fi-wrap${withScene ? "" : " solo"}">${withScene ? `<div class="fi-art fi-studio"><i class="fi-spot" aria-hidden="true"></i><canvas class="fi-player" aria-hidden="true"></canvas><p class="fi-tag">Les scénarios du week-end, lus avant le coup d'envoi.</p></div>` : ""}
       <div class="fi-card"><div class="fi-brand">${MARK} Football Intel</div><h1>${h(title)}</h1>${body}</div></div>`;
     gate.hidden = false;
+    gate.style.removeProperty("opacity");
+    gate.style.removeProperty("transform");
     document.documentElement.classList.add("fi-locked");
     bindEyes(gate);
     if (withScene) mascot.start();
+    motion.enter(gate);
   }
   // D145: "Afficher" beside every password field.
   const EYE = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>`;
@@ -195,7 +239,7 @@
         busy(e.target, true);
         celebrate = true;
         const { error } = await sb.auth.signInWithPassword({ email: f.get("email"), password: f.get("password") });
-        if (error) { celebrate = false; busy(e.target, false); msg("fi-m", fr(error)); mascot.fail(); }
+        if (error) { celebrate = false; busy(e.target, false); msg("fi-m", fr(error)); mascot.fail(); motion.shake(gate.querySelector(".fi-card")); }
       };
       document.getElementById("fi-forgot").onclick = async () => {
         const email = document.querySelector("#fi-login [name=email]").value;
@@ -265,11 +309,12 @@
       screen(t, `<p>${h(b)}</p><p class="fi-note">${h(profile.email)}</p><button class="btn" id="fi-out" type="button">Se déconnecter</button>`);
       return bindOut();
     }
-    // D146: after a sign-in from the form, let the mascot send the ball up first (1.6 s at most).
+    // D146/D148: after a sign-in from the form, let the mascot do his bicycle kick first (2.8 s at most).
     if (celebrate) {
       celebrate = false;
-      await Promise.race([mascot.win(), new Promise((ok) => setTimeout(ok, 1600))]);
+      await Promise.race([mascot.win(), new Promise((ok) => setTimeout(ok, 2800))]);
     }
+    if (!gate.hidden) await motion.leave(gate);
     gate.hidden = true;
     document.documentElement.classList.remove("fi-locked");
     decorate();

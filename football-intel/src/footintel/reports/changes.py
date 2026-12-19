@@ -120,6 +120,9 @@ NEWS: list[tuple[str, str]] = [
                    "Mot de passe faux : il laisse tomber le ballon. Connexion réussie : il l'envoie dans le ciel.")),
     ("2026-12-19", ("Le joueur de la connexion est présenté seul, dans un studio éclairé qui suit le thème. "
                    "Le site s'ouvre maintenant en Gris-noir par défaut ; chacun peut changer dans « Mes choix ».")),
+    ("2026-12-19", ("Connexion : le joueur a de nouveaux mouvements (jongle pied, genou ; ballon raté qu'il récupère ; "
+                    "retourné quand la connexion réussit). La carte de connexion apparaît en douceur, tremble sur "
+                    "un mot de passe faux, et les boutons rebondissent quand on appuie.")),
 ]
 
 

@@ -47,7 +47,7 @@ def main() -> None:
         for i, im in enumerate(imgs):
             sheet.alpha_composite(im.crop(box).resize((fw, fh), Image.LANCZOS), ((i % COLS) * fw, (i // COLS) * fh))
         path = out / f"{c}.webp"
-        sheet.save(path, "WEBP", quality=72, method=6)
+        sheet.save(path, "WEBP", quality=72, alpha_quality=60, method=6)
         meta["clips"][c] = {"n": len(imgs), "file": f"mascot/{c}.webp"}
         total += path.stat().st_size
         print(f"{c}: {len(imgs)} frames, {path.stat().st_size // 1024} KB")
