@@ -778,3 +778,44 @@ nav a, :root[data-theme="light"] nav a, .tab, :root[data-theme="light"] .tab { c
 a.tm { color: inherit; text-decoration: underline; text-decoration-style: dotted; text-underline-offset: 3px; }
 a.tm:hover { color: var(--home); }
 .card.flash { outline: 2px solid var(--home); outline-offset: 2px; }
+
+/* D144: third background "Gris-noir". It keeps every dark-mode rule (data-theme="dark")
+   and only swaps the green-tinted surfaces for neutral greys. */
+:root[data-theme="dark"][data-palette="graphite"] {
+  --bg: #111112; --surface: #1b1b1d; --sunk: #222225; --raised: #2b2b2f;
+  --text: #ececee; --muted: #a9a9b0; --faint: #8e8e95; --line: #2b2b2f; --control: #46464c;
+  --home: #c9d6c0; --home-ink: #111112; --home-soft: #262a26;
+  --away: #e6e6e9; --away-ink: #111112; --away-soft: #232326; --draw: #75757c;
+  --accent: var(--home); --accent-soft: var(--home-soft); --accent-faint: rgba(201, 214, 192, 0.12);
+  --up: #b9e08f; --na: #8e8e95;
+  --primary: #e6e6e9; --primary-hover: #cfcfd4; --primary-ink: #111112;
+  --side: #0a0a0b; --side-text: #e2e2e5; --side-muted: #8f8f96; --side-hover: rgba(255, 255, 255, 0.05);
+  --side-on: #232326; --side-on-text: #f0f0f2; }
+
+/* D144: "Mes choix" page and first sign-in steps. */
+.prefs-step[hidden] { display: none; }
+.prefs-themes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.theme-opt { display: grid; gap: 8px; padding: 10px; border: 2px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--text); font: inherit; text-align: left; cursor: pointer; min-height: 44px; }
+.theme-opt[aria-pressed="true"] { border-color: var(--primary); }
+.theme-opt i { display: block; height: 46px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.12); }
+.theme-opt .sw-light { background: linear-gradient(90deg, #173a23 0 26%, #f4f2ea 26%); }
+.theme-opt .sw-dark { background: linear-gradient(90deg, #0a0f0b 0 26%, #151d17 26%); }
+.theme-opt .sw-graphite { background: linear-gradient(90deg, #0a0a0b 0 26%, #1b1b1d 26%); }
+.league-pick { border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 10px 0; background: var(--surface); }
+.league-pick > label { display: flex; align-items: center; gap: 10px; font-weight: 600; min-height: 44px; }
+.league-pick input[type="checkbox"], .league-pick input[type="radio"] { width: 20px; height: 20px; accent-color: var(--primary); }
+.team-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.team-chip { min-height: 40px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--control);
+  background: transparent; color: var(--text); font: inherit; cursor: pointer; }
+.team-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.prefs-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 8px; }
+.prefs-row label { display: inline-flex; gap: 8px; align-items: center; min-height: 40px; }
+.prefs-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.prefs-dots { display: flex; gap: 6px; margin: 4px 0 12px; }
+.prefs-dots i { width: 28px; height: 4px; border-radius: 2px; background: var(--line); }
+.prefs-dots i.on { background: var(--primary); }
+@media (max-width: 520px) { .prefs-themes { grid-template-columns: 1fr; } .theme-opt { grid-template-columns: 64px 1fr; align-items: center; } }
+.prefs-actions [hidden], .league-pick[hidden], .team-chips[hidden] { display: none !important; }
+.prefs-row label, .league-pick > label { width: auto; }
+.prefs-row input[type="radio"], .league-pick input[type="checkbox"] { width: 20px !important; min-width: 0; flex: 0 0 20px; margin: 0; padding: 0; }

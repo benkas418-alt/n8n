@@ -210,3 +210,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
   .tabbar a svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   .tabbar a.active { background: var(--accent-soft); color: var(--accent); box-shadow: none; font-weight: 600; }
 }
+
+/* D144: "Gris-noir" background, same rules as the dark mode with neutral greys. */
+:root[data-theme="dark"][data-palette="graphite"] {
+  --bg: #111112; --surface: #1b1b1d; --text: #ececee; --muted: #a9a9b0; --line: #2b2b2f;
+  --accent: #c9d6c0; --accent-soft: #262a26; --primary: #e6e6e9; --primary-ink: #111112; }
+:root[data-theme="dark"][data-palette="graphite"] .chip[aria-pressed="true"],
+:root[data-theme="dark"][data-palette="graphite"] .filters button[aria-pressed="true"] {
+  background: #e6e6e9; border-color: #e6e6e9; color: #111112; }

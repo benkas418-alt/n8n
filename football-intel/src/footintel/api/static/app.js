@@ -1887,7 +1887,7 @@ async function route() {
   const navPage = page === "match" ? "matchs" : page === "tickets" ? "" : page;
   document.querySelectorAll("nav a[data-page]").forEach((a) => a.classList.toggle("active", a.dataset.page === navPage));
   const CRUMB = { "": "Aujourd'hui", hier: "Hier", scenarios: "Scénarios du week-end", matchs: "Matchs", tickets: "Tous les choix", bilan: "Bilan", match: "Matchs", picks: "Mes pronostics", competitions: "Compétitions", teams: "Équipes",
-    performance: "Fiabilité du modèle", valeur: "Valeur de mes paris", tendances: "Tendances", admin: "Administration", ...(window.fiCrumbs || {}) };
+    performance: "Fiabilité du modèle", valeur: "Valeur de mes paris", tendances: "Tendances", admin: "Administration", choix: "Mes choix", ...(window.fiCrumbs || {}) };
   document.getElementById("crumb").textContent = CRUMB[page] || "Football Intel";
   document.getElementById("sidebar").classList.remove("open");
   document.getElementById("menu-btn").setAttribute("aria-expanded", "false");
@@ -1950,13 +1950,25 @@ document.addEventListener("keydown", (e) => {
   const el = e.key === "Enter" && e.target.closest && e.target.closest("[data-go]");
   if (el) goFrom(el);
 });
-const themeBtn = document.getElementById("theme-btn");
-const themeLabel = () => { themeBtn.textContent = document.documentElement.dataset.theme === "light" ? "Mode sombre" : "Mode clair"; };
-themeBtn.onclick = () => {
+/* D144: three backgrounds. "graphite" keeps the dark-mode rules with neutral greys. */
+const THEMES = { light: "Clair", dark: "Nuit verte", graphite: "Gris-noir" };
+const themeNow = () => document.documentElement.dataset.palette === "graphite" ? "graphite" : document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+function setTheme(t, keep = true) {
+  if (!THEMES[t]) return;
   const root = document.documentElement;
-  root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-  try { localStorage.setItem("fi_theme", root.dataset.theme); } catch { /* storage blocked */ }
+  root.dataset.theme = t === "graphite" ? "dark" : t;
+  if (t === "graphite") root.dataset.palette = "graphite"; else delete root.dataset.palette;
+  if (keep) try { localStorage.setItem("fi_theme", t); } catch { /* storage blocked */ }
   themeLabel();
+}
+window.fiSetTheme = setTheme;
+window.fiThemeNow = themeNow;
+const themeBtn = document.getElementById("theme-btn");
+const themeLabel = () => { themeBtn.textContent = `Fond : ${THEMES[themeNow()]}`; };
+themeBtn.onclick = () => {
+  const order = Object.keys(THEMES);
+  setTheme(order[(order.indexOf(themeNow()) + 1) % order.length]);
+  window.fiSavePrefs?.({ theme: themeNow() });
   route();
 };
 themeLabel();
@@ -1990,11 +2002,26 @@ document.getElementById("menu-btn").onclick = (e) => {
   }, { passive: true });
 })();
 
+/* D144: the common list from /settings, replaced by the account's own choices when it has
+   saved some. A first sign-in without choices opens the "Mes choix" steps. */
+let SETTINGS = null;
+function applyPrefs(prefs) {
+  const followed = prefs?.followed || SETTINGS?.followed || {};
+  const markets = prefs?.markets || SETTINGS?.markets || {};
+  MY_TEAMS = Object.fromEntries(Object.entries(followed).map(([k, t]) => [k, { teams: t, market: markets[k] || "fg" }]));
+  MINE.clear();
+  if (prefs?.theme && prefs.theme !== themeNow()) setTheme(prefs.theme);
+}
+window.fiApplyPrefs = applyPrefs;
+window.fiCommonSettings = () => SETTINGS;
 async function loadSettings() {
   try {
-    const c = await get("/settings");
-    MY_TEAMS = Object.fromEntries(Object.entries(c.followed).map(([k, t]) => [k, { teams: t, market: c.markets[k] || "fg" }]));
-    NATIONAL_ALWAYS = new Set(c.national_always);
+    SETTINGS = await get("/settings");
+    NATIONAL_ALWAYS = new Set(SETTINGS.national_always);
   } catch { /* the pages still open; "my teams" stays empty */ }
+  const own = await (window.fiLoadPrefs?.() ?? Promise.resolve(undefined)).catch(() => undefined);
+  applyPrefs(own);
+  // null: signed in, no choices saved yet. undefined: no account layer or offline.
+  if (own === null && !location.hash.startsWith("#/choix")) location.replace("#/choix?first=1");
 }
 (window.fiReady || Promise.resolve()).then(loadSettings).then(route);

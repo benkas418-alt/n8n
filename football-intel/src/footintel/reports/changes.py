@@ -111,6 +111,9 @@ NEWS: list[tuple[str, str]] = [
                    "plus grosse chute, plus longue série de pertes, série en cours.")),
     ("2026-12-19", ("Le site déménage chez Cloudflare : nouvelle adresse https://benkassiyfootball.pages.dev. "
                    "Les liens des e-mails y mènent. L'ancienne adresse Vercel marche encore quelques jours.")),
+    ("2026-12-19", ("Chaque compte choisit ses championnats, ses équipes et son pari préféré (page « Mes choix ») ; "
+                   "un nouveau venu le fait en trois étapes à sa première connexion. Trois fonds d'écran : Clair, "
+                   "Nuit verte, Gris-noir. Les liens d'invitation mènent maintenant à l'adresse Cloudflare.")),
 ]
 
 
