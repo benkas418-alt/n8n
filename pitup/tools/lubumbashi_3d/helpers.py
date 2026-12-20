@@ -106,7 +106,7 @@ def cyl(name, r, d, loc, m, verts=24, r2=None):
 
 IMGS = {}
 DEPTH = "/tmp/claude-0/s/190715635837/scratchpad/depth"
-def relief_item(nm, height, loc, s, N=150):
+def relief_item(nm, height, loc, s, N=220):
     """Photo of a product rebuilt as a closed relief (identity-film method): only the pixels inside the cut-out
     become geometry, the front follows the estimated depth, a thinner back closes it. No flat card, no smeared edge."""
     import numpy as np
@@ -132,7 +132,7 @@ def relief_item(nm, height, loc, s, N=150):
                     vid[j, i] = bm.verts.new(((xs[i] - W/2) * sz, side * float(g[j, i]) * amp, (zs[j] - H/2) * sz))
         for j in range(nz - 1):
             for i in range(nx - 1):
-                if inside[j, i] and inside[j+1, i] and inside[j, i+1] and inside[j+1, i+1]:
+                if inside[j, i] or inside[j+1, i] or inside[j, i+1] or inside[j+1, i+1]:   # one cell wider; the photo's alpha cuts the exact edge
                     q = [vid[j, i], vid[j, i+1], vid[j+1, i+1], vid[j+1, i]]
                     f = bm.faces.new(q if side > 0 else q[::-1])
                     for l in f.loops: l[uv].uv = (l.vert.co.x / (W * sz) + .5, l.vert.co.z / (H * sz) + .5)
@@ -144,7 +144,7 @@ def relief_item(nm, height, loc, s, N=150):
     m = bpy.data.materials.new("p"); m.use_nodes = True
     nt = m.node_tree; b = nt.nodes["Principled BSDF"]
     t = nt.nodes.new("ShaderNodeTexImage"); t.image = im; t.interpolation = "Cubic"; t.extension = "EXTEND"
-    nt.links.new(t.outputs["Color"], b.inputs["Base Color"])
+    nt.links.new(t.outputs["Color"], b.inputs["Base Color"]); nt.links.new(t.outputs["Alpha"], b.inputs["Alpha"])
     b.inputs["Roughness"].default_value = .8; b.inputs["Sheen Weight"].default_value = .3
     o.data.materials.append(m); o["nm"] = nm; return o
 

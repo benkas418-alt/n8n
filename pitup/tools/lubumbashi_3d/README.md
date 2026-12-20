@@ -58,3 +58,9 @@ Le fondateur a demandé de quitter la ville : une devanture à trois vitrines pl
 - `captures_v4.cjs` : captures des pages produits (Jacket cuir, Samba, Air Jordan), prix masqués.
 - `rendu_v4.sh` puis `finition_v4.sh` : rendu, étalonnage unique (`grade.py`), montage HyperFrames (`montage_v4/`), son à −14 LUFS.
 - Les photos, la voix et la musique restent hors du dépôt.
+
+## v5 : niveau réalisme (20/12/2026)
+
+- `realism.py` (chargé par `scene_v5.py`) : objets scannés Poly Haven (plantes, vases, lampes, pouf, CC0), vrais reflets d'une rue de nuit dans la vitre (HDRI réchauffé), traces sur le verre, halo et frange d'objectif.
+- Bords des articles : le relief déborde d'une case et l'alpha de la photo découpe le contour exact (plus d'escalier en pleine résolution).
+- Sans carte graphique, une image à ce niveau prend ~7 min : `rendu_v5.sh` calcule 7 plans fixes (110 %, 96 échantillons), `montage_v5/` les anime (poussée lente, une seule façon de bouger), `finition_v5.sh` étalonne, monte et ajoute grain et vignette.
